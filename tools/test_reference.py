@@ -27,7 +27,8 @@ class ReferenceTests(unittest.TestCase):
             for field in ['attribute','specialty','faction']:
                 if a[field]:
                     for lang in ['en','ja','zh']:self.assertTrue(LABELS[a[field]].get(lang),(d['slug'],field,lang))
-            self.assertTrue(a['source'].startswith('https://zenless-zone-zero.fandom.com/wiki/'))
+            self.assertTrue(a['source'].startswith(('https://zenless-zone-zero.fandom.com/wiki/',
+                                                    'https://zenless.hoyoverse.com/')))
     def test_kafka_owner_measurements_and_artwork(self):
         from analysis_math import cup_size, cup_distribution
         d = next(d for d in DATA if d['slug'] == 'kafka')

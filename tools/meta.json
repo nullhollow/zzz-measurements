@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "data_updated": "2026-11-02",
+ "data_updated": "2026-11-29",
  "title": "ZZZ Female Measurements",
  "source": "modelmetrics.net",
  "rights": "Most measurements are compiled from modelmetrics.net. Eldreda Sunbringer is a project estimate based on owner assumptions and other sources, not modelmetrics.net. Kafka's measurements were calculated by the project owner with AI assistance using a 3D model provided by hiragara, not modelmetrics.net. Character artwork is © HoYoverse and shown as fair use; portraits come from official HoYoverse sources, the ZZZ Fandom wiki and owner-supplied official artwork.",
@@ -73,6 +73,13 @@
    "model_provider": "hiragara",
    "model_height_cm": 181.1,
    "footwear_cm": 7.0
+  },
+  "Cecilia": {
+   "measurement_source": "modelmetrics.net",
+   "estimated_cup_systems": [
+    "us",
+    "eu"
+   ]
   }
  }
 }

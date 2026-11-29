@@ -815,6 +815,23 @@
       "checked": "2026-11-02",
       "version": null,
       "version_source": null
+    },
+    "cecilia": {
+      "faction": "Angels of Delusion",
+      "rank": null,
+      "attribute": "Wind",
+      "specialty": "Support",
+      "release": null,
+      "source": "https://zenless.hoyoverse.com/m/en-us/news/167471",
+      "official": {
+        "en": "https://zenless.hoyoverse.com/en-us/character?id=167498",
+        "ja": "https://zenless.hoyoverse.com/ja-jp/character?id=167498",
+        "zh": "https://zenless.hoyoverse.com/zh-cn/character?id=167498",
+        "zh-tw": "https://zenless.hoyoverse.com/zh-tw/character?id=167498"
+      },
+      "checked": "2026-11-29",
+      "version": null,
+      "version_source": null
     }
   },
   "art": {
@@ -1591,6 +1608,18 @@
       "format": "PNG",
       "origin": "owner-upload",
       "supplied_filename": "kafka_fullbody.png"
+    },
+    "cecilia.webp": {
+      "file": "originals/cecilia.png",
+      "width": 1297,
+      "height": 1369,
+      "bytes": 335495,
+      "sha256": "2c35829c1b17f29f9e71c4d41913eacf8428fefe9a3faf1382511b4a1f44667a",
+      "source": "https://github.com/nullhollow/zzz-measurements/blob/main/originals/cecilia.png",
+      "page": "https://zenless.hoyoverse.com/en-us/character?id=167498",
+      "format": "PNG",
+      "origin": "owner-upload",
+      "supplied_filename": "cecilia.png"
     }
   }
 }

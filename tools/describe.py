@@ -186,6 +186,8 @@ NOTE_JA = {
     'Chest approximated due to armor': '鎧のため胸囲は概算',
     'Measurements use the Nocturne of Light outfit; standard-model values are not used.':
         '「Nocturne of Light」の衣装で計測。標準モデルの数値は使用していない',
+    "UK 21GG is from the modelmetrics.net sheet. US and EU sizes are estimates using the dataset's sizing convention.":
+        'UK 21GGはmodelmetrics.netの計測表に記載されたサイズです。US・EUサイズは当サイトのデータ表記に基づく推定値です。',
     'TBC': '未確定',
 }
 NOTE_ZH = {
@@ -202,6 +204,8 @@ NOTE_ZH = {
     'Chest approximated due to armor': '受铠甲影响，胸围为估算',
     'Measurements use the Nocturne of Light outfit; standard-model values are not used.':
         '采用「Nocturne of Light」服装的数据，未使用标准模型数值',
+    "UK 21GG is from the modelmetrics.net sheet. US and EU sizes are estimates using the dataset's sizing convention.":
+        'UK 21GG 取自 modelmetrics.net 的测量图。US 和 EU 尺码按本站数据的标注规则估算。',
     'TBC': '待确认',
 }
 NOTE_JA["Project estimate based on the owner's assumptions and other sources; not from modelmetrics.net. Height including horns is 193.37 cm; comparisons use 180.37 cm excluding horns. UK 23HH is the supplied source size. US and EU sizes are estimates only: the nonstandard UK band prevents exact standard conversion, and the EU estimate rounds the theoretical band upward."] = 'この数値はサイト所有者の仮定と他の資料に基づく独自の推定値で、modelmetrics.netのデータではありません。角を含む身長は193.37cm、比較には角を除いた180.37cmを使います。UK 23HHは出典で示されたサイズです。バンド値が規格外のためUS・EUへ正確には換算できず、いずれも推定値です。EUは計算上のバンド値を切り上げています。'

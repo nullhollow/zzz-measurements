@@ -2,6 +2,13 @@
 
 ## Unreleased — audit implementation
 
+### Cecilia measurements (2026-11-29)
+
+- Add Cecilia Lorei with modelmetrics.net measurements, a 169 cm charted height
+  and source UK 21GG. US ≈21J and EU ≈43L follow the dataset's sizing convention.
+- Add her supplied portrait, original PNG, measurement sheet crop and localized
+  EN/JA/ZH profiles. Agent facts include Wind, Support and Angels of Delusion.
+
 ### Estimated UK labels in charts (2026-11-02)
 
 - Parse approved approximate UK labels for cup ordering, filters, distributions

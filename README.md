@@ -36,7 +36,7 @@ python3 tools/validate.py  --site-url https://<user>.github.io/<repo>/
 1. `build_data.py` — CSV → `tools/data.json` (ratios, classes, percentiles, provenance)
 2. `describe.py` — generated profile text in English, Japanese and Simplified Chinese (cm + inches)
 3. `build_html.py` — `index.html`, `tools.html` and `favourites.html`, localized data and JSON-LD
-4. `build_pages.py` — 51 character pages × 3 languages, 3 methodology/FAQ pages, dataset exports, offline page
+4. `build_pages.py` — 52 character pages × 3 languages, 3 methodology/FAQ pages, dataset exports, offline page
 5. crawler files, PWA manifest, service worker, link check
 
 Optional asset steps (already committed):
@@ -191,7 +191,7 @@ methodology. The public measurement schema is unchanged. Old `#view=distribution
 Tool section changes create browser-history entries; field edits replace the
 current entry. A shared sticky container keeps tool navigation above its controls.
 Navigation carries filters, comparison selections, units, theme and language between
-pages. The packed site contains 51 entries, 153 profiles and 744 files (about 143.0 MB).
+pages. The packed site contains 52 entries, 156 profiles and 756 files (about 144.0 MB).
 
 ## Measurement analysis
 
@@ -348,7 +348,7 @@ upscaling the 640 thumb. A 2x phone loads ~430 KB of artwork for the first scree
 (podium plus visible cards), and the rest lazy-loads. Character-page heroes use a 1280 px AVIF/source set, the gallery uses 640 px
 thumbs and the detail view uses the 1280 px source render. Outfit art with an
 AVIF source serves AVIF first and WebP as the fallback. The HTML is ~84 KB
-gzipped locally (GitHub Pages serves it compressed), and the page keeps its 51
+gzipped locally (GitHub Pages serves it compressed), and the page keeps its 52
 static cards.
 
 Kafka's measurements were calculated by the project owner with AI assistance
