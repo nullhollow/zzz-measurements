@@ -1,11 +1,6 @@
 /* Roster presentation state does not change measurements or ranking rules. */
-const TABLE_KEYS=['name','height','bust','band','waist','hip','thigh','uk','whr','whtr','thr','thh','shape','bal','note'];
+const TABLE_KEYS=Object.keys(ROSTER_FIELDS);
 const DEFAULT_TABLE_COLUMNS=['height','bust','waist','hip','uk'];
-function compareTableValues(a,b,direction,numeric,language){
-  if(a==null)return b==null?0:1;
-  if(b==null)return -1;
-  return (numeric?a-b:String(a).localeCompare(String(b),language))*direction;
-}
 function parseTableSort(value){
   const [key,dir]=String(value||'').split(':');
   return TABLE_KEYS.includes(key)&&['1','-1'].includes(dir)?{k:key,dir:Number(dir)}:{k:'uk',dir:-1};

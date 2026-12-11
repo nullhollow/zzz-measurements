@@ -128,10 +128,38 @@ assert.deepEqual(B.parse(JSON.parse(new URLSearchParams(url.hash.slice(1)).get('
             self.assertIn(marker, page)
         payload = json.loads(re.search(r'const FAVOURITES_DATA = (.*?);\n', page)[1])
         source = {d['slug']: d for d in json.loads((ROOT / 'tools/data.json').read_text())}
+        agents = json.loads((ROOT / 'tools/reference.json').read_text())['agents']
+        icons = json.loads((ROOT / 'tools/agent_icons.json').read_text())
+        for icon in icons.values():
+            image = (ROOT / 'docs' / icon['file']).read_bytes()
+            self.assertTrue(image.startswith(b'\x89PNG\r\n\x1a\n'))
+            self.assertEqual(image, (ROOT / icon['file']).read_bytes())
         self.assertEqual(set(d['slug'] for d in payload), set(source))
         for record in payload:
-            for field in ('tags', 'tags_ja', 'tags_zh', 'bust_cm', 'waist_cm', 'hip_cm', 'thigh_cm', 'stature_cm', 'uk', 'us', 'eu', 'thigh_pin'):
+            facts = agents[record['slug']]
+            self.assertEqual(record['rank_icon'], icons[facts['rank']]['file'] if facts['rank'] else None)
+            self.assertEqual([icon['file'] for icon in record['icons']],
+                             [icons[facts[key]]['file'] for key in ('attribute', 'specialty') if facts[key]])
+            for field in ('tags', 'tags_ja', 'tags_zh', 'bust_cm', 'band_cm', 'waist_cm', 'hip_cm', 'thigh_cm',
+                          'stature_cm', 'whr', 'whtr', 'thr', 'thh', 'uk', 'us', 'eu', 'thigh_pin'):
                 self.assertEqual(record[field], source[record['slug']][field])
+            agent = source[record['slug']]
+            for field in ('notes', 'notes_ja', 'notes_zh'):
+                self.assertEqual(record[field], bool(agent[field]))
+            portraits = record['portraits']
+            self.assertEqual(portraits[0]['file'], agent['official'] + '.webp')
+            files = [portrait['file'] for portrait in portraits]
+            self.assertEqual(len(files), len(set(files)))
+            if agent.get('skin'):
+                self.assertIn(agent['skin']['official'] + '.webp', files)
+            for outfit in agent['outfits']:
+                self.assertIn(outfit['file'], files)
+            for portrait in portraits:
+                self.assertTrue((ROOT / 'docs/character_images' / portrait['file']).is_file())
+                if portrait['original']:
+                    self.assertTrue((ROOT / 'docs' / portrait['original']).is_file())
+                _, eye_line, face_width = portrait['focus']
+                self.assertTrue(0 < eye_line < 320 and face_width > 0)
         for path in ('index.html', 'tools.html'):
             self.assertIn('id="favouritesLink"', (ROOT / 'docs' / path).read_text())
         for path in ('sw.js', 'sitemap.xml', 'manifest.webmanifest'):

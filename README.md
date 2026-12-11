@@ -14,7 +14,7 @@ tools.html                 generated comparison/exploration page
 favourites.html            generated personal tier-ranking page and JPG export
 measurements3.3.csv        source sheet (the only hand-edited data)
 character_images/          54 official portraits + 26 outfit renders + thumbs/
-images/                    50 sheet crops
+images/                    51 sheet crops, measurement guide and 20 agent icons
 fonts/                     ZZZ Hongmeng subset + Anton / Chakra / Inter / Noto fallbacks
 tools/                     build pipeline, scrapers and the alignment lab
 docs/                      the packed site (served by GitHub Pages)
@@ -191,7 +191,7 @@ methodology. The public measurement schema is unchanged. Old `#view=distribution
 Tool section changes create browser-history entries; field edits replace the
 current entry. A shared sticky container keeps tool navigation above its controls.
 Navigation carries filters, comparison selections, units, theme and language between
-pages. The packed site contains 52 entries, 156 profiles and 756 files (about 144.0 MB).
+pages. The packed site contains 52 entries, 156 profiles and 776 files (about 144.1 MB).
 
 ## Measurement analysis
 
@@ -237,6 +237,12 @@ restart within each tier. Drag agents to insert before another portrait or appen
 to a tier; tapping an agent and selecting its tier works on phones. Earlier/later
 controls adjust its position. Empty tiers remain available while editing.
 
+Both agent pickers share the Measurements card presets and table sort orders.
+The picker starts in alphabetical order and remembers the last choice on this
+device. Sorting the picker preserves tier positions, poster slots and outfits.
+The shared rules and menu labels live in `tools/roster_sort.js` and
+`tools/roster_sort_i18n.json`.
+
 Drafts and named boards are saved on the current device. Undo restores board
 changes and removed saved boards. Copy link includes the title, author, ordered
 slugs and numbering mode; a shared board takes precedence over the local draft.
@@ -248,6 +254,21 @@ Save JPG use the same generated image. Empty tiers and unranked entries are
 omitted. English names split within a word receive a hyphen. The canvas renders
 at twice the layout resolution, using the existing optimized official
 portraits and bundled fonts.
+
+**Top 5 poster** (`favourites.html#mode=poster`) creates a 3200 × 1600 JPG.
+Choose five agents or import the first five from the tier list. Tap an agent
+again in the picker to remove them. Selecting an agent activates their outfit
+and zoom controls. Reordering moves those choices with the agent.
+The poster uses a separate local draft. The editor previews optimized artwork
+and loads matching higher-resolution originals when exporting.
+
+The picker and poster use the game's attribute and specialty PNGs. The picker
+also displays agent rank. `tools/agent_icons.json` records the source URLs of
+the © HoYoverse artwork archived from the ZZZ Wiki under `images/agent_icons/`.
+
+The renderer in `tools/poster.js` frames each cutout using `tools/poster_focus.json`.
+Each entry gives the horizontal offset of the eyes from the image centre,
+the eye line from the top, and the face width on a 320 px tall image.
 
 Sources: `tools/favourites.tmpl.html`, `tools/favourites.js`,
 `tools/favourites.css` and `tools/favourites_i18n.json`. The HTML generator reuses

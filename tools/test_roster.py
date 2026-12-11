@@ -1,7 +1,8 @@
 """Regression checks for missing values and shareable table state."""
 import subprocess
 from pathlib import Path
-source=Path(__file__).with_name('roster.js').read_text().split('function renderColumnPicker')[0]
+source=Path(__file__).with_name('roster_sort.js').read_text()
+source+=Path(__file__).with_name('roster.js').read_text().split('function renderColumnPicker')[0]
 checks=r'''
 const assert=require('node:assert/strict');
 for(const dir of [1,-1]){

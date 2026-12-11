@@ -75,12 +75,68 @@ if(typeof document!=='undefined')(() => {
   let savedBoards=[];
   const t=(key,values={})=>Object.entries(values).reduce((s,[k,v])=>s.replaceAll('{'+k+'}',v),FAVOURITES_I18N[lang][key]);
   const name=d=>lang==='en'?d.display:d['name_'+lang]||d.display;
+  const pickerSorts = {...CARD_SORTS};
+  for (const k of Object.keys(ROSTER_FIELDS)) {
+    for (const dir of [1,-1]) {
+      if (Object.values(CARD_SORTS).some(rule => rule.k === k && rule.dir === dir)) continue;
+      pickerSorts[k + (dir === 1 ? '-asc' : '-desc')] = {k,dir};
+    }
+  }
+  const sortInputs = [$('#favSort'), $('#posterSort')];
+  const sortPreference = 'zzz-favourites-sort';
+  let pickerSort = 'name';
+  const poster=createPoster({data,bySlug,name,t,rosterButton,pickerAgents,showPreview,ranked:()=>board.tiers.flat().slice(0,5)});
+  function pickerAgents(agents, search) {
+    const query = search.value.trim().toLowerCase();
+    return agents.filter(d => [d.display,d.name_ja,d.name_zh,d.slug].some(label => label?.toLowerCase().includes(query)))
+      .sort(rosterComparator(pickerSorts[pickerSort],lang));
+  }
+  function renderSortMenus() {
+    for (const input of sortInputs) {
+      const cards = document.createElement('optgroup');
+      const table = document.createElement('optgroup');
+      cards.label = t('sortCards');
+      table.label = t('sortTable');
+      for (const [key,rule] of Object.entries(pickerSorts)) {
+        if (rule.label) cards.append(new Option(t(rule.label), key));
+        else table.append(new Option(t('sortField_' + rule.k) + (rule.dir === 1 ? ' ↑' : ' ↓'), key));
+      }
+      input.replaceChildren(cards,table);
+      input.value = pickerSort;
+    }
+  }
+  for (const input of sortInputs) {
+    input.onchange = () => {
+      pickerSort = input.value;
+      for (const select of sortInputs) select.value = pickerSort;
+      try { localStorage.setItem(sortPreference,pickerSort); } catch { /* Keep the choice for this page. */ }
+      renderPool();
+      if (!$('#posterEditor').hidden) poster.roster();
+      $('#favPoolItems').scrollTop = $('#posterChoices').scrollTop = 0;
+    };
+  }
+  function showMode(isPoster){
+    $('#tierEditor').hidden=isPoster;
+    $('#posterEditor').hidden=!isPoster;
+    $('#tiersMode').setAttribute('aria-pressed',String(!isPoster));
+    $('#posterMode').setAttribute('aria-pressed',String(isPoster));
+    $('#favStatus').textContent='';
+    if(isPoster)poster.open();
+  }
+  for(const isPoster of [true,false]){
+    $(isPoster?'#posterMode':'#tiersMode').onclick=()=>{
+      const p=params();
+      if(isPoster)p.set('mode','poster');else p.delete('mode');
+      history.replaceState(null,'','#'+p);
+      showMode(isPoster);
+    };
+  }
   const status=text=>$('#favStatus').textContent=text;
   function store(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(_){status(t('favStorageError'));return false;}}
   function snapshot(){undo.push({board:structuredClone(board),saved:structuredClone(savedBoards)});if(undo.length>50)undo.shift();}
   function params(){const p=new URLSearchParams(location.hash.slice(1));p.set('lang',lang);p.set('th',siteTheme.preference);p.set('cups',cupSystem);return p;}
   function syncLinks(){
-    const p=params();p.delete('board');
+    const p=params();p.delete('board');p.delete('mode');
     $('#measurementsLink').href='index.html#'+p;
     $('#toolsLink').href='tools.html#'+p;
     $('#methodologyLink').href=(lang==='en'?'':lang+'/')+'methodology.html';
@@ -95,15 +151,71 @@ if(typeof document!=='undefined')(() => {
     snapshot();board=FavouriteBoard.move(board,slug,tier,before);selected=slug;commit();
     status(t('favMoved',{name:name(bySlug.get(slug)),tier:tier<0?t('favUnranked'):FavouriteBoard.tiers[tier]}));
   }
-  function tile(d,rank){
-    const button=document.createElement('button');button.type='button';button.className='fav-agent';button.dataset.slug=d.slug;button.draggable=true;
-    button.setAttribute('aria-pressed',String(selected===d.slug));button.setAttribute('aria-label',name(d)+(rank?' #'+rank:''));
+  function rosterButton(agent){
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='fav-agent roster-pick';
+    button.dataset.slug=agent.slug;
+    const fullName=name(agent);
+    button.title=[fullName,agent.rank,...agent.icons.map(icon=>icon[lang])].filter(Boolean).join(' · ');
+    button.setAttribute('aria-label',fullName);
+    const picture=document.createElement('picture');
+    const source=document.createElement('source');
+    source.type='image/avif';
+    source.srcset='character_images/thumbs/avif/1024/'+agent.official+'.avif';
+    const image=new Image();
+    image.alt='';
+    image.loading='lazy';
+    image.draggable=false;
+    image.src='character_images/thumbs/'+agent.official+'.webp';
+    const [x,y,face]=agent.portraits[0].focus;
+    const scale=51/face;
+    image.style.height=(320*scale)+'%';
+    image.style.left=(50-x*scale)+'%';
+    image.style.top=(48-y*scale)+'%';
+    const crop=document.createElement('span');
+    crop.className='roster-crop';
+    picture.append(source,image);
+    crop.append(picture);
+    const strip=document.createElement('span');
+    strip.className='roster-strip';
+    button.append(crop);
+    if(agent.rank_icon){
+      const rank=new Image();
+      rank.className='roster-rank';
+      rank.src=agent.rank_icon;
+      rank.alt=agent.rank;
+      rank.draggable=false;
+      button.append(rank);
+    }
+    const label=document.createElement('span');
+    label.className='fav-agent-name';
+    label.textContent=fullName.length>8 ? fullName.split(/[・·]/)[0] : fullName;
+    strip.append(label);
+    for(const item of agent.icons){
+      const icon=new Image();
+      icon.src=item.file;
+      icon.alt=icon.title=item[lang];
+      icon.draggable=false;
+      strip.append(icon);
+    }
+    button.append(strip);
+    return button;
+  }
+  function rankedButton(d,rank){
+    const button=document.createElement('button');button.type='button';button.className='fav-agent';button.dataset.slug=d.slug;
     const picture=document.createElement('picture'),source=document.createElement('source'),img=document.createElement('img');
     source.type='image/avif';source.srcset=`character_images/thumbs/avif/320/${d.official}.avif`;
     img.src=`character_images/thumbs/320/${d.official}.webp`;img.alt='';img.loading='lazy';img.draggable=false;
     picture.append(source,img);button.append(picture);
-    if(rank){const badge=document.createElement('span');badge.className='fav-number';badge.textContent='#'+rank;button.append(badge);}
+    const badge=document.createElement('span');badge.className='fav-number';badge.textContent='#'+rank;button.append(badge);
     const label=document.createElement('span');label.className='fav-agent-name';label.textContent=name(d);button.append(label);
+    return button;
+  }
+  function tile(d,rank){
+    const button=rank?rankedButton(d,rank):rosterButton(d);
+    button.draggable=true;
+    button.setAttribute('aria-pressed',String(selected===d.slug));button.setAttribute('aria-label',name(d)+(rank?' #'+rank:''));
     button.onclick=()=>{selected=selected===d.slug?'':d.slug;render();};
     button.ondragstart=e=>{dragged=d.slug;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',d.slug);button.classList.add('dragging');};
     button.ondragend=()=>{dragged='';$$('.dragging,.drop-target,.insert-before').forEach(el=>el.classList.remove('dragging','drop-target','insert-before'));};
@@ -118,6 +230,15 @@ if(typeof document!=='undefined')(() => {
     el.ondragleave=e=>{if(!el.contains(e.relatedTarget))$$('.drop-target,.insert-before').forEach(x=>x.classList.remove('drop-target','insert-before'));};
     el.ondrop=e=>{if(!dragged)return;e.preventDefault();const target=e.target.closest('.fav-agent');move(dragged,tier,target?.dataset.slug);dragged='';};
   }
+  function renderPool(){
+    const placed=new Set(board.tiers.flat());
+    const pool=data.filter(d=>!placed.has(d.slug));
+    const visible=pickerAgents(pool,$('#favSearch'));
+    const poolEl=$('#favPoolItems');poolEl.replaceChildren();visible.forEach(d=>poolEl.append(tile(d)));
+    if(!visible.length){const empty=document.createElement('p');empty.className='fav-empty';empty.textContent=t('favNoResults');poolEl.append(empty);}
+    $('#favPoolCount').textContent=pool.length;
+    return placed.size;
+  }
   function render(){
     const active=document.activeElement,focusSlug=active?.dataset.slug,focusId=active?.id;
     $('#favTitle').value=board.title;$('#favTitle').placeholder=t('favDefaultTitle');$('#favAuthor').value=board.author;$('#favNumbering').value=board.numbering;
@@ -130,16 +251,13 @@ if(typeof document!=='undefined')(() => {
       if(!row.length){const empty=document.createElement('span');empty.className='fav-empty';empty.textContent=t('favEmpty');members.append(empty);}
       tier.append(label,members);dropZone(tier,i);container.append(tier);
     });
-    const placed=new Set(board.tiers.flat()),q=$('#favSearch').value.trim().toLowerCase();
-    const pool=data.filter(d=>!placed.has(d.slug)),visible=pool.filter(d=>[d.display,d.name_ja,d.name_zh,d.slug].some(s=>s?.toLowerCase().includes(q))).sort((a,b)=>name(a).localeCompare(name(b),lang));
-    const poolEl=$('#favPoolItems');poolEl.replaceChildren();visible.forEach(d=>poolEl.append(tile(d)));
-    if(!visible.length){const empty=document.createElement('p');empty.className='fav-empty';empty.textContent=t('favNoResults');poolEl.append(empty);}
-    $('#favPoolCount').textContent=pool.length;$('#favCount').textContent=t('favCount',{n:placed.size,total:data.length});
+    const count=renderPool();
+    $('#favCount').textContent=t('favCount',{n:count,total:data.length});
     $('#favSelected').textContent=selected?name(bySlug.get(selected)):t('favSelect');
     const index=board.tiers.findIndex(row=>row.includes(selected)),position=index<0?-1:board.tiers[index].indexOf(selected);
     $('#favTier').disabled=!selected;$('#favTier').value=index<0?'pool':String(index);
     $('#favEarlier').disabled=position<=0;$('#favLater').disabled=index<0||position===board.tiers[index].length-1;
-    $('#favUndo').disabled=!undo.length;$('#favReset').disabled=!placed.size&&!board.title&&!board.author;$('#favExport').disabled=!placed.size;
+    $('#favUndo').disabled=!undo.length;$('#favReset').disabled=!count&&!board.title&&!board.author;$('#favExport').disabled=!count;
     const previous=$('#favSaved').value;$('#favSaved').replaceChildren(new Option(t('favNone'),''));
     savedBoards.forEach((b,i)=>$('#favSaved').add(new Option(b.title||t('favDefaultTitle'),String(i))));$('#favSaved').value=previous;
     syncSavedButtons();
@@ -149,12 +267,13 @@ if(typeof document!=='undefined')(() => {
   }
   function applyLanguage(){
     document.documentElement.lang=lang;document.title=t('favHeading')+' · ZZZ Measurements';
+    renderSortMenus();
     $$('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
     $$('[data-placeholder]').forEach(el=>el.placeholder=t(el.dataset.placeholder));
     $('#favSearch').setAttribute('aria-label',t('favSearch'));$('#lang').value=lang;$('#theme').value=siteTheme.preference;
     $('#favCupSystem').setAttribute('aria-label',t('favCupSystem'));
     $('#favTier').replaceChildren(...FavouriteBoard.tiers.map((label,i)=>new Option(label,String(i))),new Option(t('favUnranked'),'pool'));
-    render();syncLinks();
+    render();syncLinks();showMode(params().get('mode')==='poster');
   }
   function syncSavedButtons(){const disabled=$('#favSaved').value==='';$('#favLoad').disabled=disabled;$('#favDelete').disabled=disabled;}
   function tagLabel(field,tag){const record=data.find(d=>d.tags[field]===tag);return lang==='en'?tag:record['tags_'+lang][field];}
@@ -190,6 +309,10 @@ if(typeof document!=='undefined')(() => {
   }
   function boot(){
     const p=new URLSearchParams(location.hash.slice(1));let invalid=false;
+    try {
+      const saved = localStorage.getItem(sortPreference);
+      if (Object.hasOwn(pickerSorts,saved)) pickerSort = saved;
+    } catch { /* Use the current order when storage is unavailable. */ }
     try{lang=localStorage.getItem('zzz-lang')||'en';board=FavouriteBoard.parse(JSON.parse(localStorage.getItem(DRAFT)),slugs)||FavouriteBoard.empty();const raw=JSON.parse(localStorage.getItem(SAVED));if(Array.isArray(raw))savedBoards=raw.map(b=>FavouriteBoard.parse(b,slugs)).filter(Boolean);}catch(_){}
     try{const saved=localStorage.getItem('zzz-cup-system');if(['uk','us','eu'].includes(saved))cupSystem=saved;}catch(_){}
     if(['uk','us','eu'].includes(p.get('cups')))cupSystem=p.get('cups');
@@ -200,7 +323,7 @@ if(typeof document!=='undefined')(() => {
   }
   $('#favTier').onchange=e=>{if(selected)move(selected,e.target.value==='pool'?-1:Number(e.target.value));};
   $('#favUnrank').onclick=()=>{if(selected)move(selected,-1);};dropZone($('#favPool'),-1);
-  $('#favSearch').oninput=render;
+  $('#favSearch').oninput=renderPool;
   $('#favEarlier').onclick=()=>{const i=board.tiers.findIndex(row=>row.includes(selected)),row=board.tiers[i];move(selected,i,row[row.indexOf(selected)-1]);};
   $('#favLater').onclick=()=>{const i=board.tiers.findIndex(row=>row.includes(selected)),row=board.tiers[i],next=row[row.indexOf(selected)+2];move(selected,i,next);};
   for(const [id,key] of [['favTitle','title'],['favAuthor','author']]){
@@ -224,12 +347,21 @@ if(typeof document!=='undefined')(() => {
   $('#favLoad').onclick=()=>{const chosen=savedBoards[Number($('#favSaved').value)];if(chosen){snapshot();board=structuredClone(chosen);selected='';commit();}};
   $('#favDelete').onclick=()=>{snapshot();savedBoards.splice(Number($('#favSaved').value),1);if(store(SAVED,savedBoards)){render();status(t('favDeleted'));}};
   $('#favPreviewClose').onclick=()=>$('#favPreview').close();
+  async function showPreview(canvas,filename,alt){
+    const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('JPG export failed')),'image/jpeg',0.9));
+    if(previewUrl)URL.revokeObjectURL(previewUrl);
+    previewUrl=URL.createObjectURL(blob);
+    $('#favPreviewImage').alt=alt;
+    $('#favPreviewImage').src=previewUrl;
+    $('#favDownload').download=filename;
+    $('#favDownload').href=previewUrl;
+    $('#favPreview').showModal();
+  }
   $('#favExport').onclick=async()=>{
     const button=$('#favExport');button.disabled=true;status(t('favExporting'));
     try{
-      const canvas=await exportImage(),blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('JPG export failed')),'image/jpeg',0.9));
-      if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(blob);
-      $('#favPreviewImage').src=previewUrl;$('#favDownload').href=previewUrl;$('#favPreview').showModal();status('');
+      await showPreview(await exportImage(),'zzz-favourites.jpg',t('tierList'));
+      status('');
     }catch(error){status(t('favExportError'));}finally{button.disabled=!board.tiers.flat().length;}
   };
   async function exportImage(){

@@ -1,0 +1,102 @@
+{
+  "A": {
+    "file": "images/agent_icons/agentrank_a.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_AgentRank_A.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/5/5c/Icon_AgentRank_A.png/revision/latest?cb=20240914135957&format=original"
+  },
+  "Anomaly": {
+    "file": "images/agent_icons/anomaly.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_Anomaly.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/d/d2/Icon_Anomaly.png/revision/latest?cb=20240704113735&format=original"
+  },
+  "Armorer": {
+    "file": "images/agent_icons/armorer.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_Armorer.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/b/ba/Icon_Armorer.png/revision/latest?cb=20260909073142&format=original"
+  },
+  "Attack": {
+    "file": "images/agent_icons/attack.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_Attack.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/3/30/Icon_Attack.png/revision/latest?cb=20240704113633&format=original"
+  },
+  "Auric Ink": {
+    "file": "images/agent_icons/auric_ink.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_Auric_Ink.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/3/31/Icon_Auric_Ink.png/revision/latest?cb=20251231183136&format=original"
+  },
+  "Defense": {
+    "file": "images/agent_icons/defense.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_Defense.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/f/fb/Icon_Defense.png/revision/latest?cb=20240704113713&format=original"
+  },
+  "Electric": {
+    "file": "images/agent_icons/electric.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_Electric.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/1/1c/Icon_Electric.png/revision/latest?cb=20251231182037&format=original"
+  },
+  "Ether": {
+    "file": "images/agent_icons/ether.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_Ether.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/d/d2/Icon_Ether.png/revision/latest?cb=20251231182053&format=original"
+  },
+  "Fire": {
+    "file": "images/agent_icons/fire.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_Fire.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/0/0a/Icon_Fire.png/revision/latest?cb=20251231181922&format=original"
+  },
+  "Frost": {
+    "file": "images/agent_icons/frost.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_Frost.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/8/88/Icon_Frost.png/revision/latest?cb=20251231201722&format=original"
+  },
+  "Genesis Flare": {
+    "file": "images/agent_icons/genesis_flare.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_Genesis_Flare.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/0/07/Icon_Genesis_Flare.png/revision/latest?cb=20261203004411&format=original"
+  },
+  "Honed Edge": {
+    "file": "images/agent_icons/honed_edge.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_Honed_Edge.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/3/3e/Icon_Honed_Edge.png/revision/latest?cb=20251221033930&format=original"
+  },
+  "Ice": {
+    "file": "images/agent_icons/ice.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_Ice.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/5/52/Icon_Ice.png/revision/latest?cb=20251231181955&format=original"
+  },
+  "Lumiflux": {
+    "file": "images/agent_icons/lumiflux.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_Lumiflux.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/9/9d/Icon_Lumiflux.png/revision/latest?cb=20260729032522&format=original"
+  },
+  "Physical": {
+    "file": "images/agent_icons/physical.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_Physical.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/c/ce/Icon_Physical.png/revision/latest?cb=20251231181902&format=original"
+  },
+  "Rupture": {
+    "file": "images/agent_icons/rupture.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_Rupture.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/ef/Icon_Rupture.png/revision/latest?cb=20250606203454&format=original"
+  },
+  "S": {
+    "file": "images/agent_icons/agentrank_s.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_AgentRank_S.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/d/d0/Icon_AgentRank_S.png/revision/latest?cb=20240914140011&format=original"
+  },
+  "Stun": {
+    "file": "images/agent_icons/stun.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_Stun.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/5/53/Icon_Stun.png/revision/latest?cb=20240704113653&format=original"
+  },
+  "Support": {
+    "file": "images/agent_icons/support.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_Support.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/2/2f/Icon_Support.png/revision/latest?cb=20240704113754&format=original"
+  },
+  "Wind": {
+    "file": "images/agent_icons/wind.png",
+    "page": "https://zenless-zone-zero.fandom.com/wiki/File:Icon_Wind.png",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/a/a7/Icon_Wind.png/revision/latest?cb=20260619062841&format=original"
+  }
+}

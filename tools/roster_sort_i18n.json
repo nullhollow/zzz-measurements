@@ -1,0 +1,41 @@
+{
+  "en": {
+    "sort": "Sort",
+    "sortCupDesc": "UK cup · large→small",
+    "sortCupAsc": "UK cup · small→large",
+    "sortHeightDesc": "Height · tall→short",
+    "sortHeightAsc": "Height · short→tall",
+    "sortWaistAsc": "Waist · thin→thick",
+    "sortHipDesc": "Hips · wide→narrow",
+    "sortThighDesc": "Thigh cm · thick→slim",
+    "sortThighAsc": "Thigh cm · slim→thick",
+    "sortWhrAsc": "Hourglass first",
+    "sortName": "Name A→Z"
+  },
+  "ja": {
+    "sort": "並び順",
+    "sortCupDesc": "UKカップ · 大きい順",
+    "sortCupAsc": "UKカップ · 小さい順",
+    "sortHeightDesc": "身長 · 高い順",
+    "sortHeightAsc": "身長 · 低い順",
+    "sortWaistAsc": "ウエスト · 細い順",
+    "sortHipDesc": "ヒップ · 広い順",
+    "sortThighDesc": "太もも · 太い順",
+    "sortThighAsc": "太もも · 細い順",
+    "sortWhrAsc": "砂時計型順",
+    "sortName": "名前順"
+  },
+  "zh": {
+    "sort": "排序",
+    "sortCupDesc": "UK罩杯 · 大到小",
+    "sortCupAsc": "UK罩杯 · 小到大",
+    "sortHeightDesc": "身高 · 高到低",
+    "sortHeightAsc": "身高 · 低到高",
+    "sortWaistAsc": "腰围 · 细到粗",
+    "sortHipDesc": "臀围 · 宽到窄",
+    "sortThighDesc": "大腿 · 粗到细",
+    "sortThighAsc": "大腿 · 细到粗",
+    "sortWhrAsc": "沙漏型优先",
+    "sortName": "名称排序"
+  }
+}

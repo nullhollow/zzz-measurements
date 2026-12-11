@@ -14,6 +14,7 @@ import card  # noqa: E402
 from theme import THEME_JS, adaptive_css
 from profile_text import profile_summary  # noqa: E402
 from analysis_math import cup_size
+from reference import LABELS, REFERENCE
 
 DATA = json.loads((ROOT / 'tools/data.json').read_text())
 META = json.loads((ROOT / 'tools/meta.json').read_text())
@@ -159,7 +160,7 @@ noscript = f'''<div class="nsTable">
 og = ROOT / 'og.png'
 ogv = hashlib.md5(og.read_bytes()).hexdigest()[:8] if og.exists() else '1'
 
-# initial card order mirrors SORTS["cup-desc"] in template.html
+# Initial card order mirrors the shared UK cup sort.
 def cup_score(d):
     size = cup_size(d.get('uk'))
     return size['score'] if size else -1
@@ -179,12 +180,16 @@ def slim(d):
     return out
 data_js = json.dumps([slim(d) for d in DATA], ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 explorer_i18n = json.loads((ROOT / 'tools/explorer_i18n.json').read_text())
+sort_i18n = json.loads((ROOT / 'tools/roster_sort_i18n.json').read_text())
+roster_sort_js = (ROOT / 'tools/roster_sort.js').read_text()
+tpl = tpl.replace('/*__ROSTER_SORT_JS__*/', roster_sort_js)
 for lang, strings in explorer_i18n.items():
+    strings = {**strings, **sort_i18n[lang]}
     copy = ',\n    '.join(f'{key}: {json.dumps(value, ensure_ascii=False)}' for key, value in strings.items()) + ','
     tpl = tpl.replace(f'/*__EXPLORER_I18N_{lang.upper()}__*/', copy)
 for token, source in (('ANALYSIS_JS', 'analysis.js'), ('EXPLORER_JS', 'explorer.js'), ('MEASUREMENT_JS', 'measurement_tools.js'), ('MEASUREMENT_CSS', 'measurement_tools.css'), ('SETTINGS_JS', 'settings.js'), ('ROSTER_JS', 'roster.js'), ('VISUAL_JS','visual_tools.js'), ('ARTWORK_JS','artwork.js'), ('VISUAL_CSS','visual_tools.css'), ('EXPLORER_CSS', 'explorer.css')):
     tpl = tpl.replace(f'/*__{token}__*/', (ROOT / 'tools' / source).read_text())
-tpl=tpl.replace('/*__REFERENCE__*/{}',json.dumps(json.loads((ROOT/'tools/reference.json').read_text()),ensure_ascii=False).replace('</','<\\/')).replace('/*__REFERENCE_LABELS__*/{}',json.dumps(json.loads((ROOT/'tools/reference_labels.json').read_text()),ensure_ascii=False).replace('</','<\\/'))
+tpl=tpl.replace('/*__REFERENCE__*/{}',json.dumps(REFERENCE,ensure_ascii=False).replace('</','<\\/')).replace('/*__REFERENCE_LABELS__*/{}',json.dumps(LABELS,ensure_ascii=False).replace('</','<\\/'))
 tpl = tpl.replace('/*__THEME_JS__*/', THEME_JS)
 tpl = re.sub(r'<style>(.*?)</style>', lambda m: '<style>' + adaptive_css(m[1]) + '</style>', tpl, flags=re.S)
 
@@ -247,6 +252,8 @@ for filename, is_tools in (('index.html', False), ('tools.html', True)):
 
 # Share the site's actual head, navigation and hero rather than a second design system.
 favourite_copy = json.loads((ROOT / 'tools/favourites_i18n.json').read_text())
+for lang, labels in sort_i18n.items():
+    favourite_copy[lang].update(labels)
 base = render_interactive(False)
 head = base.split('</head>', 1)[0]
 head = head.replace('<title>ZZZ Measurements</title>', '<title>Favourites · ZZZ Measurements</title>')
@@ -267,13 +274,44 @@ hero = re.search(r'<header class="hero">.*?<div class="film".*?</div>', base, re
 hero = hero.replace('MEASUREMENTS', 'FAVOURITES')
 hero = re.sub(r'<h2>.*?</h2>', '<h2 data-i18n="favSubtitle">Your agents. Your order.</h2>', hero, flags=re.S)
 hero = re.sub(r'    <div class="meta">.*?</div>', '', hero, flags=re.S)
-favourite_data = [{k: d[k] for k in ('slug', 'display', 'name_ja', 'name_zh', 'official', 'tags', 'tags_ja', 'tags_zh', 'bust_cm', 'waist_cm', 'hip_cm', 'thigh_cm', 'stature_cm', 'uk', 'us', 'eu', 'thigh_pin')} for d in DATA]
+favourite_data = [{k: d[k] for k in ('slug', 'display', 'name_ja', 'name_zh', 'official', 'tags', 'tags_ja', 'tags_zh', 'bust_cm', 'band_cm', 'waist_cm', 'hip_cm', 'thigh_cm', 'stature_cm', 'whr', 'whtr', 'thr', 'thh', 'uk', 'us', 'eu', 'thigh_pin')} for d in DATA]
+poster_focus = json.loads((ROOT / 'tools/poster_focus.json').read_text())
+agent_icons = json.loads((ROOT / 'tools/agent_icons.json').read_text())
+for agent, record in zip(favourite_data, DATA):
+    facts = REFERENCE['agents'][record['slug']]
+    for key in ('notes', 'notes_ja', 'notes_zh'):
+        agent[key] = bool(record[key])
+    agent['rank'] = facts['rank']
+    agent['rank_icon'] = agent_icons[facts['rank']]['file'] if facts['rank'] else None
+    agent['icons'] = [
+        {**LABELS[key], 'file': agent_icons[key]['file']}
+        for key in (facts['attribute'], facts['specialty']) if key
+    ]
+    choices = [(record['official'] + '.webp', record['outfit'])]
+    if record.get('skin'):
+        skin = record['skin']
+        choices.append((skin['official'] + '.webp', skin['outfit']))
+    choices.extend((item['file'], None if item.get('original') else item['label'])
+                   for item in record['outfits'])
+    agent['portraits'] = []
+    for file, label in choices:
+        source = REFERENCE['art'][file]
+        with Image.open(ROOT / 'character_images' / file) as image:
+            width, height = image.size
+        # Some source PNGs show a different composition from the curated cutout.
+        same_crop = abs(width / height - source['width'] / source['height']) < 0.01
+        agent['portraits'].append({
+            'file': file, 'label': label, 'focus': poster_focus.get(file, [0, 50, 24]),
+            'original': source['file'] if same_crop and source['height'] > height else None,
+        })
 page = (ROOT / 'tools/favourites.tmpl.html').read_text()
 for token, value in {
     'HEAD': head, 'NAV': nav, 'HERO': hero, 'REPO': PERMALINK,
     'FAVOURITES_CSS': (ROOT / 'tools/favourites.css').read_text(),
     'ANALYSIS_JS': (ROOT / 'tools/analysis.js').read_text(),
     'FAVOURITES_JS': (ROOT / 'tools/favourites.js').read_text(),
+    'ROSTER_SORT_JS': roster_sort_js,
+    'POSTER_JS': (ROOT / 'tools/poster.js').read_text(),
     'FAVOURITES_DATA': json.dumps(favourite_data, ensure_ascii=False).replace('</', '<\\/'),
     'FAVOURITES_I18N': json.dumps(favourite_copy, ensure_ascii=False).replace('</', '<\\/'),
 }.items():

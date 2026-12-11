@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Favourites · ZZZ Measurements</title>
-<meta name="description" content="Rank your favourite Zenless Zone Zero characters in ordered tiers and export your board as a shareable image.">
+<meta name="description" content="Create a Top 5 poster with individual outfits or rank your favourite Zenless Zone Zero agents in tiers. Save either as a JPG.">
 <meta name="keywords" content="Zenless Zone Zero, ZZZ, female measurements, character measurements, height, bust, waist, hips, thigh circumference, bra size, UK US EU sizing, hourglass, proportions, modelmetrics.net">
 <meta name="author" content="ZZZ Measurements">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -45,7 +45,7 @@ const siteTheme = (() => {
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Favourites · ZZZ Measurements">
 <meta property="og:title" content="Favourites · ZZZ Measurements">
-<meta property="og:description" content="Rank your favourite Zenless Zone Zero characters in ordered tiers and export your board as a shareable image.">
+<meta property="og:description" content="Create a Top 5 poster with individual outfits or rank your favourite Zenless Zone Zero agents in tiers. Save either as a JPG.">
 <meta property="og:url" content="https://nullhollow.github.io/zzz-measurements/favourites.html">
 <meta property="og:image" content="https://nullhollow.github.io/zzz-measurements/og.png?v=bb02b945">
 <meta property="og:image:type" content="image/png">
@@ -54,7 +54,7 @@ const siteTheme = (() => {
 <meta property="og:image:alt" content="ZZZ Female Measurements: Zenless Zone Zero character renders over a hazard-tape strip">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Favourites · ZZZ Measurements">
-<meta name="twitter:description" content="Rank your favourite Zenless Zone Zero characters in ordered tiers and export your board as a shareable image.">
+<meta name="twitter:description" content="Create a Top 5 poster with individual outfits or rank your favourite Zenless Zone Zero agents in tiers. Save either as a JPG.">
 <meta name="twitter:image" content="https://nullhollow.github.io/zzz-measurements/og.png?v=bb02b945">
 <meta name="twitter:image:alt" content="ZZZ Female Measurements: Zenless Zone Zero character renders over a hazard-tape strip">
 <link rel="manifest" href="manifest.webmanifest">
@@ -62,7 +62,7 @@ const siteTheme = (() => {
 <link rel="preload" href="fonts/Anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ChakraPetch-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Favourites · ZZZ Measurements", "url": "https://nullhollow.github.io/zzz-measurements/favourites.html", "description": "Rank your favourite Zenless Zone Zero characters in ordered tiers and export your board as a shareable image.", "inLanguage": ["en", "ja", "zh"], "isPartOf": {"@id": "https://nullhollow.github.io/zzz-measurements/#website"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Favourites · ZZZ Measurements", "url": "https://nullhollow.github.io/zzz-measurements/favourites.html", "description": "Create a Top 5 poster with individual outfits or rank your favourite Zenless Zone Zero agents in tiers. Save either as a JPG.", "inLanguage": ["en", "ja", "zh"], "isPartOf": {"@id": "https://nullhollow.github.io/zzz-measurements/#website"}}</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -1184,7 +1184,7 @@ html:not([data-theme]) .chip.shape{color:var(--blue)}
 .fav-selection strong{font-family:var(--disp);font-size:18px;margin-right:auto;overflow-wrap:anywhere;min-width:0}
 .fav-selection label{flex-direction:row;align-items:center}
 .fav-hint{color:var(--dim);font-size:12px;margin:12px 0 20px}
-.fav-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:start}
+.fav-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,32%);gap:28px;align-items:start}
 .fav-tier{--tier-ink:#17171C;display:grid;grid-template-columns:76px minmax(0,1fr);border-bottom:1px solid var(--line2);background:var(--panel2);min-height:148px}
 .fav-tier:first-child{border-top:1px solid var(--line2)}
 .fav-tier-label{border:0;border-radius:0;background:var(--tier-fill);color:var(--tier-ink);font:30px/1 var(--disp);padding:8px;cursor:pointer}
@@ -1203,12 +1203,15 @@ html:not([data-theme]) .chip.shape{color:var(--blue)}
 .fav-members.drop-target,.fav-pool.drop-target{outline:2px solid var(--acid);outline-offset:-2px}
 .fav-agent.insert-before picture{outline:3px solid var(--acid);outline-offset:3px}
 .fav-pool{position:sticky;top:86px;min-width:0}
-.fav-pool h2{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;font:20px var(--disp)}
+.picker-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.picker-heading label{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:12px;max-width:100%}
+.picker-heading select{min-width:0;max-width:100%;min-height:36px;padding:7px 10px;font:12px var(--body);text-transform:none;letter-spacing:0}
+.fav-pool h2{display:flex;gap:8px;align-items:center;margin:0;font:20px var(--disp)}
 .fav-pool h2 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .fav-pool h2 span{font:14px var(--num);color:var(--dim)}
-.fav-pool input{margin-bottom:20px;border-radius:24px}
-.fav-pool-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;max-height:65vh;overflow:auto;padding:4px 6px 10px 4px}
-.fav-pool .fav-agent{width:100%}
+.fav-pool input{margin-bottom:10px;border-radius:24px}
+
+
 #favStatus{min-height:22px;color:var(--dim)}
 .fav-summary{margin-top:28px;padding-top:20px;border-top:2px solid var(--line2)}
 .fav-summary-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -1253,9 +1256,141 @@ html:not([data-theme]) .chip.shape{color:var(--blue)}
  .fav-selection{gap:8px}.fav-selection strong{flex-basis:100%;font-size:17px}.fav-selection .btn{font-size:10px;padding:8px 10px}.fav-selection select{font-size:12px;min-height:40px;padding:8px;min-width:0;width:88px}
  .fav-tier{grid-template-columns:56px minmax(0,1fr);min-height:120px}.fav-tier-label{font-size:25px;padding:4px}.fav-tier[data-tier="SSS"] .fav-tier-label{font-size:18px}
  .fav-members{gap:12px 10px;padding:12px;min-height:120px}.fav-agent{width:70px;font-size:12px}.fav-agent picture{height:84px}
- .fav-number{font-size:12px;padding:1px 5px}.fav-pool-items{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}.fav-saved label{max-width:100%}
+ .fav-number{font-size:12px;padding:1px 5px}.fav-saved label{max-width:100%}
  .fav-summary-options{gap:12px}.fav-summary-options label{font-size:11px}.fav-preferences th{font-size:13px}.fav-preferences td{font-size:20px}.fav-preferences th,.fav-preferences td{padding:12px 5px}.fav-preferences small{font-size:11px}#favCupRows td{font-size:15px}#favCupRows th{font-size:12px}
 }
+
+.fav-modes{margin-bottom:20px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line2)}
+.fav-modes .viewtoggle{margin-right:auto}
+.fav-modes .viewtoggle button{font:16px var(--disp);letter-spacing:.02em;padding:11px 22px}
+.fav-modes label{flex-direction:row;align-items:center;gap:8px}
+.poster-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,32%);gap:24px;align-items:start}
+.poster-studio,.poster-tools label,.poster-tools select{min-width:0}
+.poster-stage{position:relative;background:#0b0b0e;margin-bottom:16px}
+#posterCanvas{display:block;width:100%;height:auto}
+#posterSlots{position:absolute;inset:0;container-type:inline-size}
+#posterSlots button{
+  position:absolute;transform-origin:top left;cursor:pointer;background:transparent;
+  border:0;padding:0;transition:box-shadow .12s;
+}
+#posterSlots button:hover{box-shadow:inset 0 0 0 .32cqw #ffffffbf}
+#posterSlots button[aria-pressed="true"]{box-shadow:inset 0 0 0 .6cqw #ffdc00}
+.poster-tools,.poster-tools label,.poster-move{display:flex;align-items:center;gap:8px}
+#posterZoom{accent-color:var(--acid);width:100px;cursor:pointer;margin:0;height:30px}
+.poster-tools{flex-wrap:wrap;padding:6px 0}
+.poster-tools strong{font:20px var(--disp);margin-right:auto}
+.poster-tools label{font:12px var(--body);color:var(--dim)}
+.poster-tools select{font:13px var(--body);text-transform:none;letter-spacing:0;max-width:240px;min-height:40px}
+.poster-tools select:disabled{opacity:.65;cursor:default}
+.poster-move button:first-child,.poster-move button:nth-child(2){font:700 20px/1 Arial;padding:5px;width:40px}
+.poster-fields{border-top:1px solid var(--line2);padding-top:16px}
+.poster-fields label{flex:1 1 200px}
+.poster-studio .fav-hint{margin:4px 0 16px}
+.favourites .btn.primary,.fav-preview .btn.primary{background:var(--accent-fill);border-color:var(--accent-fill);color:#0b0b0c}
+#posterExport{margin-left:auto}
+#posterStatus{color:var(--dim)}
+.poster-roster{position:static}
+.poster-roster h2{font-size:22px}
+@media(max-width:950px){
+  .poster-workspace{grid-template-columns:minmax(0,1fr);gap:4px}
+  .poster-studio{display:contents}
+  .poster-fields{order:2}
+  .poster-roster{order:1;padding-bottom:6px;border:0}
+  #posterStatus{order:1}
+  .poster-studio .fav-actions{margin:6px 0 10px}
+  .fav-modes label span{position:absolute;clip-path:inset(50%)}
+  .fav-modes .viewtoggle button{font-size:14px;padding:10px 15px}
+}
+@media(max-width:600px){
+  .fav-modes{display:flex;gap:8px;margin-bottom:12px;padding-bottom:10px}
+  .fav-modes .viewtoggle{flex:1 0 100%}
+  .fav-modes .viewtoggle button{flex:1}
+  .fav-modes select,.poster-tools select{font-size:13px;min-height:34px}
+  .fav-modes label{flex:1}
+  .fav-modes label span{position:static;clip-path:none}
+  .poster-tools strong{font-size:16px;flex:1;overflow-wrap:anywhere}
+  .poster-tools label{order:2;flex:1 1 100%}
+  #posterZoom{flex:1}
+  .poster-tools select{flex:1;max-width:none}
+  .poster-tools .btn{padding:6px 9px;font-size:10px;min-height:34px}
+  .poster-move button:first-child,.poster-move button:nth-child(2){width:34px}
+  .poster-fields{grid-template-columns:repeat(2,minmax(0,1fr));display:grid;gap:8px;padding-top:10px}
+  .poster-fields label:first-child{grid-column:auto}
+  .poster-fields input{padding:8px}
+  .poster-studio .fav-actions{margin:12px 0;gap:6px}
+  .poster-studio .fav-actions .btn{font-size:10px;letter-spacing:.03em;padding:8px 10px}
+  .poster-studio .fav-hint{margin-bottom:9px}
+}
+@media(max-width:380px){
+  .fav-modes label{flex-direction:column;align-items:stretch;gap:3px}
+}
+
+/* One slanted scrollport keeps every row on the same diagonal. */
+.fav-pool{container-type:inline-size}
+.roster-track{
+  --tilt:14deg;
+  --window:min(117cqw,65vh);
+  --seam:clamp(3px,1cqw,5px);
+  overflow:clip;isolation:isolate;
+  background:repeating-linear-gradient(45deg,#ffffff09 0 2px,transparent 2px 6px),#101014;
+  border-radius:12px 3px;
+}
+.fav-pool-items{
+  width:calc(100% - var(--window) * tan(var(--tilt)));
+  transform:skewX(var(--tilt));transform-origin:top left;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;
+  gap:var(--seam);padding:var(--seam) var(--seam) 14cqw;
+  overflow:auto;overscroll-behavior:contain;max-height:var(--window);
+  scrollbar-width:thin;scrollbar-color:#686871 #101013;color:#fff;background:#030304;
+}
+.fav-pool .roster-pick{
+  position:relative;align-self:start;width:100%;aspect-ratio:.77;container-type:inline-size;
+  border-radius:0 12% 0 10%;
+  color:#fff;background:#131317;transition:box-shadow .12s;
+}
+.roster-pick:nth-child(3n+2){translate:0 44%}
+.roster-crop{
+  position:absolute;inset:0 0 20%;overflow:hidden;border-radius:0 12% 0 0;
+  background:linear-gradient(145deg,#37373d,#171719 80%);outline:0;
+}
+.fav-pool .roster-pick picture{height:100%;overflow:visible;transform:skewX(calc(-1 * var(--tilt)));background:none;outline:0}
+.roster-pick picture img{position:absolute;width:auto;max-width:none;transform:translateX(-50%);pointer-events:none}
+.roster-strip{
+  position:absolute;inset:80% 0 0;display:flex;align-items:center;justify-content:center;
+  gap:2%;padding:0 3%;border-radius:0 0 2px 12px;
+  background:radial-gradient(#ffffff13 .9px,transparent 1px) 0 0/4px 4px,#0c0c0e;
+}
+.roster-strip .fav-agent-name{
+  flex:1;min-width:0;padding:0;text-align:center;font:10.5cqw/1.05 var(--disp);
+  transform:skewX(-20deg);text-shadow:1px 2px #000;letter-spacing:-.025em;
+}
+html[lang="en"] .roster-strip .fav-agent-name{
+  font:11.6cqw/1 Anton,var(--disp);text-transform:uppercase;letter-spacing:0;overflow-wrap:normal;
+}
+.roster-pick .roster-rank{
+  position:absolute;top:3%;right:3%;width:22%;height:auto;object-fit:contain;transform:skewX(-14deg);
+  filter:drop-shadow(0 1px 1px #000) drop-shadow(0 0 2px #000);
+}
+.roster-strip img{width:20%;height:auto;object-fit:contain;transform:skewX(-14deg)}
+#posterChoices button{cursor:pointer}
+.roster-pick:is(:hover,:focus-visible,.insert-before){box-shadow:0 0 0 3px #fff;z-index:1}
+.roster-pick:is([aria-pressed="true"],[data-position]){box-shadow:0 0 0 var(--seam) #ffdc00;z-index:2}
+.roster-pick[data-position]:after{
+  content:attr(data-position);position:absolute;top:0;left:0;padding:1px 7px;
+  background:#ffdc00;color:#09090b;font:14cqw var(--disp);border-radius:0 0 6px;
+}
+.fav-pool-items .fav-empty{grid-column:1/-1;color:#bbb}
+.fav-pool-items:has(>.fav-empty){transform:none;width:100%;padding:22px 8px}
+@media(max-width:950px){
+  .roster-track{--window:min(100cqw,340px)}
+}
+@container (min-width:500px){
+  .fav-pool-items{grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:10cqw}
+  .roster-pick:nth-child(3n+2){translate:0 0}
+  .roster-pick:nth-child(even){translate:0 44%}
+}
+.fav-pool-items:has(> .roster-pick:last-child:nth-child(-n+3)){padding-bottom:var(--seam)}
+.fav-pool-items:not(:has(> :nth-child(4))) .roster-pick{translate:none}
 </style>
 </head>
 <body data-page="favourites">
@@ -1277,12 +1412,19 @@ html:not([data-theme]) .chip.shape{color:var(--blue)}
 </header>
 <div class="film" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <main id="main" class="wrap favourites" tabindex="-1">
+  <div class="fav-toolbar fav-modes">
+    <div class="viewtoggle">
+      <button id="tiersMode" aria-pressed="true" data-i18n="tierList">Tier list</button>
+      <button id="posterMode" aria-pressed="false" data-i18n="posterMode">Top 5 poster</button>
+    </div>
+    <label><span data-i18n="language">Language</span><select id="lang"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label>
+    <label><span data-i18n="theme">Theme</span><select id="theme"><option value="system" data-i18n="systemTheme">System</option><option value="dark" data-i18n="dark">Dark</option><option value="light" data-i18n="light">Light</option></select></label>
+  </div>
+  <div id="tierEditor">
   <div class="fav-toolbar">
     <label><span data-i18n="favTitle">Title</span><input id="favTitle" maxlength="80" autocomplete="off"></label>
     <label><span data-i18n="favAuthor">Author (optional)</span><input id="favAuthor" maxlength="40" autocomplete="off"></label>
     <label><span data-i18n="favNumbering">Numbers</span><select id="favNumbering"><option value="overall" data-i18n="favOverall">Overall ranking</option><option value="tier" data-i18n="favPerTier">Within each tier</option></select></label>
-    <label><span data-i18n="language">Language</span><select id="lang"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label>
-    <label><span data-i18n="theme">Theme</span><select id="theme"><option value="system" data-i18n="systemTheme">System</option><option value="dark" data-i18n="dark">Dark</option><option value="light" data-i18n="light">Light</option></select></label>
   </div>
   <div class="fav-actions">
     <button class="btn" id="favUndo" data-i18n="favUndo" disabled>Undo</button>
@@ -1301,9 +1443,12 @@ html:not([data-theme]) .chip.shape{color:var(--blue)}
   <div class="fav-layout">
     <div id="favBoard" class="fav-board"></div>
     <section class="fav-pool" id="favPool">
-      <h2><button type="button" id="favUnrank" data-i18n="favUnranked">Unranked</button><span id="favPoolCount"></span></h2>
+      <div class="picker-heading">
+        <h2><button type="button" id="favUnrank" data-i18n="favUnranked">Unranked</button><span id="favPoolCount"></span></h2>
+        <label><span data-i18n="sort">Sort</span><select id="favSort"></select></label>
+      </div>
       <input type="search" id="favSearch" autocomplete="off" data-placeholder="favSearch" aria-label="Search agents" placeholder="Search agents">
-      <div id="favPoolItems" class="fav-pool-items"></div>
+      <div class="roster-track"><div id="favPoolItems" class="fav-pool-items"></div></div>
     </section>
   </div>
   <section id="favSummary" class="fav-summary" hidden>
@@ -1318,7 +1463,6 @@ html:not([data-theme]) .chip.shape{color:var(--blue)}
       <p class="fav-hint" id="favCupNotes"></p>
     </details>
   </section>
-  <p id="favStatus" role="status" aria-live="polite"></p>
   <div class="fav-saved">
     <span data-i18n="favLocal">Drafts are saved on this device.</span>
     <button class="btn" id="favSave" data-i18n="favSave">Save named board</button>
@@ -1326,6 +1470,48 @@ html:not([data-theme]) .chip.shape{color:var(--blue)}
     <button class="btn" id="favLoad" data-i18n="favLoad" disabled>Load</button>
     <button class="btn" id="favDelete" data-i18n="favDelete" disabled>Delete</button>
   </div>
+  </div>
+  <section id="posterEditor" hidden>
+    <div class="poster-workspace">
+      <div class="poster-studio">
+        <div class="poster-stage">
+          <canvas id="posterCanvas" width="1600" height="800"></canvas>
+          <div id="posterSlots"></div>
+        </div>
+        <div class="poster-tools">
+          <strong id="posterSelection"></strong>
+          <label><span data-i18n="posterOutfit">Outfit</span><select id="posterOutfit"></select></label>
+          <label><span data-i18n="posterZoom">Zoom</span><input id="posterZoom" type="range" min="55" max="125" step="5" value="100"></label>
+          <div class="poster-move">
+            <button class="btn" id="posterLeft">←</button>
+            <button class="btn" id="posterRight">→</button>
+            <button class="btn" id="posterRemove" data-i18n="posterRemove">Remove</button>
+          </div>
+        </div>
+        <p class="fav-hint" data-i18n="posterHint">Tap an agent again to remove them. Select a poster portrait to change outfits.</p>
+        <div class="fav-toolbar poster-fields">
+          <label><span data-i18n="favTitle">Title</span><input id="posterTitle" maxlength="32" autocomplete="off"></label>
+          <label><span data-i18n="favAuthor">Author (optional)</span><input id="posterAuthor" maxlength="32" autocomplete="off"></label>
+        </div>
+        <div class="fav-actions">
+          <button class="btn" id="posterUndo" data-i18n="favUndo">Undo</button>
+          <button class="btn" id="posterClear" data-i18n="posterClear">Clear lineup</button>
+          <button class="btn" id="posterImport" data-i18n="posterImport">Use my top 5</button>
+          <button class="btn primary" id="posterExport" data-i18n="favExport" disabled>Export image</button>
+        </div>
+        <div id="posterStatus" role="status"></div>
+      </div>
+      <section class="poster-roster fav-pool">
+        <div class="picker-heading">
+          <h2 data-i18n="posterAgents">Agents</h2>
+          <label><span data-i18n="sort">Sort</span><select id="posterSort"></select></label>
+        </div>
+        <input type="search" id="posterSearch" data-placeholder="favSearch" autocomplete="off">
+        <div class="roster-track"><div id="posterChoices" class="fav-pool-items"></div></div>
+      </section>
+    </div>
+  </section>
+  <p id="favStatus" role="status" aria-live="polite"></p>
   <noscript><p data-i18n="favNoScript">Enable JavaScript to arrange favourites and export an image.</p><a href="index.html">Measurements</a></noscript>
 </main>
 <dialog id="favPreview" class="settings-dialog fav-preview" aria-labelledby="favPreviewTitle">
@@ -1335,8 +1521,8 @@ html:not([data-theme]) .chip.shape{color:var(--blue)}
 <footer><div class="fbox"><div class="mark"><span>ZZZ MEASUREMENTS</span></div><div class="flinks"><a href="methodology.html" id="methodologyLink" data-i18n="methodology">Methodology &amp; FAQ</a><a href="https://github.com/nullhollow/zzz-measurements" data-i18n="sourceRepository">Source repository</a></div><span data-i18n="favCredits">Character artwork © HoYoverse. Personal rankings are saved separately from measurements.</span></div></footer>
 <script>
 'use strict';
-const FAVOURITES_DATA = [{"slug": "zhao", "display": "Zhao", "name_ja": "照", "name_zh": "照", "official": "zhao", "tags": {"height": "Petite", "bust": "A-B", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "小柄", "bust": "A-B", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "娇小", "bust": "A-B", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 40.5, "waist_cm": 36.7, "hip_cm": 63.5, "thigh_cm": 42.5, "stature_cm": 118.0, "uk": "15A", "us": "15A", "eu": "28A", "thigh_pin": false}, {"slug": "ju_fufu", "display": "Ju Fufu", "name_ja": "橘福福", "name_zh": "橘福福", "official": "ju_fufu", "tags": {"height": "Petite", "bust": "A-B", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "小柄", "bust": "A-B", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "娇小", "bust": "A-B", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 47.1, "waist_cm": 41.1, "hip_cm": 70.2, "thigh_cm": 42.4, "stature_cm": 142.0, "uk": "17B", "us": "17B", "eu": "33B", "thigh_pin": false}, {"slug": "soukaku", "display": "Soukaku", "name_ja": "蒼角", "name_zh": "苍角", "official": "soukaku", "tags": {"height": "Petite", "bust": "A-B", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "小柄", "bust": "A-B", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "娇小", "bust": "A-B", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 47.3, "waist_cm": 40.0, "hip_cm": 68.5, "thigh_cm": 37.7, "stature_cm": 145.0, "uk": "18B", "us": "18B", "eu": "34B", "thigh_pin": false}, {"slug": "sunna", "display": "Sunna", "name_ja": "千夏", "name_zh": "千夏", "official": "sunna", "tags": {"height": "Mid", "bust": "A-B", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "A-B", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "A-B", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 48.1, "waist_cm": 40.6, "hip_cm": 69.1, "thigh_cm": 41.6, "stature_cm": 154.0, "uk": "18B", "us": "18B", "eu": "35B", "thigh_pin": false}, {"slug": "roxy", "display": "Roxy", "name_ja": "ロクシー・イフリータ・プライス", "name_zh": "洛克茜·伊芙莉塔·普莱斯", "official": "roxy", "tags": {"height": "Petite", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "小柄", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "娇小", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 48.3, "waist_cm": 38.1, "hip_cm": 70.6, "thigh_cm": 42.0, "stature_cm": 144.0, "uk": "17C", "us": "17C", "eu": "32C", "thigh_pin": false}, {"slug": "aria", "display": "Aria", "name_ja": "アリア", "name_zh": "爱芮", "official": "aria", "tags": {"height": "Mid", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 49.8, "waist_cm": 37.1, "hip_cm": 72.6, "thigh_cm": 41.4, "stature_cm": 150.0, "uk": "18C", "us": "18C", "eu": "35C", "thigh_pin": false}, {"slug": "aria_construct", "display": "Aria (Construct)", "name_ja": "アリア", "name_zh": "爱芮", "official": "aria_construct", "tags": {"height": "Petite", "bust": "C-D", "waist": "Average", "hips": "Average-width", "thighs": "Thick", "shape": "Straight", "balance": "Bottom-heavy"}, "tags_ja": {"height": "小柄", "bust": "C-D", "waist": "平均", "hips": "平均的", "thighs": "太め", "shape": "直線型", "balance": "下半身寄り"}, "tags_zh": {"height": "娇小", "bust": "C-D", "waist": "适中", "hips": "适中", "thighs": "丰满", "shape": "直线型", "balance": "下围偏重"}, "bust_cm": 51.6, "waist_cm": 41.3, "hip_cm": 80.4, "thigh_cm": 53.2, "stature_cm": 140.0, "uk": "19C", "us": "19C", "eu": "36C", "thigh_pin": false}, {"slug": "koleda", "display": "Koleda", "name_ja": "クレタ・ベロボーグ", "name_zh": "珂蕾妲·贝洛伯格", "official": "koleda", "tags": {"height": "Mid", "bust": "A-B", "waist": "Cinched", "hips": "Compact", "thighs": "n/a", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "A-B", "waist": "くびれ", "hips": "コンパクト", "thighs": "計測なし", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "A-B", "waist": "纤细", "hips": "窄胯", "thighs": "无数据", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 50.0, "waist_cm": 39.7, "hip_cm": 66.1, "thigh_cm": null, "stature_cm": 150.0, "uk": "19B", "us": "19B", "eu": "37B", "thigh_pin": false}, {"slug": "norma", "display": "Norma", "name_ja": "ノルムー・ホローウェル", "name_zh": "诺姆·霍洛维尔", "official": "norma", "tags": {"height": "Mid", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 50.3, "waist_cm": 38.4, "hip_cm": 69.3, "thigh_cm": 41.6, "stature_cm": 150.0, "uk": "18C", "us": "18C", "eu": "36C", "thigh_pin": false}, {"slug": "lucy", "display": "Lucy", "name_ja": "ルーシー", "name_zh": "露西", "official": "lucy", "tags": {"height": "Mid", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Balanced", "balance": "Top-heavy"}, "tags_ja": {"height": "中背", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "バランス型", "balance": "上半身寄り"}, "tags_zh": {"height": "中等", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "匀称型", "balance": "上围偏重"}, "bust_cm": 52.7, "waist_cm": 39.6, "hip_cm": 69.0, "thigh_cm": 41.2, "stature_cm": 152.0, "uk": "19C", "us": "19C", "eu": "37C", "thigh_pin": false}, {"slug": "nangong_yu", "display": "Nangong Yu", "name_ja": "南宮羽", "name_zh": "南宫羽", "official": "nangong_yu", "tags": {"height": "Mid", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 51.3, "waist_cm": 39.5, "hip_cm": 70.9, "thigh_cm": 42.4, "stature_cm": 156.0, "uk": "19C", "us": "19C", "eu": "36C", "thigh_pin": false}, {"slug": "dialyn", "display": "Dialyn", "name_ja": "ダイアリン", "name_zh": "琉音", "official": "dialyn", "tags": {"height": "Petite", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "小柄", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "娇小", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 51.4, "waist_cm": 38.0, "hip_cm": 71.6, "thigh_cm": 43.4, "stature_cm": 145.0, "uk": "18C", "us": "18C", "eu": "35C", "thigh_pin": false}, {"slug": "piper", "display": "Piper", "name_ja": "パイパー・ウィール", "name_zh": "派派·韦尔", "official": "piper", "tags": {"height": "Mid", "bust": "C-D", "waist": "Average", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "C-D", "waist": "平均", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "C-D", "waist": "适中", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 52.4, "waist_cm": 42.1, "hip_cm": 75.3, "thigh_cm": 44.7, "stature_cm": 151.0, "uk": "19C", "us": "19C", "eu": "37C", "thigh_pin": false}, {"slug": "corin", "display": "Corin", "name_ja": "カリン・ウィクス", "name_zh": "可琳·威克斯", "official": "corin", "tags": {"height": "Petite", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "小柄", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "娇小", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 52.6, "waist_cm": 41.2, "hip_cm": 69.4, "thigh_cm": 39.8, "stature_cm": 141.0, "uk": "19C", "us": "19C", "eu": "37C", "thigh_pin": false}, {"slug": "nekomata", "display": "Nekomata", "name_ja": "猫宮又奈", "name_zh": "猫宫又奈", "official": "nekomata", "tags": {"height": "Petite", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "小柄", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "娇小", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 51.9, "waist_cm": 39.8, "hip_cm": 67.4, "thigh_cm": 39.8, "stature_cm": 148.0, "uk": "19C", "us": "19C", "eu": "37C", "thigh_pin": false}, {"slug": "qingyi", "display": "Qingyi", "name_ja": "青衣", "name_zh": "青衣", "official": "qingyi", "tags": {"height": "Petite", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "小柄", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "娇小", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 52.1, "waist_cm": 39.4, "hip_cm": 73.0, "thigh_cm": 42.8, "stature_cm": 142.0, "uk": "19C", "us": "19C", "eu": "37C", "thigh_pin": false}, {"slug": "phoenix", "display": "Phoenix", "name_ja": "フィオニー・レファエラ", "name_zh": "菲欧妮·蕾法爱菈", "official": "phoenix", "tags": {"height": "Mid", "bust": "C-D", "waist": "Cinched", "hips": "Average-width", "thighs": "Average", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "C-D", "waist": "くびれ", "hips": "平均的", "thighs": "平均", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "C-D", "waist": "纤细", "hips": "适中", "thighs": "适中", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 59.4, "waist_cm": 40.6, "hip_cm": 78.8, "thigh_cm": 44.9, "stature_cm": 156.0, "uk": "21C", "us": "21C", "eu": "42D", "thigh_pin": false}, {"slug": "seed", "display": "Seed", "name_ja": "「シード」", "name_zh": "「席德」", "official": "seed", "tags": {"height": "Mid", "bust": "C-D", "waist": "Average", "hips": "Average-width", "thighs": "Average", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "C-D", "waist": "平均", "hips": "平均的", "thighs": "平均", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "C-D", "waist": "适中", "hips": "适中", "thighs": "适中", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 60.1, "waist_cm": 42.8, "hip_cm": 77.0, "thigh_cm": 45.1, "stature_cm": 153.0, "uk": "20D", "us": "20D", "eu": "41E", "thigh_pin": false}, {"slug": "yuzuha", "display": "Yuzuha", "name_ja": "浮波柚葉", "name_zh": "浮波柚叶", "official": "yuzuha", "tags": {"height": "Mid", "bust": "C-D", "waist": "Cinched", "hips": "Average-width", "thighs": "Average", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "C-D", "waist": "くびれ", "hips": "平均的", "thighs": "平均", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "C-D", "waist": "纤细", "hips": "适中", "thighs": "适中", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 60.8, "waist_cm": 40.8, "hip_cm": 79.9, "thigh_cm": 46.8, "stature_cm": 162.0, "uk": "20D", "us": "20D", "eu": "41E", "thigh_pin": false}, {"slug": "miyabi", "display": "Miyabi", "name_ja": "星見雅", "name_zh": "星见雅", "official": "miyabi", "tags": {"height": "Mid", "bust": "DD-E", "waist": "Fuller", "hips": "Compact", "thighs": "Slim", "shape": "Balanced", "balance": "Top-heavy"}, "tags_ja": {"height": "中背", "bust": "DD-E", "waist": "しっかり", "hips": "コンパクト", "thighs": "細め", "shape": "バランス型", "balance": "上半身寄り"}, "tags_zh": {"height": "中等", "bust": "DD-E", "waist": "丰满", "hips": "窄胯", "thighs": "纤细", "shape": "匀称型", "balance": "上围偏重"}, "bust_cm": 60.8, "waist_cm": 46.4, "hip_cm": 66.3, "thigh_cm": 40.2, "stature_cm": 152.1, "uk": "19E", "us": "19DDD", "eu": "37G", "thigh_pin": false}, {"slug": "vivian", "display": "Vivian", "name_ja": "ビビアン", "name_zh": "薇薇安", "official": "vivian", "tags": {"height": "Mid", "bust": "DD-E", "waist": "Average", "hips": "Average-width", "thighs": "Average", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "DD-E", "waist": "平均", "hips": "平均的", "thighs": "平均", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "DD-E", "waist": "适中", "hips": "适中", "thighs": "适中", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 58.2, "waist_cm": 43.2, "hip_cm": 77.7, "thigh_cm": 44.9, "stature_cm": 162.0, "uk": "18E", "us": "18DDD", "eu": "34G", "thigh_pin": false}, {"slug": "belle", "display": "Belle", "name_ja": "リン", "name_zh": "铃", "official": "belle", "tags": {"height": "Mid", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 61.9, "waist_cm": 41.2, "hip_cm": 75.5, "thigh_cm": 44.3, "stature_cm": 158.0, "uk": "21D", "us": "21D", "eu": "42E", "thigh_pin": false}, {"slug": "anby", "display": "Anby", "name_ja": "アンビー・デマラ", "name_zh": "安比·德玛拉", "official": "anby", "tags": {"height": "Mid", "bust": "DD-E", "waist": "Average", "hips": "Average-width", "thighs": "Average", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "DD-E", "waist": "平均", "hips": "平均的", "thighs": "平均", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "DD-E", "waist": "适中", "hips": "适中", "thighs": "适中", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 63.5, "waist_cm": 43.3, "hip_cm": 78.5, "thigh_cm": 45.4, "stature_cm": 156.0, "uk": "21DD", "us": "21DD", "eu": "42F", "thigh_pin": false}, {"slug": "soldier_11", "display": "Soldier 11", "name_ja": "「11号」", "name_zh": "11号", "official": "soldier_11", "tags": {"height": "Mid", "bust": "DD-E", "waist": "Fuller", "hips": "Average-width", "thighs": "Average", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "DD-E", "waist": "しっかり", "hips": "平均的", "thighs": "平均", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "DD-E", "waist": "丰满", "hips": "适中", "thighs": "适中", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 62.9, "waist_cm": 47.1, "hip_cm": 81.5, "thigh_cm": 46.1, "stature_cm": 160.0, "uk": "20E", "us": "20DDD", "eu": "40G", "thigh_pin": false}, {"slug": "lucia", "display": "Lucia", "name_ja": "リュシア", "name_zh": "卢西娅", "official": "lucia", "tags": {"height": "Mid", "bust": "DD-E", "waist": "Average", "hips": "Average-width", "thighs": "Average", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "DD-E", "waist": "平均", "hips": "平均的", "thighs": "平均", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "DD-E", "waist": "适中", "hips": "适中", "thighs": "适中", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 64.6, "waist_cm": 44.9, "hip_cm": 81.9, "thigh_cm": 49.0, "stature_cm": 160.0, "uk": "21E", "us": "21DDD", "eu": "42F", "thigh_pin": false}, {"slug": "promeia", "display": "Promeia", "name_ja": "プロメイア", "name_zh": "普罗米娅", "official": "promeia", "tags": {"height": "Tall", "bust": "DD-E", "waist": "Fuller", "hips": "Wide", "thighs": "Average", "shape": "Straight", "balance": "Bottom-heavy"}, "tags_ja": {"height": "高身長", "bust": "DD-E", "waist": "しっかり", "hips": "広め", "thighs": "平均", "shape": "直線型", "balance": "下半身寄り"}, "tags_zh": {"height": "高挑", "bust": "DD-E", "waist": "丰满", "hips": "宽胯", "thighs": "适中", "shape": "直线型", "balance": "下围偏重"}, "bust_cm": 66.8, "waist_cm": 46.8, "hip_cm": 89.3, "thigh_cm": 48.1, "stature_cm": 174.0, "uk": "22E", "us": "22DDD", "eu": "44G", "thigh_pin": false}, {"slug": "claret", "display": "Claret", "name_ja": "クラレッタ・フリンツ", "name_zh": "克拉蕾·弗林特", "official": "claret", "tags": {"height": "Tall", "bust": "DD-E", "waist": "Average", "hips": "Average-width", "thighs": "Average", "shape": "Hourglass", "balance": "Top-heavy"}, "tags_ja": {"height": "高身長", "bust": "DD-E", "waist": "平均", "hips": "平均的", "thighs": "平均", "shape": "砂時計型", "balance": "上半身寄り"}, "tags_zh": {"height": "高挑", "bust": "DD-E", "waist": "适中", "hips": "适中", "thighs": "适中", "shape": "沙漏型", "balance": "上围偏重"}, "bust_cm": 67.4, "waist_cm": 43.8, "hip_cm": 77.1, "thigh_cm": 45.8, "stature_cm": 166.0, "uk": "21E", "us": "21DDD", "eu": "44G", "thigh_pin": false}, {"slug": "ellen_joe", "display": "Ellen Joe", "name_ja": "エレン・ジョー", "name_zh": "艾莲·乔", "official": "ellen_joe", "tags": {"height": "Mid", "bust": "F-G", "waist": "Average", "hips": "Average-width", "thighs": "Average", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "F-G", "waist": "平均", "hips": "平均的", "thighs": "平均", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "F-G", "waist": "适中", "hips": "适中", "thighs": "适中", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 63.5, "waist_cm": 44.1, "hip_cm": 80.6, "thigh_cm": 46.0, "stature_cm": 161.0, "uk": "19F", "us": "19DDDD", "eu": "37I", "thigh_pin": false}, {"slug": "alice", "display": "Alice", "name_ja": "アリス・タイムフィールド", "name_zh": "爱丽丝·泰姆菲尔德", "official": "alice", "tags": {"height": "Mid", "bust": "F-G", "waist": "Average", "hips": "Average-width", "thighs": "Average", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "F-G", "waist": "平均", "hips": "平均的", "thighs": "平均", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "F-G", "waist": "适中", "hips": "适中", "thighs": "适中", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 65.2, "waist_cm": 42.2, "hip_cm": 78.1, "thigh_cm": 45.7, "stature_cm": 163.0, "uk": "20F", "us": "20DDDD", "eu": "40H", "thigh_pin": false}, {"slug": "ye_shunguang", "display": "Ye Shunguang", "name_ja": "葉瞬光", "name_zh": "叶瞬光", "official": "ye_shunguang", "tags": {"height": "Mid", "bust": "F-G", "waist": "Average", "hips": "Average-width", "thighs": "Slim", "shape": "Hourglass", "balance": "Top-heavy"}, "tags_ja": {"height": "中背", "bust": "F-G", "waist": "平均", "hips": "平均的", "thighs": "細め", "shape": "砂時計型", "balance": "上半身寄り"}, "tags_zh": {"height": "中等", "bust": "F-G", "waist": "适中", "hips": "适中", "thighs": "纤细", "shape": "沙漏型", "balance": "上围偏重"}, "bust_cm": 65.5, "waist_cm": 42.6, "hip_cm": 76.9, "thigh_cm": 44.3, "stature_cm": 162.0, "uk": "20F", "us": "20DDDD", "eu": "41H", "thigh_pin": false}, {"slug": "orphie", "display": "Orphie", "name_ja": "オルペウス＆「鬼火」", "name_zh": "奥菲丝&「鬼火」", "official": "orphie", "tags": {"height": "Mid", "bust": "F-G", "waist": "Average", "hips": "Average-width", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "F-G", "waist": "平均", "hips": "平均的", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "F-G", "waist": "适中", "hips": "适中", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 66.9, "waist_cm": 44.4, "hip_cm": 77.6, "thigh_cm": 46.9, "stature_cm": 158.0, "uk": "20F", "us": "20DDDD", "eu": "41H", "thigh_pin": true}, {"slug": "burnice", "display": "Burnice", "name_ja": "バーニス", "name_zh": "柏妮思", "official": "burnice", "tags": {"height": "Mid", "bust": "F-G", "waist": "Average", "hips": "Average-width", "thighs": "Thick", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "F-G", "waist": "平均", "hips": "平均的", "thighs": "太め", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "F-G", "waist": "适中", "hips": "适中", "thighs": "丰满", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 67.4, "waist_cm": 43.8, "hip_cm": 79.6, "thigh_cm": 46.1, "stature_cm": 160.0, "uk": "21F", "us": "21DDDD", "eu": "42H", "thigh_pin": true}, {"slug": "cissia", "display": "Cissia", "name_ja": "シーシィア", "name_zh": "希希芙", "official": "cissia", "tags": {"height": "Mid", "bust": "F-G", "waist": "Average", "hips": "Average-width", "thighs": "Thick", "shape": "Hourglass", "balance": "Top-heavy"}, "tags_ja": {"height": "中背", "bust": "F-G", "waist": "平均", "hips": "平均的", "thighs": "太め", "shape": "砂時計型", "balance": "上半身寄り"}, "tags_zh": {"height": "中等", "bust": "F-G", "waist": "适中", "hips": "适中", "thighs": "丰满", "shape": "沙漏型", "balance": "上围偏重"}, "bust_cm": 67.2, "waist_cm": 42.5, "hip_cm": 77.1, "thigh_cm": 44.9, "stature_cm": 156.0, "uk": "21F", "us": "21DDDD", "eu": "41H", "thigh_pin": true}, {"slug": "nicole", "display": "Nicole", "name_ja": "ニコ・デマラ", "name_zh": "妮可·德玛拉", "official": "nicole", "tags": {"height": "Mid", "bust": "F-G", "waist": "Average", "hips": "Average-width", "thighs": "Average", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "F-G", "waist": "平均", "hips": "平均的", "thighs": "平均", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "F-G", "waist": "适中", "hips": "适中", "thighs": "适中", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 68.1, "waist_cm": 44.9, "hip_cm": 81.4, "thigh_cm": 46.2, "stature_cm": 165.0, "uk": "20F", "us": "20DDDD", "eu": "41I", "thigh_pin": false}, {"slug": "trigger", "display": "Trigger", "name_ja": "「トリガー」", "name_zh": "「扳机」", "official": "trigger", "tags": {"height": "Tall", "bust": "DD-E", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "DD-E", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "DD-E", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 69.6, "waist_cm": 49.3, "hip_cm": 89.0, "thigh_cm": 52.4, "stature_cm": 173.0, "uk": "23E", "us": "23DDD", "eu": "47G", "thigh_pin": true}, {"slug": "jane_doe", "display": "Jane Doe", "name_ja": "ジェーン・ドゥ", "name_zh": "简·杜", "official": "jane_doe_skin", "tags": {"height": "Tall", "bust": "DD-E", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "DD-E", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "DD-E", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 71.3, "waist_cm": 49.1, "hip_cm": 89.6, "thigh_cm": 52.9, "stature_cm": 170.0, "uk": "23E", "us": "23DDD", "eu": "47G", "thigh_pin": true}, {"slug": "zhu_yuan", "display": "Zhu Yuan", "name_ja": "朱鳶", "name_zh": "朱鸢", "official": "zhu_yuan", "tags": {"height": "Tall", "bust": "DD-E", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Balanced", "balance": "Bottom-heavy"}, "tags_ja": {"height": "高身長", "bust": "DD-E", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "バランス型", "balance": "下半身寄り"}, "tags_zh": {"height": "高挑", "bust": "DD-E", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "匀称型", "balance": "下围偏重"}, "bust_cm": 71.1, "waist_cm": 51.2, "hip_cm": 94.1, "thigh_cm": 55.3, "stature_cm": 175.0, "uk": "23E", "us": "23DDD", "eu": "48G", "thigh_pin": false}, {"slug": "sigrid", "display": "Sigrid", "name_ja": "シグリッド・ドゥ・ラズール", "name_zh": "希格莉德·德拉叙尔", "official": "sigrid", "tags": {"height": "Tall", "bust": "DD-E", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "DD-E", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "DD-E", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 72.3, "waist_cm": 48.0, "hip_cm": 89.6, "thigh_cm": 53.1, "stature_cm": 175.0, "uk": "23E", "us": "23DDD", "eu": "48G", "thigh_pin": true}, {"slug": "astra_yao", "display": "Astra Yao", "name_ja": "アストラ・ヤオ", "name_zh": "耀嘉音", "official": "astra_yao", "tags": {"height": "Tall", "bust": "F-G", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "F-G", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "F-G", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 71.4, "waist_cm": 45.9, "hip_cm": 87.9, "thigh_cm": 51.3, "stature_cm": 176.0, "uk": "22F", "us": "22DDDD", "eu": "45H", "thigh_pin": true}, {"slug": "evelyn", "display": "Evelyn", "name_ja": "イヴリン・シェヴァリエ", "name_zh": "伊芙琳·舒瓦利耶", "official": "evelyn", "tags": {"height": "Tall", "bust": "F-G", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "F-G", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "F-G", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 74.6, "waist_cm": 49.9, "hip_cm": 86.3, "thigh_cm": 52.8, "stature_cm": 173.0, "uk": "23F", "us": "23DDDD", "eu": "48H", "thigh_pin": false}, {"slug": "remielle", "display": "Remielle", "name_ja": "レミエール・ダン", "name_zh": "蕾米埃尔·丹", "official": "remielle", "tags": {"height": "Tall", "bust": "F-G", "waist": "Average", "hips": "Average-width", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "F-G", "waist": "平均", "hips": "平均的", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "F-G", "waist": "适中", "hips": "适中", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 72.1, "waist_cm": 42.0, "hip_cm": 83.8, "thigh_cm": 51.9, "stature_cm": 167.0, "uk": "21G", "us": "21I", "eu": "42J", "thigh_pin": false}, {"slug": "pulchra", "display": "Pulchra", "name_ja": "プルクラ・フェリーニ", "name_zh": "波可娜·费雷尼", "official": "pulchra", "tags": {"height": "Tall", "bust": "F-G", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Balanced", "balance": "Bottom-heavy"}, "tags_ja": {"height": "高身長", "bust": "F-G", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "バランス型", "balance": "下半身寄り"}, "tags_zh": {"height": "高挑", "bust": "F-G", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "匀称型", "balance": "下围偏重"}, "bust_cm": 73.8, "waist_cm": 47.4, "hip_cm": 93.8, "thigh_cm": 53.1, "stature_cm": 173.0, "uk": "22FF", "us": "22H", "eu": "44J", "thigh_pin": true}, {"slug": "yi_xuan", "display": "Yi Xuan", "name_ja": "儀玄", "name_zh": "仪玄", "official": "yi_xuan", "tags": {"height": "Tall", "bust": "F-G", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "F-G", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "F-G", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 75.1, "waist_cm": 49.5, "hip_cm": 87.9, "thigh_cm": 52.9, "stature_cm": 172.0, "uk": "22G", "us": "22I", "eu": "45J", "thigh_pin": false}, {"slug": "yanagi", "display": "Yanagi", "name_ja": "月城柳", "name_zh": "月城柳", "official": "yanagi", "tags": {"height": "Tall", "bust": "F-G", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "F-G", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "F-G", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 79.0, "waist_cm": 50.5, "hip_cm": 91.2, "thigh_cm": 51.2, "stature_cm": 169.0, "uk": "23G", "us": "23I", "eu": "47K", "thigh_pin": true}, {"slug": "grace", "display": "Grace", "name_ja": "グレース・ハワード", "name_zh": "格莉丝·霍华德", "official": "grace", "tags": {"height": "Tall", "bust": "GG+", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "GG+", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "GG+", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 76.4, "waist_cm": 49.3, "hip_cm": 91.4, "thigh_cm": 52.5, "stature_cm": 170.0, "uk": "21GG", "us": "21J", "eu": "44L", "thigh_pin": false}, {"slug": "velina", "display": "Velina", "name_ja": "ヴェリナ・エガード", "name_zh": "维琳娜·艾嘉德", "official": "velina", "tags": {"height": "Tall", "bust": "GG+", "waist": "Average", "hips": "Wide", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "GG+", "waist": "平均", "hips": "広め", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "GG+", "waist": "适中", "hips": "宽胯", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 77.5, "waist_cm": 45.7, "hip_cm": 87.9, "thigh_cm": 52.1, "stature_cm": 172.0, "uk": "21H", "us": "21K", "eu": "42M", "thigh_pin": true}, {"slug": "caesar", "display": "Caesar", "name_ja": "キング・シーザー", "name_zh": "凯撒·金", "official": "caesar", "tags": {"height": "Tall", "bust": "F-G", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "F-G", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "F-G", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 78.3, "waist_cm": 51.9, "hip_cm": 91.7, "thigh_cm": 53.8, "stature_cm": 176.0, "uk": "23G", "us": "23I", "eu": "46K", "thigh_pin": true}, {"slug": "yidhari", "display": "Yidhari", "name_ja": "イドリー", "name_zh": "伊德海莉", "official": "yidhari", "tags": {"height": "Tall", "bust": "GG+", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Hourglass", "balance": "Top-heavy"}, "tags_ja": {"height": "高身長", "bust": "GG+", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "砂時計型", "balance": "上半身寄り"}, "tags_zh": {"height": "高挑", "bust": "GG+", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "沙漏型", "balance": "上围偏重"}, "bust_cm": 79.3, "waist_cm": 46.0, "hip_cm": 87.3, "thigh_cm": 51.5, "stature_cm": 171.0, "uk": "22H", "us": "22K", "eu": "44M", "thigh_pin": true}, {"slug": "rina", "display": "Rina", "name_ja": "アレクサンドリナ・セバスチャン", "name_zh": "亚历山德丽娜·莎芭丝缇安", "official": "rina", "tags": {"height": "Tall", "bust": "GG+", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "GG+", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "GG+", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 80.5, "waist_cm": 51.3, "hip_cm": 92.5, "thigh_cm": 54.3, "stature_cm": 173.0, "uk": "23GG", "us": "23J", "eu": "47L", "thigh_pin": true}, {"slug": "eldreda_sunbringer", "display": "Eldreda Sunbringer", "name_ja": "エルダ・サンブリンガー", "name_zh": "艾尔妲·挽昼", "official": "eldreda_sunbringer", "tags": {"height": "Tall", "bust": "GG+", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "GG+", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "GG+", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 86.52, "waist_cm": 54.14, "hip_cm": 92.5, "thigh_cm": 56.82, "stature_cm": 180.37, "uk": "23HH", "us": "≈23L", "eu": "≈50L", "thigh_pin": false}, {"slug": "kafka", "display": "Kafka", "name_ja": "カフカ", "name_zh": "卡芙卡", "official": "kafka", "tags": {"height": "Tall", "bust": "GG+", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "GG+", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "GG+", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 81.0, "waist_cm": 53.5, "hip_cm": 92.8, "thigh_cm": 53.9, "stature_cm": 174.1, "uk": "≈23GG", "us": "≈23J", "eu": "≈48L", "thigh_pin": false}, {"slug": "cecilia", "display": "Cecilia", "name_ja": "セシリア・ローレイ", "name_zh": "塞西莉亚·罗蕾", "official": "cecilia", "tags": {"height": "Tall", "bust": "GG+", "waist": "Average", "hips": "Wide", "thighs": "Average", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "GG+", "waist": "平均", "hips": "広め", "thighs": "平均", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "GG+", "waist": "适中", "hips": "宽胯", "thighs": "适中", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 76.0, "waist_cm": 42.9, "hip_cm": 83.9, "thigh_cm": 46.3, "stature_cm": 169.0, "uk": "21GG", "us": "≈21J", "eu": "≈43L", "thigh_pin": false}];
-const FAVOURITES_I18N = {"en": {"favouritesNav": "Favourites", "favHeading": "Favourites", "favSubtitle": "Your agents. Your order.", "favDescription": "Rank your favourite Zenless Zone Zero characters in ordered tiers and export your board as a shareable image.", "favSkip": "Skip to favourites", "favTitle": "Title", "favDefaultTitle": "My favourites", "favAuthor": "Author (optional)", "favNumbering": "Numbers", "favOverall": "Overall", "favPerTier": "Per tier", "favUndo": "Undo", "favReset": "Clear board", "favShare": "Copy link", "favExport": "Export image", "favSelect": "Select an agent", "favTier": "Tier", "favEarlier": "Move earlier", "favLater": "Move later", "favHint": "Drag to arrange, or select an agent and choose a tier. Tap a tier label to place the selected agent.", "favUnranked": "Unranked", "favSearch": "Search agents", "favEmpty": "Place agents here", "favNoResults": "No matching agents", "favCount": "{n} / {total} ranked", "favLocal": "Drafts are saved on this device.", "favSave": "Save named board", "favSaved": "Saved boards", "favLoad": "Load", "favDelete": "Delete", "favNone": "Choose a saved board", "favPreview": "Image preview", "favClose": "Close", "favDownload": "Save JPG", "favNoScript": "Enable JavaScript to arrange favourites and export an image.", "favCredits": "Character artwork © HoYoverse. Personal rankings are saved separately from measurements.", "favCopied": "Link copied.", "favCopyFallback": "Copy this link:", "favStorageError": "This browser could not save your board. Use Copy link to keep it.", "favExporting": "Preparing image…", "favExportError": "The image could not be created. Check your connection and try again.", "favSavedStatus": "Board saved.", "favDeleted": "Board deleted. Undo restores it.", "favInvalid": "This shared board could not be opened. Your saved draft is shown.", "favMoved": "{name} moved to {tier}.", "measurementsNav": "Measurements", "tools": "Tools", "language": "Language", "theme": "Theme", "systemTheme": "System", "dark": "Dark", "light": "Light", "methodology": "Methodology & FAQ", "sourceRepository": "Source repository", "favSummaryInclude": "Include summary in JPG", "favSummaryDetails": "Details", "favSummaryTag": "Category", "favSummaryRules": "The first ten ranked agents count equally, in overall tier and position order. With fewer than ten, all ranked agents are used. Missing values are excluded per measurement.", "favSummary_height": "Height", "favSummary_bust": "Cup group (UK)", "favSummary_waist": "Waist", "favSummary_hips": "Hips", "favSummary_thighs": "Thighs", "favSummary_shape": "Silhouette", "favSummary_balance": "Build", "favPreferences": "Preferences", "favCupSystem": "Cups", "favMetric": "Median · cm", "favMetricName": "Measurement", "favCommonCup": "Common cup", "favMeanCup": "Mean cup", "favMeasured": "{n}/{total} measured", "favRange": "{low}–{high} cm · n={n}", "favTypicalRange": "Typical range · middle 50%", "favTags": "Tags", "favCupApproxNote": "≈ Mean cup label, independent of band size or volume.", "favCupMethod": "Mean cup averages label steps in the selected system; halfway values round up. AA comes before A. US aliases: DD/E, DDD/F, DDDD/G. Band size and cup volume are outside this calculation.", "favMeasure_bust": "Chest", "favMeasure_waist": "Waist", "favMeasure_hips": "Hips", "favMeasure_thighs": "Thighs", "favMeasure_height": "Height", "favTopCount": "Top {n}", "favTopPicks": "Top picks", "favTopPins": "Hand-pinned thigh tags: {n}.", "favTopCupCounts": "Valid cup labels: {n}/{total}.", "favTopEstimates": "Estimated source labels: {n}."}, "ja": {"favouritesNav": "推しランキング", "favHeading": "推しランキング", "favSubtitle": "好きなエージェントを、好きな順に。", "favDescription": "ゼンレスゾーンゼロの好きなキャラクターをティアと順位で並べて、画像でシェアできます。", "favSkip": "ランキングへ移動", "favTitle": "タイトル", "favDefaultTitle": "私の推しランキング", "favAuthor": "作成者（任意）", "favNumbering": "順位の表示", "favOverall": "全体", "favPerTier": "ティア別", "favUndo": "元に戻す", "favReset": "すべて外す", "favShare": "リンクをコピー", "favExport": "画像にする", "favSelect": "エージェントを選択", "favTier": "ティア", "favEarlier": "前へ", "favLater": "後ろへ", "favHint": "ドラッグで並べ替え。エージェントを選んでティアを指定するか、左のティア名をタップしても移動できます。", "favUnranked": "未配置", "favSearch": "エージェントを検索", "favEmpty": "ここに配置", "favNoResults": "該当するエージェントがいません", "favCount": "{total}人中{n}人を配置", "favLocal": "下書きはこの端末に保存されます。", "favSave": "名前を付けて保存", "favSaved": "保存したランキング", "favLoad": "開く", "favDelete": "削除", "favNone": "保存したランキングを選択", "favPreview": "画像プレビュー", "favClose": "閉じる", "favDownload": "JPGを保存", "favNoScript": "並べ替えと画像の保存にはJavaScriptを有効にしてください。", "favCredits": "キャラクター画像 © HoYoverse。推しランキングは計測データとは別に保存されます。", "favCopied": "リンクをコピーしました。", "favCopyFallback": "このリンクをコピーしてください：", "favStorageError": "このブラウザーでは保存できませんでした。リンクをコピーしてランキングを残してください。", "favExporting": "画像を作成中…", "favExportError": "画像を作成できませんでした。通信状況を確認して、もう一度お試しください。", "favSavedStatus": "保存しました。", "favDeleted": "削除しました。「元に戻す」で復元できます。", "favInvalid": "共有されたランキングを開けませんでした。保存済みの下書きを表示しています。", "favMoved": "{name}を{tier}に移動しました。", "measurementsNav": "計測データ", "tools": "ツール", "language": "言語", "theme": "テーマ", "systemTheme": "端末に合わせる", "dark": "ダーク", "light": "ライト", "methodology": "計測方法・FAQ", "sourceRepository": "ソースコード", "favSummaryInclude": "分析もJPGに含める", "favSummaryDetails": "詳しく見る", "favSummaryTag": "項目", "favSummaryRules": "ティアと配置順を通した上位10人を、1人ずつ等しく集計します。10人未満なら配置済みの全員を使います。未計測の項目は除きます。", "favSummary_height": "身長", "favSummary_bust": "UKカップ区分", "favSummary_waist": "ウエスト", "favSummary_hips": "ヒップ", "favSummary_thighs": "太もも", "favSummary_shape": "シルエット", "favSummary_balance": "上下半身のバランス", "favPreferences": "好みの傾向", "favCupSystem": "カップ", "favMetric": "中央値 · cm", "favMetricName": "計測項目", "favCommonCup": "最多カップ", "favMeanCup": "平均カップ", "favMeasured": "計測 {n}/{total}人", "favRange": "{low}～{high}cm · {n}人", "favTypicalRange": "中心50%の範囲", "favTags": "タグ", "favCupApproxNote": "≈ カップ表記の平均。バンドや容量は含みません。", "favCupMethod": "選んだサイズ表記の段階を平均し、四捨五入してカップに戻します。AAはAより前です。US表記はDD/E、DDD/F、DDDD/Gを同じ段階として扱います。バンドやカップ容量の平均ではありません。", "favMeasure_bust": "バスト", "favMeasure_waist": "ウエスト", "favMeasure_hips": "ヒップ", "favMeasure_thighs": "太もも", "favMeasure_height": "身長", "favTopCount": "上位{n}人", "favTopPicks": "上位のキャラクター", "favTopPins": "太ももの手動指定：{n}人。", "favTopCupCounts": "カップ表記の有効数：{n}/{total}人。", "favTopEstimates": "元データが推定値：{n}人。"}, "zh": {"favouritesNav": "喜爱榜", "favHeading": "喜爱榜", "favSubtitle": "喜欢谁，排第几，由你决定。", "favDescription": "为喜欢的绝区零角色分档排名，导出图片分享你的喜爱榜。", "favSkip": "跳至喜爱榜", "favTitle": "标题", "favDefaultTitle": "我的喜爱榜", "favAuthor": "署名（选填）", "favNumbering": "名次显示", "favOverall": "全榜", "favPerTier": "各档", "favUndo": "撤销", "favReset": "全部移出", "favShare": "复制链接", "favExport": "导出图片", "favSelect": "选择一位角色", "favTier": "档位", "favEarlier": "前移", "favLater": "后移", "favHint": "拖动角色即可调整位置。也可以先选角色，再选择档位，或点击左侧档位名称移入。", "favUnranked": "未上榜", "favSearch": "搜索角色", "favEmpty": "将角色放在这里", "favNoResults": "没有找到相关角色", "favCount": "已排 {n} / {total} 位", "favLocal": "草稿保存在当前设备。", "favSave": "按标题保存", "favSaved": "已保存的榜单", "favLoad": "打开", "favDelete": "删除", "favNone": "选择已保存的榜单", "favPreview": "图片预览", "favClose": "关闭", "favDownload": "保存 JPG", "favNoScript": "请启用 JavaScript，以便调整排名和导出图片。", "favCredits": "角色图片 © HoYoverse。个人排名与测量数据分别保存。", "favCopied": "链接已复制。", "favCopyFallback": "请复制此链接：", "favStorageError": "当前浏览器无法保存榜单，请复制链接保留进度。", "favExporting": "正在生成图片…", "favExportError": "图片生成失败，请检查网络连接后重试。", "favSavedStatus": "榜单已保存。", "favDeleted": "榜单已删除，可点“撤销”恢复。", "favInvalid": "无法打开分享的榜单，已显示本机保存的草稿。", "favMoved": "已将{name}移至{tier}。", "measurementsNav": "测量数据", "tools": "工具", "language": "语言", "theme": "主题", "systemTheme": "跟随系统", "dark": "深色", "light": "浅色", "methodology": "测量方法与常见问题", "sourceRepository": "源代码", "favSummaryInclude": "JPG包含分析", "favSummaryDetails": "查看详情", "favSummaryTag": "项目", "favSummaryRules": "按档位及档内顺序取前10位，每位权重相同。未满10位时，统计已上榜的全部角色。缺失数据按项目分别排除。", "favSummary_height": "身高", "favSummary_bust": "UK罩杯分组", "favSummary_waist": "腰围", "favSummary_hips": "臀围", "favSummary_thighs": "大腿", "favSummary_shape": "体型轮廓", "favSummary_balance": "上下围重心", "favPreferences": "偏好概览", "favCupSystem": "罩杯", "favMetric": "中位数 · 厘米", "favMetricName": "测量项目", "favCommonCup": "最多罩杯", "favMeanCup": "平均罩杯", "favMeasured": "有数据 {n}/{total}位", "favRange": "{low}–{high}厘米 · {n}位", "favTypicalRange": "中间50%的范围", "favTags": "标签", "favCupApproxNote": "≈ 杯级序号的平均，不含底围或容量。", "favCupMethod": "按当前制式的杯级序号取平均，四舍五入后还原为罩杯。AA排在A之前。US的DD/E、DDD/F、DDDD/G分别按同一级计算。结果不代表底围或实际容量的平均。", "favMeasure_bust": "胸围", "favMeasure_waist": "腰围", "favMeasure_hips": "臀围", "favMeasure_thighs": "大腿", "favMeasure_height": "身高", "favTopCount": "前{n}位", "favTopPicks": "榜单前列", "favTopPins": "大腿人工分类：{n}位。", "favTopCupCounts": "有效罩杯标签：{n}/{total}位。", "favTopEstimates": "源数据含估算值：{n}位。"}};
+const FAVOURITES_DATA = [{"slug": "zhao", "display": "Zhao", "name_ja": "照", "name_zh": "照", "official": "zhao", "tags": {"height": "Petite", "bust": "A-B", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "小柄", "bust": "A-B", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "娇小", "bust": "A-B", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 40.5, "band_cm": 38.0, "waist_cm": 36.7, "hip_cm": 63.5, "thigh_cm": 42.5, "stature_cm": 118.0, "whr": 0.578, "whtr": 0.311, "thr": 0.36, "thh": 0.669, "uk": "15A", "us": "15A", "eu": "28A", "thigh_pin": false, "notes": true, "notes_ja": true, "notes_zh": true, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Ice", "ja": "氷属性", "zh": "冰属性", "file": "images/agent_icons/ice.png"}, {"en": "Defense", "ja": "防護", "zh": "防护", "file": "images/agent_icons/defense.png"}], "portraits": [{"file": "zhao.webp", "label": null, "focus": [-46, 94, 32], "original": "originals/zhao.png"}]}, {"slug": "ju_fufu", "display": "Ju Fufu", "name_ja": "橘福福", "name_zh": "橘福福", "official": "ju_fufu", "tags": {"height": "Petite", "bust": "A-B", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "小柄", "bust": "A-B", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "娇小", "bust": "A-B", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 47.1, "band_cm": 42.7, "waist_cm": 41.1, "hip_cm": 70.2, "thigh_cm": 42.4, "stature_cm": 142.0, "whr": 0.585, "whtr": 0.289, "thr": 0.299, "thh": 0.604, "uk": "17B", "us": "17B", "eu": "33B", "thigh_pin": false, "notes": true, "notes_ja": true, "notes_zh": true, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Fire", "ja": "炎属性", "zh": "火属性", "file": "images/agent_icons/fire.png"}, {"en": "Stun", "ja": "撃破", "zh": "击破", "file": "images/agent_icons/stun.png"}], "portraits": [{"file": "ju_fufu.webp", "label": null, "focus": [-37, 77, 26], "original": "originals/ju_fufu.png"}]}, {"slug": "soukaku", "display": "Soukaku", "name_ja": "蒼角", "name_zh": "苍角", "official": "soukaku", "tags": {"height": "Petite", "bust": "A-B", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "小柄", "bust": "A-B", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "娇小", "bust": "A-B", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 47.3, "band_cm": 43.6, "waist_cm": 40.0, "hip_cm": 68.5, "thigh_cm": 37.7, "stature_cm": 145.0, "whr": 0.584, "whtr": 0.276, "thr": 0.26, "thh": 0.55, "uk": "18B", "us": "18B", "eu": "34B", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "A", "rank_icon": "images/agent_icons/agentrank_a.png", "icons": [{"en": "Ice", "ja": "氷属性", "zh": "冰属性", "file": "images/agent_icons/ice.png"}, {"en": "Support", "ja": "支援", "zh": "支援", "file": "images/agent_icons/support.png"}], "portraits": [{"file": "soukaku.webp", "label": null, "focus": [28, 51, 28], "original": "originals/soukaku.png"}]}, {"slug": "sunna", "display": "Sunna", "name_ja": "千夏", "name_zh": "千夏", "official": "sunna", "tags": {"height": "Mid", "bust": "A-B", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "A-B", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "A-B", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 48.1, "band_cm": 44.7, "waist_cm": 40.6, "hip_cm": 69.1, "thigh_cm": 41.6, "stature_cm": 154.0, "whr": 0.588, "whtr": 0.264, "thr": 0.27, "thh": 0.602, "uk": "18B", "us": "18B", "eu": "35B", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Physical", "ja": "物理", "zh": "物理", "file": "images/agent_icons/physical.png"}, {"en": "Support", "ja": "支援", "zh": "支援", "file": "images/agent_icons/support.png"}], "portraits": [{"file": "sunna.webp", "label": null, "focus": [7, 52, 23], "original": "originals/sunna.png"}, {"file": "skins/sunna_afternoon_tea_break.webp", "label": "Afternoon Tea Break", "focus": [-8, 48, 24], "original": "originals/skins_sunna_afternoon_tea_break.png"}, {"file": "skins/sunna_delusions_in_business.webp", "label": "Delusions in Business", "focus": [-11, 40, 23], "original": "originals/skins_sunna_delusions_in_business.png"}]}, {"slug": "roxy", "display": "Roxy", "name_ja": "ロクシー・イフリータ・プライス", "name_zh": "洛克茜·伊芙莉塔·普莱斯", "official": "roxy", "tags": {"height": "Petite", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "小柄", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "娇小", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 48.3, "band_cm": 41.8, "waist_cm": 38.1, "hip_cm": 70.6, "thigh_cm": 42.0, "stature_cm": 144.0, "whr": 0.54, "whtr": 0.265, "thr": 0.292, "thh": 0.595, "uk": "17C", "us": "17C", "eu": "32C", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Wind", "ja": "風", "zh": "风", "file": "images/agent_icons/wind.png"}, {"en": "Stun", "ja": "撃破", "zh": "击破", "file": "images/agent_icons/stun.png"}], "portraits": [{"file": "roxy.webp", "label": null, "focus": [-4, 39, 23], "original": "originals/roxy.png"}]}, {"slug": "aria", "display": "Aria", "name_ja": "アリア", "name_zh": "爱芮", "official": "aria", "tags": {"height": "Mid", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 49.8, "band_cm": 44.3, "waist_cm": 37.1, "hip_cm": 72.6, "thigh_cm": 41.4, "stature_cm": 150.0, "whr": 0.511, "whtr": 0.247, "thr": 0.276, "thh": 0.57, "uk": "18C", "us": "18C", "eu": "35C", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Ether", "ja": "エーテル", "zh": "以太", "file": "images/agent_icons/ether.png"}, {"en": "Anomaly", "ja": "異常", "zh": "异常", "file": "images/agent_icons/anomaly.png"}], "portraits": [{"file": "aria.webp", "label": null, "focus": [7, 35, 25], "original": "originals/aria.png"}, {"file": "skins/aria_cuteness_loading.webp", "label": "Cuteness Loading", "focus": [2, 58, 22], "original": "originals/skins_aria_cuteness_loading.png"}, {"file": "skins/aria_discordant_note.webp", "label": "Discordant Note", "focus": [-6, 55, 21], "original": "originals/skins_aria_discordant_note.png"}]}, {"slug": "aria_construct", "display": "Aria (Construct)", "name_ja": "アリア", "name_zh": "爱芮", "official": "aria_construct", "tags": {"height": "Petite", "bust": "C-D", "waist": "Average", "hips": "Average-width", "thighs": "Thick", "shape": "Straight", "balance": "Bottom-heavy"}, "tags_ja": {"height": "小柄", "bust": "C-D", "waist": "平均", "hips": "平均的", "thighs": "太め", "shape": "直線型", "balance": "下半身寄り"}, "tags_zh": {"height": "娇小", "bust": "C-D", "waist": "适中", "hips": "适中", "thighs": "丰满", "shape": "直线型", "balance": "下围偏重"}, "bust_cm": 51.6, "band_cm": 45.8, "waist_cm": 41.3, "hip_cm": 80.4, "thigh_cm": 53.2, "stature_cm": 140.0, "whr": 0.514, "whtr": 0.295, "thr": 0.38, "thh": 0.662, "uk": "19C", "us": "19C", "eu": "36C", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Ether", "ja": "エーテル", "zh": "以太", "file": "images/agent_icons/ether.png"}, {"en": "Anomaly", "ja": "異常", "zh": "异常", "file": "images/agent_icons/anomaly.png"}], "portraits": [{"file": "aria_construct.webp", "label": null, "focus": [-14, 80, 25], "original": "originals/aria_construct.png"}]}, {"slug": "koleda", "display": "Koleda", "name_ja": "クレタ・ベロボーグ", "name_zh": "珂蕾妲·贝洛伯格", "official": "koleda", "tags": {"height": "Mid", "bust": "A-B", "waist": "Cinched", "hips": "Compact", "thighs": "n/a", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "A-B", "waist": "くびれ", "hips": "コンパクト", "thighs": "計測なし", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "A-B", "waist": "纤细", "hips": "窄胯", "thighs": "无数据", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 50.0, "band_cm": 46.4, "waist_cm": 39.7, "hip_cm": 66.1, "thigh_cm": null, "stature_cm": 150.0, "whr": 0.601, "whtr": 0.265, "thr": null, "thh": null, "uk": "19B", "us": "19B", "eu": "37B", "thigh_pin": false, "notes": true, "notes_ja": true, "notes_zh": true, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Fire", "ja": "炎属性", "zh": "火属性", "file": "images/agent_icons/fire.png"}, {"en": "Stun", "ja": "撃破", "zh": "击破", "file": "images/agent_icons/stun.png"}], "portraits": [{"file": "koleda.webp", "label": null, "focus": [3, 70, 26], "original": "originals/koleda.png"}]}, {"slug": "norma", "display": "Norma", "name_ja": "ノルムー・ホローウェル", "name_zh": "诺姆·霍洛维尔", "official": "norma", "tags": {"height": "Mid", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 50.3, "band_cm": 45.2, "waist_cm": 38.4, "hip_cm": 69.3, "thigh_cm": 41.6, "stature_cm": 150.0, "whr": 0.554, "whtr": 0.256, "thr": 0.277, "thh": 0.6, "uk": "18C", "us": "18C", "eu": "36C", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Fire", "ja": "炎属性", "zh": "火属性", "file": "images/agent_icons/fire.png"}, {"en": "Stun", "ja": "撃破", "zh": "击破", "file": "images/agent_icons/stun.png"}], "portraits": [{"file": "norma.webp", "label": null, "focus": [-26, 77, 24], "original": "originals/norma.png"}]}, {"slug": "lucy", "display": "Lucy", "name_ja": "ルーシー", "name_zh": "露西", "official": "lucy", "tags": {"height": "Mid", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Balanced", "balance": "Top-heavy"}, "tags_ja": {"height": "中背", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "バランス型", "balance": "上半身寄り"}, "tags_zh": {"height": "中等", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "匀称型", "balance": "上围偏重"}, "bust_cm": 52.7, "band_cm": 46.3, "waist_cm": 39.6, "hip_cm": 69.0, "thigh_cm": 41.2, "stature_cm": 152.0, "whr": 0.574, "whtr": 0.261, "thr": 0.271, "thh": 0.597, "uk": "19C", "us": "19C", "eu": "37C", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "A", "rank_icon": "images/agent_icons/agentrank_a.png", "icons": [{"en": "Fire", "ja": "炎属性", "zh": "火属性", "file": "images/agent_icons/fire.png"}, {"en": "Support", "ja": "支援", "zh": "支援", "file": "images/agent_icons/support.png"}], "portraits": [{"file": "lucy.webp", "label": null, "focus": [22, 51, 26], "original": "originals/lucy.png"}, {"file": "lucy_swimsuit.webp", "label": "Princess on Holiday", "focus": [23, 45, 23], "original": "originals/lucy_swimsuit.png"}]}, {"slug": "nangong_yu", "display": "Nangong Yu", "name_ja": "南宮羽", "name_zh": "南宫羽", "official": "nangong_yu", "tags": {"height": "Mid", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 51.3, "band_cm": 46.0, "waist_cm": 39.5, "hip_cm": 70.9, "thigh_cm": 42.4, "stature_cm": 156.0, "whr": 0.557, "whtr": 0.253, "thr": 0.272, "thh": 0.598, "uk": "19C", "us": "19C", "eu": "36C", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Ether", "ja": "エーテル", "zh": "以太", "file": "images/agent_icons/ether.png"}, {"en": "Stun", "ja": "撃破", "zh": "击破", "file": "images/agent_icons/stun.png"}], "portraits": [{"file": "nangong_yu.webp", "label": null, "focus": [42, 65, 21], "original": "originals/nangong_yu.png"}, {"file": "skins/nangong_yu_heartfelt_support.webp", "label": "Heartfelt Support", "focus": [3, 64, 20], "original": "originals/skins_nangong_yu_heartfelt_support.png"}, {"file": "skins/nangong_yu_rhapsody_s_muse.webp", "label": "Rhapsody's Muse", "focus": [-12, 59, 22], "original": "originals/skins_nangong_yu_rhapsody_s_muse.png"}]}, {"slug": "dialyn", "display": "Dialyn", "name_ja": "ダイアリン", "name_zh": "琉音", "official": "dialyn", "tags": {"height": "Petite", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "小柄", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "娇小", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 51.4, "band_cm": 44.6, "waist_cm": 38.0, "hip_cm": 71.6, "thigh_cm": 43.4, "stature_cm": 145.0, "whr": 0.531, "whtr": 0.262, "thr": 0.299, "thh": 0.606, "uk": "18C", "us": "18C", "eu": "35C", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Physical", "ja": "物理", "zh": "物理", "file": "images/agent_icons/physical.png"}, {"en": "Stun", "ja": "撃破", "zh": "击破", "file": "images/agent_icons/stun.png"}], "portraits": [{"file": "dialyn.webp", "label": null, "focus": [-4, 51, 22], "original": "originals/dialyn.png"}]}, {"slug": "piper", "display": "Piper", "name_ja": "パイパー・ウィール", "name_zh": "派派·韦尔", "official": "piper", "tags": {"height": "Mid", "bust": "C-D", "waist": "Average", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "C-D", "waist": "平均", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "C-D", "waist": "适中", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 52.4, "band_cm": 46.5, "waist_cm": 42.1, "hip_cm": 75.3, "thigh_cm": 44.7, "stature_cm": 151.0, "whr": 0.559, "whtr": 0.279, "thr": 0.296, "thh": 0.594, "uk": "19C", "us": "19C", "eu": "37C", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "A", "rank_icon": "images/agent_icons/agentrank_a.png", "icons": [{"en": "Physical", "ja": "物理", "zh": "物理", "file": "images/agent_icons/physical.png"}, {"en": "Anomaly", "ja": "異常", "zh": "异常", "file": "images/agent_icons/anomaly.png"}], "portraits": [{"file": "piper.webp", "label": null, "focus": [-17, 70, 23], "original": "originals/piper.png"}]}, {"slug": "corin", "display": "Corin", "name_ja": "カリン・ウィクス", "name_zh": "可琳·威克斯", "official": "corin", "tags": {"height": "Petite", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "小柄", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "娇小", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 52.6, "band_cm": 46.8, "waist_cm": 41.2, "hip_cm": 69.4, "thigh_cm": 39.8, "stature_cm": 141.0, "whr": 0.594, "whtr": 0.292, "thr": 0.282, "thh": 0.573, "uk": "19C", "us": "19C", "eu": "37C", "thigh_pin": false, "notes": true, "notes_ja": true, "notes_zh": true, "rank": "A", "rank_icon": "images/agent_icons/agentrank_a.png", "icons": [{"en": "Physical", "ja": "物理", "zh": "物理", "file": "images/agent_icons/physical.png"}, {"en": "Attack", "ja": "強攻", "zh": "强攻", "file": "images/agent_icons/attack.png"}], "portraits": [{"file": "corin.webp", "label": null, "focus": [27, 45, 24], "original": "originals/corin.png"}]}, {"slug": "nekomata", "display": "Nekomata", "name_ja": "猫宮又奈", "name_zh": "猫宫又奈", "official": "nekomata", "tags": {"height": "Petite", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "小柄", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "娇小", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 51.9, "band_cm": 46.5, "waist_cm": 39.8, "hip_cm": 67.4, "thigh_cm": 39.8, "stature_cm": 148.0, "whr": 0.591, "whtr": 0.269, "thr": 0.269, "thh": 0.591, "uk": "19C", "us": "19C", "eu": "37C", "thigh_pin": false, "notes": true, "notes_ja": true, "notes_zh": true, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Physical", "ja": "物理", "zh": "物理", "file": "images/agent_icons/physical.png"}, {"en": "Attack", "ja": "強攻", "zh": "强攻", "file": "images/agent_icons/attack.png"}], "portraits": [{"file": "nekomata.webp", "label": null, "focus": [21, 70, 29], "original": "originals/nekomata.png"}]}, {"slug": "qingyi", "display": "Qingyi", "name_ja": "青衣", "name_zh": "青衣", "official": "qingyi", "tags": {"height": "Petite", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "小柄", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "娇小", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 52.1, "band_cm": 46.2, "waist_cm": 39.4, "hip_cm": 73.0, "thigh_cm": 42.8, "stature_cm": 142.0, "whr": 0.54, "whtr": 0.277, "thr": 0.301, "thh": 0.586, "uk": "19C", "us": "19C", "eu": "37C", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Electric", "ja": "電気属性", "zh": "电属性", "file": "images/agent_icons/electric.png"}, {"en": "Stun", "ja": "撃破", "zh": "击破", "file": "images/agent_icons/stun.png"}], "portraits": [{"file": "qingyi.webp", "label": null, "focus": [5, 54, 22], "original": "originals/qingyi.png"}]}, {"slug": "phoenix", "display": "Phoenix", "name_ja": "フィオニー・レファエラ", "name_zh": "菲欧妮·蕾法爱菈", "official": "phoenix", "tags": {"height": "Mid", "bust": "C-D", "waist": "Cinched", "hips": "Average-width", "thighs": "Average", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "C-D", "waist": "くびれ", "hips": "平均的", "thighs": "平均", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "C-D", "waist": "纤细", "hips": "适中", "thighs": "适中", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 59.4, "band_cm": 51.9, "waist_cm": 40.6, "hip_cm": 78.8, "thigh_cm": 44.9, "stature_cm": 156.0, "whr": 0.515, "whtr": 0.26, "thr": 0.288, "thh": 0.57, "uk": "21C", "us": "21C", "eu": "42D", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Fire", "ja": "炎属性", "zh": "火属性", "file": "images/agent_icons/fire.png"}, {"en": "Anomaly", "ja": "異常", "zh": "异常", "file": "images/agent_icons/anomaly.png"}], "portraits": [{"file": "phoenix.webp", "label": null, "focus": [-32, 58, 22], "original": null}, {"file": "skins/phoenix_the_illness_called_life.webp", "label": "The Illness Called Life", "focus": [-3, 38, 23], "original": null}, {"file": "skins/phoenix_daydream_complex.webp", "label": "Daydream Complex", "focus": [-3, 38, 23], "original": null}]}, {"slug": "seed", "display": "Seed", "name_ja": "「シード」", "name_zh": "「席德」", "official": "seed", "tags": {"height": "Mid", "bust": "C-D", "waist": "Average", "hips": "Average-width", "thighs": "Average", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "C-D", "waist": "平均", "hips": "平均的", "thighs": "平均", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "C-D", "waist": "适中", "hips": "适中", "thighs": "适中", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 60.1, "band_cm": 50.5, "waist_cm": 42.8, "hip_cm": 77.0, "thigh_cm": 45.1, "stature_cm": 153.0, "whr": 0.556, "whtr": 0.28, "thr": 0.295, "thh": 0.586, "uk": "20D", "us": "20D", "eu": "41E", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Electric", "ja": "電気属性", "zh": "电属性", "file": "images/agent_icons/electric.png"}, {"en": "Attack", "ja": "強攻", "zh": "强攻", "file": "images/agent_icons/attack.png"}], "portraits": [{"file": "seed.webp", "label": null, "focus": [9, 39, 21], "original": "originals/seed.png"}]}, {"slug": "yuzuha", "display": "Yuzuha", "name_ja": "浮波柚葉", "name_zh": "浮波柚叶", "official": "yuzuha", "tags": {"height": "Mid", "bust": "C-D", "waist": "Cinched", "hips": "Average-width", "thighs": "Average", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "C-D", "waist": "くびれ", "hips": "平均的", "thighs": "平均", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "C-D", "waist": "纤细", "hips": "适中", "thighs": "适中", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 60.8, "band_cm": 50.8, "waist_cm": 40.8, "hip_cm": 79.9, "thigh_cm": 46.8, "stature_cm": 162.0, "whr": 0.511, "whtr": 0.252, "thr": 0.289, "thh": 0.586, "uk": "20D", "us": "20D", "eu": "41E", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Physical", "ja": "物理", "zh": "物理", "file": "images/agent_icons/physical.png"}, {"en": "Support", "ja": "支援", "zh": "支援", "file": "images/agent_icons/support.png"}], "portraits": [{"file": "yuzuha.webp", "label": null, "focus": [9, 79, 22], "original": "originals/yuzuha.png"}, {"file": "skins/yuzuha_tanuki_in_broad_daylight.webp", "label": "Tanuki in Broad Daylight", "focus": [-23, 40, 26], "original": "originals/skins_yuzuha_tanuki_in_broad_daylight.png"}]}, {"slug": "miyabi", "display": "Miyabi", "name_ja": "星見雅", "name_zh": "星见雅", "official": "miyabi", "tags": {"height": "Mid", "bust": "DD-E", "waist": "Fuller", "hips": "Compact", "thighs": "Slim", "shape": "Balanced", "balance": "Top-heavy"}, "tags_ja": {"height": "中背", "bust": "DD-E", "waist": "しっかり", "hips": "コンパクト", "thighs": "細め", "shape": "バランス型", "balance": "上半身寄り"}, "tags_zh": {"height": "中等", "bust": "DD-E", "waist": "丰满", "hips": "窄胯", "thighs": "纤细", "shape": "匀称型", "balance": "上围偏重"}, "bust_cm": 60.8, "band_cm": 46.5, "waist_cm": 46.4, "hip_cm": 66.3, "thigh_cm": 40.2, "stature_cm": 152.1, "whr": 0.7, "whtr": 0.305, "thr": 0.264, "thh": 0.606, "uk": "19E", "us": "19DDD", "eu": "37G", "thigh_pin": false, "notes": true, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Frost", "ja": "霜烈", "zh": "烈霜", "file": "images/agent_icons/frost.png"}, {"en": "Anomaly", "ja": "異常", "zh": "异常", "file": "images/agent_icons/anomaly.png"}], "portraits": [{"file": "miyabi.webp", "label": null, "focus": [0, 87, 18], "original": "originals/miyabi.png"}, {"file": "skins/miyabi_dignified_blossom.webp", "label": "Dignified Blossom", "focus": [0, 58, 20], "original": "originals/skins_miyabi_dignified_blossom.png"}]}, {"slug": "vivian", "display": "Vivian", "name_ja": "ビビアン", "name_zh": "薇薇安", "official": "vivian", "tags": {"height": "Mid", "bust": "DD-E", "waist": "Average", "hips": "Average-width", "thighs": "Average", "shape": "Straight", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "DD-E", "waist": "平均", "hips": "平均的", "thighs": "平均", "shape": "直線型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "DD-E", "waist": "适中", "hips": "适中", "thighs": "适中", "shape": "直线型", "balance": "匀称型"}, "bust_cm": 58.2, "band_cm": 43.6, "waist_cm": 43.2, "hip_cm": 77.7, "thigh_cm": 44.9, "stature_cm": 162.0, "whr": 0.556, "whtr": 0.267, "thr": 0.277, "thh": 0.578, "uk": "18E", "us": "18DDD", "eu": "34G", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Ether", "ja": "エーテル", "zh": "以太", "file": "images/agent_icons/ether.png"}, {"en": "Anomaly", "ja": "異常", "zh": "异常", "file": "images/agent_icons/anomaly.png"}], "portraits": [{"file": "vivian.webp", "label": null, "focus": [25, 88, 21], "original": "originals/vivian.png"}, {"file": "vivian_swimsuit.webp", "label": "Iris of the Shore", "focus": [2, 91, 19], "original": "originals/vivian_swimsuit.png"}]}, {"slug": "belle", "display": "Belle", "name_ja": "リン", "name_zh": "铃", "official": "belle", "tags": {"height": "Mid", "bust": "C-D", "waist": "Cinched", "hips": "Compact", "thighs": "Slim", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "C-D", "waist": "くびれ", "hips": "コンパクト", "thighs": "細め", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "C-D", "waist": "纤细", "hips": "窄胯", "thighs": "纤细", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 61.9, "band_cm": 51.8, "waist_cm": 41.2, "hip_cm": 75.5, "thigh_cm": 44.3, "stature_cm": 158.0, "whr": 0.546, "whtr": 0.261, "thr": 0.28, "thh": 0.587, "uk": "21D", "us": "21D", "eu": "42E", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": null, "rank_icon": null, "icons": [], "portraits": [{"file": "belle.webp", "label": null, "focus": [4, 35, 23], "original": "originals/belle.png"}, {"file": "belle_summer.webp", "label": "Summer Skies", "focus": [-4, 32, 23], "original": "originals/belle_summer.png"}, {"file": "skins/belle_brilliance_of_stars.webp", "label": "Brilliance of Stars", "focus": [-1, 45, 19], "original": "originals/skins_belle_brilliance_of_stars.png"}, {"file": "skins/belle_delicate_sunlight.webp", "label": "Delicate Sunlight", "focus": [-8, 36, 23], "original": "originals/skins_belle_delicate_sunlight.png"}]}, {"slug": "anby", "display": "Anby", "name_ja": "アンビー・デマラ", "name_zh": "安比·德玛拉", "official": "anby", "tags": {"height": "Mid", "bust": "DD-E", "waist": "Average", "hips": "Average-width", "thighs": "Average", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "DD-E", "waist": "平均", "hips": "平均的", "thighs": "平均", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "DD-E", "waist": "适中", "hips": "适中", "thighs": "适中", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 63.5, "band_cm": 51.2, "waist_cm": 43.3, "hip_cm": 78.5, "thigh_cm": 45.4, "stature_cm": 156.0, "whr": 0.552, "whtr": 0.278, "thr": 0.291, "thh": 0.578, "uk": "21DD", "us": "21DD", "eu": "42F", "thigh_pin": false, "notes": true, "notes_ja": true, "notes_zh": true, "rank": "A", "rank_icon": "images/agent_icons/agentrank_a.png", "icons": [{"en": "Electric", "ja": "電気属性", "zh": "电属性", "file": "images/agent_icons/electric.png"}, {"en": "Stun", "ja": "撃破", "zh": "击破", "file": "images/agent_icons/stun.png"}], "portraits": [{"file": "anby.webp", "label": null, "focus": [46, 40, 27], "original": "originals/anby.png"}]}, {"slug": "soldier_11", "display": "Soldier 11", "name_ja": "「11号」", "name_zh": "11号", "official": "soldier_11", "tags": {"height": "Mid", "bust": "DD-E", "waist": "Fuller", "hips": "Average-width", "thighs": "Average", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "DD-E", "waist": "しっかり", "hips": "平均的", "thighs": "平均", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "DD-E", "waist": "丰满", "hips": "适中", "thighs": "适中", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 62.9, "band_cm": 49.2, "waist_cm": 47.1, "hip_cm": 81.5, "thigh_cm": 46.1, "stature_cm": 160.0, "whr": 0.578, "whtr": 0.294, "thr": 0.288, "thh": 0.566, "uk": "20E", "us": "20DDD", "eu": "40G", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Fire", "ja": "炎属性", "zh": "火属性", "file": "images/agent_icons/fire.png"}, {"en": "Attack", "ja": "強攻", "zh": "强攻", "file": "images/agent_icons/attack.png"}], "portraits": [{"file": "soldier_11.webp", "label": null, "focus": [4, 55, 22], "original": "originals/soldier_11.png"}]}, {"slug": "lucia", "display": "Lucia", "name_ja": "リュシア", "name_zh": "卢西娅", "official": "lucia", "tags": {"height": "Mid", "bust": "DD-E", "waist": "Average", "hips": "Average-width", "thighs": "Average", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "DD-E", "waist": "平均", "hips": "平均的", "thighs": "平均", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "DD-E", "waist": "适中", "hips": "适中", "thighs": "适中", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 64.6, "band_cm": 52.0, "waist_cm": 44.9, "hip_cm": 81.9, "thigh_cm": 49.0, "stature_cm": 160.0, "whr": 0.548, "whtr": 0.281, "thr": 0.306, "thh": 0.598, "uk": "21E", "us": "21DDD", "eu": "42F", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Ether", "ja": "エーテル", "zh": "以太", "file": "images/agent_icons/ether.png"}, {"en": "Support", "ja": "支援", "zh": "支援", "file": "images/agent_icons/support.png"}], "portraits": [{"file": "lucia.webp", "label": null, "focus": [-22, 55, 21], "original": "originals/lucia.png"}]}, {"slug": "promeia", "display": "Promeia", "name_ja": "プロメイア", "name_zh": "普罗米娅", "official": "promeia", "tags": {"height": "Tall", "bust": "DD-E", "waist": "Fuller", "hips": "Wide", "thighs": "Average", "shape": "Straight", "balance": "Bottom-heavy"}, "tags_ja": {"height": "高身長", "bust": "DD-E", "waist": "しっかり", "hips": "広め", "thighs": "平均", "shape": "直線型", "balance": "下半身寄り"}, "tags_zh": {"height": "高挑", "bust": "DD-E", "waist": "丰满", "hips": "宽胯", "thighs": "适中", "shape": "直线型", "balance": "下围偏重"}, "bust_cm": 66.8, "band_cm": 53.5, "waist_cm": 46.8, "hip_cm": 89.3, "thigh_cm": 48.1, "stature_cm": 174.0, "whr": 0.524, "whtr": 0.269, "thr": 0.276, "thh": 0.539, "uk": "22E", "us": "22DDD", "eu": "44G", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Ice", "ja": "氷属性", "zh": "冰属性", "file": "images/agent_icons/ice.png"}, {"en": "Anomaly", "ja": "異常", "zh": "异常", "file": "images/agent_icons/anomaly.png"}], "portraits": [{"file": "promeia.webp", "label": null, "focus": [-7, 30, 18], "original": "originals/promeia.png"}]}, {"slug": "claret", "display": "Claret", "name_ja": "クラレッタ・フリンツ", "name_zh": "克拉蕾·弗林特", "official": "claret", "tags": {"height": "Tall", "bust": "DD-E", "waist": "Average", "hips": "Average-width", "thighs": "Average", "shape": "Hourglass", "balance": "Top-heavy"}, "tags_ja": {"height": "高身長", "bust": "DD-E", "waist": "平均", "hips": "平均的", "thighs": "平均", "shape": "砂時計型", "balance": "上半身寄り"}, "tags_zh": {"height": "高挑", "bust": "DD-E", "waist": "适中", "hips": "适中", "thighs": "适中", "shape": "沙漏型", "balance": "上围偏重"}, "bust_cm": 67.4, "band_cm": 53.2, "waist_cm": 43.8, "hip_cm": 77.1, "thigh_cm": 45.8, "stature_cm": 166.0, "whr": 0.568, "whtr": 0.264, "thr": 0.276, "thh": 0.594, "uk": "21E", "us": "21DDD", "eu": "44G", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Electric", "ja": "電気属性", "zh": "电属性", "file": "images/agent_icons/electric.png"}, {"en": "Armorer", "ja": "鋭御", "zh": "锋御", "file": "images/agent_icons/armorer.png"}], "portraits": [{"file": "claret.webp", "label": null, "focus": [36, 77, 21], "original": "originals/claret.png"}]}, {"slug": "ellen_joe", "display": "Ellen Joe", "name_ja": "エレン・ジョー", "name_zh": "艾莲·乔", "official": "ellen_joe", "tags": {"height": "Mid", "bust": "F-G", "waist": "Average", "hips": "Average-width", "thighs": "Average", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "F-G", "waist": "平均", "hips": "平均的", "thighs": "平均", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "F-G", "waist": "适中", "hips": "适中", "thighs": "适中", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 63.5, "band_cm": 46.4, "waist_cm": 44.1, "hip_cm": 80.6, "thigh_cm": 46.0, "stature_cm": 161.0, "whr": 0.547, "whtr": 0.274, "thr": 0.286, "thh": 0.571, "uk": "19F", "us": "19DDDD", "eu": "37I", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Ice", "ja": "氷属性", "zh": "冰属性", "file": "images/agent_icons/ice.png"}, {"en": "Attack", "ja": "強攻", "zh": "强攻", "file": "images/agent_icons/attack.png"}], "portraits": [{"file": "ellen_joe.webp", "label": null, "focus": [26, 42, 21], "original": "originals/ellen_joe.png"}, {"file": "skins/ellen_joe_on_campus.webp", "label": "On Campus", "focus": [-14, 37, 20], "original": "originals/skins_ellen_joe_on_campus.png"}]}, {"slug": "alice", "display": "Alice", "name_ja": "アリス・タイムフィールド", "name_zh": "爱丽丝·泰姆菲尔德", "official": "alice", "tags": {"height": "Mid", "bust": "F-G", "waist": "Average", "hips": "Average-width", "thighs": "Average", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "F-G", "waist": "平均", "hips": "平均的", "thighs": "平均", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "F-G", "waist": "适中", "hips": "适中", "thighs": "适中", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 65.2, "band_cm": 49.3, "waist_cm": 42.2, "hip_cm": 78.1, "thigh_cm": 45.7, "stature_cm": 163.0, "whr": 0.54, "whtr": 0.259, "thr": 0.28, "thh": 0.585, "uk": "20F", "us": "20DDDD", "eu": "40H", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Physical", "ja": "物理", "zh": "物理", "file": "images/agent_icons/physical.png"}, {"en": "Anomaly", "ja": "異常", "zh": "异常", "file": "images/agent_icons/anomaly.png"}], "portraits": [{"file": "alice.webp", "label": null, "focus": [-13, 39, 24], "original": "originals/alice.png"}, {"file": "skins/alice_sea_of_thyme.webp", "label": "Sea of Thyme", "focus": [6, 49, 23], "original": "originals/skins_alice_sea_of_thyme.png"}]}, {"slug": "ye_shunguang", "display": "Ye Shunguang", "name_ja": "葉瞬光", "name_zh": "叶瞬光", "official": "ye_shunguang", "tags": {"height": "Mid", "bust": "F-G", "waist": "Average", "hips": "Average-width", "thighs": "Slim", "shape": "Hourglass", "balance": "Top-heavy"}, "tags_ja": {"height": "中背", "bust": "F-G", "waist": "平均", "hips": "平均的", "thighs": "細め", "shape": "砂時計型", "balance": "上半身寄り"}, "tags_zh": {"height": "中等", "bust": "F-G", "waist": "适中", "hips": "适中", "thighs": "纤细", "shape": "沙漏型", "balance": "上围偏重"}, "bust_cm": 65.5, "band_cm": 50.2, "waist_cm": 42.6, "hip_cm": 76.9, "thigh_cm": 44.3, "stature_cm": 162.0, "whr": 0.554, "whtr": 0.263, "thr": 0.273, "thh": 0.576, "uk": "20F", "us": "20DDDD", "eu": "41H", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Honed Edge", "ja": "凛刃", "zh": "凛刃", "file": "images/agent_icons/honed_edge.png"}, {"en": "Attack", "ja": "強攻", "zh": "强攻", "file": "images/agent_icons/attack.png"}], "portraits": [{"file": "ye_shunguang.webp", "label": null, "focus": [1, 47, 20], "original": "originals/ye_shunguang.png"}, {"file": "skins/ye_shunguang_touch_of_dawnlight.webp", "label": "Touch of Dawnlight", "focus": [24, 47, 20], "original": "originals/skins_ye_shunguang_touch_of_dawnlight.png"}]}, {"slug": "orphie", "display": "Orphie", "name_ja": "オルペウス＆「鬼火」", "name_zh": "奥菲丝&「鬼火」", "official": "orphie", "tags": {"height": "Mid", "bust": "F-G", "waist": "Average", "hips": "Average-width", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "F-G", "waist": "平均", "hips": "平均的", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "F-G", "waist": "适中", "hips": "适中", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 66.9, "band_cm": 50.4, "waist_cm": 44.4, "hip_cm": 77.6, "thigh_cm": 46.9, "stature_cm": 158.0, "whr": 0.572, "whtr": 0.281, "thr": 0.297, "thh": 0.604, "uk": "20F", "us": "20DDDD", "eu": "41H", "thigh_pin": true, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Fire", "ja": "炎属性", "zh": "火属性", "file": "images/agent_icons/fire.png"}, {"en": "Attack", "ja": "強攻", "zh": "强攻", "file": "images/agent_icons/attack.png"}], "portraits": [{"file": "orphie.webp", "label": null, "focus": [-48, 66, 23], "original": "originals/orphie.png"}]}, {"slug": "burnice", "display": "Burnice", "name_ja": "バーニス", "name_zh": "柏妮思", "official": "burnice", "tags": {"height": "Mid", "bust": "F-G", "waist": "Average", "hips": "Average-width", "thighs": "Thick", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "F-G", "waist": "平均", "hips": "平均的", "thighs": "太め", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "F-G", "waist": "适中", "hips": "适中", "thighs": "丰满", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 67.4, "band_cm": 51.7, "waist_cm": 43.8, "hip_cm": 79.6, "thigh_cm": 46.1, "stature_cm": 160.0, "whr": 0.55, "whtr": 0.274, "thr": 0.288, "thh": 0.579, "uk": "21F", "us": "21DDDD", "eu": "42H", "thigh_pin": true, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Fire", "ja": "炎属性", "zh": "火属性", "file": "images/agent_icons/fire.png"}, {"en": "Anomaly", "ja": "異常", "zh": "异常", "file": "images/agent_icons/anomaly.png"}], "portraits": [{"file": "burnice.webp", "label": null, "focus": [14, 52, 24], "original": "originals/burnice.png"}]}, {"slug": "cissia", "display": "Cissia", "name_ja": "シーシィア", "name_zh": "希希芙", "official": "cissia", "tags": {"height": "Mid", "bust": "F-G", "waist": "Average", "hips": "Average-width", "thighs": "Thick", "shape": "Hourglass", "balance": "Top-heavy"}, "tags_ja": {"height": "中背", "bust": "F-G", "waist": "平均", "hips": "平均的", "thighs": "太め", "shape": "砂時計型", "balance": "上半身寄り"}, "tags_zh": {"height": "中等", "bust": "F-G", "waist": "适中", "hips": "适中", "thighs": "丰满", "shape": "沙漏型", "balance": "上围偏重"}, "bust_cm": 67.2, "band_cm": 50.9, "waist_cm": 42.5, "hip_cm": 77.1, "thigh_cm": 44.9, "stature_cm": 156.0, "whr": 0.551, "whtr": 0.272, "thr": 0.288, "thh": 0.582, "uk": "21F", "us": "21DDDD", "eu": "41H", "thigh_pin": true, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Electric", "ja": "電気属性", "zh": "电属性", "file": "images/agent_icons/electric.png"}, {"en": "Attack", "ja": "強攻", "zh": "强攻", "file": "images/agent_icons/attack.png"}], "portraits": [{"file": "cissia.webp", "label": null, "focus": [24, 51, 24], "original": "originals/cissia.png"}]}, {"slug": "nicole", "display": "Nicole", "name_ja": "ニコ・デマラ", "name_zh": "妮可·德玛拉", "official": "nicole", "tags": {"height": "Mid", "bust": "F-G", "waist": "Average", "hips": "Average-width", "thighs": "Average", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "中背", "bust": "F-G", "waist": "平均", "hips": "平均的", "thighs": "平均", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "中等", "bust": "F-G", "waist": "适中", "hips": "适中", "thighs": "适中", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 68.1, "band_cm": 50.6, "waist_cm": 44.9, "hip_cm": 81.4, "thigh_cm": 46.2, "stature_cm": 165.0, "whr": 0.552, "whtr": 0.272, "thr": 0.28, "thh": 0.568, "uk": "20F", "us": "20DDDD", "eu": "41I", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "A", "rank_icon": "images/agent_icons/agentrank_a.png", "icons": [{"en": "Ether", "ja": "エーテル", "zh": "以太", "file": "images/agent_icons/ether.png"}, {"en": "Support", "ja": "支援", "zh": "支援", "file": "images/agent_icons/support.png"}], "portraits": [{"file": "nicole.webp", "label": null, "focus": [45, 51, 26], "original": "originals/nicole.png"}, {"file": "skins/nicole_cunning_cutie.webp", "label": "Cunning Cutie", "focus": [-20, 40, 21], "original": "originals/skins_nicole_cunning_cutie.png"}]}, {"slug": "trigger", "display": "Trigger", "name_ja": "「トリガー」", "name_zh": "「扳机」", "official": "trigger", "tags": {"height": "Tall", "bust": "DD-E", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "DD-E", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "DD-E", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 69.6, "band_cm": 56.3, "waist_cm": 49.3, "hip_cm": 89.0, "thigh_cm": 52.4, "stature_cm": 173.0, "whr": 0.554, "whtr": 0.285, "thr": 0.303, "thh": 0.589, "uk": "23E", "us": "23DDD", "eu": "47G", "thigh_pin": true, "notes": true, "notes_ja": true, "notes_zh": true, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Electric", "ja": "電気属性", "zh": "电属性", "file": "images/agent_icons/electric.png"}, {"en": "Stun", "ja": "撃破", "zh": "击破", "file": "images/agent_icons/stun.png"}], "portraits": [{"file": "trigger.webp", "label": null, "focus": [-13, 30, 21], "original": "originals/trigger.png"}]}, {"slug": "jane_doe", "display": "Jane Doe", "name_ja": "ジェーン・ドゥ", "name_zh": "简·杜", "official": "jane_doe_skin", "tags": {"height": "Tall", "bust": "DD-E", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "DD-E", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "DD-E", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 71.3, "band_cm": 56.8, "waist_cm": 49.1, "hip_cm": 89.6, "thigh_cm": 52.9, "stature_cm": 170.0, "whr": 0.548, "whtr": 0.289, "thr": 0.311, "thh": 0.59, "uk": "23E", "us": "23DDD", "eu": "47G", "thigh_pin": true, "notes": true, "notes_ja": true, "notes_zh": true, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Physical", "ja": "物理", "zh": "物理", "file": "images/agent_icons/physical.png"}, {"en": "Anomaly", "ja": "異常", "zh": "异常", "file": "images/agent_icons/anomaly.png"}], "portraits": [{"file": "jane_doe_skin.webp", "label": "Nocturne of Light", "focus": [3, 33, 20], "original": "originals/jane_doe_skin.png"}, {"file": "jane_doe.webp", "label": null, "focus": [-2, 30, 19], "original": "originals/jane_doe.png"}]}, {"slug": "zhu_yuan", "display": "Zhu Yuan", "name_ja": "朱鳶", "name_zh": "朱鸢", "official": "zhu_yuan", "tags": {"height": "Tall", "bust": "DD-E", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Balanced", "balance": "Bottom-heavy"}, "tags_ja": {"height": "高身長", "bust": "DD-E", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "バランス型", "balance": "下半身寄り"}, "tags_zh": {"height": "高挑", "bust": "DD-E", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "匀称型", "balance": "下围偏重"}, "bust_cm": 71.1, "band_cm": 57.2, "waist_cm": 51.2, "hip_cm": 94.1, "thigh_cm": 55.3, "stature_cm": 175.0, "whr": 0.544, "whtr": 0.293, "thr": 0.316, "thh": 0.588, "uk": "23E", "us": "23DDD", "eu": "48G", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Ether", "ja": "エーテル", "zh": "以太", "file": "images/agent_icons/ether.png"}, {"en": "Attack", "ja": "強攻", "zh": "强攻", "file": "images/agent_icons/attack.png"}], "portraits": [{"file": "zhu_yuan.webp", "label": null, "focus": [3, 38, 19], "original": "originals/zhu_yuan.png"}]}, {"slug": "sigrid", "display": "Sigrid", "name_ja": "シグリッド・ドゥ・ラズール", "name_zh": "希格莉德·德拉叙尔", "official": "sigrid", "tags": {"height": "Tall", "bust": "DD-E", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "DD-E", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "DD-E", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 72.3, "band_cm": 57.3, "waist_cm": 48.0, "hip_cm": 89.6, "thigh_cm": 53.1, "stature_cm": 175.0, "whr": 0.536, "whtr": 0.274, "thr": 0.303, "thh": 0.593, "uk": "23E", "us": "23DDD", "eu": "48G", "thigh_pin": true, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Ice", "ja": "氷属性", "zh": "冰属性", "file": "images/agent_icons/ice.png"}, {"en": "Attack", "ja": "強攻", "zh": "强攻", "file": "images/agent_icons/attack.png"}], "portraits": [{"file": "sigrid.webp", "label": null, "focus": [-41, 61, 21], "original": "originals/sigrid.png"}, {"file": "skins/sigrid_majestic_wavechaser.webp", "label": "Majestic Wavechaser", "focus": [14, 102, 17], "original": "originals/skins_sigrid_majestic_wavechaser.png"}]}, {"slug": "astra_yao", "display": "Astra Yao", "name_ja": "アストラ・ヤオ", "name_zh": "耀嘉音", "official": "astra_yao", "tags": {"height": "Tall", "bust": "F-G", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "F-G", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "F-G", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 71.4, "band_cm": 54.8, "waist_cm": 45.9, "hip_cm": 87.9, "thigh_cm": 51.3, "stature_cm": 176.0, "whr": 0.522, "whtr": 0.261, "thr": 0.291, "thh": 0.584, "uk": "22F", "us": "22DDDD", "eu": "45H", "thigh_pin": true, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Ether", "ja": "エーテル", "zh": "以太", "file": "images/agent_icons/ether.png"}, {"en": "Support", "ja": "支援", "zh": "支援", "file": "images/agent_icons/support.png"}], "portraits": [{"file": "astra_yao.webp", "label": null, "focus": [-8, 45, 19], "original": "originals/astra_yao.png"}, {"file": "skins/astra_yao_chandelier.webp", "label": "Chandelier", "focus": [-8, 51, 18], "original": "originals/skins_astra_yao_chandelier.png"}]}, {"slug": "evelyn", "display": "Evelyn", "name_ja": "イヴリン・シェヴァリエ", "name_zh": "伊芙琳·舒瓦利耶", "official": "evelyn", "tags": {"height": "Tall", "bust": "F-G", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "F-G", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "F-G", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 74.6, "band_cm": 57.8, "waist_cm": 49.9, "hip_cm": 86.3, "thigh_cm": 52.8, "stature_cm": 173.0, "whr": 0.578, "whtr": 0.288, "thr": 0.305, "thh": 0.612, "uk": "23F", "us": "23DDDD", "eu": "48H", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Fire", "ja": "炎属性", "zh": "火属性", "file": "images/agent_icons/fire.png"}, {"en": "Attack", "ja": "強攻", "zh": "强攻", "file": "images/agent_icons/attack.png"}], "portraits": [{"file": "evelyn.webp", "label": null, "focus": [16, 30, 21], "original": "originals/evelyn.png"}]}, {"slug": "remielle", "display": "Remielle", "name_ja": "レミエール・ダン", "name_zh": "蕾米埃尔·丹", "official": "remielle", "tags": {"height": "Tall", "bust": "F-G", "waist": "Average", "hips": "Average-width", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "F-G", "waist": "平均", "hips": "平均的", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "F-G", "waist": "适中", "hips": "适中", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 72.1, "band_cm": 51.5, "waist_cm": 42.0, "hip_cm": 83.8, "thigh_cm": 51.9, "stature_cm": 167.0, "whr": 0.501, "whtr": 0.251, "thr": 0.311, "thh": 0.619, "uk": "21G", "us": "21I", "eu": "42J", "thigh_pin": false, "notes": true, "notes_ja": true, "notes_zh": true, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Lumiflux", "ja": "流明", "zh": "流明", "file": "images/agent_icons/lumiflux.png"}, {"en": "Anomaly", "ja": "異常", "zh": "异常", "file": "images/agent_icons/anomaly.png"}], "portraits": [{"file": "remielle.webp", "label": null, "focus": [5, 31, 22], "original": "originals/remielle.png"}, {"file": "skins/remielle_moonlight_whispers.webp", "label": "Moonlight Whispers", "focus": [34, 35, 23], "original": "originals/skins_remielle_moonlight_whispers.png"}, {"file": "skins/remielle_seashade_pas_seul.webp", "label": "Seashade Pas Seul", "focus": [-30, 37, 21], "original": "originals/skins_remielle_seashade_pas_seul.png"}]}, {"slug": "pulchra", "display": "Pulchra", "name_ja": "プルクラ・フェリーニ", "name_zh": "波可娜·费雷尼", "official": "pulchra", "tags": {"height": "Tall", "bust": "F-G", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Balanced", "balance": "Bottom-heavy"}, "tags_ja": {"height": "高身長", "bust": "F-G", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "バランス型", "balance": "下半身寄り"}, "tags_zh": {"height": "高挑", "bust": "F-G", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "匀称型", "balance": "下围偏重"}, "bust_cm": 73.8, "band_cm": 53.9, "waist_cm": 47.4, "hip_cm": 93.8, "thigh_cm": 53.1, "stature_cm": 173.0, "whr": 0.505, "whtr": 0.274, "thr": 0.307, "thh": 0.566, "uk": "22FF", "us": "22H", "eu": "44J", "thigh_pin": true, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "A", "rank_icon": "images/agent_icons/agentrank_a.png", "icons": [{"en": "Physical", "ja": "物理", "zh": "物理", "file": "images/agent_icons/physical.png"}, {"en": "Stun", "ja": "撃破", "zh": "击破", "file": "images/agent_icons/stun.png"}], "portraits": [{"file": "pulchra.webp", "label": null, "focus": [3, 82, 24], "original": "originals/pulchra.png"}]}, {"slug": "yi_xuan", "display": "Yi Xuan", "name_ja": "儀玄", "name_zh": "仪玄", "official": "yi_xuan", "tags": {"height": "Tall", "bust": "F-G", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "F-G", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "F-G", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 75.1, "band_cm": 54.2, "waist_cm": 49.5, "hip_cm": 87.9, "thigh_cm": 52.9, "stature_cm": 172.0, "whr": 0.563, "whtr": 0.288, "thr": 0.308, "thh": 0.602, "uk": "22G", "us": "22I", "eu": "45J", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Auric Ink", "ja": "玄墨", "zh": "玄墨", "file": "images/agent_icons/auric_ink.png"}, {"en": "Rupture", "ja": "命破", "zh": "命破", "file": "images/agent_icons/rupture.png"}], "portraits": [{"file": "yi_xuan.webp", "label": null, "focus": [16, 38, 19], "original": "originals/yi_xuan.png"}, {"file": "skins/yi_xuan_trails_of_ink.webp", "label": "Trails of Ink", "focus": [4, 39, 21], "original": "originals/skins_yi_xuan_trails_of_ink.png"}]}, {"slug": "yanagi", "display": "Yanagi", "name_ja": "月城柳", "name_zh": "月城柳", "official": "yanagi", "tags": {"height": "Tall", "bust": "F-G", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "F-G", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "F-G", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 79.0, "band_cm": 56.5, "waist_cm": 50.5, "hip_cm": 91.2, "thigh_cm": 51.2, "stature_cm": 169.0, "whr": 0.554, "whtr": 0.299, "thr": 0.303, "thh": 0.561, "uk": "23G", "us": "23I", "eu": "47K", "thigh_pin": true, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Electric", "ja": "電気属性", "zh": "电属性", "file": "images/agent_icons/electric.png"}, {"en": "Anomaly", "ja": "異常", "zh": "异常", "file": "images/agent_icons/anomaly.png"}], "portraits": [{"file": "yanagi.webp", "label": null, "focus": [-34, 40, 21], "original": "originals/yanagi.png"}]}, {"slug": "grace", "display": "Grace", "name_ja": "グレース・ハワード", "name_zh": "格莉丝·霍华德", "official": "grace", "tags": {"height": "Tall", "bust": "GG+", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Balanced", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "GG+", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "バランス型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "GG+", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "匀称型", "balance": "匀称型"}, "bust_cm": 76.4, "band_cm": 53.3, "waist_cm": 49.3, "hip_cm": 91.4, "thigh_cm": 52.5, "stature_cm": 170.0, "whr": 0.539, "whtr": 0.29, "thr": 0.309, "thh": 0.574, "uk": "21GG", "us": "21J", "eu": "44L", "thigh_pin": false, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Electric", "ja": "電気属性", "zh": "电属性", "file": "images/agent_icons/electric.png"}, {"en": "Anomaly", "ja": "異常", "zh": "异常", "file": "images/agent_icons/anomaly.png"}], "portraits": [{"file": "grace.webp", "label": null, "focus": [6, 33, 20], "original": "originals/grace.png"}]}, {"slug": "velina", "display": "Velina", "name_ja": "ヴェリナ・エガード", "name_zh": "维琳娜·艾嘉德", "official": "velina", "tags": {"height": "Tall", "bust": "GG+", "waist": "Average", "hips": "Wide", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "GG+", "waist": "平均", "hips": "広め", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "GG+", "waist": "适中", "hips": "宽胯", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 77.5, "band_cm": 52.0, "waist_cm": 45.7, "hip_cm": 87.9, "thigh_cm": 52.1, "stature_cm": 172.0, "whr": 0.52, "whtr": 0.266, "thr": 0.303, "thh": 0.593, "uk": "21H", "us": "21K", "eu": "42M", "thigh_pin": true, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Wind", "ja": "風", "zh": "风", "file": "images/agent_icons/wind.png"}, {"en": "Anomaly", "ja": "異常", "zh": "异常", "file": "images/agent_icons/anomaly.png"}], "portraits": [{"file": "velina.webp", "label": null, "focus": [11, 46, 21], "original": "originals/velina.png"}, {"file": "skins/velina_shade_of_leisure.webp", "label": "Shade of Leisure", "focus": [-20, 35, 18], "original": "originals/skins_velina_shade_of_leisure.png"}]}, {"slug": "caesar", "display": "Caesar", "name_ja": "キング・シーザー", "name_zh": "凯撒·金", "official": "caesar", "tags": {"height": "Tall", "bust": "F-G", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "F-G", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "F-G", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 78.3, "band_cm": 55.9, "waist_cm": 51.9, "hip_cm": 91.7, "thigh_cm": 53.8, "stature_cm": 176.0, "whr": 0.566, "whtr": 0.295, "thr": 0.306, "thh": 0.587, "uk": "23G", "us": "23I", "eu": "46K", "thigh_pin": true, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Physical", "ja": "物理", "zh": "物理", "file": "images/agent_icons/physical.png"}, {"en": "Defense", "ja": "防護", "zh": "防护", "file": "images/agent_icons/defense.png"}], "portraits": [{"file": "caesar.webp", "label": null, "focus": [21, 55, 21], "original": "originals/caesar.png"}]}, {"slug": "yidhari", "display": "Yidhari", "name_ja": "イドリー", "name_zh": "伊德海莉", "official": "yidhari", "tags": {"height": "Tall", "bust": "GG+", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Hourglass", "balance": "Top-heavy"}, "tags_ja": {"height": "高身長", "bust": "GG+", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "砂時計型", "balance": "上半身寄り"}, "tags_zh": {"height": "高挑", "bust": "GG+", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "沙漏型", "balance": "上围偏重"}, "bust_cm": 79.3, "band_cm": 53.7, "waist_cm": 46.0, "hip_cm": 87.3, "thigh_cm": 51.5, "stature_cm": 171.0, "whr": 0.527, "whtr": 0.269, "thr": 0.301, "thh": 0.59, "uk": "22H", "us": "22K", "eu": "44M", "thigh_pin": true, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Ice", "ja": "氷属性", "zh": "冰属性", "file": "images/agent_icons/ice.png"}, {"en": "Rupture", "ja": "命破", "zh": "命破", "file": "images/agent_icons/rupture.png"}], "portraits": [{"file": "yidhari.webp", "label": null, "focus": [-20, 41, 20], "original": "originals/yidhari.png"}]}, {"slug": "rina", "display": "Rina", "name_ja": "アレクサンドリナ・セバスチャン", "name_zh": "亚历山德丽娜·莎芭丝缇安", "official": "rina", "tags": {"height": "Tall", "bust": "GG+", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "GG+", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "GG+", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 80.5, "band_cm": 57.0, "waist_cm": 51.3, "hip_cm": 92.5, "thigh_cm": 54.3, "stature_cm": 173.0, "whr": 0.555, "whtr": 0.297, "thr": 0.314, "thh": 0.587, "uk": "23GG", "us": "23J", "eu": "47L", "thigh_pin": true, "notes": false, "notes_ja": false, "notes_zh": false, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Electric", "ja": "電気属性", "zh": "电属性", "file": "images/agent_icons/electric.png"}, {"en": "Support", "ja": "支援", "zh": "支援", "file": "images/agent_icons/support.png"}], "portraits": [{"file": "rina.webp", "label": null, "focus": [-26, 44, 21], "original": "originals/rina.png"}]}, {"slug": "eldreda_sunbringer", "display": "Eldreda Sunbringer", "name_ja": "エルダ・サンブリンガー", "name_zh": "艾尔妲·挽昼", "official": "eldreda_sunbringer", "tags": {"height": "Tall", "bust": "GG+", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "GG+", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "GG+", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 86.52, "band_cm": 57.0, "waist_cm": 54.14, "hip_cm": 92.5, "thigh_cm": 56.82, "stature_cm": 180.37, "whr": 0.585, "whtr": 0.3, "thr": 0.315, "thh": 0.614, "uk": "23HH", "us": "≈23L", "eu": "≈50L", "thigh_pin": false, "notes": true, "notes_ja": true, "notes_zh": true, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Genesis Flare", "ja": "燎源", "zh": "燎源", "file": "images/agent_icons/genesis_flare.png"}, {"en": "Armorer", "ja": "鋭御", "zh": "锋御", "file": "images/agent_icons/armorer.png"}], "portraits": [{"file": "eldreda_sunbringer.webp", "label": null, "focus": [20, 66, 16], "original": "originals/eldreda_sunbringer.png"}]}, {"slug": "kafka", "display": "Kafka", "name_ja": "カフカ", "name_zh": "卡芙卡", "official": "kafka", "tags": {"height": "Tall", "bust": "GG+", "waist": "Fuller", "hips": "Wide", "thighs": "Thick", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "GG+", "waist": "しっかり", "hips": "広め", "thighs": "太め", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "GG+", "waist": "丰满", "hips": "宽胯", "thighs": "丰满", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 81.0, "band_cm": 57.7, "waist_cm": 53.5, "hip_cm": 92.8, "thigh_cm": 53.9, "stature_cm": 174.1, "whr": 0.577, "whtr": 0.307, "thr": 0.31, "thh": 0.581, "uk": "≈23GG", "us": "≈23J", "eu": "≈48L", "thigh_pin": false, "notes": true, "notes_ja": true, "notes_zh": true, "rank": "S", "rank_icon": "images/agent_icons/agentrank_s.png", "icons": [{"en": "Electric", "ja": "電気属性", "zh": "电属性", "file": "images/agent_icons/electric.png"}, {"en": "Anomaly", "ja": "異常", "zh": "异常", "file": "images/agent_icons/anomaly.png"}], "portraits": [{"file": "kafka.webp", "label": null, "focus": [-3, 48, 16], "original": "originals/kafka.png"}]}, {"slug": "cecilia", "display": "Cecilia", "name_ja": "セシリア・ローレイ", "name_zh": "塞西莉亚·罗蕾", "official": "cecilia", "tags": {"height": "Tall", "bust": "GG+", "waist": "Average", "hips": "Wide", "thighs": "Average", "shape": "Hourglass", "balance": "Balanced"}, "tags_ja": {"height": "高身長", "bust": "GG+", "waist": "平均", "hips": "広め", "thighs": "平均", "shape": "砂時計型", "balance": "バランス型"}, "tags_zh": {"height": "高挑", "bust": "GG+", "waist": "适中", "hips": "宽胯", "thighs": "适中", "shape": "沙漏型", "balance": "匀称型"}, "bust_cm": 76.0, "band_cm": 53.0, "waist_cm": 42.9, "hip_cm": 83.9, "thigh_cm": 46.3, "stature_cm": 169.0, "whr": 0.511, "whtr": 0.254, "thr": 0.274, "thh": 0.552, "uk": "21GG", "us": "≈21J", "eu": "≈43L", "thigh_pin": false, "notes": true, "notes_ja": true, "notes_zh": true, "rank": null, "rank_icon": null, "icons": [{"en": "Wind", "ja": "風", "zh": "风", "file": "images/agent_icons/wind.png"}, {"en": "Support", "ja": "支援", "zh": "支援", "file": "images/agent_icons/support.png"}], "portraits": [{"file": "cecilia.webp", "label": null, "focus": [-5, 43, 17], "original": "originals/cecilia.png"}]}];
+const FAVOURITES_I18N = {"en": {"favouritesNav": "Favourites", "favHeading": "Favourites", "favSubtitle": "Your agents. Your order.", "favDescription": "Create a Top 5 poster with individual outfits or rank your favourite Zenless Zone Zero agents in tiers. Save either as a JPG.", "favSkip": "Skip to favourites", "favTitle": "Title", "favDefaultTitle": "My favourites", "favAuthor": "Author (optional)", "favNumbering": "Numbers", "favOverall": "Overall", "favPerTier": "Per tier", "favUndo": "Undo", "favReset": "Clear board", "favShare": "Copy link", "favExport": "Export image", "favSelect": "Select an agent", "favTier": "Tier", "favEarlier": "Move earlier", "favLater": "Move later", "favHint": "Drag to arrange, or select an agent and choose a tier. Tap a tier label to place the selected agent.", "favUnranked": "Unranked", "favSearch": "Search agents", "favEmpty": "Place agents here", "favNoResults": "No matching agents", "favCount": "{n} / {total} ranked", "favLocal": "Drafts are saved on this device.", "favSave": "Save named board", "favSaved": "Saved boards", "favLoad": "Load", "favDelete": "Delete", "favNone": "Choose a saved board", "favPreview": "Image preview", "favClose": "Close", "favDownload": "Save JPG", "favNoScript": "Enable JavaScript to arrange favourites and export an image.", "favCredits": "Character artwork © HoYoverse. Personal rankings are saved separately from measurements.", "favCopied": "Link copied.", "favCopyFallback": "Copy this link:", "favStorageError": "This browser could not save your board. Use Copy link to keep it.", "favExporting": "Preparing image…", "favExportError": "The image could not be created. Check your connection and try again.", "favSavedStatus": "Board saved.", "favDeleted": "Board deleted. Undo restores it.", "favInvalid": "This shared board could not be opened. Your saved draft is shown.", "favMoved": "{name} moved to {tier}.", "measurementsNav": "Measurements", "tools": "Tools", "language": "Language", "theme": "Theme", "systemTheme": "System", "dark": "Dark", "light": "Light", "methodology": "Methodology & FAQ", "sourceRepository": "Source repository", "favSummaryInclude": "Include summary in JPG", "favSummaryDetails": "Details", "favSummaryTag": "Category", "favSummaryRules": "The first ten ranked agents count equally, in overall tier and position order. With fewer than ten, all ranked agents are used. Missing values are excluded per measurement.", "favSummary_height": "Height", "favSummary_bust": "Cup group (UK)", "favSummary_waist": "Waist", "favSummary_hips": "Hips", "favSummary_thighs": "Thighs", "favSummary_shape": "Silhouette", "favSummary_balance": "Build", "favPreferences": "Preferences", "favCupSystem": "Cups", "favMetric": "Median · cm", "favMetricName": "Measurement", "favCommonCup": "Common cup", "favMeanCup": "Mean cup", "favMeasured": "{n}/{total} measured", "favRange": "{low}–{high} cm · n={n}", "favTypicalRange": "Typical range · middle 50%", "favTags": "Tags", "favCupApproxNote": "≈ Mean cup label, independent of band size or volume.", "favCupMethod": "Mean cup averages label steps in the selected system; halfway values round up. AA comes before A. US aliases: DD/E, DDD/F, DDDD/G. Band size and cup volume are outside this calculation.", "favMeasure_bust": "Chest", "favMeasure_waist": "Waist", "favMeasure_hips": "Hips", "favMeasure_thighs": "Thighs", "favMeasure_height": "Height", "favTopCount": "Top {n}", "favTopPicks": "Top picks", "favTopPins": "Hand-pinned thigh tags: {n}.", "favTopCupCounts": "Valid cup labels: {n}/{total}.", "favTopEstimates": "Estimated source labels: {n}.", "tierList": "Tier list", "posterMode": "Top 5 poster", "posterDefault": "My Top 5", "posterOutfit": "Outfit", "posterStandard": "Original outfit", "posterRemove": "Remove", "posterClear": "Clear lineup", "posterImport": "Use my top 5", "posterAgents": "Agents", "posterSample": "Pick five agents to start, or tap a portrait to edit this example.", "posterHint": "Tap an agent again to remove them. Select a poster portrait to change outfits.", "posterStorage": "This browser could not save your lineup.", "posterZoom": "Zoom", "posterUse": "Use example", "sortCards": "CARDS", "sortTable": "TABLE", "sortField_name": "Name", "sortField_bust": "Bust", "sortField_band": "Under-bust", "sortField_waist": "Waist", "sortField_hip": "Hip", "sortField_whr": "Waist / hip", "sortField_whtr": "Waist / height", "sortField_thr": "Thigh / height", "sortField_thh": "Thigh / hip", "sortField_shape": "Shape", "sortField_bal": "Build", "sortField_note": "Notes", "sort": "Sort", "sortCupDesc": "UK cup · large→small", "sortCupAsc": "UK cup · small→large", "sortHeightDesc": "Height · tall→short", "sortHeightAsc": "Height · short→tall", "sortWaistAsc": "Waist · thin→thick", "sortHipDesc": "Hips · wide→narrow", "sortThighDesc": "Thigh cm · thick→slim", "sortThighAsc": "Thigh cm · slim→thick", "sortWhrAsc": "Hourglass first", "sortName": "Name A→Z"}, "ja": {"favouritesNav": "推しランキング", "favHeading": "推しランキング", "favSubtitle": "好きなエージェントを、好きな順に。", "favDescription": "ゼンレスゾーンゼロの推し5人を好きな衣装で並べたポスターや、ティア表を作って画像でシェアできます。", "favSkip": "ランキングへ移動", "favTitle": "タイトル", "favDefaultTitle": "私の推しランキング", "favAuthor": "作成者（任意）", "favNumbering": "順位の表示", "favOverall": "全体", "favPerTier": "ティア別", "favUndo": "元に戻す", "favReset": "すべて外す", "favShare": "リンクをコピー", "favExport": "画像にする", "favSelect": "エージェントを選択", "favTier": "ティア", "favEarlier": "前へ", "favLater": "後ろへ", "favHint": "ドラッグで並べ替え。エージェントを選んでティアを指定するか、左のティア名をタップしても移動できます。", "favUnranked": "未配置", "favSearch": "エージェントを検索", "favEmpty": "ここに配置", "favNoResults": "該当するエージェントがいません", "favCount": "{total}人中{n}人を配置", "favLocal": "下書きはこの端末に保存されます。", "favSave": "名前を付けて保存", "favSaved": "保存したランキング", "favLoad": "開く", "favDelete": "削除", "favNone": "保存したランキングを選択", "favPreview": "画像プレビュー", "favClose": "閉じる", "favDownload": "JPGを保存", "favNoScript": "並べ替えと画像の保存にはJavaScriptを有効にしてください。", "favCredits": "キャラクター画像 © HoYoverse。推しランキングは計測データとは別に保存されます。", "favCopied": "リンクをコピーしました。", "favCopyFallback": "このリンクをコピーしてください：", "favStorageError": "このブラウザーでは保存できませんでした。リンクをコピーしてランキングを残してください。", "favExporting": "画像を作成中…", "favExportError": "画像を作成できませんでした。通信状況を確認して、もう一度お試しください。", "favSavedStatus": "保存しました。", "favDeleted": "削除しました。「元に戻す」で復元できます。", "favInvalid": "共有されたランキングを開けませんでした。保存済みの下書きを表示しています。", "favMoved": "{name}を{tier}に移動しました。", "measurementsNav": "計測データ", "tools": "ツール", "language": "言語", "theme": "テーマ", "systemTheme": "端末に合わせる", "dark": "ダーク", "light": "ライト", "methodology": "計測方法・FAQ", "sourceRepository": "ソースコード", "favSummaryInclude": "分析もJPGに含める", "favSummaryDetails": "詳しく見る", "favSummaryTag": "項目", "favSummaryRules": "ティアと配置順を通した上位10人を、1人ずつ等しく集計します。10人未満なら配置済みの全員を使います。未計測の項目は除きます。", "favSummary_height": "身長", "favSummary_bust": "UKカップ区分", "favSummary_waist": "ウエスト", "favSummary_hips": "ヒップ", "favSummary_thighs": "太もも", "favSummary_shape": "シルエット", "favSummary_balance": "上下半身のバランス", "favPreferences": "好みの傾向", "favCupSystem": "カップ", "favMetric": "中央値 · cm", "favMetricName": "計測項目", "favCommonCup": "最多カップ", "favMeanCup": "平均カップ", "favMeasured": "計測 {n}/{total}人", "favRange": "{low}～{high}cm · {n}人", "favTypicalRange": "中心50%の範囲", "favTags": "タグ", "favCupApproxNote": "≈ カップ表記の平均。バンドや容量は含みません。", "favCupMethod": "選んだサイズ表記の段階を平均し、四捨五入してカップに戻します。AAはAより前です。US表記はDD/E、DDD/F、DDDD/Gを同じ段階として扱います。バンドやカップ容量の平均ではありません。", "favMeasure_bust": "バスト", "favMeasure_waist": "ウエスト", "favMeasure_hips": "ヒップ", "favMeasure_thighs": "太もも", "favMeasure_height": "身長", "favTopCount": "上位{n}人", "favTopPicks": "上位のキャラクター", "favTopPins": "太ももの手動指定：{n}人。", "favTopCupCounts": "カップ表記の有効数：{n}/{total}人。", "favTopEstimates": "元データが推定値：{n}人。", "tierList": "ティア表", "posterMode": "推し5人ポスター", "posterDefault": "私の推し5人", "posterOutfit": "衣装", "posterStandard": "初期衣装", "posterRemove": "外す", "posterClear": "全員外す", "posterImport": "上位5人を使う", "posterAgents": "エージェント", "posterSample": "好きな5人を選ぶか、サンプルのキャラをタップして入れ替えてください。", "posterHint": "一覧でもう一度タップすると外せます。衣装の変更はポスターのキャラを選んでください。", "posterStorage": "この端末にメンバーを保存できませんでした。", "posterZoom": "ズーム", "posterUse": "サンプルを使う", "sortCards": "カード", "sortTable": "表", "sortField_name": "名前", "sortField_bust": "バスト", "sortField_band": "アンダー", "sortField_waist": "ウエスト", "sortField_hip": "ヒップ", "sortField_whr": "ウエスト / ヒップ", "sortField_whtr": "ウエスト / 身長", "sortField_thr": "太もも / 身長", "sortField_thh": "太もも / ヒップ", "sortField_shape": "シルエット", "sortField_bal": "体型", "sortField_note": "注記", "sort": "並び順", "sortCupDesc": "UKカップ · 大きい順", "sortCupAsc": "UKカップ · 小さい順", "sortHeightDesc": "身長 · 高い順", "sortHeightAsc": "身長 · 低い順", "sortWaistAsc": "ウエスト · 細い順", "sortHipDesc": "ヒップ · 広い順", "sortThighDesc": "太もも · 太い順", "sortThighAsc": "太もも · 細い順", "sortWhrAsc": "砂時計型順", "sortName": "名前順"}, "zh": {"favouritesNav": "喜爱榜", "favHeading": "喜爱榜", "favSubtitle": "喜欢谁，排第几，由你决定。", "favDescription": "为喜欢的绝区零角色分档排名，或挑选五位角色，分别选择时装，制作海报并导出 JPG。", "favSkip": "跳至喜爱榜", "favTitle": "标题", "favDefaultTitle": "我的喜爱榜", "favAuthor": "署名（选填）", "favNumbering": "名次显示", "favOverall": "全榜", "favPerTier": "各档", "favUndo": "撤销", "favReset": "全部移出", "favShare": "复制链接", "favExport": "导出图片", "favSelect": "选择一位角色", "favTier": "档位", "favEarlier": "前移", "favLater": "后移", "favHint": "拖动角色即可调整位置。也可以先选角色，再选择档位，或点击左侧档位名称移入。", "favUnranked": "未上榜", "favSearch": "搜索角色", "favEmpty": "将角色放在这里", "favNoResults": "没有找到相关角色", "favCount": "已排 {n} / {total} 位", "favLocal": "草稿保存在当前设备。", "favSave": "按标题保存", "favSaved": "已保存的榜单", "favLoad": "打开", "favDelete": "删除", "favNone": "选择已保存的榜单", "favPreview": "图片预览", "favClose": "关闭", "favDownload": "保存 JPG", "favNoScript": "请启用 JavaScript，以便调整排名和导出图片。", "favCredits": "角色图片 © HoYoverse。个人排名与测量数据分别保存。", "favCopied": "链接已复制。", "favCopyFallback": "请复制此链接：", "favStorageError": "当前浏览器无法保存榜单，请复制链接保留进度。", "favExporting": "正在生成图片…", "favExportError": "图片生成失败，请检查网络连接后重试。", "favSavedStatus": "榜单已保存。", "favDeleted": "榜单已删除，可点“撤销”恢复。", "favInvalid": "无法打开分享的榜单，已显示本机保存的草稿。", "favMoved": "已将{name}移至{tier}。", "measurementsNav": "测量数据", "tools": "工具", "language": "语言", "theme": "主题", "systemTheme": "跟随系统", "dark": "深色", "light": "浅色", "methodology": "测量方法与常见问题", "sourceRepository": "源代码", "favSummaryInclude": "JPG包含分析", "favSummaryDetails": "查看详情", "favSummaryTag": "项目", "favSummaryRules": "按档位及档内顺序取前10位，每位权重相同。未满10位时，统计已上榜的全部角色。缺失数据按项目分别排除。", "favSummary_height": "身高", "favSummary_bust": "UK罩杯分组", "favSummary_waist": "腰围", "favSummary_hips": "臀围", "favSummary_thighs": "大腿", "favSummary_shape": "体型轮廓", "favSummary_balance": "上下围重心", "favPreferences": "偏好概览", "favCupSystem": "罩杯", "favMetric": "中位数 · 厘米", "favMetricName": "测量项目", "favCommonCup": "最多罩杯", "favMeanCup": "平均罩杯", "favMeasured": "有数据 {n}/{total}位", "favRange": "{low}–{high}厘米 · {n}位", "favTypicalRange": "中间50%的范围", "favTags": "标签", "favCupApproxNote": "≈ 杯级序号的平均，不含底围或容量。", "favCupMethod": "按当前制式的杯级序号取平均，四舍五入后还原为罩杯。AA排在A之前。US的DD/E、DDD/F、DDDD/G分别按同一级计算。结果不代表底围或实际容量的平均。", "favMeasure_bust": "胸围", "favMeasure_waist": "腰围", "favMeasure_hips": "臀围", "favMeasure_thighs": "大腿", "favMeasure_height": "身高", "favTopCount": "前{n}位", "favTopPicks": "榜单前列", "favTopPins": "大腿人工分类：{n}位。", "favTopCupCounts": "有效罩杯标签：{n}/{total}位。", "favTopEstimates": "源数据含估算值：{n}位。", "tierList": "分档排名", "posterMode": "五人海报", "posterDefault": "我的 TOP 5", "posterOutfit": "时装", "posterStandard": "默认时装", "posterRemove": "移除", "posterClear": "清空阵容", "posterImport": "导入前五名", "posterAgents": "代理人", "posterSample": "选择五位代理人制作海报，或点选示例中的角色进行替换。", "posterHint": "在列表中再次点选代理人即可移除。点选海报中的角色可更换时装。", "posterStorage": "无法在此设备上保存阵容。", "posterZoom": "缩放", "posterUse": "使用示例", "sortCards": "卡片", "sortTable": "表格", "sortField_name": "名称", "sortField_bust": "胸围", "sortField_band": "下胸围", "sortField_waist": "腰围", "sortField_hip": "臀围", "sortField_whr": "腰围 / 臀围", "sortField_whtr": "腰围 / 身高", "sortField_thr": "大腿 / 身高", "sortField_thh": "大腿 / 臀围", "sortField_shape": "轮廓", "sortField_bal": "体型", "sortField_note": "注记", "sort": "排序", "sortCupDesc": "UK罩杯 · 大到小", "sortCupAsc": "UK罩杯 · 小到大", "sortHeightDesc": "身高 · 高到低", "sortHeightAsc": "身高 · 低到高", "sortWaistAsc": "腰围 · 细到粗", "sortHipDesc": "臀围 · 宽到窄", "sortThighDesc": "大腿 · 粗到细", "sortThighAsc": "大腿 · 细到粗", "sortWhrAsc": "沙漏型优先", "sortName": "名称排序"}};
 /* Shared UK cup ordering and exploration math. Keep in step with analysis_math.py. */
 const Analysis = (() => {
   const fields = {bust:'bust_cm', waist:'waist_cm', hip:'hip_cm', thigh:'thigh_cm', height:'stature_cm', underbust:'band_cm'};
@@ -1486,6 +1672,522 @@ const Analysis = (() => {
 })();
 if(typeof module!=='undefined')module.exports=Analysis;
 
+// Shared by Measurements cards, sortable table headers and the two agent pickers.
+function cupScore(d){
+  return Analysis.cupSize(d?.uk)?.score ?? null;
+}
+
+const ROSTER_FIELDS = {
+  name: (d, lang) => d['name_' + lang] || d.display,
+  height: d => d.stature_cm,
+  bust: d => d.bust_cm,
+  band: d => d.band_cm,
+  waist: d => d.waist_cm,
+  hip: d => d.hip_cm,
+  thigh: d => d.thigh_cm,
+  uk: cupScore,
+  whr: d => d.whr,
+  whtr: d => d.whtr,
+  thr: d => d.thr,
+  thh: d => d.thh,
+  shape: d => d.tags.shape,
+  bal: d => d.tags.balance,
+  note: (d, lang) => Number(Boolean(d['notes_' + lang] ?? d.notes))
+};
+
+const CARD_SORTS = {
+  'cup-desc':    {k:'uk',     dir:-1, label:'sortCupDesc'},
+  'cup-asc':     {k:'uk',     dir:1,  label:'sortCupAsc'},
+  'height-desc': {k:'height', dir:-1, label:'sortHeightDesc'},
+  'height-asc':  {k:'height', dir:1,  label:'sortHeightAsc'},
+  'waist-asc':   {k:'waist',  dir:1,  label:'sortWaistAsc'},
+  'hip-desc':    {k:'hip',    dir:-1, label:'sortHipDesc'},
+  'thigh-desc':  {k:'thigh',  dir:-1, label:'sortThighDesc'},
+  'thigh-asc':   {k:'thigh',  dir:1,  label:'sortThighAsc'},
+  'whr-asc':     {k:'whr',    dir:1,  label:'sortWhrAsc'},
+  name:          {k:'name',   dir:1,  label:'sortName'}
+};
+
+function compareTableValues(a,b,direction,numeric,language){
+  if(a==null)return b==null?0:1;
+  if(b==null)return -1;
+  return (numeric?a-b:String(a).localeCompare(String(b),language))*direction;
+}
+
+function rosterComparator({k,dir}, lang) {
+  const value = ROSTER_FIELDS[k];
+  const numeric = !['name','shape','bal'].includes(k);
+  const locale = lang === 'zh' ? 'zh-Hans' : lang;
+  return (a,b) => compareTableValues(value(a,lang),value(b,lang),dir,numeric,locale);
+}
+
+// Keep the five hit areas aligned with the sloping frames at any preview width.
+const posterFrame = {left:188, top:114, width:270, height:624, step:280, shift:166, radius:54};
+
+// A portrait is framed using the eye position (offset from centre, distance
+// from top) and face width, all measured on a 320 px tall proof.
+function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, showPreview, ranked}) {
+  const element = id => document.getElementById(id);
+  const draftKey = 'zzz-five-poster-v1';
+  const slots = element('posterSlots');
+  const canvas = element('posterCanvas');
+  const outfit = element('posterOutfit');
+  const zoom = element('posterZoom');
+  const search = element('posterSearch');
+  const exportButton = element('posterExport');
+  const undo = [];
+  const previews = new Map();
+  const icons = new Map();
+  let picks, active = 0, sample = false, revision = 0, exporting = false;
+
+  function pick(slug, file, size = 100) {
+    const agent = bySlug.get(slug);
+    if (!agent) return null;
+    const portrait = agent.portraits.find(item => item.file === file) || agent.portraits[0];
+    return {slug, file:portrait.file, size};
+  }
+
+  function restore() {
+    let saved;
+    try {
+      saved = JSON.parse(localStorage.getItem(draftKey));
+    } catch {
+      element('posterStatus').textContent = t('posterStorage');
+    }
+    if (Array.isArray(saved?.picks) && saved.picks.length === 5) {
+      sample = saved.sample === true;
+      const seen = new Set();
+      picks = saved.picks.map(item => {
+        if (!item || seen.has(item.slug)) return null;
+        seen.add(item.slug);
+        const size = Number.isInteger(item.size) && item.size >= 55 && item.size <= 125 ? item.size : 100;
+        return pick(item.slug, item.file, size);
+      });
+      for (const id of ['posterTitle', 'posterAuthor']) {
+        if (typeof saved[id] === 'string') element(id).value = saved[id].slice(0,32);
+      }
+    } else {
+      sample = ranked().length === 0;
+      const initial = sample ? ['miyabi','belle','anby','nicole','evelyn'] : ranked();
+      picks = Array.from({length:5}, (_, i) => pick(initial[i]));
+    }
+    active = Math.max(0, picks.indexOf(null));
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(draftKey, JSON.stringify({
+        picks, sample, posterTitle:element('posterTitle').value, posterAuthor:element('posterAuthor').value
+      }));
+    } catch {
+      element('posterStatus').textContent = t('posterStorage');
+    }
+  }
+
+  function snapshot() {
+    undo.push({picks, active, sample});
+    if (undo.length > 50) undo.shift();
+  }
+
+  function change(next, index) {
+    snapshot();
+    picks = next;
+    active = index;
+    sample = false;
+    save();
+    render();
+  }
+
+  function remove(index) {
+    const next = picks.slice();
+    next[index] = null;
+    change(next, index);
+  }
+
+  function choose(slug) {
+    const next = sample ? Array(5).fill(null) : picks.slice();
+    const previous = next.findIndex(item => item?.slug === slug);
+    if (previous >= 0) {
+      remove(previous);
+      return;
+    }
+    // Keep the new agent active for outfit edits while filling the other slots.
+    const vacancy = next.indexOf(null);
+    const index = next[active] && vacancy >= 0 ? vacancy : active;
+    next[index] = pick(slug);
+    change(next, index);
+  }
+
+  function selectSlot(index) {
+    active = index;
+    const current = picks[index];
+    const agent = current && bySlug.get(current.slug);
+    for (const [i, button] of Array.from(slots.children).entries()) {
+      const label = picks[i] ? name(bySlug.get(picks[i].slug)) : t('favSelect');
+      button.setAttribute('aria-label', (i + 1) + ' · ' + label);
+      button.setAttribute('aria-pressed', String(!sample && i === active));
+    }
+    element('posterSelection').textContent = '0' + (index + 1) + ' / ' + (agent ? name(agent) : t('favSelect'));
+    outfit.parentElement.hidden = !agent;
+    outfit.replaceChildren(...(agent?.portraits || []).map(item => new Option(item.label || t('posterStandard'), item.file)));
+    if (current) outfit.value = current.file;
+    outfit.disabled = outfit.length <= 1;
+    zoom.parentElement.hidden = !current;
+    zoom.value = current?.size ?? 100;
+    element('posterLeft').disabled = !current || index === 0;
+    element('posterRight').disabled = !current || index === 4;
+    element('posterRemove').disabled = !current;
+  }
+
+  function roster() {
+    const visible = pickerAgents(data,search);
+    const grid = element('posterChoices');
+    grid.replaceChildren();
+    for (const agent of visible) {
+      const button = rosterButton(agent);
+      button.onclick = () => choose(agent.slug);
+      grid.append(button);
+    }
+    if (!visible.length) {
+      const empty = document.createElement('span');
+      empty.className = 'fav-empty';
+      empty.textContent = t('favNoResults');
+      grid.append(empty);
+    }
+    markRoster();
+  }
+
+  function markRoster() {
+    for (const button of element('posterChoices').querySelectorAll('button')) {
+      const index = picks.findIndex(item => item?.slug === button.dataset.slug);
+      if (sample || index < 0) delete button.dataset.position;
+      else button.dataset.position = index + 1;
+    }
+  }
+
+  function render() {
+    selectSlot(active);
+    markRoster();
+    element('posterUndo').disabled = !undo.length;
+    element('posterEditor').querySelector('.poster-tools').hidden = sample;
+    element('posterClear').textContent = t(sample ? 'posterUse' : 'posterClear');
+    element('posterClear').disabled = !picks.some(Boolean);
+    element('posterImport').hidden = ranked().length < 5;
+    element('posterEditor').querySelector('.fav-hint').textContent = t(sample ? 'posterSample' : 'posterHint');
+    exportButton.disabled = exporting || sample || picks.includes(null);
+    preview();
+  }
+
+  async function loadImage(path) {
+    const image = new Image();
+    image.src = path;
+    await image.decode();
+    return image;
+  }
+
+  async function compose(fullSize, request) {
+    const title = element('posterTitle').value.trim() || t('posterDefault');
+    const author = element('posterAuthor').value.trim();
+    const font = getComputedStyle(document.body).getPropertyValue('--disp');
+    const people = picks.map(item => {
+      if (!item) return null;
+      const agent = bySlug.get(item.slug);
+      return {
+        name:name(agent), size:item.size, icons:agent.icons,
+        art:agent.portraits.find(p => p.file === item.file)
+      };
+    });
+    const text = title + author + people.map(person => person?.name).join('');
+    const assets = people.map(async person => {
+      if (!person) return null;
+      const {file, original} = person.art;
+      if (fullSize && original) {
+        try {
+          return await loadImage(original);
+        } catch {
+          // The optimized cutout also works offline if the original isn't cached.
+        }
+      }
+      if (!previews.has(file)) previews.set(file, loadImage('character_images/' + file));
+      return previews.get(file);
+    });
+    const badges = people.map(async person => {
+      if (!person) return;
+      person.badges = await Promise.all(person.icons.map(({file}) => {
+        if (!icons.has(file)) {
+          icons.set(file, loadImage(file).catch(error => {
+            icons.delete(file);
+            throw error;
+          }));
+        }
+        return icons.get(file);
+      }));
+    });
+    const [images] = await Promise.all([Promise.all(assets), Promise.all(badges), document.fonts.load('42px ' + font, text),
+      document.fonts.load('60px Anton', '0123456789')]);
+    if (!fullSize && request !== revision) return;
+    const output = fullSize ? document.createElement('canvas') : canvas;
+    const scale = fullSize ? 2 : 1;
+    if (fullSize) {
+      output.width = 1600 * scale;
+      output.height = 800 * scale;
+    }
+    const ctx = output.getContext('2d');
+    ctx.save();
+    ctx.scale(scale,scale);
+    ctx.imageSmoothingQuality = 'high';
+    drawPoster(ctx, people, images, title, author, font);
+    ctx.restore();
+    return output;
+  }
+
+  async function preview() {
+    const request = ++revision;
+    const used = new Set(picks.map(item => item?.file));
+    for (const key of previews.keys()) if (!used.has(key)) previews.delete(key);
+    try {
+      await compose(false, request);
+    } catch {
+      if (revision !== request) return;
+      previews.clear();
+      canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);
+      element('posterStatus').textContent = t('favExportError');
+    }
+  }
+
+  function open() {
+    if (!picks) restore();
+    element('posterTitle').placeholder = t('posterDefault');
+    search.setAttribute('aria-label',t('favSearch'));
+    element('posterLeft').setAttribute('aria-label',t('favEarlier'));
+    element('posterRight').setAttribute('aria-label',t('favLater'));
+    roster();
+    render();
+  }
+
+  for (let i = 0; i < 5; i++) {
+    const button = document.createElement('button');
+    const {left,top,width,height,step,shift,radius} = posterFrame;
+    button.style.left = (left + i * step) / 16 + '%';
+    button.style.top = top / 8 + '%';
+    button.style.width = width / 16 + '%';
+    button.style.height = height / 8 + '%';
+    button.style.transform = 'skewX(' + Math.atan(-shift / height) + 'rad)';
+    button.style.borderRadius = radius / 16 + 'cqw 0';
+    button.onclick = () => sample ? change(picks,i) : selectSlot(i);
+    slots.append(button);
+  }
+  search.oninput = roster;
+  outfit.onchange = () => {
+    const next = picks.slice();
+    next[active] = pick(picks[active].slug, outfit.value, picks[active].size);
+    change(next, active);
+  };
+  let adjusting = false;
+  zoom.oninput = () => {
+    if (!adjusting) snapshot();
+    adjusting = true;
+    picks = picks.map((p,i) => i === active ? {...p, size:zoom.valueAsNumber} : p);
+    element('posterUndo').disabled = false;
+    save();
+    preview();
+  };
+  zoom.onchange = () => { adjusting = false; };
+  for (const [id, delta] of [['posterLeft',-1],['posterRight',1]]) {
+    element(id).onclick = () => {
+      const next = picks.slice();
+      const target = active + delta;
+      [next[active], next[target]] = [next[target], next[active]];
+      change(next, target);
+    };
+  }
+  element('posterRemove').onclick = () => remove(active);
+  element('posterClear').onclick = () => change(sample ? picks : Array(5).fill(null),0);
+  element('posterImport').onclick = () => change(ranked().map(slug => picks.find(p => p?.slug === slug) || pick(slug)),0);
+  element('posterUndo').onclick = () => {
+    ({picks, active, sample} = undo.pop());
+    save();
+    render();
+  };
+  for (const id of ['posterTitle','posterAuthor']) element(id).oninput = () => { save(); preview(); };
+  exportButton.onclick = async () => {
+    exporting = true;
+    exportButton.disabled = true;
+    element('posterStatus').textContent = t('favExporting');
+    try {
+      await showPreview(await compose(true),'zzz-top-5.jpg',t('posterMode'));
+      element('posterStatus').textContent = '';
+    } catch {
+      element('posterStatus').textContent = t('favExportError');
+    } finally {
+      exporting = false;
+      exportButton.disabled = sample || picks.includes(null);
+    }
+  };
+  return {open,roster};
+}
+
+function drawPoster(ctx, people, images, title, author, font) {
+  const ink = '#0b0b0e', lime = '#d9fc00', paper = '#fffef6';
+  const colours = ['#f56736','#68cfd3','#d9fc00','#ff829f','#8a9bff'];
+  const polygon = (colour, ...points) => {
+    ctx.beginPath();
+    ctx.moveTo(points[0],points[1]);
+    for (let i=2; i<points.length; i+=2) ctx.lineTo(points[i], points[i+1]);
+    ctx.closePath();
+    ctx.fillStyle = colour;
+    ctx.fill();
+  };
+  const tape = (x,y,width,height) => {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x,y,width,height);
+    ctx.clip();
+    for (let i=x-height; i<x+width; i+=24) polygon(lime,i,y+height,i+height*.6,y,i+height*.6+12,y,i+12,y+height);
+    ctx.restore();
+  };
+  ctx.fillStyle = '#060608';
+  ctx.fillRect(0,0,1600,800);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0,104,1600,644);
+  ctx.clip();
+  ctx.rotate(-.26);
+  for (let x=-300; x<1620; x+=206) {
+    ctx.fillStyle = '#1c1c21';
+    ctx.fillRect(x,0,192,1240);
+    ctx.fillStyle = '#08080b';
+    ctx.beginPath();
+    for (let y=0; y<1240; y+=123) ctx.roundRect(x+22,y,148,114,8);
+    for (let y=0; y<1240; y+=21) {
+      ctx.roundRect(x+4,y,12,14,3);
+      ctx.roundRect(x+176,y,12,14,3);
+    }
+    ctx.fill();
+  }
+  ctx.restore();
+
+  const frame = posterFrame;
+  const lean = frame.shift / frame.height;
+  for (const [i,person] of people.entries()) {
+    const left = frame.left + i * frame.step;
+    const colour = colours[i];
+    ctx.save();
+    ctx.transform(1,0,-lean,1,left,frame.top);
+    ctx.beginPath();
+    ctx.roundRect(0,0,frame.width,frame.height,[frame.radius,0,frame.radius,0]);
+    ctx.fillStyle = '#242428';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.roundRect(10,10,frame.width-20,532,[frame.radius-10,0,frame.radius-12,0]);
+    ctx.fillStyle = person ? colour : '#303036';
+    ctx.fill();
+    ctx.clip();
+    // Undo the frame's shear so the cutout and print pattern remain upright.
+    ctx.transform(1,0,lean,1,-left-lean*frame.top,-frame.top);
+    const x = left + frame.width/2 - 72;
+    ctx.fillStyle = '#0b0b0e42';
+    ctx.beginPath();
+    for (let y=116; y<660; y+=11) {
+      for (let dx=-210; dx<220; dx+=11) {
+        const radius = Math.max(.5,4.7-(y-116)*.012 + dx*.006);
+        ctx.moveTo(x+dx+radius,y);
+        ctx.arc(x+dx,y,radius,0,2*Math.PI);
+      }
+    }
+    ctx.fill();
+    polygon(person ? '#fff4' : '#ffffff0e',x-235,365,x+240,155,x+165,216,x+230,196,x-225,468,x-71,330);
+    polygon('#0002',x-250,455,x+228,326,x+240,360,x-139,500,x-77,447);
+    if (person) {
+      const image = images[i];
+      const [dx,eyeline,face] = person.art.focus;
+      const zoom = 116 * person.size / (100 * face);
+      const h = 320 * zoom, w = h * image.naturalWidth / image.naturalHeight;
+      const eyeY = 308 + (person.size-100)*1.65;
+      const eyeX = left + frame.width/2 - (eyeY-frame.top)*lean - 7;
+      ctx.shadowColor = ink;
+      ctx.shadowOffsetX = -7 * ctx.getTransform().a;
+      ctx.shadowOffsetY = 6 * ctx.getTransform().a;
+      ctx.drawImage(image,eyeX - w/2 - dx*zoom,eyeY - eyeline*zoom,w,h);
+    } else {
+      ctx.fillStyle = '#101014';
+      ctx.beginPath();
+      ctx.arc(x,385,53,0,Math.PI*2);
+      ctx.fill();
+      ctx.fillStyle = colour;
+      ctx.fillRect(x-26,379,52,12);
+      ctx.fillRect(x-6,359,12,52);
+    }
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(left-frame.shift+49,695);
+    ctx.fillStyle = ink;
+    ctx.beginPath();
+    ctx.arc(0,0,29,0,2*Math.PI);
+    ctx.fill();
+    ctx.font = '34px Anton';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = colour;
+    ctx.fillText('0'+(i+1),0,14);
+    if (person) {
+      const badgeWidth = person.badges.length * 34;
+      const available = 163 - badgeWidth;
+      ctx.save();
+      ctx.transform(1,0,-.15,1,35,0);
+      ctx.fillStyle = paper;
+      ctx.textAlign = 'left';
+      ctx.font = '27px ' + font;
+      const label = person.name;
+      const parts = label.split(/(?<=・|·)|\s+/u);
+      const lines = ctx.measureText(label).width > available*1.32 && parts.length > 1
+        ? [parts[0],label.slice(parts[0].length).trim()] : [label];
+      if (lines.length === 2) ctx.font = '23px ' + font;
+      lines.forEach((line,row) => ctx.fillText(line,0,lines.length === 1 ? 9 : row*25-4,available));
+      ctx.restore();
+      if (badgeWidth) {
+        ctx.fillStyle = ink;
+        ctx.beginPath();
+        ctx.roundRect(198-badgeWidth,-21,badgeWidth+10,42,21);
+        ctx.fill();
+        person.badges.forEach((icon,index) => {
+          ctx.drawImage(icon, 203 - badgeWidth + index*34, -17, 34, 34);
+        });
+      }
+    }
+    ctx.restore();
+  }
+
+  ctx.save();
+  ctx.translate(42,80);
+  ctx.transform(1,-.012,-.18,1,0,0);
+  ctx.font = '72px '+font;
+  const headline = title.toUpperCase();
+  const width = Math.min(930,ctx.measureText(headline).width+46);
+  polygon(lime,-24,-65,width,-65,width-16,24,-24,24);
+  for (const n of [0,1,2]) {
+    const edge = width + 9 + n*24;
+    polygon(lime,edge,-65,edge+15,-65,edge-1,24,edge-16,24);
+  }
+  ctx.fillStyle = ink;
+  ctx.fillText(headline,0,2,width-44);
+  ctx.restore();
+  ctx.textAlign = 'right';
+  ctx.fillStyle = paper;
+  ctx.font = '33px '+font;
+  ctx.fillText('ZENLESS ZONE ZERO',1568,author ? 49 : 68);
+  if (author) {
+    ctx.font = '24px '+font;
+    ctx.fillStyle = lime;
+    ctx.fillText(author,1568,87,448);
+  }
+  ctx.fillStyle = '#d0d0d5';
+  ctx.font = '18px '+font;
+  const credit = 'ZZZ Measurements  /  Art © HoYoverse';
+  ctx.fillText(credit,1584,781);
+  tape(15,760,1548-ctx.measureText(credit).width,22);
+}
+
 const FavouriteBoard = (() => {
   const math=typeof Analysis==='undefined'?require('./analysis.js'):Analysis;
   const tiers=['SSS','S','A','B','C','D','E'];
@@ -1563,12 +2265,68 @@ if(typeof document!=='undefined')(() => {
   let savedBoards=[];
   const t=(key,values={})=>Object.entries(values).reduce((s,[k,v])=>s.replaceAll('{'+k+'}',v),FAVOURITES_I18N[lang][key]);
   const name=d=>lang==='en'?d.display:d['name_'+lang]||d.display;
+  const pickerSorts = {...CARD_SORTS};
+  for (const k of Object.keys(ROSTER_FIELDS)) {
+    for (const dir of [1,-1]) {
+      if (Object.values(CARD_SORTS).some(rule => rule.k === k && rule.dir === dir)) continue;
+      pickerSorts[k + (dir === 1 ? '-asc' : '-desc')] = {k,dir};
+    }
+  }
+  const sortInputs = [$('#favSort'), $('#posterSort')];
+  const sortPreference = 'zzz-favourites-sort';
+  let pickerSort = 'name';
+  const poster=createPoster({data,bySlug,name,t,rosterButton,pickerAgents,showPreview,ranked:()=>board.tiers.flat().slice(0,5)});
+  function pickerAgents(agents, search) {
+    const query = search.value.trim().toLowerCase();
+    return agents.filter(d => [d.display,d.name_ja,d.name_zh,d.slug].some(label => label?.toLowerCase().includes(query)))
+      .sort(rosterComparator(pickerSorts[pickerSort],lang));
+  }
+  function renderSortMenus() {
+    for (const input of sortInputs) {
+      const cards = document.createElement('optgroup');
+      const table = document.createElement('optgroup');
+      cards.label = t('sortCards');
+      table.label = t('sortTable');
+      for (const [key,rule] of Object.entries(pickerSorts)) {
+        if (rule.label) cards.append(new Option(t(rule.label), key));
+        else table.append(new Option(t('sortField_' + rule.k) + (rule.dir === 1 ? ' ↑' : ' ↓'), key));
+      }
+      input.replaceChildren(cards,table);
+      input.value = pickerSort;
+    }
+  }
+  for (const input of sortInputs) {
+    input.onchange = () => {
+      pickerSort = input.value;
+      for (const select of sortInputs) select.value = pickerSort;
+      try { localStorage.setItem(sortPreference,pickerSort); } catch { /* Keep the choice for this page. */ }
+      renderPool();
+      if (!$('#posterEditor').hidden) poster.roster();
+      $('#favPoolItems').scrollTop = $('#posterChoices').scrollTop = 0;
+    };
+  }
+  function showMode(isPoster){
+    $('#tierEditor').hidden=isPoster;
+    $('#posterEditor').hidden=!isPoster;
+    $('#tiersMode').setAttribute('aria-pressed',String(!isPoster));
+    $('#posterMode').setAttribute('aria-pressed',String(isPoster));
+    $('#favStatus').textContent='';
+    if(isPoster)poster.open();
+  }
+  for(const isPoster of [true,false]){
+    $(isPoster?'#posterMode':'#tiersMode').onclick=()=>{
+      const p=params();
+      if(isPoster)p.set('mode','poster');else p.delete('mode');
+      history.replaceState(null,'','#'+p);
+      showMode(isPoster);
+    };
+  }
   const status=text=>$('#favStatus').textContent=text;
   function store(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(_){status(t('favStorageError'));return false;}}
   function snapshot(){undo.push({board:structuredClone(board),saved:structuredClone(savedBoards)});if(undo.length>50)undo.shift();}
   function params(){const p=new URLSearchParams(location.hash.slice(1));p.set('lang',lang);p.set('th',siteTheme.preference);p.set('cups',cupSystem);return p;}
   function syncLinks(){
-    const p=params();p.delete('board');
+    const p=params();p.delete('board');p.delete('mode');
     $('#measurementsLink').href='index.html#'+p;
     $('#toolsLink').href='tools.html#'+p;
     $('#methodologyLink').href=(lang==='en'?'':lang+'/')+'methodology.html';
@@ -1583,15 +2341,71 @@ if(typeof document!=='undefined')(() => {
     snapshot();board=FavouriteBoard.move(board,slug,tier,before);selected=slug;commit();
     status(t('favMoved',{name:name(bySlug.get(slug)),tier:tier<0?t('favUnranked'):FavouriteBoard.tiers[tier]}));
   }
-  function tile(d,rank){
-    const button=document.createElement('button');button.type='button';button.className='fav-agent';button.dataset.slug=d.slug;button.draggable=true;
-    button.setAttribute('aria-pressed',String(selected===d.slug));button.setAttribute('aria-label',name(d)+(rank?' #'+rank:''));
+  function rosterButton(agent){
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='fav-agent roster-pick';
+    button.dataset.slug=agent.slug;
+    const fullName=name(agent);
+    button.title=[fullName,agent.rank,...agent.icons.map(icon=>icon[lang])].filter(Boolean).join(' · ');
+    button.setAttribute('aria-label',fullName);
+    const picture=document.createElement('picture');
+    const source=document.createElement('source');
+    source.type='image/avif';
+    source.srcset='character_images/thumbs/avif/1024/'+agent.official+'.avif';
+    const image=new Image();
+    image.alt='';
+    image.loading='lazy';
+    image.draggable=false;
+    image.src='character_images/thumbs/'+agent.official+'.webp';
+    const [x,y,face]=agent.portraits[0].focus;
+    const scale=51/face;
+    image.style.height=(320*scale)+'%';
+    image.style.left=(50-x*scale)+'%';
+    image.style.top=(48-y*scale)+'%';
+    const crop=document.createElement('span');
+    crop.className='roster-crop';
+    picture.append(source,image);
+    crop.append(picture);
+    const strip=document.createElement('span');
+    strip.className='roster-strip';
+    button.append(crop);
+    if(agent.rank_icon){
+      const rank=new Image();
+      rank.className='roster-rank';
+      rank.src=agent.rank_icon;
+      rank.alt=agent.rank;
+      rank.draggable=false;
+      button.append(rank);
+    }
+    const label=document.createElement('span');
+    label.className='fav-agent-name';
+    label.textContent=fullName.length>8 ? fullName.split(/[・·]/)[0] : fullName;
+    strip.append(label);
+    for(const item of agent.icons){
+      const icon=new Image();
+      icon.src=item.file;
+      icon.alt=icon.title=item[lang];
+      icon.draggable=false;
+      strip.append(icon);
+    }
+    button.append(strip);
+    return button;
+  }
+  function rankedButton(d,rank){
+    const button=document.createElement('button');button.type='button';button.className='fav-agent';button.dataset.slug=d.slug;
     const picture=document.createElement('picture'),source=document.createElement('source'),img=document.createElement('img');
     source.type='image/avif';source.srcset=`character_images/thumbs/avif/320/${d.official}.avif`;
     img.src=`character_images/thumbs/320/${d.official}.webp`;img.alt='';img.loading='lazy';img.draggable=false;
     picture.append(source,img);button.append(picture);
-    if(rank){const badge=document.createElement('span');badge.className='fav-number';badge.textContent='#'+rank;button.append(badge);}
+    const badge=document.createElement('span');badge.className='fav-number';badge.textContent='#'+rank;button.append(badge);
     const label=document.createElement('span');label.className='fav-agent-name';label.textContent=name(d);button.append(label);
+    return button;
+  }
+  function tile(d,rank){
+    const button=rank?rankedButton(d,rank):rosterButton(d);
+    button.draggable=true;
+    button.setAttribute('aria-pressed',String(selected===d.slug));button.setAttribute('aria-label',name(d)+(rank?' #'+rank:''));
     button.onclick=()=>{selected=selected===d.slug?'':d.slug;render();};
     button.ondragstart=e=>{dragged=d.slug;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',d.slug);button.classList.add('dragging');};
     button.ondragend=()=>{dragged='';$$('.dragging,.drop-target,.insert-before').forEach(el=>el.classList.remove('dragging','drop-target','insert-before'));};
@@ -1606,6 +2420,15 @@ if(typeof document!=='undefined')(() => {
     el.ondragleave=e=>{if(!el.contains(e.relatedTarget))$$('.drop-target,.insert-before').forEach(x=>x.classList.remove('drop-target','insert-before'));};
     el.ondrop=e=>{if(!dragged)return;e.preventDefault();const target=e.target.closest('.fav-agent');move(dragged,tier,target?.dataset.slug);dragged='';};
   }
+  function renderPool(){
+    const placed=new Set(board.tiers.flat());
+    const pool=data.filter(d=>!placed.has(d.slug));
+    const visible=pickerAgents(pool,$('#favSearch'));
+    const poolEl=$('#favPoolItems');poolEl.replaceChildren();visible.forEach(d=>poolEl.append(tile(d)));
+    if(!visible.length){const empty=document.createElement('p');empty.className='fav-empty';empty.textContent=t('favNoResults');poolEl.append(empty);}
+    $('#favPoolCount').textContent=pool.length;
+    return placed.size;
+  }
   function render(){
     const active=document.activeElement,focusSlug=active?.dataset.slug,focusId=active?.id;
     $('#favTitle').value=board.title;$('#favTitle').placeholder=t('favDefaultTitle');$('#favAuthor').value=board.author;$('#favNumbering').value=board.numbering;
@@ -1618,16 +2441,13 @@ if(typeof document!=='undefined')(() => {
       if(!row.length){const empty=document.createElement('span');empty.className='fav-empty';empty.textContent=t('favEmpty');members.append(empty);}
       tier.append(label,members);dropZone(tier,i);container.append(tier);
     });
-    const placed=new Set(board.tiers.flat()),q=$('#favSearch').value.trim().toLowerCase();
-    const pool=data.filter(d=>!placed.has(d.slug)),visible=pool.filter(d=>[d.display,d.name_ja,d.name_zh,d.slug].some(s=>s?.toLowerCase().includes(q))).sort((a,b)=>name(a).localeCompare(name(b),lang));
-    const poolEl=$('#favPoolItems');poolEl.replaceChildren();visible.forEach(d=>poolEl.append(tile(d)));
-    if(!visible.length){const empty=document.createElement('p');empty.className='fav-empty';empty.textContent=t('favNoResults');poolEl.append(empty);}
-    $('#favPoolCount').textContent=pool.length;$('#favCount').textContent=t('favCount',{n:placed.size,total:data.length});
+    const count=renderPool();
+    $('#favCount').textContent=t('favCount',{n:count,total:data.length});
     $('#favSelected').textContent=selected?name(bySlug.get(selected)):t('favSelect');
     const index=board.tiers.findIndex(row=>row.includes(selected)),position=index<0?-1:board.tiers[index].indexOf(selected);
     $('#favTier').disabled=!selected;$('#favTier').value=index<0?'pool':String(index);
     $('#favEarlier').disabled=position<=0;$('#favLater').disabled=index<0||position===board.tiers[index].length-1;
-    $('#favUndo').disabled=!undo.length;$('#favReset').disabled=!placed.size&&!board.title&&!board.author;$('#favExport').disabled=!placed.size;
+    $('#favUndo').disabled=!undo.length;$('#favReset').disabled=!count&&!board.title&&!board.author;$('#favExport').disabled=!count;
     const previous=$('#favSaved').value;$('#favSaved').replaceChildren(new Option(t('favNone'),''));
     savedBoards.forEach((b,i)=>$('#favSaved').add(new Option(b.title||t('favDefaultTitle'),String(i))));$('#favSaved').value=previous;
     syncSavedButtons();
@@ -1637,12 +2457,13 @@ if(typeof document!=='undefined')(() => {
   }
   function applyLanguage(){
     document.documentElement.lang=lang;document.title=t('favHeading')+' · ZZZ Measurements';
+    renderSortMenus();
     $$('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
     $$('[data-placeholder]').forEach(el=>el.placeholder=t(el.dataset.placeholder));
     $('#favSearch').setAttribute('aria-label',t('favSearch'));$('#lang').value=lang;$('#theme').value=siteTheme.preference;
     $('#favCupSystem').setAttribute('aria-label',t('favCupSystem'));
     $('#favTier').replaceChildren(...FavouriteBoard.tiers.map((label,i)=>new Option(label,String(i))),new Option(t('favUnranked'),'pool'));
-    render();syncLinks();
+    render();syncLinks();showMode(params().get('mode')==='poster');
   }
   function syncSavedButtons(){const disabled=$('#favSaved').value==='';$('#favLoad').disabled=disabled;$('#favDelete').disabled=disabled;}
   function tagLabel(field,tag){const record=data.find(d=>d.tags[field]===tag);return lang==='en'?tag:record['tags_'+lang][field];}
@@ -1678,6 +2499,10 @@ if(typeof document!=='undefined')(() => {
   }
   function boot(){
     const p=new URLSearchParams(location.hash.slice(1));let invalid=false;
+    try {
+      const saved = localStorage.getItem(sortPreference);
+      if (Object.hasOwn(pickerSorts,saved)) pickerSort = saved;
+    } catch { /* Use the current order when storage is unavailable. */ }
     try{lang=localStorage.getItem('zzz-lang')||'en';board=FavouriteBoard.parse(JSON.parse(localStorage.getItem(DRAFT)),slugs)||FavouriteBoard.empty();const raw=JSON.parse(localStorage.getItem(SAVED));if(Array.isArray(raw))savedBoards=raw.map(b=>FavouriteBoard.parse(b,slugs)).filter(Boolean);}catch(_){}
     try{const saved=localStorage.getItem('zzz-cup-system');if(['uk','us','eu'].includes(saved))cupSystem=saved;}catch(_){}
     if(['uk','us','eu'].includes(p.get('cups')))cupSystem=p.get('cups');
@@ -1688,7 +2513,7 @@ if(typeof document!=='undefined')(() => {
   }
   $('#favTier').onchange=e=>{if(selected)move(selected,e.target.value==='pool'?-1:Number(e.target.value));};
   $('#favUnrank').onclick=()=>{if(selected)move(selected,-1);};dropZone($('#favPool'),-1);
-  $('#favSearch').oninput=render;
+  $('#favSearch').oninput=renderPool;
   $('#favEarlier').onclick=()=>{const i=board.tiers.findIndex(row=>row.includes(selected)),row=board.tiers[i];move(selected,i,row[row.indexOf(selected)-1]);};
   $('#favLater').onclick=()=>{const i=board.tiers.findIndex(row=>row.includes(selected)),row=board.tiers[i],next=row[row.indexOf(selected)+2];move(selected,i,next);};
   for(const [id,key] of [['favTitle','title'],['favAuthor','author']]){
@@ -1712,12 +2537,21 @@ if(typeof document!=='undefined')(() => {
   $('#favLoad').onclick=()=>{const chosen=savedBoards[Number($('#favSaved').value)];if(chosen){snapshot();board=structuredClone(chosen);selected='';commit();}};
   $('#favDelete').onclick=()=>{snapshot();savedBoards.splice(Number($('#favSaved').value),1);if(store(SAVED,savedBoards)){render();status(t('favDeleted'));}};
   $('#favPreviewClose').onclick=()=>$('#favPreview').close();
+  async function showPreview(canvas,filename,alt){
+    const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('JPG export failed')),'image/jpeg',0.9));
+    if(previewUrl)URL.revokeObjectURL(previewUrl);
+    previewUrl=URL.createObjectURL(blob);
+    $('#favPreviewImage').alt=alt;
+    $('#favPreviewImage').src=previewUrl;
+    $('#favDownload').download=filename;
+    $('#favDownload').href=previewUrl;
+    $('#favPreview').showModal();
+  }
   $('#favExport').onclick=async()=>{
     const button=$('#favExport');button.disabled=true;status(t('favExporting'));
     try{
-      const canvas=await exportImage(),blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('JPG export failed')),'image/jpeg',0.9));
-      if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(blob);
-      $('#favPreviewImage').src=previewUrl;$('#favDownload').href=previewUrl;$('#favPreview').showModal();status('');
+      await showPreview(await exportImage(),'zzz-favourites.jpg',t('tierList'));
+      status('');
     }catch(error){status(t('favExportError'));}finally{button.disabled=!board.tiers.flat().length;}
   };
   async function exportImage(){

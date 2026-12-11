@@ -6,12 +6,19 @@
 /*__NAV__*/
 /*__HERO__*/
 <main id="main" class="wrap favourites" tabindex="-1">
+  <div class="fav-toolbar fav-modes">
+    <div class="viewtoggle">
+      <button id="tiersMode" aria-pressed="true" data-i18n="tierList">Tier list</button>
+      <button id="posterMode" aria-pressed="false" data-i18n="posterMode">Top 5 poster</button>
+    </div>
+    <label><span data-i18n="language">Language</span><select id="lang"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label>
+    <label><span data-i18n="theme">Theme</span><select id="theme"><option value="system" data-i18n="systemTheme">System</option><option value="dark" data-i18n="dark">Dark</option><option value="light" data-i18n="light">Light</option></select></label>
+  </div>
+  <div id="tierEditor">
   <div class="fav-toolbar">
     <label><span data-i18n="favTitle">Title</span><input id="favTitle" maxlength="80" autocomplete="off"></label>
     <label><span data-i18n="favAuthor">Author (optional)</span><input id="favAuthor" maxlength="40" autocomplete="off"></label>
     <label><span data-i18n="favNumbering">Numbers</span><select id="favNumbering"><option value="overall" data-i18n="favOverall">Overall ranking</option><option value="tier" data-i18n="favPerTier">Within each tier</option></select></label>
-    <label><span data-i18n="language">Language</span><select id="lang"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label>
-    <label><span data-i18n="theme">Theme</span><select id="theme"><option value="system" data-i18n="systemTheme">System</option><option value="dark" data-i18n="dark">Dark</option><option value="light" data-i18n="light">Light</option></select></label>
   </div>
   <div class="fav-actions">
     <button class="btn" id="favUndo" data-i18n="favUndo" disabled>Undo</button>
@@ -30,9 +37,12 @@
   <div class="fav-layout">
     <div id="favBoard" class="fav-board"></div>
     <section class="fav-pool" id="favPool">
-      <h2><button type="button" id="favUnrank" data-i18n="favUnranked">Unranked</button><span id="favPoolCount"></span></h2>
+      <div class="picker-heading">
+        <h2><button type="button" id="favUnrank" data-i18n="favUnranked">Unranked</button><span id="favPoolCount"></span></h2>
+        <label><span data-i18n="sort">Sort</span><select id="favSort"></select></label>
+      </div>
       <input type="search" id="favSearch" autocomplete="off" data-placeholder="favSearch" aria-label="Search agents" placeholder="Search agents">
-      <div id="favPoolItems" class="fav-pool-items"></div>
+      <div class="roster-track"><div id="favPoolItems" class="fav-pool-items"></div></div>
     </section>
   </div>
   <section id="favSummary" class="fav-summary" hidden>
@@ -47,7 +57,6 @@
       <p class="fav-hint" id="favCupNotes"></p>
     </details>
   </section>
-  <p id="favStatus" role="status" aria-live="polite"></p>
   <div class="fav-saved">
     <span data-i18n="favLocal">Drafts are saved on this device.</span>
     <button class="btn" id="favSave" data-i18n="favSave">Save named board</button>
@@ -55,6 +64,48 @@
     <button class="btn" id="favLoad" data-i18n="favLoad" disabled>Load</button>
     <button class="btn" id="favDelete" data-i18n="favDelete" disabled>Delete</button>
   </div>
+  </div>
+  <section id="posterEditor" hidden>
+    <div class="poster-workspace">
+      <div class="poster-studio">
+        <div class="poster-stage">
+          <canvas id="posterCanvas" width="1600" height="800"></canvas>
+          <div id="posterSlots"></div>
+        </div>
+        <div class="poster-tools">
+          <strong id="posterSelection"></strong>
+          <label><span data-i18n="posterOutfit">Outfit</span><select id="posterOutfit"></select></label>
+          <label><span data-i18n="posterZoom">Zoom</span><input id="posterZoom" type="range" min="55" max="125" step="5" value="100"></label>
+          <div class="poster-move">
+            <button class="btn" id="posterLeft">←</button>
+            <button class="btn" id="posterRight">→</button>
+            <button class="btn" id="posterRemove" data-i18n="posterRemove">Remove</button>
+          </div>
+        </div>
+        <p class="fav-hint" data-i18n="posterHint">Tap an agent again to remove them. Select a poster portrait to change outfits.</p>
+        <div class="fav-toolbar poster-fields">
+          <label><span data-i18n="favTitle">Title</span><input id="posterTitle" maxlength="32" autocomplete="off"></label>
+          <label><span data-i18n="favAuthor">Author (optional)</span><input id="posterAuthor" maxlength="32" autocomplete="off"></label>
+        </div>
+        <div class="fav-actions">
+          <button class="btn" id="posterUndo" data-i18n="favUndo">Undo</button>
+          <button class="btn" id="posterClear" data-i18n="posterClear">Clear lineup</button>
+          <button class="btn" id="posterImport" data-i18n="posterImport">Use my top 5</button>
+          <button class="btn primary" id="posterExport" data-i18n="favExport" disabled>Export image</button>
+        </div>
+        <div id="posterStatus" role="status"></div>
+      </div>
+      <section class="poster-roster fav-pool">
+        <div class="picker-heading">
+          <h2 data-i18n="posterAgents">Agents</h2>
+          <label><span data-i18n="sort">Sort</span><select id="posterSort"></select></label>
+        </div>
+        <input type="search" id="posterSearch" data-placeholder="favSearch" autocomplete="off">
+        <div class="roster-track"><div id="posterChoices" class="fav-pool-items"></div></div>
+      </section>
+    </div>
+  </section>
+  <p id="favStatus" role="status" aria-live="polite"></p>
   <noscript><p data-i18n="favNoScript">Enable JavaScript to arrange favourites and export an image.</p><a href="index.html">Measurements</a></noscript>
 </main>
 <dialog id="favPreview" class="settings-dialog fav-preview" aria-labelledby="favPreviewTitle">
@@ -67,6 +118,8 @@
 const FAVOURITES_DATA = /*__FAVOURITES_DATA__*/;
 const FAVOURITES_I18N = /*__FAVOURITES_I18N__*/;
 /*__ANALYSIS_JS__*/
+/*__ROSTER_SORT_JS__*/
+/*__POSTER_JS__*/
 /*__FAVOURITES_JS__*/
 </script>
 </body></html>

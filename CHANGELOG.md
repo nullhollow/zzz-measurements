@@ -2,6 +2,17 @@
 
 ## Unreleased — audit implementation
 
+### Top 5 poster (2026-12-11)
+
+- Pick five favourites or import the top five from a tier list. Choose each
+  outfit, adjust framing, reorder the lineup and export a 3200 × 1600 JPG.
+- Save the poster draft separately from the tier rankings on this device.
+- Sort the agents in either Favourites picker using the Measurements card and
+  table orders. Both pickers remember the same selection on this device.
+- Tap a picked agent again to remove them. Choose an outfit immediately after
+  adding an agent. Use the ZZZ Wiki's PNGs for attributes and specialties in
+  the picker and poster, including Kafka and Sunbringer.
+
 ### Cecilia measurements (2026-11-29)
 
 - Add Cecilia Lorei with modelmetrics.net measurements, a 169 cm charted height

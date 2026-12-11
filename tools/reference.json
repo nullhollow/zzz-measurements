@@ -786,33 +786,33 @@
     },
     "eldreda_sunbringer": {
       "faction": null,
-      "rank": null,
-      "attribute": null,
-      "specialty": null,
+      "rank": "S",
+      "attribute": "Genesis Flare",
+      "specialty": "Armorer",
       "release": null,
       "version": null,
       "version_source": null,
-      "source": "https://zenless-zone-zero.fandom.com/wiki/Eldreda_Sunbringer",
+      "source": "https://zenless.hoyoverse.com/en-us/news/167559?page=news",
       "official": {
-        "en": "https://x.com/ZZZ_EN/status/2062838088066359500",
-        "ja": "https://x.com/ZZZ_JP/status/2113481791285710863",
-        "zh": "https://t.bilibili.com/1196948116998193184"
+        "en": "https://zenless.hoyoverse.com/en-us/character?id=167019",
+        "ja": "https://zenless.hoyoverse.com/ja-jp/character?id=167019",
+        "zh": "https://zenless.hoyoverse.com/zh-cn/character?id=167019"
       },
-      "checked": "2026-10-25"
+      "checked": "2026-12-11"
     },
     "kafka": {
       "faction": null,
-      "rank": null,
-      "attribute": null,
-      "specialty": null,
+      "rank": "S",
+      "attribute": "Electric",
+      "specialty": "Anomaly",
       "release": null,
-      "source": "https://zenless-zone-zero.fandom.com/wiki/Kafka",
+      "source": "https://zenless.hoyoverse.com/en-us/news/167559?page=news",
       "official": {
-        "ja": "https://zenless.hoyoverse.com/ja-jp/main?catchSpider=1&page=news",
-        "zh": "https://zzz.mihoyo.com/m/character",
-        "en": "https://www.hoyoverse.com/en-us/news/166759"
+        "en": "https://zenless.hoyoverse.com/en-us/character?id=166635",
+        "ja": "https://zenless.hoyoverse.com/ja-jp/character?id=166635",
+        "zh": "https://zenless.hoyoverse.com/zh-cn/character?id=166635"
       },
-      "checked": "2026-11-02",
+      "checked": "2026-12-11",
       "version": null,
       "version_source": null
     },

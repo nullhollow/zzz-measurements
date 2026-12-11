@@ -26,14 +26,13 @@ class AnalysisTests(unittest.TestCase):
         self.assertEqual(scores, sorted(set(scores)))
         self.assertGreater(cup_size('23HH')['score'], cup_size('22H')['score'])
         source = (ROOT / 'tools/template.html').read_text()
-        score_fn = re.search(r'function cupScore\(d\)\{.*?\n\}', source, re.S)[0]
-        sorts = re.search(r'const SORTS = \{.*?\n\};', source, re.S)[0]
+        sorts = (ROOT / 'tools/roster_sort.js').read_text()
         podium = re.search(r'const PODIUM_CATS = \[.*?\n\];', source, re.S)[0]
-        script = (ROOT / 'tools/analysis.js').read_text() + score_fn + sorts + podium + '''
+        script = (ROOT / 'tools/analysis.js').read_text() + sorts + podium + '''
 const sizes=JSON.parse(require('fs').readFileSync(0,'utf8')),records=sizes.map(uk=>({uk}));
 process.stdout.write(JSON.stringify({scores:records.map(cupScore),
-ascending:[...records].sort(SORTS['cup-asc']).map(d=>d.uk),
-descending:[...records].sort(SORTS['cup-desc']).map(d=>d.uk),
+ascending:[...records].sort(rosterComparator(CARD_SORTS['cup-asc'],'en')).map(d=>d.uk),
+descending:[...records].sort(rosterComparator(CARD_SORTS['cup-desc'],'en')).map(d=>d.uk),
 podium:records.map(PODIUM_CATS.find(c=>c.t==='cupLargest').pick)}));
 '''
         actual = json.loads(subprocess.run(['node', '-e', script], input=json.dumps(sizes),
@@ -57,14 +56,12 @@ podium:records.map(PODIUM_CATS.find(c=>c.t==='cupLargest').pick)}));
         self.assertEqual(kafka['uk'],'≈23GG')
 
     def test_unknown_cup_stays_unranked(self):
-        source = (ROOT / 'tools/template.html').read_text()
-        score_fn = re.search(r'function cupScore\(d\)\{.*?\n\}', source, re.S)[0]
-        sorts = re.search(r'const SORTS = \{.*?\n\};', source, re.S)[0]
-        script = (ROOT / 'tools/analysis.js').read_text() + score_fn + sorts + """
+        sorts = (ROOT / 'tools/roster_sort.js').read_text()
+        script = (ROOT / 'tools/analysis.js').read_text() + sorts + """
 const assert=require('node:assert/strict');
 const records=[{uk:'—'},{uk:'23HH'},{uk:'19E'}];
 assert.equal(cupScore(records[0]),null);
-for(const sort of ['cup-asc','cup-desc'])assert.equal([...records].sort(SORTS[sort]).at(-1).uk,'—');
+for(const sort of ['cup-asc','cup-desc'])assert.equal([...records].sort(rosterComparator(CARD_SORTS[sort],'en')).at(-1).uk,'—');
 assert.equal(Analysis.gameOutcome(records[0],records[1],'cup'),null);
 """
         subprocess.run(['node','-e',script], cwd=ROOT, check=True)

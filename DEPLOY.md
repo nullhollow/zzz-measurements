@@ -22,11 +22,11 @@ docs/
   og.png favicon.* icon-*.png
   fonts/                   22 woff2 + fonts.css + OFL/licence notes (local)
   originals/               78 source-original PNGs, loaded on demand
-  images/                  51 sheet crops + measurement guide
+  images/                  51 sheet crops + measurement guide + 20 agent icons
   character_images/        56 portraits + 26 outfit renders + responsive thumbs/
 ```
 
-≈ **756 files / 144.0 MB** (the responsive thumb set adds storage but cuts transfer).
+≈ **776 files / 144.1 MB** (the responsive thumb set adds storage but cuts transfer).
 
 ## 1. Set the URL
 
