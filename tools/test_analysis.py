@@ -385,7 +385,7 @@ const fs=require('fs'),vm=require('vm'),roster=JSON.parse(fs.readFileSync('tools
 const s=fs.readFileSync('tools/template.html','utf8'),workspace=fs.readFileSync('tools/measurement_tools.js','utf8');
 const context=vm.createContext({DATA:roster,bySlug:new Map(roster.map(d=>[d.slug,d])),METRIC_KEYS:['height','bust','underbust','waist','hip','thigh'],Analysis:require('./tools/analysis.js')});
 vm.runInContext(workspace+`;this.parse=raw=>{const out={};readMeasurementHash(raw,out,'uk');return {...measurementDefaults(),...out};}`,context);
-const good={analysisView:'figurePatterns',analysisX:'height',analysisY:'underbust',analysisRatio:'thigh:hip',analysisCup:'HH',analysisBand:'23',analysisPick:'miyabi',analysisTrend:false,analysisBasis:'height'};
+const good={analysisView:'figurePatterns',analysisX:'height',analysisY:'underbust',analysisRatio:'thigh:hip',analysisCup:'GG',analysisBand:'22',analysisPick:'miyabi',analysisTrend:false,analysisBasis:'height'};
 const bad={analysisView:'<script>',analysisX:'bust_diff_cm',analysisY:'uk',analysisRatio:'hip:unknown',analysisCup:'ZZZ',analysisBand:'999',analysisPick:'~sandbox',analysisTrend:'false',analysisBasis:'volume'};
 const ranges=s.slice(s.indexOf('const RANGES ='),s.indexOf('const state ='));
 const filtering=s.slice(s.indexOf('function rangeFull('),s.indexOf('function activeFilterCount('));
@@ -395,7 +395,8 @@ process.stdout.write(JSON.stringify({good:context.parse(good),bad:context.parse(
 """
         actual = json.loads(subprocess.run(['node', '-e', script], text=True, cwd=ROOT, check=True, capture_output=True).stdout)
         self.assertEqual(actual['good']['analysisView'], 'figurePatterns')
-        self.assertEqual(actual['good']['analysisCup'], 'HH')
+        self.assertEqual(actual['good']['analysisCup'], 'GG')
+        self.assertEqual(actual['good']['analysisBand'], '22')
         self.assertFalse(actual['good']['analysisTrend'])
         self.assertEqual(actual['bad']['analysisView'], 'relationships')
         self.assertEqual(actual['bad']['analysisCup'], 'all')

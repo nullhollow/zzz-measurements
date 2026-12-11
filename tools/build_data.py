@@ -92,9 +92,9 @@ OUTFIT = {                    # official skin names (matches character_images/ f
 MERGE = list(VARIANT_OF)
 
 # The 3.3 sheet no longer carries the optional effective-height column, but
-# Miyabi's 170 cm chart value includes ears; Eldreda's 193.37 cm includes horns.
+# Miyabi's 170 cm chart value includes ears.
 # Keep the effective head heights without changing the existing CSV columns.
-STATURE_OVERRIDE = {'Miyabi': 152.1, 'Eldreda Sunbringer': 180.37}
+STATURE_OVERRIDE = {'Miyabi': 152.1}
 
 # ---------------------------------------------------------------- read sheet
 with CSV_PATH.open(newline='', encoding='utf-8') as f:

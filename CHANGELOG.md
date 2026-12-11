@@ -2,6 +2,11 @@
 
 ## Unreleased — audit implementation
 
+### Eldreda Sunbringer (2026-12-12)
+
+- Replace the provisional measurements with the 3.4 CSV values. Use 176 cm
+  for height and the supplied UK 22GG, US 22J and EU 46L labels.
+
 ### Top 5 poster (2026-12-11)
 
 - Pick five favourites or import the top five from a tier list. Choose each

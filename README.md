@@ -386,11 +386,9 @@ source PNG is preserved unchanged in `originals/kafka.png`.
 One row per character in `measurements3.3.csv`. `tools/meta.json` documents every
 derived field, carries the schema version and the data date.
 
-Eldreda Sunbringer is a separate project estimate based on the owner's assumptions
-and other sources, not modelmetrics.net. Her effective height is 180.37 cm;
-193.37 cm includes horns. UK 23HH is the supplied source label. US ≈23L and EU
-≈50L are estimates: the nonstandard UK band prevents an exact standard conversion,
-and the EU estimate rounds the theoretical band upward. `record_sources` in
+Eldreda Sunbringer uses the supplied 3.4 CSV row for Eldreda. Her height is
+176 cm excluding horns and footwear. The sheet supplies UK 22GG, US 22J and
+EU 46L. `record_sources` in
 `tools/meta.json` supplies per-record provenance, source precision and missing-sheet
 metadata. Exports preserve the labels and identify the estimated sizing systems.
 

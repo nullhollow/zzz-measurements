@@ -18,9 +18,9 @@ let board=B.empty();board.tiers[0]=top.slice(0,2);board.tiers[3]=top.slice(2);bo
 const before=JSON.stringify(roster),result=B.summary(board,roster);
 assert.equal(result.count,10);assert(!Object.hasOwn(result,'pass'));assert(!Object.hasOwn(result,'fail'));
 assert.equal(result.metrics.length,5);assert.equal(result.metrics[0].median,74.85);
-assert.equal(result.cups.meanIndex,8.7);assert.equal(result.cups.meanLabel,'G');assert.deepEqual(result.cups.modes,['G']);assert.equal(result.cups.modeCount,3);
+assert.equal(result.cups.meanIndex,8.5);assert.equal(result.cups.meanLabel,'G');assert.deepEqual(result.cups.modes,['G']);assert.equal(result.cups.modeCount,3);
 assert.equal(B.summary(board,roster,'us').cups.meanLabel,'I');
-const eu=B.summary(board,roster,'eu');assert.equal(eu.cups.meanLabel,'J');assert.deepEqual(eu.cups.modes,['G','H','J','M']);assert.equal(eu.cups.estimatedCount,1);
+const eu=B.summary(board,roster,'eu');assert.equal(eu.cups.meanLabel,'J');assert.deepEqual(eu.cups.modes,['G','H','J','M']);assert.equal(eu.cups.estimatedCount,0);
 assert.equal(result.thighPins,6);
 board.numbering='tier';board.tiers[0].reverse();assert.deepEqual(B.summary(board,roster),result);
 board=B.move(board,'vivian',6);assert.deepEqual(B.summary(board,roster),result);

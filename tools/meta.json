@@ -1,9 +1,9 @@
 {
  "schema_version": 2,
- "data_updated": "2026-11-29",
+ "data_updated": "2026-12-12",
  "title": "ZZZ Female Measurements",
  "source": "modelmetrics.net",
- "rights": "Most measurements are compiled from modelmetrics.net. Eldreda Sunbringer is a project estimate based on owner assumptions and other sources, not modelmetrics.net. Kafka's measurements were calculated by the project owner with AI assistance using a 3D model provided by hiragara, not modelmetrics.net. Character artwork is © HoYoverse and shown as fair use; portraits come from official HoYoverse sources, the ZZZ Fandom wiki and owner-supplied official artwork.",
+ "rights": "Most measurements are compiled from modelmetrics.net. Eldreda Sunbringer uses the supplied version 3.4 measurements. Kafka's measurements were calculated by the project owner with AI assistance using a 3D model provided by hiragara, not modelmetrics.net. Character artwork is © HoYoverse and shown as fair use; portraits come from official HoYoverse sources, the ZZZ Fandom wiki and owner-supplied official artwork.",
  "repo": "https://github.com/nullhollow/zzz-measurements",
  "wiki": "https://zenless-zone-zero.fandom.com",
  "measurement_fields": [
@@ -51,14 +51,8 @@
  },
  "record_sources": {
   "Eldreda Sunbringer": {
-   "measurement_source": "project_estimate",
-   "sheet_available": false,
-   "precision_cm": 2,
-   "height_appendage": "horns",
-   "estimated_cup_systems": [
-    "us",
-    "eu"
-   ]
+   "measurement_source": "modelmetrics.net",
+   "sheet_available": false
   },
   "Kafka": {
    "measurement_source": "project_estimate",
