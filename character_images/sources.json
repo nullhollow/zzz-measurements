@@ -617,5 +617,27 @@
   "width": 1297,
   "height": 1369,
   "license": "Official artwork supplied by the project owner; © HoYoverse (fair use)"
+ },
+ {
+  "file": "dracaene_sunbringer.png",
+  "character": "Dracaene Sunbringer",
+  "csv_name": "Dracaene Sunbringer",
+  "wiki_page": "Sunbringer",
+  "wiki_file": "File:Agent Sunbringer (Dracaene) Portrait.png",
+  "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/5/5b/Agent_Sunbringer_%28Dracaene%29_Portrait.png/revision/latest?cb=20261202062708",
+  "width": 1156,
+  "height": 1900,
+  "license": "Fair use / (c) HoYoverse (Fandom wiki)"
+ },
+ {
+  "file": "lindverne_sunbringer.png",
+  "character": "Lindverne Sunbringer",
+  "csv_name": "Lindverne Sunbringer",
+  "wiki_page": "Sunbringer",
+  "wiki_file": "File:Agent Sunbringer (Lindverne) Portrait.png",
+  "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/9/9c/Agent_Sunbringer_%28Lindverne%29_Portrait.png/revision/latest?cb=20261202062647",
+  "width": 1432,
+  "height": 2344,
+  "license": "Fair use / (c) HoYoverse (Fandom wiki)"
  }
 ]

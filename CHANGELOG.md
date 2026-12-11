@@ -2,6 +2,13 @@
 
 ## Unreleased — audit implementation
 
+### Version 3.4 roster (2026-12-12)
+
+- Add Dracaene and Lindverne Sunbringer with individual portraits and measurements.
+- Update Ellen Joe’s bust, under-bust, waist, hips and EU size, and Miyabi’s waist.
+  Retain Miyabi’s 152.1 cm comparison height. Remove Remielle’s provisional note
+  and fill Roxy’s four source ratios.
+
 ### Eldreda Sunbringer (2026-12-12)
 
 - Replace the provisional measurements with the 3.4 CSV values. Use 176 cm

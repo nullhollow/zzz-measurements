@@ -832,6 +832,38 @@
       "checked": "2026-11-29",
       "version": null,
       "version_source": null
+    },
+    "dracaene_sunbringer": {
+      "faction": null,
+      "rank": "S",
+      "attribute": "Genesis Flare",
+      "specialty": "Armorer",
+      "release": "2026-12-02",
+      "version": "3.4",
+      "version_source": "https://zenless.hoyoverse.com/en-us/news/167559",
+      "source": "https://zenless.hoyoverse.com/en-us/news/167559?page=news",
+      "official": {
+        "en": "https://zenless.hoyoverse.com/en-us/character?id=167019",
+        "ja": "https://zenless.hoyoverse.com/ja-jp/character?id=167019",
+        "zh": "https://zenless.hoyoverse.com/zh-cn/character?id=167019"
+      },
+      "checked": "2026-12-12"
+    },
+    "lindverne_sunbringer": {
+      "faction": null,
+      "rank": "S",
+      "attribute": "Genesis Flare",
+      "specialty": "Armorer",
+      "release": "2026-12-02",
+      "version": "3.4",
+      "version_source": "https://zenless.hoyoverse.com/en-us/news/167559",
+      "source": "https://zenless.hoyoverse.com/en-us/news/167559?page=news",
+      "official": {
+        "en": "https://zenless.hoyoverse.com/en-us/character?id=167019",
+        "ja": "https://zenless.hoyoverse.com/ja-jp/character?id=167019",
+        "zh": "https://zenless.hoyoverse.com/zh-cn/character?id=167019"
+      },
+      "checked": "2026-12-12"
     }
   },
   "art": {
@@ -1620,6 +1652,26 @@
       "format": "PNG",
       "origin": "owner-upload",
       "supplied_filename": "cecilia.png"
+    },
+    "dracaene_sunbringer.webp": {
+      "file": "originals/dracaene_sunbringer.png",
+      "width": 1156,
+      "height": 1900,
+      "bytes": 1586797,
+      "sha256": "0b02492b61e151db1dfd653530794f14ff81344db81d5dcab24e9c4815e0f624",
+      "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/5/5b/Agent_Sunbringer_%28Dracaene%29_Portrait.png/revision/latest?cb=20261202062708&format=original",
+      "page": "https://zenless-zone-zero.fandom.com/wiki/File:Agent_Sunbringer_(Dracaene)_Portrait.png",
+      "format": "PNG"
+    },
+    "lindverne_sunbringer.webp": {
+      "file": "originals/lindverne_sunbringer.png",
+      "width": 1432,
+      "height": 2344,
+      "bytes": 1647372,
+      "sha256": "1b0fca1bf203f31117ffb5e976c6d57f1d1b84359846ed4c6a1f9b4dfbb45231",
+      "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/9/9c/Agent_Sunbringer_%28Lindverne%29_Portrait.png/revision/latest?cb=20261202062647&format=original",
+      "page": "https://zenless-zone-zero.fandom.com/wiki/File:Agent_Sunbringer_(Lindverne)_Portrait.png",
+      "format": "PNG"
     }
   }
 }
