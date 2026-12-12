@@ -208,8 +208,9 @@ NOTE_ZH = {
         'UK 21GG 取自 modelmetrics.net 的测量图。US 和 EU 尺码按本站数据的标注规则估算。',
     'TBC': '待确认',
 }
-NOTE_JA["Owner-calculated measurements with AI assistance using a 3D model provided by hiragara; not from modelmetrics.net. Height is 174.1 cm after subtracting 7.0 cm of footwear from the model's 181.1 cm. Estimated bra sizes: UK ≈23GG / US ≈23J / EU ≈48L; matched to Grace and Rina using this dataset's sizing convention rather than standard retail conversions."] = 'サイト所有者がAIの補助を受け、hiragara提供の3Dモデルから算出した寸法です。modelmetrics.net出典ではありません。モデルの181.1cmから靴の高さ7.0cmを差し引き、身長を174.1cmとしています。ブラサイズはUK ≈23GG・US ≈23J・EU ≈48Lの推定値です。グレースとリナの近いバスト差を参照し、当データの表記に合わせています。市販サイズへの厳密な換算ではありません。'
-NOTE_ZH["Owner-calculated measurements with AI assistance using a 3D model provided by hiragara; not from modelmetrics.net. Height is 174.1 cm after subtracting 7.0 cm of footwear from the model's 181.1 cm. Estimated bra sizes: UK ≈23GG / US ≈23J / EU ≈48L; matched to Grace and Rina using this dataset's sizing convention rather than standard retail conversions."] = '尺寸由站主在AI辅助下，根据hiragara提供的3D模型计算，并非来自modelmetrics.net。模型高度181.1厘米，扣除7.0厘米鞋高后，身高为174.1厘米。内衣尺码估计为UK ≈23GG、US ≈23J、EU ≈48L，参考格莉丝与丽娜的相近胸围差，沿用本数据集的标注方式，并非标准市售尺码换算。'
+KAFKA_NOTE = "The project owner measured hiragara’s 3D model with AI assistance. Kafka’s height includes heels and uses Astra Yao at 176 cm in heels as the reference. The UK, US and EU sizes are estimates based on this dataset’s conventions, not retail conversions."
+NOTE_JA[KAFKA_NOTE] = 'サイト管理者がAIを使い、hiragara提供の3Dモデルから各部の寸法を算出しました。身長はアストラ・ヤオの176cmを基準とし、両者ともヒール込みです。UK・US・EUサイズは当サイトの基準で推定したもので、市販のブラのサイズとは異なる場合があります。'
+NOTE_ZH[KAFKA_NOTE] = '站主借助AI测量了hiragara提供的3D模型。以耀嘉音穿高跟鞋时的身高176厘米为基准，卡芙卡的身高也计入了鞋跟。英、美、欧码按本站标准估算，不能直接用于选购内衣。'
 REL_BUST_JA = (
     (0.85, 'チャートでもトップクラスのボリューム'),
     (0.66, 'ロスター平均よりはっきり大きめ'),

@@ -32,25 +32,30 @@ class ReferenceTests(unittest.TestCase):
     def test_kafka_owner_measurements_and_artwork(self):
         from analysis_math import cup_size, cup_distribution
         d = next(d for d in DATA if d['slug'] == 'kafka')
-        for field, value in {'stature_cm':174.1, 'bust_cm':81.0, 'band_cm':57.7,
-                             'waist_cm':53.5, 'hip_cm':92.8, 'thigh_cm':53.9}.items():
+        for field, value in {'cm':172, 'stature_cm':172, 'bust_cm':77.6, 'band_cm':55.5,
+                             'waist_cm':49.2, 'hip_cm':89.2, 'thigh_cm':51.8, 'diff_cm':22.1}.items():
             self.assertEqual(d[field], value, field)
         self.assertEqual(d['measurement_source'], 'project_estimate')
         self.assertEqual(d['model_provider'], 'hiragara')
-        self.assertTrue(d['sheet_available'])
+        self.assertFalse(d['sheet_available'])
+        self.assertEqual(d['model_height_cm'],d['stature_cm'])
         self.assertEqual(d['confidence'], 'estimated')
-        self.assertEqual(cup_size(d['uk']),cup_size('23GG'))
+        self.assertEqual(cup_size(d['uk']),cup_size('22G'))
         self.assertEqual(d['estimated_cup_systems'], ['uk','us','eu'])
-        for system, size in [('uk','≈23GG'),('us','≈23J'),('eu','≈48L')]:
+        for system, size in [('uk','≈22G'),('us','≈22I'),('eu','≈46K')]:
             self.assertEqual(d[system], size)
             self.assertEqual(cup_distribution([d], system)['count'], 1)
         self.assertIn('AI assistance', d['notes'])
-        for lang in ('','ja/','zh/'):
+        for lang, footwear in [('', 'includes heels'), ('ja/', 'ヒール'), ('zh/', '鞋跟')]:
             html=(ROOT/'docs'/lang/'characters/kafka.html').read_text()
             self.assertIn('hiragara',html)
-            self.assertIn('174.1',html)
-            for size in ('≈23GG','≈23J','≈48L'): self.assertIn(size,html)
-            self.assertIn('images/kafka.webp',html)
+            self.assertIn(footwear,html)
+            for value in ('172','77.6','55.5','49.2','89.2','51.8'):
+                self.assertIn(value,html)
+            for value in ('172.1','174.1','181.1','/images/kafka.webp'):
+                self.assertNotIn(value,html)
+            for size in ('≈22G','≈22I','≈46K'): self.assertIn(size,html)
+            self.assertIn('character_images/kafka.webp',html)
 
     def test_lineup_uses_effective_height_and_preserves_order(self):
         source=(ROOT/'tools/visual_tools.js').read_text().replace('/*__REFERENCE__*/{}',json.dumps(REF)).replace('/*__REFERENCE_LABELS__*/{}',json.dumps(LABELS))

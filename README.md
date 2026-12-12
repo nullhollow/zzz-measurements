@@ -373,11 +373,13 @@ gzipped locally (GitHub Pages serves it compressed), and the page keeps its 54
 static cards.
 
 Kafka's measurements were calculated by the project owner with AI assistance
-using a 3D model provided by hiragara. Effective height is 174.1 cm, deducting
-7.0 cm of footwear from the model's 181.1 cm. The supplied screenshot is available
-in Sheet mode. Owner-approved UK ≈23GG / US ≈23J / EU ≈48L are estimates
-based on Grace/Rina and this dataset’s conventions, rather than exact retail
-conversions. Approximate UK labels retain their markers and participate in
+using a 3D model provided by hiragara. Her 172 cm height includes heels,
+using Astra Yao at 176 cm in heels as the reference and matching skeletal
+dimensions. Sheet mode uses her portrait because the old screenshot shows
+superseded measurements. UK ≈22G / US ≈22I / EU ≈46K are owner-approved
+estimates based on the revised measurements and the roster’s sizing conventions.
+They are unsuitable for retail sizing.
+Approximate UK labels retain their markers and participate in
 cup charts and ordering by the same letter-and-band rule. Her
 source PNG is preserved unchanged in `originals/kafka.png`.
 

@@ -47,13 +47,13 @@ podium:records.map(PODIUM_CATS.find(c=>c.t==='cupLargest').pick)}));
 
     def test_approved_estimates_participate_in_cup_charts(self):
         kafka = next(d for d in ROSTER if d['slug']=='kafka')
-        rina = next(d for d in ROSTER if d['slug']=='rina')
-        grace = next(d for d in ROSTER if d['slug']=='grace')
-        self.assertEqual(cup_size(kafka['uk']),cup_size(rina['uk']))
-        self.assertGreater(cup_size(kafka['uk'])['score'],cup_size(grace['uk'])['score'])
-        self.assertEqual(cup_distribution([kafka])['bins'],[{'cup':'GG','count':1}])
-        self.assertEqual(cup_matrix([kafka])['cells'][0]['slugs'],['kafka'])
-        self.assertEqual(kafka['uk'],'≈23GG')
+        yi_xuan = next(d for d in ROSTER if d['slug']=='yi_xuan')
+        caesar = next(d for d in ROSTER if d['slug']=='caesar')
+        self.assertEqual(cup_size(kafka['uk']),cup_size(yi_xuan['uk']))
+        self.assertLess(cup_size(kafka['uk'])['score'],cup_size(caesar['uk'])['score'])
+        for system, band, cup in [('uk',22,'G'),('us',22,'I'),('eu',46,'K')]:
+            self.assertEqual(cup_distribution([kafka],system)['bins'],[{'cup':cup,'count':1}])
+            self.assertEqual(cup_matrix([kafka],system)['cells'],[{'band':band,'cup':cup,'slugs':['kafka']}])
 
     def test_unknown_cup_stays_unranked(self):
         sorts = (ROOT / 'tools/roster_sort.js').read_text()

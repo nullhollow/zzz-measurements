@@ -56,7 +56,7 @@
   },
   "Kafka": {
    "measurement_source": "project_estimate",
-   "sheet_available": true,
+   "sheet_available": false,
    "precision_cm": 1,
    "estimated_cup_systems": [
     "uk",
@@ -65,8 +65,8 @@
    ],
    "measurement_author": "Project owner, with AI assistance",
    "model_provider": "hiragara",
-   "model_height_cm": 181.1,
-   "footwear_cm": 7.0
+   "model_height_cm": 172,
+   "footwear_cm": 6.24
   },
   "Cecilia": {
    "measurement_source": "modelmetrics.net",

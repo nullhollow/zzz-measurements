@@ -2,6 +2,12 @@
 
 ## Unreleased — audit implementation
 
+### Kafka (2026-12-12)
+
+- Use 172 cm including heels and update all five circumferences at the same
+  scale. Update the estimated sizes to UK ≈22G, US ≈22I and EU ≈46K. Use the
+  portrait in Sheet mode because the original screenshot shows the previous measurements.
+
 ### Version 3.4 roster (2026-12-12)
 
 - Add Dracaene and Lindverne Sunbringer with individual portraits and measurements.
