@@ -206,6 +206,8 @@ main :focus-visible,dialog :focus-visible{outline-color:white}
 .print-field select{padding:12px;font-size:15px;min-width:0;width:100%;color:var(--paper)}
 .signature input,#picker input{background:#0f0f13;border:1px solid #65656e;padding:14px;color:var(--paper);width:100%;font-size:17px}
 .print-actions{gap:9px;flex-wrap:wrap}
+.gallery-link{display:flex;align-items:center;align-self:flex-start;min-height:44px;color:var(--accent);font-size:14px}
+.gallery-link:hover,.gallery-link:focus-visible{text-decoration:underline}
 #printStatus{min-height:18px;font-size:13px;color:var(--sub)}
 /* Search and the idea index */
 dialog{width:min(730px,94vw);max-height:87svh;padding:0 26px 28px;background:#151519;color:var(--paper);border:1px solid #52525c}

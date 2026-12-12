@@ -25,6 +25,7 @@ function pass(){
       <div class="swatches">${stocks.map((color,i)=>`<button style="--stock:${color}" data-stock="${i}" aria-label="${t(['Acid','Vermilion','Paper'][i],['ライム','朱色','生成り'][i],['荧光黄','朱红','原纸'][i])}" aria-pressed="${i===ink}"></button>`).join('')}</div>
       <label class="signature print-field">${t('Signed by','サイン','署名')}<input maxlength="28" placeholder="${t('Your name','名前を入力','你的名字')}" autocomplete="off"></label>
       <div class="print-actions"><button class="quiet" id="flip" disabled></button><button class="action" id="download" disabled>${t('Print both sides','両面を保存','保存正反面')} ↓</button></div>
+      <a class="gallery-link" data-gallery="${d.looks.length>1?'pass':'stage'}" href="stage.html">${d.looks.length>1?t('Lenticular pass','角度で変わるパス','光栅卡'):t('Stage','ステージ','舞台')} ↗</a>
       <div id="printStatus" role="status"></div>
     </aside></section>`;
   const card=$('#card'),front=$('.pass-front'),back=$('.pass-back'),flip=$('#flip'),save=$('#download');

@@ -8,7 +8,8 @@ const state={metric:'height'};
 function readRoute(){
   const params=new URLSearchParams(location.search);
   state.agent=bySlug.get(params.get('agent'))||bySlug.get('evelyn');
-  state.look=state.agent.looks[Number(params.get('look'))];
+  state.look=params.has('art') ? state.agent.looks.find(look=>look.file===params.get('art'))
+    : state.agent.looks[Number(params.get('look'))];
   if(metricKeys.includes(params.get('metric')))state.metric=params.get('metric');
   let language=params.get('lang');
   if(!language)try{language=localStorage.getItem('zzz-lang');}catch{}
@@ -57,6 +58,12 @@ function sync(){
   history.replaceState(null,'',route(root.dataset.scene));
   $('.brand').href='index.html#'+new URLSearchParams({lang:state.language,agent:state.agent.slug});
   document.querySelectorAll('a[data-scene]').forEach(a=>a.href=route(a.dataset.scene));
+  for(const link of root.querySelectorAll('[data-gallery]')){
+    const params=new URLSearchParams({lang:state.language,agent:state.agent.slug});
+    const look=state.agent.looks[lookIndex(root.dataset.scene)];
+    if(look)params.set('art',look.file);
+    link.href='stage.html?'+params+'#'+link.dataset.gallery;
+  }
 }
 function pick(records,choose,heading=t('Select an agent','エージェントを選択','选择代理人')){
   const dialog=$('#picker');

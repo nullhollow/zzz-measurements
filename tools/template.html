@@ -661,6 +661,7 @@
 /*__MEASUREMENT_CSS__*/
 /*__VISUAL_CSS__*/
 /*__AGENT_SELECT_CSS__*/
+/*__SKINS_CSS__*/
 </style>
 </head>
 <body data-page="__PAGE__">
@@ -672,6 +673,7 @@
   <a href="tools.html" id="toolsLink" data-i18n="tools" /*__TOOLS_CURRENT__*/>Tools</a>
   <a href="favourites.html" id="favouritesLink" data-i18n="favouritesNav">Favourites</a>
   <a href="studio.html" id="studioLink" data-i18n="studio">Studio</a>
+  <a href="stage.html" id="stageLink" data-i18n="artStage">Stage</a>
 </nav>
 
 <header class="hero">
@@ -1134,7 +1136,7 @@ for(const m of RANGES){
   BOUNDS[m.k] = [Math.floor(Math.min(...vals)), Math.ceil(Math.max(...vals))];
 }
 const state = {q:"", cup:"all", shape:"all", balance:"all", thighs:"all", height:"all",
-               sort:"cup-desc", view:"agents", agent:"", unit:"cm", cupSystem:"uk", art:"official", lang:"en",
+               sort:"cup-desc", view:"agents", agent:"", agentLook:0, unit:"cm", cupSystem:"uk", art:"official", lang:"en",
                rng:{}, compare:[], compareMode:"raw", plotY:"whr", rosterView:"agents", compareRows:null, compareBase:"", compareHeight:160,
                sandbox:null, matchSource:"", matchBasis:"raw", matchWeights:null, distMetric:"cup", distBasis:"raw",
                gameMetric:"waist", gameBasis:"raw"};
@@ -1186,6 +1188,7 @@ function readHash(){
   const out = {};
   const take = (key, target) => { if(p.has(key)){ const v=p.get(key); if(v) out[target]=v; } };
   take('agent','agent'); take('q','q'); take('sort','sort'); take('view','view'); take('unit','unit');
+  take('look','agentLook');
   take('cups','cupSystem');
   take('art','art'); take('cup','cup'); take('shape','shape'); take('bal','balance');
   take('thigh','thighs'); take('h','height'); take('y','plotY');
@@ -1217,6 +1220,7 @@ function writeHash(replace=true){
   if(state.q) p.set('q', state.q);
   if(state.sort!=="cup-desc") p.set('sort', state.sort);
   if(state.agent) p.set("agent",state.agent);
+  if(state.agentLook) p.set("look",state.agentLook);
   if(state.view!=="agents") p.set('view', state.view);
   if(TOOLS_PAGE && state.rosterView!=="agents")p.set('from',state.rosterView);
   p.set('unit',state.unit);
@@ -2020,7 +2024,7 @@ $("#theme").addEventListener("change", e=>applyTheme(e.target.value));
 /* reset */
 function resetAll(){
   Object.assign(state,{q:"",cup:"all",shape:"all",balance:"all",thighs:"all",height:"all",
-    sort:"cup-desc",view:TOOLS_PAGE?"distribution":"agents",agent:"",rng:{},compare:[],compareMode:"raw", ...explorerDefaults()});
+    sort:"cup-desc",view:TOOLS_PAGE?"distribution":"agents",agent:"",agentLook:0,rng:{},compare:[],compareMode:"raw", ...explorerDefaults()});
   gameRound=null; gameScore={correct:0,total:0,streak:0};
   tblSort={k:"uk",dir:-1};tableColumns=null;
   $("#q").value="";
@@ -2034,7 +2038,7 @@ $("#fShare").addEventListener("click", share);
 
 /* keyboard + routing */
 document.addEventListener("keydown", e=>{
-  if($("#slotDialog").open || $("#artViewer")?.open)return;
+  if($("#slotDialog").open || $("#artViewer")?.open || $("#skinPicker")?.open)return;
   if($("#measurementHelp")?.open)return;
   if($("#savedDialog").open){trapDialogFocus($("#savedDialog"),e);return;}
   if($("#settingsDialog").open){trapSettingsFocus(e);return;}
@@ -2123,6 +2127,8 @@ function applyHashState(){
   state.sort = Object.hasOwn(CARD_SORTS,wantedSort) ? wantedSort : "cup-desc";
   state.view = TOOLS_PAGE ? (TOOL_VIEWS.includes(h.view)?h.view:"distribution") : (["agents","cards","table","plot"].includes(h.view)?h.view:"agents");
   state.agent = bySlug.has(h.agent)?h.agent:"";
+  const look = Number(h.agentLook);
+  state.agentLook = Number.isInteger(look) && bySlug.get(state.agent)?.stage.looks[look] ? look : 0;
   state.rosterView = TOOLS_PAGE ? (["cards","table","plot"].includes(h.rosterView)?h.rosterView:"agents") : state.view;
   state.unit = h.unit ? (h.unit==="in"?"in":"cm") : state.unit;
   state.cupSystem = h.cupSystem ? (["uk","us","eu"].includes(h.cupSystem)?h.cupSystem:"uk") : state.cupSystem;
@@ -2153,6 +2159,7 @@ function applyHashState(){
 /*__MEASUREMENT_JS__*/
 /*__ROSTER_JS__*/
 /*__PICKER_ART_JS__*/
+/*__SKINS_JS__*/
 /*__AGENT_SELECT_JS__*/
 /*__VISUAL_JS__*/
 /*__ARTWORK_JS__*/

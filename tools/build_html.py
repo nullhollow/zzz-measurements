@@ -6,8 +6,6 @@ import os
 import re
 import sys
 from pathlib import Path
-from PIL import Image
-from make_faces import face_box, face_window
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -15,7 +13,8 @@ import card  # noqa: E402
 from theme import THEME_JS, adaptive_css
 from profile_text import profile_summary  # noqa: E402
 from analysis_math import cup_size
-from reference import DISPLAY_ART, LABELS, POSTER_FOCUS, REFERENCE, STAGE_ART, stage_art
+from reference import DISPLAY_ART, LABELS, POSTER_FOCUS, REFERENCE
+from stage import record as stage_record
 
 DATA = json.loads((ROOT / 'tools/data.json').read_text())
 META = json.loads((ROOT / 'tools/meta.json').read_text())
@@ -166,18 +165,16 @@ def slim(d):
         out['skin'] = {k: v for k, v in out['skin'].items() if k not in JS_SKIP}
     return out
 for d in DATA:
-    key = d['official'] + '.webp'
-    stage_file, focus = stage_art(key)
-    frame = STAGE_ART.get(key, {})
-    with Image.open(ROOT / stage_file) as source:
-        left, _, right, _ = face_box(source.size, focus)
-        d['face_pixels'] = right - left
-        d['face_window'] = face_window(source.height, focus[2])
-        d['stage'] = {
-            'file': stage_file, 'height': source.height, 'focus': focus,
-            'faceShare': frame.get('faceShare', 0.155), 'eyeLine': frame.get('eyeLine', 0.35),
-        }
+    art = stage_record(d)
+    # Comparisons and favourites still use the measured outfit when it differs.
+    measured = next((look for look in art['looks'][1:] if look['file'] == DISPLAY_ART[d['official']+'.webp']), art)
+    d['face_pixels'] = measured['side']
+    d['face_window'] = measured['window']
+    d['stage'] = {k: art[k] for k in ('focus','side','window','ink','looks')}
+    d['stage'].update(file=art['stage'], height=art['stageHeight'], faceShare=art['share'], eyeLine=art['line'])
 agent_copy = json.loads((ROOT / 'tools/agent_select_i18n.json').read_text())
+tpl = tpl.replace('/*__SKINS_JS__*/', (ROOT / 'tools/stage/skins.js').read_text())
+tpl = tpl.replace('/*__SKINS_CSS__*/', (ROOT / 'tools/stage/skins.css').read_text())
 data_js = json.dumps([slim(d) for d in DATA], ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 explorer_i18n = json.loads((ROOT / 'tools/explorer_i18n.json').read_text())
 sort_i18n = json.loads((ROOT / 'tools/roster_sort_i18n.json').read_text())

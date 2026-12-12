@@ -2,6 +2,12 @@
 
 ## 2026-12-12
 
+### Stage and lenticular passes
+
+- Choose skins in Agents or open Stage for artwork-only viewing. Agents start in their original outfits. The selected look sets the background colour.
+- Browse outfits in Lookbook, inspect illustrations at native resolution in Detail and open an agent from the colour gallery.
+- Enable Phone tilt to change the lenticular print in any direction. Use the slider for manual control or send the visible look to Studio for printing.
+
 ### Touch, motion and image delivery
 
 - Keep the current agent visible while the next portrait loads. Interrupt a transition when a new selection arrives and respect reduced motion.

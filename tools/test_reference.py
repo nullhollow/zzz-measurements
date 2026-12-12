@@ -42,6 +42,45 @@ class ReferenceTests(unittest.TestCase):
                         if look != agent['looks'][0]:
                             self.assertLessEqual(image.width, 512)
 
+    def test_stage_defaults_and_skin_integrity(self):
+        from test_theme import contrast
+        packed = ROOT / 'docs'
+        script = (packed / 'stage/roster.js').read_text()
+        roster = json.loads(script.removeprefix('const roster = ').rstrip(';\n'))
+        self.assertEqual([d['slug'] for d in DATA], [a['slug'] for a in roster])
+        self.assertNotIn('_cm"', script)
+        self.assertNotIn('readings.js', (packed / 'stage.html').read_text())
+        for row, agent in zip(DATA, roster):
+            with self.subTest(slug=row['slug']):
+                original = next((o['file'] for o in row['outfits'] if o.get('original')), row['official']+'.webp')
+                self.assertEqual(agent['looks'][0]['preview'], 'character_images/faces/' + original)
+                self.assertEqual(len(agent['looks']), 1 + bool(row.get('skin')) + len(row['outfits']))
+                for i, look in enumerate(agent['looks']):
+                    art = look if i else agent
+                    with Image.open(packed / look['file']) as image:
+                        self.assertEqual(image.size, (look['width'], look['height']))
+                    with Image.open(packed / look['preview']) as preview:
+                        self.assertEqual(art['side'], preview.width)
+                    self.assertTrue(0 < art['window'] <= art['side'])
+                    self.assertGreaterEqual(contrast(art['ink'], '#19191b'), 4.5)
+        jane = next(a for a in roster if a['slug'] == 'jane_doe')
+        self.assertEqual(jane['stage'], 'originals/jane_doe.png')
+        self.assertEqual(jane['looks'][1]['label'], 'Nocturne of Light')
+
+    def test_pass_tilt_axes(self):
+        source = (ROOT / 'docs/stage/pass-tilt.js').read_text()
+        subprocess.run(['node', '-e', source + r"""
+const assert = require('node:assert/strict');
+const flat = screenAxes({beta:0,gamma:0});
+for(const [angle,x,y] of [[0,1,0],[90,0,1],[180,-1,0],[270,0,-1]]){
+  const [dx,dy] = passDirection(flat,screenAxes({beta:0,gamma:24}).normal,angle);
+  assert(Math.abs(dx-x)<.001 && Math.abs(dy-y)<.001);
+}
+const upright = screenAxes({alpha:359,beta:90,gamma:0});
+assert.deepEqual(passDirection(upright,screenAxes({alpha:0,beta:90,gamma:0}).normal,0),[0,0]);
+assert(passDirection(upright,screenAxes({alpha:22,beta:90,gamma:0}).normal,0)[0]>.99);
+"""], check=True)
+
     def test_small_logos_leave_print_masters_intact(self):
         for variant in ('dark', 'light'):
             name = 'zzz-logo-' + variant

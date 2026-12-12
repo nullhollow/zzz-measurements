@@ -23,6 +23,7 @@ function wardrobe(){
         <button id="hold">${t('Hold for original','長押しで通常衣装','按住看原装')}</button>
       </div>
       <a class="pass-link" data-scene="pass"><span class="zzz-logo" aria-hidden="true"></span>${t('Make agent pass','パスを発行','制作代理人证')}<span aria-hidden="true">↗</span></a>
+      <a class="gallery-link" data-gallery="looks" href="stage.html#looks">${t('Lookbook','ルックブック','造型册')} ↗</a>
     </aside></section>`;
   const proof=$('.proof'),input=$('#wipe');
   const layer=$('.outfit-layer');

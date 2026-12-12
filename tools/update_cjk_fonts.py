@@ -24,7 +24,8 @@ SOURCES = {
 def used_chars(lang):
     chars = set()
     paths = [*(ROOT / 'docs' / lang).rglob('*.html'), ROOT / 'docs/index.html', ROOT / 'docs/tools.html', ROOT / 'docs/favourites.html',
-             ROOT / 'docs/studio.html', *(ROOT / 'docs/studio').glob('*.js')]
+             ROOT / 'docs/studio.html', *(ROOT / 'docs/studio').glob('*.js'),
+             ROOT / 'docs/stage.html', ROOT / 'docs/colours.html', *(ROOT / 'docs/stage').glob('*.js')]
     for path in paths:
         for ch in path.read_text(errors='ignore'):
             o = ord(ch)

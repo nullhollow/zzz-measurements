@@ -486,6 +486,15 @@ process.stdout.write(JSON.stringify(context.html(roster)));
                 fallback = set(TTFont(ROOT / f'fonts/{face}-{weight}-{lang if lang == "zh" else "jp"}.woff2').getBestCmap())
                 self.assertFalse(wanted - (primary | fallback), ''.join(map(chr, sorted(wanted - (primary | fallback)))))
 
+    def test_stage_font_coverage(self):
+        # Each Stage bundle includes both Japanese and Simplified Chinese strings.
+        paths = [ROOT / 'docs/colours.html', ROOT / 'docs/stage.html', *(ROOT / 'docs/stage').glob('*.js')]
+        used = {ord(c) for p in paths for c in p.read_text()
+                if 0x3000 <= ord(c) <= 0x30ff or 0x3400 <= ord(c) <= 0x9fff or 0xff00 <= ord(c) <= 0xffef}
+        fonts = ['ZZZ-Hongmeng-web', 'NotoSansJP-900-jp', 'NotoSansSC-900-zh']
+        covered = {code for name in fonts for code in TTFont(ROOT / 'fonts' / f'{name}.woff2').getBestCmap()}
+        self.assertFalse(used - covered, ''.join(map(chr, sorted(used - covered))))
+
 
 if __name__ == '__main__':
     unittest.main()

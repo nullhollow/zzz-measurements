@@ -13,6 +13,8 @@ index.html                 generated roster page
 tools.html                 generated comparison/exploration page
 favourites.html            generated personal tier-ranking page and JPG export
 docs/studio.html           generated Studio page with modules in docs/studio/
+docs/stage.html            agent artwork, Lookbook, Detail and lenticular Agent Pass
+docs/colours.html          palette of original outfits linked to Stage
 measurements3.3.csv        source sheet (the only hand-edited data)
 character_images/          58 official portraits, outfit renders, thumbs/ and lossless faces/
 images/                    51 sheet crops, measurement guide and 20 agent icons
@@ -37,7 +39,7 @@ python3 tools/validate.py  --site-url https://<user>.github.io/<repo>/
 1. `build_data.py` — CSV → `tools/data.json` (ratios, classes, percentiles, provenance)
 2. `describe.py` — generated profile text in English, Japanese and Simplified Chinese (cm + inches)
 3. `build_html.py` — `index.html`, `tools.html` and `favourites.html`, localized data and JSON-LD
-4. `studio.py` packs Studio and its modules alongside shared assets.
+4. `studio.py` and `stage.py` pack Studio, Stage and the colour gallery alongside shared assets.
 5. `build_pages.py` creates 54 character pages × 3 languages, 3 methodology/FAQ pages, dataset exports and the offline page.
 6. The packer builds the PWA manifest, service worker and sitemap, then checks every local link.
 
@@ -50,6 +52,16 @@ python3 tools/make_faces.py       # native-pixel crops for the agent pickers
 python3 tools/make_favicon.py     # SVG, ICO, PWA + maskable icons
 python3 tools/make_og.py          # social card (needs Chrome)
 ```
+
+## Stage
+
+The Agents view and [Stage](https://nullhollow.github.io/zzz-measurements/stage.html) open on the original outfit. **Skins** switches the illustration for agents with alternate outfits. A skin choice in the roster leaves its rankings and readout unchanged. Jane's measurement record still uses Nocturne of Light.
+
+- **Stage** offers Ink, Paper and Classic backgrounds. [Colours](https://nullhollow.github.io/zzz-measurements/colours.html) links each swatch to its agent.
+- **Lookbook** compares outfits in folding panels or eye-level strips. **Detail** lets you drag a frame over the illustration at 50% or 100%.
+- **Agent Pass** switches outfits as you tilt. On a supported touch device, enable **Phone tilt** over HTTPS with reduced motion off. Allow orientation access if prompted. **Recenter** sets the neutral angle. Dragging or moving the slider returns to manual control. **Print pass** sends the visible look to Studio.
+
+`tools/stage.py` builds the art roster from the shared portraits and framing metadata. `tools/stage_colour.py` samples two 32 × 32 views of each look, scores neighbouring hues and adjusts contrast at build time. No orientation readings are saved or transmitted.
 
 ## Studio
 
@@ -206,7 +218,7 @@ methodology. The public measurement schema is unchanged. Old `#view=distribution
 Tool section changes create browser-history entries; field edits replace the
 current entry. A shared sticky container keeps tool navigation above its controls.
 Navigation carries filters, comparison selections, units, theme and language between
-pages. The packed site contains 54 entries, 162 profiles and 896 files (about 172.3 MiB).
+pages. The packed site contains 54 entries, 162 profiles and 905 files (about 172.5 MiB).
 
 ## Measurement analysis
 

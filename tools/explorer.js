@@ -119,6 +119,8 @@ function syncPageLinks(params){
   const studioParams=new URLSearchParams({lang:state.lang});
   if(state.agent)studioParams.set('agent',state.agent);
   $('#studioLink').href='studio.html?'+studioParams+'#tuner';
+  if(state.agentLook)studioParams.set('look',state.agentLook);
+  $('#stageLink').href='stage.html?'+studioParams+'#stage';
   $$('#toolsNav [data-tool-link]').forEach(a=>a.href=pageHref(true,params,a.dataset.toolLink));
 }
 function openTool(view,source){

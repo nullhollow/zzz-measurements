@@ -141,6 +141,7 @@ if(typeof document!=='undefined')(() => {
     $('#measurementsLink').href='index.html#'+p;
     $('#toolsLink').href='tools.html#'+p;
     $('#studioLink').href='studio.html?lang='+lang+'#pass';
+    $('#stageLink').href='stage.html?lang='+lang+'#stage';
     $('#methodologyLink').href=(lang==='en'?'':lang+'/')+'methodology.html';
   }
   function commit(){

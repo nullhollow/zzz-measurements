@@ -27,6 +27,7 @@ from urllib.parse import quote, urlparse
 from theme import THEME_JS, adaptive_css
 from reference import CURATED_ART
 from studio import pack_studio
+from stage import pack_stage
 
 ROOT = Path(__file__).resolve().parent.parent
 PLACEHOLDER = 'https://nullhollow.github.io/zzz-measurements/'   # override with --site-url
@@ -215,7 +216,8 @@ self.addEventListener('fetch', event => {{
   }}
 
   if (req.mode === 'navigate') {{
-    const page = url.origin + url.pathname === SCOPE + 'studio.html' ? SCOPE + 'studio.html' : req;
+    const path = url.origin + url.pathname;
+    const page = ['studio.html','stage.html','colours.html'].some(name=>path===SCOPE+name) ? path : req;
     event.respondWith(
       fetch(req).then(res => {{
         const copy = res.clone();
@@ -241,7 +243,7 @@ self.addEventListener('fetch', event => {{
 
 
 def sitemap(site):
-    pages = ['', 'tools.html', 'favourites.html', 'studio.html', 'methodology.html'] + [f"characters/{d['slug']}.html" for d in DATA]
+    pages = ['', 'tools.html', 'favourites.html', 'studio.html', 'stage.html', 'colours.html', 'methodology.html'] + [f"characters/{d['slug']}.html" for d in DATA]
     for lang in ('ja', 'zh'):
         pages += [f'{lang}/methodology.html'] + [f"{lang}/characters/{d['slug']}.html" for d in DATA]
     items = '\n'.join(
@@ -338,6 +340,7 @@ def main():
     favourites_html = (ROOT / 'favourites.html').read_text().replace('__SITE_URL__', site).replace(PLACEHOLDER, site)
     (out / 'favourites.html').write_text(favourites_html)
     studio_files = pack_studio(out, site, DATA)
+    studio_files.extend(pack_stage(out, site, DATA))
     files = 3 + len(studio_files)
     for f in ASSET_FILES:
         shutil.copy2(ROOT / f, out / f)

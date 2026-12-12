@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="canonical" href="__SITE_URL__colours.html">
+  <meta name="description" content="Explore agent colours drawn from the original Zenless Zone Zero portraits.">
+  <title>Stage colours · ZZZ</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="stage/stage.css">
+  <style>
+    body{max-width:1560px}
+    main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(178px,100%),1fr));gap:6px;padding:14px var(--pad)}
+    main a{display:grid;grid-template-columns:38% 1fr;align-items:center;background:var(--colour);position:relative;isolation:isolate;height:112px;container-type:inline-size}
+    main a:before{content:"";position:absolute;inset:0;background:radial-gradient(#07070930 1px,transparent 1.3px) 0 0/5px 5px,var(--colour);
+      z-index:-1;clip-path:polygon(0 0,54% 0,35% 100%,0 100%)}
+    main a:focus-visible,main a:hover{z-index:1;outline:3px solid #fff;outline-offset:0}
+    main img{width:100%;height:104px;object-fit:contain;transition:translate 140ms var(--ease)}
+    main a:hover img{translate:0 -3px}
+    main span{color:var(--ink);font-size:14px;overflow-wrap:anywhere;padding-right:6px}
+    main b{display:block;background:var(--ink);color:var(--chalk);width:fit-content;padding:4px 5px;
+      margin-bottom:6px;line-height:1.1;transform:skewX(-7deg);font-size:clamp(12px,6.75cqw,18px);font-weight:400;text-wrap:balance}
+    header{height:76px}
+  </style>
+</head>
+<body>
+  <header><a class="brand" href="stage.html#stage"><img alt="ZZZ" src="images/zzz-logo-dark-ui.webp"><span></span></a></header>
+  <main></main>
+  <footer>Art © HoYoverse</footer>
+  <script src="stage/roster.js"></script>
+  <script>
+    const lang = new URLSearchParams(location.search).get('lang');
+    const locale = ['ja','zh'].includes(lang) ? lang : 'en';
+    const name = d => locale === 'en' ? d.display : d['name_'+locale];
+    document.documentElement.lang = locale;
+    document.querySelector('.brand').href = 'stage.html?lang='+locale+'#stage';
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+    document.querySelector('.brand span').textContent = {en:'Stage colours',ja:'ステージカラー',zh:'舞台配色'}[locale];
+    for (const d of [...roster].sort((a,b) => name(a).localeCompare(name(b),locale))) {
+      const link = document.createElement('a');
+      link.href = 'stage.html?lang='+locale+'&agent='+d.slug+'#stage';
+      link.style.setProperty('--colour',d.ink);
+      const img = new Image();
+      img.alt = '';
+      img.loading = 'lazy';
+      img.src = 'character_images/thumbs/320/'+d.official+'.webp';
+      const label = document.createElement('span'), title = document.createElement('b');
+      title.textContent = name(d);
+      label.append(title,d.ink.toUpperCase());
+      link.append(img,label);
+      document.querySelector('main').append(link);
+    }
+  </script>
+</body>
+</html>

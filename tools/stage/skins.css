@@ -1,0 +1,30 @@
+#skinPicker{--ink:#0b0b0d;--chalk:#f4f2e9;--ease:cubic-bezier(.19,.77,.26,1);--px:var(--device-pixel,1px);
+  padding:0 30px 28px;border:1px solid #39393e;max-height:85svh;overflow:auto;background:#151518;color:var(--chalk);overscroll-behavior:contain}
+html[data-scene] #skinPicker{--px:inherit}
+#skinPicker::backdrop{background:#050507cf}
+#skinPicker button{font:inherit;cursor:pointer;min-width:0;padding:0}
+.skin-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#151518;padding:18px 0;border-bottom:2px solid var(--chalk);z-index:1}
+.skin-head h2{margin:0;text-transform:uppercase;transform:skewX(-9deg);font-size:30px;font-weight:400}
+#skinPicker .skin-head button{min-height:44px;background:var(--accent);color:var(--ink);padding:0 20px;border:0;border-radius:24px}
+#skinPicker .skin-head button:hover{background:white}
+#skinPicker button:focus-visible{outline:3px solid white;outline-offset:2px}
+#skinPicker{width:min(calc(180px * var(--count) + 72px),94vw)}
+.skin-options{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:9px;margin:20px 0 0}
+.skin-options button{display:flex;flex-direction:column;overflow:hidden;border:3px solid transparent;
+  background:var(--ink);color:white;transform:skewX(-5deg);transition:translate 140ms var(--ease)}
+.skin-options button[aria-pressed=true]{background:var(--swatch);color:var(--ink);border-color:var(--swatch)}
+.skin-options button:hover{border-color:var(--swatch);translate:0 -3px}
+.skin-options button:focus-visible{outline-color:white}
+.skin-picture{display:block;position:relative;width:100%;height:min(clamp(124px,20vw,184px),calc(var(--shared-window)*var(--px)));overflow:hidden;
+  background:radial-gradient(#0003 1px,transparent 1.5px) 0 0/5px 5px,color-mix(in srgb,var(--ink) 76%,var(--swatch))}
+.skin-picture img{position:absolute;top:42%;left:50%;height:calc(100% * var(--zoom));transform-origin:50% 42%;
+  transform:translate(-50%,-42%) skewX(5deg);pointer-events:none}
+.skin-options b{display:grid;place-items:center;flex:1;width:100%;min-height:48px;
+  padding:7px 6px;font-size:14px;font-weight:400;text-wrap:balance;overflow-wrap:anywhere}
+@media(max-width:800px){
+  #skinPicker{padding:0 15px 16px}
+  .skin-options{grid-auto-flow:row;grid-template-columns:1fr 1fr;padding:0 4px;gap:10px}
+  #skinPicker{width:min(450px,94vw)}
+  .skin-options b{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.skin-options button{transition:none}}

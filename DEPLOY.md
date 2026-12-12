@@ -11,6 +11,8 @@ docs/
   tools.html               distributions, matching, game, sandbox, lineup and guide
   favourites.html          personal tier rankings and shareable JPG export
   studio.html, studio/     Stat Tuner, Outfit Lab, Photo Finish and Agent Pass
+  stage.html, stage/       Stage, Lookbook, Detail and lenticular Agent Pass
+  colours.html             agent palette
   methodology.html         method, classes, FAQ
   characters/*.html        54 English profiles
   ja/, zh/                 localized profiles + methodology
@@ -28,7 +30,7 @@ docs/
   character_images/        58 portraits + 26 outfit renders + responsive thumbs/ + 54 native face crops + 26 outfit previews
 ```
 
-≈ **896 files / 172.3 MiB**.
+≈ **905 files / 172.5 MiB**.
 
 ## 1. Set the URL
 
@@ -87,7 +89,7 @@ python3 tools/validate.py             # data, assets, links, JSON-LD, crawler fi
 1. `build_data.py` — `measurements3.3.csv` → `tools/data.json`
 2. `describe.py` — generated profile text (cm + in)
 3. `build_html.py` generates the roster, tools and favourites pages.
-4. `studio.py` packs Studio and its modules. The packer copies the shared assets.
+4. `studio.py` and `stage.py` pack Studio, Stage and the colour gallery. The packer copies the shared assets.
 5. `build_pages.py` generates character pages, methodology, exports and the offline page.
 6. The packer writes the service worker, sitemap, manifest and 404 page, then checks local links.
 

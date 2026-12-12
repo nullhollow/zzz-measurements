@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Browse Zenless Zone Zero agent artwork and outfits, inspect original illustrations and tilt a lenticular Agent Pass.">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="canonical" href="https://nullhollow.github.io/zzz-measurements/stage.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Agent Stage · ZZZ</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="preload" href="fonts/ZZZ-Hongmeng-web.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="stage/stage.css">
+  <link rel="stylesheet" href="stage/skins.css">
+  <script defer src="stage/roster.js"></script>
+  <script defer src="stage/skins.js"></script>
+  <script defer src="stage/guide.js"></script>
+  <script defer src="stage/pass-tilt.js"></script>
+  <script defer src="stage/app.js"></script>
+</head>
+<body data-page="stage">
+  <a id="skip" href="#scene">Skip to artwork</a>
+  <header>
+    <a class="brand" href="index.html">← <img alt="ZZZ" src="images/zzz-logo-dark-ui.webp"><span></span></a>
+    <nav></nav>
+    <div class="utilities">
+      <select id="language"><option value="en">EN</option><option value="ja">日本語</option><option value="zh">中文</option></select>
+      <button id="ideas"></button>
+    </div>
+  </header>
+  <main id="scene" tabindex="-1"><noscript>Stage requires JavaScript. <a href="index.html">Agents</a></noscript></main>
+  <footer><span>Art © HoYoverse</span><a id="colours" href="colours.html"></a><span id="hint" aria-live="polite"></span><output id="status" aria-live="polite"></output><button id="replay"></button></footer>
+  <dialog id="catalog" aria-labelledby="ideasTitle"></dialog>
+</body>
+</html>

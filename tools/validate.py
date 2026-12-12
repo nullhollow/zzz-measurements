@@ -218,7 +218,7 @@ def check_assets(out):
                     if DISPLAY_ART[d['official'] + '.webp'] not in section or d['outfit'] not in section:
                         err(f'{d["slug"]} ({lang}): canonical outfit missing from {label}')
     # exports & crawler files
-    for rel in ('index.html', 'tools.html', 'favourites.html', 'studio.html', 'methodology.html', 'offline.html', 'sw.js', '404.html',
+    for rel in ('index.html', 'tools.html', 'favourites.html', 'studio.html', 'stage.html', 'colours.html', 'methodology.html', 'offline.html', 'sw.js', '404.html',
                 'robots.txt', 'sitemap.xml', 'manifest.webmanifest', '.nojekyll',
                 'ja/methodology.html', 'zh/methodology.html',
                 'data/measurements.json', 'data/measurements.csv', 'data/schema.json'):
@@ -292,6 +292,8 @@ def check_html(out, site):
     for rel, page in (('index.html', idx), ('tools.html', tools), ('favourites.html', favourites)):
         if 'id="studioLink"' not in page:
             err(f'{rel}: missing Studio navigation')
+        if 'id="stageLink"' not in page:
+            err(f'{rel}: missing Stage navigation')
     for needle in ('id="studioRoster"', 'src="studio/app.js"', f'rel="canonical" href="{site}studio.html"'):
         if needle not in studio:
             err(f'studio.html: missing {needle}')
@@ -372,6 +374,12 @@ def check_html(out, site):
         err('sitemap missing tools.html')
     if f'{site}studio.html' not in sm:
         err('sitemap missing studio.html')
+    for name in ('stage.html', 'colours.html'):
+        if f'<loc>{site}{name}</loc>' not in sm:
+            err(f'sitemap missing {name}')
+        page = out / name
+        if page.is_file() and f'rel="canonical" href="{site}{name}"' not in page.read_text():
+            err(f'{name}: missing canonical URL')
     if f'{site}favourites.html' not in sm:
         err('sitemap missing favourites.html')
     for d in DATA:
@@ -381,7 +389,8 @@ def check_html(out, site):
     if '<base href=' not in notfound:
         err('404.html needs a <base href> so nested URLs resolve assets')
     sw = (out / 'sw.js').read_text()
-    for needle in ('offline.html', 'tools.html', 'favourites.html', 'studio.html', 'studio/app.js', 'cache', 'fetch'):
+    for needle in ('offline.html', 'tools.html', 'favourites.html', 'studio.html', 'studio/app.js', 'stage.html',
+                   'colours.html', 'stage/app.js', 'stage/roster.js', 'stage/pass-tilt.js', 'cache', 'fetch'):
         if needle not in sw:
             err(f'sw.js missing {needle}')
     # generated copy must agree with the roster size
