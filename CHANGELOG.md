@@ -2,6 +2,7 @@
 
 ## 2026-12-13
 
+- Set Kafka’s debut to version 3.4 and her scheduled release to January 1, 2027.
 - Add [ZZZ Agents](https://nullhollow.github.io/zzz/) as a separate build for artwork, game profiles and height. The original site keeps all its existing data and tools.
 - Use height for the lineup, comparison tray, Stat Tuner and Photo Finish in the new edition. Keep tier lists and poster drafts separate between the two sites.
 

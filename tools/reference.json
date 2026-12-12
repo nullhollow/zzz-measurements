@@ -805,7 +805,7 @@
       "rank": "S",
       "attribute": "Electric",
       "specialty": "Anomaly",
-      "release": null,
+      "release": "2027-01-01",
       "source": "https://zenless.hoyoverse.com/en-us/news/167559?page=news",
       "official": {
         "en": "https://zenless.hoyoverse.com/en-us/character?id=166635",
@@ -813,8 +813,8 @@
         "zh": "https://zenless.hoyoverse.com/zh-cn/character?id=166635"
       },
       "checked": "2026-12-11",
-      "version": null,
-      "version_source": null
+      "version": "3.4",
+      "version_source": "https://zenless.hoyoverse.com/en-us/news/167559"
     },
     "cecilia": {
       "faction": "Angels of Delusion",
