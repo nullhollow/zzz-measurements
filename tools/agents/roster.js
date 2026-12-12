@@ -6,7 +6,7 @@ const categories=['faction','attribute','specialty'];
 const fields=['height',...categories,'rank','release','version'];
 const state={};
 const t=k=>I18N[state.lang][k], nameOf=d=>d['name_'+state.lang]||d.display;
-const isCm=()=>state.unit==='cm', USUF=()=>isCm()?(({zh:' 厘米','zh-Hant':' 釐米'})[state.lang]||' cm'):({en:' in',ja:' インチ',zh:' 英寸','zh-Hant':' 英吋'})[state.lang];
+const isCm=()=>state.unit==='cm', USUF=()=>isCm()?(state.lang.startsWith('zh')?' 厘米':' cm'):({en:' in',ja:' インチ',zh:' 英寸','zh-Hant':' 英吋'})[state.lang];
 const fmt=(n,digits)=>Number(n.toFixed(digits)).toString();
 const height=d=>fmt(d.stature_cm/(isCm()?1:2.54),isCm()?d.precision_cm||1:1)+USUF();
 const fact=(d,k)=>refLabel(REFERENCE.agents[d.slug][k]);
@@ -122,11 +122,12 @@ function card(d){
   return `<article class="card" data-name="${d.slug}"><div class="imgbox">
     <a class="img-link" data-slug="${d.slug}" href="${charHref(d)}" aria-hidden="true" tabindex="-1"></a>
     ${smallPortrait(d,'loading="lazy" style="--dx:'+(d.dx||0)+'%"')}
-    <strong class="art-name">${esc(nameOf(d))}</strong>
     <button class="cmp" data-cmp="${d.slug}" aria-label="${t('compare')} · ${esc(nameOf(d))}"><span class="cmp-ico"></span><span class="cmp-lbl">${t('compare')}</span></button></div>
     <a class="card-main" data-slug="${d.slug}" href="${charHref(d)}"><div class="body">
-    <div class="card-feature"><b>${height(d)}</b><span>${t('height')}</span></div>
-    <small>${esc(fact(d,'faction'))}</small><div class="chips">${['attribute','specialty'].map(k=>`<span class="chip">${esc(fact(d,k))}</span>`).join('')}</div></div></a></article>`;
+    <strong class="art-name">${esc(nameOf(d))}</strong>
+    <small>${esc(fact(d,'faction'))}</small>
+    <div class="chips">${['attribute','specialty'].map(k=>`<span class="chip">${esc(fact(d,k))}</span>`).join('')}</div>
+    <small class="card-height">${t('height')} <span>${height(d)}</span></small></div></a></article>`;
 }
 function renderTable(list){
   const visible=columns.filter(k=>k==='name'||state.cols.includes(k));

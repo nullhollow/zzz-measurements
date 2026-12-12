@@ -112,7 +112,7 @@ function tuner(){
     $('#frequency').textContent=format(n);
     $('#profile').href=profile(d);
     const count=groups.get(n).length;
-    $('#matches').textContent=t(`${count} at ${format(n)} cm`,`同じ値のエージェント ${count}名`,`${format(n)} 厘米 · ${count} 人`,`${format(n)} 釐米 · ${count} 人`);
+    $('#matches').textContent=t(`${count} at ${format(n)} cm`,`同じ値のエージェント ${count}名`,`${format(n)} 厘米 · ${count} 人`,`${format(n)} 厘米 · ${count} 人`);
     $('#prev').disabled=index===0;$('#next').disabled=index===stops.length-1;
     $('#pin').textContent=pin?t('Unpin','固定を解除','取消固定','取消固定'):t('Pin as reference','基準に固定','设为基准','設為基准');
     $('#pin').setAttribute('aria-pressed',String(!!pin));

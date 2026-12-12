@@ -10,7 +10,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <title>Agent Stage · ZZZ</title>
   <link rel="icon" href="favicon.svg">
-  <link rel="preload" href="fonts/ZZZ-Hongmeng-web.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(()=>{
+  let lang=new URLSearchParams(location.search).get('lang');
+  if(['en','ja','zh','zh-Hant'].includes(lang))document.documentElement.lang=lang;
+})();</script>
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="stage/stage.css">
   <link rel="stylesheet" href="stage/skins.css">

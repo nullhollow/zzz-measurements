@@ -493,7 +493,9 @@ process.stdout.write(JSON.stringify(context.html(roster)));
 
     def test_traditional_font_coverage(self):
         from traditional import traditional
-        fonts = ['ZZZ-Hongmeng-web', 'NotoSansTC-900-zh-Hant']
+        self.assertEqual(traditional('身高 172 厘米'), '身高 172 厘米')
+        # Simplified names appear in alternateName metadata and the language menu.
+        fonts = ['NotoSansTC-900-zh-Hant', 'NotoSansSC-900-zh']
         covered = {code for name in fonts for code in TTFont(ROOT / 'fonts' / f'{name}.woff2').getBestCmap()}
         text = ''.join(p.read_text() for p in (ROOT / 'docs/zh-Hant').rglob('*.html'))
         for filename in ('agent_select_i18n', 'explorer_i18n', 'favourites_i18n', 'roster_sort_i18n'):

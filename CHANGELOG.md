@@ -2,6 +2,9 @@
 
 ## 2026-12-13
 
+- Enlarge mobile card artwork and give height a smaller, neutral label. Keep the agent name prominent in ZZZ Agents.
+- Use the display faces from HoYoverse’s character pages for each language. Use 厘米 throughout the Traditional Chinese interface.
+
 - Browse mobile portraits in a rounded square side rail on the roster and Stage. Swipe the art to change agents or open the grid to pick by name.
 - Place the desktop Top 5 picker beside the poster, match the angle of its panels and give full names room to wrap.
 - Choose 繁體中文 or 简体中文 on either site. Traditional Chinese includes profiles, tools, Studio, Stage and Favourites.

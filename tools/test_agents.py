@@ -23,6 +23,7 @@ def verify(out, rows, assets):
         assert path.suffix != '.csv' and not name.startswith('data/'), name
         if path.suffix in ('.html', '.js', '.css', '.xml', '.webmanifest', '.json', '.svg', '.txt'):
             text = path.read_text().replace(FONT, '')
+            assert '釐米' not in text, path
             match = EXCLUDED.search(text)
             assert not match, (path, text[match.start()-25:match.end()+42])
             assert not re.search(r'__[A-Z_]+__', text), path

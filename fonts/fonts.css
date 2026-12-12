@@ -168,9 +168,11 @@
 @font-face {
   font-family: 'ZZZ Hongmeng';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 900;
   font-display: swap;
-  src:url('ZZZ-Hongmeng-web.woff2') format('woff2');
+  src:local('yinpinhongmengtijianfan'),local('印品鸿蒙体GBK'),
+      url('https://zenless.hoyoverse.com/_nuxt/fonts/hongmengti.7e79f4e.woff2') format('woff2'),
+      url('ZZZ-Hongmeng-web.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Noto Sans JP 900';
@@ -189,3 +191,32 @@
   src:url('NotoSansTC-900-zh-Hant.woff2') format('woff2');
   unicode-range: U+3000-30FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
 }
+
+/* Local names are the full and PostScript names from the official character pages.
+   Keep the last source on our own origin for offline use and CDN changes. */
+@font-face {
+  font-family: '锐字云字库超粗黑简繁';
+  font-weight: 400 900;
+  font-display: swap;
+  src:local('REEJICloudChaoCuHeiGBT-Regular'),local('REEJI-CloudChaoCuHeiGBT'),local('锐字云字库超粗黑简繁'),
+      url('https://zenless.hoyoverse.com/_nuxt/fonts/CloudChaoCuHeiGBT.93efe2b.otf') format('opentype'),
+      url('NotoSansTC-900-zh-Hant.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'MOT-Ro GSan Serif StdN B';
+  font-weight: 400 900;
+  font-display: swap;
+  src:local('RoGSanSrfStdN-Bd'),local('MOT-Ro GSan Serif StdN B'),local('MOT-RoG2サンセリフStdN-B'),
+      url('https://zenless.hoyoverse.com/_nuxt/fonts/RoGSanSrfStdN-Bd.12dec18.woff2') format('woff2'),
+      url('NotoSansJP-900-jp.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'ZZZ Latin fallback';
+  font-weight: 400 900;
+  font-display: swap;
+  src:url('Inter-900-latin.woff2') format('woff2');
+}
+:root{--site-font:'ZZZ Hongmeng','Noto Sans JP 900','Noto Sans SC Display','Noto Sans TC Display',sans-serif}
+:root:lang(zh){--site-font:'ZZZ Hongmeng','Noto Sans SC Display','Noto Sans SC','Noto Sans TC Display',sans-serif}
+:root:lang(zh-Hant){--site-font:'锐字云字库超粗黑简繁','Noto Sans TC Display','ZZZ Latin fallback','Noto Sans SC Display','PingFang TC',sans-serif}
+:root:lang(ja){--site-font:'MOT-Ro GSan Serif StdN B','Noto Sans JP 900','ZZZ Latin fallback','Noto Sans TC Display','Noto Sans SC Display','Hiragino Sans',sans-serif}

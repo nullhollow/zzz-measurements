@@ -1,6 +1,6 @@
 # ZZZ Female Measurements
 
-A static, self-contained reference for the female *Zenless Zone Zero* roster: height,
+A static reference for the female *Zenless Zone Zero* roster: height,
 bust, under-bust, waist, hips and thigh circumference in cm and inches, plus
 proportions and UK/US/EU bra sizing.
 
@@ -11,8 +11,7 @@ Live site: <https://nullhollow.github.io/zzz-measurements/>
 [ZZZ Agents](https://nullhollow.github.io/zzz/) is the separate artwork and height edition.
 Build it with `python3 tools/pack_site.py --edition agents --out build/zzz` in a fresh directory.
 It shares the roster, face crops, Studio, Stage, palettes, Favourites board and fonts.
-Only identity, artwork, game facts and height belong in this edition. It loads the existing
-Inpin font from the original Pages site. Saved boards, settings and offline caches are separate.
+Only identity, artwork, game facts and height belong in this edition. Its Inpin fallback uses the existing subset on the original Pages site. Saved boards, settings and offline caches are separate.
 
 `tools/agents_site.py` selects the allowed fields, assets and shared template sections.
 `tools/agents/` supplies the height-specific interaction code, styles and translations.
@@ -291,7 +290,7 @@ Personal rankings never change measurement data or comparison state.
 Export image creates a 2160 px wide JPG (maximum encoder quality) with content-driven height, localized
 names, the optional title/author, tier colours and artwork credit. Preview uses the lossless PNG rendering of the same canvas. Empty tiers and unranked entries are
 omitted. English names split within a word receive a hyphen. The canvas renders
-at twice the layout resolution, using native portrait sources and the bundled game font.
+at twice the layout resolution, using native portrait sources and the selected interface font.
 
 **Top 5 poster** (`favourites.html#mode=poster`) creates a 3200 × 1600 JPG.
 Choose five agents or import the first five from the tier list. Tap an agent
@@ -376,26 +375,27 @@ four-language strings. Personal text such as poster signatures stays unchanged.
 
 ## Typography
 
-The primary UI face is a subset of **印品鸿蒙体 / inpin hongmengti**, the Chinese
-face used by ZZZ's UI. It was subset from the site owner's installed `ZZZ.ttf`
-to the characters on this site, so it covers the English labels, Chinese copy
-and most Japanese kana/kanji in one family.
+The two editions share the language-specific stacks in `fonts/fonts.css`.
+The browser checks installed names, then the matching webfont hosted by
+[HoYoverse](https://zenless.hoyoverse.com/en-us/character?id=156728).
+The locale is selected before layout so a Traditional Chinese page can
+skip the English font download. The build never downloads these webfonts.
 
-Two notes:
+| Interface | Preferred face | Offline fallback |
+| --- | --- | --- |
+| English, 简体中文 | 印品鸿蒙体GBK | Existing Inpin subset and Noto Sans SC |
+| 繁體中文 | 锐字云字库超粗黑简繁 | Noto Sans TC and Inter |
+| 日本語 | MOT-Ro GSan Serif StdN B | Noto Sans JP and Inter |
 
-- 印品鸿蒙体 is a commercial typeface. The subset is included at the owner's
-  direction; public web embedding/redistribution needs a licence from
-  [inpin](https://inpin.cn/). See `fonts/LICENSE-ZZZ-Hongmeng.txt`.
-- The available GB2312 cut does not contain 58 Japanese characters used by the
-  profiles, including `見`, `長`, `開`, `時` and `・`. Those glyphs fall back to a
-  weight-matched **Noto Sans JP 900** subset, with Noto Sans JP as a further fallback. Simplified Chinese uses Noto Sans SC. Traditional Chinese uses an OFL-licensed
-  Noto Sans TC 900 subset. This avoids tofu while keeping the ZZZ face wherever
-  it has a glyph.
+The remote font URLs can change. After changing them check rendered faces and
+test with the font host blocked. Font licences remain separate from the game
+artwork. No licence is included for the external faces. See
+`fonts/LICENSE-ZZZ-Hongmeng.txt` for the existing subset.
 
 Rebuild the fallback font subsets with `tools/update_cjk_fonts.py` (requires
 `fonttools[woff]` from `requirements.txt`). It subsets full OFL source files in memory
 and preserves the existing font families and licences. Rebuild the
-primary ZZZ subset from a licensed local source with:
+Inpin fallback subset from a licensed local source with:
 
 ```bash
 python3 tools/pack_site.py

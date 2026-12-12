@@ -3,7 +3,7 @@ import {t} from './shared.js';
 export function ideas(){
   return {
     tuner:[
-      t('Drag along a centimetre scale. Each spike shows how many agents share that measurement.','目盛りをドラッグ。線が長いほど同じ値の人が多くなります。','拖动厘米刻度，竖线越高，测量值相同的代理人越多。','拖曳釐米刻度，豎線越高，測量值相同的代理人越多。'),
+      t('Drag along a centimetre scale. Each spike shows how many agents share that measurement.','目盛りをドラッグ。線が長いほど同じ値の人が多くなります。','拖动厘米刻度，竖线越高，测量值相同的代理人越多。','拖曳厘米刻度，豎線越高，測量值相同的代理人越多。'),
       t('Release between marks to snap to the closest agent. The large portrait loads only when you stop.','指を離すと一番近い値に合い、その人の立ち絵を読み込みます。','松手后自动吸附到最近的数值，停稳再加载大图。','松手後自動吸附到最近的數值，停穩再載入大圖。'),
       t('Choose another face in the highlighted group to explore a tie without moving the needle.','同じ値の顔写真を選ぶと、針を動かさずに切り替えられます。','点选同一刻度下的其他头像，比较数值相同的代理人。','點選同一刻度下的其他頭像，比較數值相同的代理人。'),
       t('Pin one agent. The reference notch stays on the scale while the gap updates.','一人を基準に固定すると、目盛りに印が残り、差が更新されます。','固定一位代理人，刻度上会保留基准标记，并实时显示差值。','固定一位代理人，刻度上會保留基准標記，並實時顯示差值。'),

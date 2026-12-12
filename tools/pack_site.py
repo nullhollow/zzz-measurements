@@ -135,9 +135,10 @@ def service_worker(out, html, tools_html, favourites_html, studio_files, *, shar
     digest = hashlib.sha256((html + tools_html + favourites_html).encode())
     for name in studio_files:
         digest.update((out / name).read_bytes())
+    digest.update((out / 'fonts/fonts.css').read_bytes())
     version = digest.hexdigest()[:10]
     fonts = sorted(p.name for p in (ROOT / 'fonts').glob('*.woff2')
-                   if p.name.startswith(('ZZZ-Hongmeng-', 'NotoSansJP-', 'NotoSansSC-', 'NotoSansTC-')))
+                   if p.name.startswith(('ZZZ-Hongmeng-', 'Inter-900-latin.woff2', 'NotoSansJP-', 'NotoSansSC-', 'NotoSansTC-')))
     shell = ['./', 'index.html', 'tools.html', 'favourites.html', 'methodology.html', 'offline.html', 'manifest.webmanifest',
              'favicon.svg', 'favicon.ico', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
              'fonts/fonts.css', 'data/measurements.json'] + [f'fonts/{f}' for f in fonts]

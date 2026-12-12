@@ -22,7 +22,7 @@ const metric=k=>({
   height:t('Height','身長','身高','身高'),bust:t('Bust','バスト','胸围','胸圍'),waist:t('Waist','ウエスト','腰围','腰圍'),
   hip:t('Hips','ヒップ','臀围','臀圍'),thigh:t('Thigh','太もも','大腿围','大腿圍')
 })[k];
-const unit=()=>t('cm','cm','厘米','釐米');
+const unit=()=>t('cm','cm','厘米','厘米');
 const usesMeasurements=scene=>scene==='tuner'||scene==='finish';
 let readings;
 async function loadReadings(){

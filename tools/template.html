@@ -33,7 +33,6 @@
 <script type="application/ld+json">/*__JSONLD__*/</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="preload" href="fonts/ZZZ-Hongmeng-web.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root{--radius:18px}
@@ -222,13 +221,18 @@
   .pct.wide .prow span{flex-basis:44px; font-size:9.5px}
   .pct.wide .prow b{flex-basis:26px; font-size:12px}
   .card .body{padding:12px 13px 14px; display:flex; flex-direction:column; gap:9px; flex:1}
+  .card .body>small{font:12px/1.45 var(--body);color:var(--dim)}
   .card .name{font-family:var(--disp); font-size:20px; line-height:1.04; text-transform:uppercase}
   .card .name small{display:block; margin-top:4px; font-family:var(--num); font-weight:600;
     font-size:11px; letter-spacing:.04em; color:var(--dim); text-transform:none}
-  .card .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:6px}
+  .card .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:6px;container-type:inline-size}
   .card .stat{background:#08080a; border:1px solid var(--line); border-radius:10px; padding:6px 8px}
   .card .stat .v{font-family:var(--num); font-weight:700; font-size:15px; line-height:1.15}
   .card .stat .k{font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); margin-top:2px}
+  @container(max-width:265px){
+    .card .stat{padding-inline:4px}
+    .card .stat .v{font-size:clamp(12px,5.6cqw,14px)}
+  }
   .chips{display:flex; flex-wrap:wrap; gap:5px}
   .chip{display:inline-block; border:1px solid var(--line2); border-radius:999px; padding:4px 10px;
     font-size:9.5px; letter-spacing:.13em; text-transform:uppercase; color:#e8e8ee; white-space:nowrap}
@@ -594,7 +598,7 @@
   @media (max-width:560px){
     /* one horizontal card per row: art on the left, readable data on the right */
     .grid{grid-template-columns:1fr}
-    .card{display:grid; grid-template-columns:132px minmax(0,1fr)}
+    .card{display:grid; grid-template-columns:clamp(132px,40vw,205px) minmax(0,1fr)}
     .card-main{display:block}
     .card .imgbox{aspect-ratio:auto; height:100%; min-height:230px;
       border-bottom:0; border-right:1px solid var(--line)}
@@ -1382,7 +1386,8 @@ function chipsHTML(d){
 
 function cardValues(d){
   const u = isCm()? 'cm' : 'in';
-  const feature=sortedStat(d);
+  // Height already has a dedicated line below the selected statistic.
+  const feature=CARD_SORTS[state.sort].k==='height'?{value:'',label:''}:sortedStat(d);
   const dx = (d.dx!=null && state.art==="official") ? ` style="--dx:${d.dx}%"` : '';
   const note = noteFor(d) ? `<div class="note">${esc(noteFor(d))}</div>` : '';
   const stick = (d.outfit || d.variant_of) ? `<span class="stick">${esc(d.outfit||"variant")}</span>` : '';

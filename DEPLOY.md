@@ -1,6 +1,6 @@
 # Deploying ZZZ Female Measurements
 
-Everything the site needs lives in **`docs/`** — the roster and tools pages, 216 static
+The published files live in **`docs/`** — the roster and tools pages, 216 static
 character pages (54 agents × English/Japanese/Simplified Chinese/Traditional Chinese), four
 methodology/FAQ pages, the dataset exports, WebP artwork, bundled fonts, icons, the
 service worker and the crawler files. Nothing else in the repository is served.
@@ -24,7 +24,7 @@ docs/
   robots.txt sitemap.xml .nojekyll
   og.png favicon.* icon-*.png
   phoenix_*.png             two native transparent outfit masters
-  fonts/                   22 woff2 + fonts.css + OFL/licence notes (local)
+  fonts/                   23 woff2 + fonts.css + OFL/licence notes (local)
   originals/               80 source-original PNGs, loaded on demand
   images/                  51 sheet crops + measurement guide + 20 agent icons + 2 supplied logos + 2 UI variants + 3 stage cutouts
   character_images/        58 portraits + 26 outfit renders + responsive thumbs/ + 54 native face crops + 26 outfit previews
@@ -122,6 +122,10 @@ source, CSV, `docs/`, working files and Actions workflows out of that destinatio
    existing `fonts/ZZZ-Hongmeng-web.woff2` URL. Verify it loads without copying it into `zzz`.
 
 The default pack command and `--edition measurements` still build `docs/` for the original site.
+
+Both editions use the public font URLs in `fonts/fonts.css` for the selected language.
+The service worker preloads local fallbacks. Verify the rendered family after
+deployment and check offline behaviour if upstream files change.
 
 ## 4. CI
 

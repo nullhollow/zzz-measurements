@@ -8,6 +8,7 @@ from make_faces import face_window
 from reference import STAGE_ART
 from stage_colour import stage_colour
 from studio import agent
+from theme import language_init
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
@@ -42,7 +43,7 @@ def record(row):
     return item
 
 
-def pack_stage(out, site, data, *, font='fonts/ZZZ-Hongmeng-web.woff2'):
+def pack_stage(out, site, data):
     dest = out / 'stage'
     dest.mkdir()
     for source in sorted((TOOLS / 'stage').iterdir()):
@@ -54,5 +55,6 @@ def pack_stage(out, site, data, *, font='fonts/ZZZ-Hongmeng-web.woff2'):
     for page in pages:
         template = TOOLS / page.replace('.html', '.tmpl.html')
         html = template.read_text().replace('__SITE_URL__', site)
-        (out / page).write_text(html.replace('fonts/ZZZ-Hongmeng-web.woff2', font))
+        locale = language_init(query=True, saved=False)
+        (out / page).write_text(html.replace('/*__LANGUAGE_JS__*/', locale))
     return pages + [p.relative_to(out).as_posix() for p in sorted(dest.iterdir())]

@@ -8,7 +8,7 @@ from traditional import traditional
 
 from reference import REFERENCE, LABELS, VIEWER_KEYS, label, POSTER_FOCUS
 from stage import pack_stage, record
-from theme import adaptive_css, THEME_JS
+from theme import language_init, adaptive_css, THEME_JS
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
@@ -77,7 +77,7 @@ def studio(out, site, rows):
     dest = out / 'studio'
     dest.mkdir()
     data = [record(row) for row in rows]
-    page = render(source('studio.tmpl.html').replace('fonts/ZZZ-Hongmeng-web.woff2', FONT), THEME_JS=scoped(THEME_JS),
+    page = render(source('studio.tmpl.html'), THEME_JS=scoped(language_init(query=True) + THEME_JS),
                   STUDIO_CSS=clean_css(adaptive_css(source('studio.css'))), ROSTER=js(data))
     (out / 'studio.html').write_text(page.replace('__SITE_URL__', site))
     values = {d['slug']: d['stature_cm'] for d in rows}
@@ -276,7 +276,6 @@ def head(title, url, description, prefix='', lang='en'):
 <meta property="og:description" content="{escape(description)}">
 <link rel="manifest" href="{prefix}manifest.webmanifest"><link rel="icon" href="{prefix}favicon.svg">
 <script>{scoped(THEME_JS)}</script>
-<link rel="preload" href="{FONT}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{prefix}fonts/fonts.css"><link rel="stylesheet" href="{prefix}agents.css">
 """
 
@@ -429,7 +428,7 @@ def build(out, site, rows, manifest, not_found, service_worker, sitemap, link_ch
     data = [project(row) for row in rows]
     paths = assets(out, data)
     copy = translations()
-    modules = pack_stage(out, site, rows, font=FONT) + studio(out, site, rows)
+    modules = pack_stage(out, site, rows) + studio(out, site, rows)
     template = source('template.html')
     hero = section(template, '<header class="hero">', '<main id="main"')
     hero = hero.replace('MEASUREMENTS', 'AGENTS').replace('/*__COUNT__*/', str(len(data)))
@@ -441,6 +440,7 @@ def build(out, site, rows, manifest, not_found, service_worker, sitemap, link_ch
         url = site + (name + '.html' if name != 'index' else '')
         nav = navigation(name, labels=copy['en'])
         start = head(title, url, 'Zenless Zone Zero agent profiles, heights, artwork and outfits.')
+        start += '<script>' + scoped(language_init()) + '</script>'
         if name == 'favourites':
             page = favourites(data, start, nav, hero, copy)
         else:
