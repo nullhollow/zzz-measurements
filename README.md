@@ -61,7 +61,7 @@ The Agents view and [Stage](https://nullhollow.github.io/zzz-measurements/stage.
 - **Lookbook** compares outfits in folding panels or eye-level strips. **Detail** lets you drag a frame over the illustration at 50% or 100%.
 - **Agent Pass** switches outfits as you tilt. On a supported touch device, enable **Phone tilt** over HTTPS with reduced motion off. Allow orientation access if prompted. **Recenter** sets the neutral angle. Dragging or moving the slider returns to manual control. **Print pass** sends the visible look to Studio.
 
-`tools/stage.py` builds the art roster from the shared portraits and framing metadata. `tools/stage_colour.py` samples two 32 × 32 views of each look, scores neighbouring hues and adjusts contrast at build time. No orientation readings are saved or transmitted.
+`tools/stage.py` builds the art roster from the shared portraits and framing metadata. `tools/stage_colour.py` samples two 32 × 32 views of each look, scores neighbouring hues and adjusts contrast at build time. Use the Pillow version in `requirements.txt` so pixel rounding matches CI. No orientation readings are saved or transmitted.
 
 ## Studio
 
