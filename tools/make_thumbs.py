@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Build the responsive artwork set used by cards, the table and the podium.
 
-For every portrait in character_images/ this writes five files under thumbs/:
+For every portrait in character_images/ this writes six files under thumbs/:
 
     <slug>.webp                 640 px longest side, WebP q78
     320/<slug>.webp             320 px longest side, WebP q76
     avif/<slug>.avif            640 px longest side, AVIF q60
     avif/320/<slug>.avif        320 px longest side, AVIF q60
     avif/1024/<slug>.avif       1024 px longest side, AVIF q60
-    avif/1280/<slug>.avif       full 1280 px source, AVIF q60
+    avif/1280/<slug>.avif       1280 px longest side, AVIF q60
 
 AVIF is used first (roughly 35% smaller); WebP is the fallback. The 1024 set is
 what 2x desktop cards and character-page heroes pick, so they stay sharp instead
-of upscaling a 640 px thumb. The original 1024 px WebP stays in character_images/
+of upscaling a 640 px thumb. The full WebP stays in character_images/
 as the largest WebP fallback and for the detail view.
 
 Usage: python3 tools/make_thumbs.py [--force]

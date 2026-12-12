@@ -69,9 +69,9 @@ def main():
     base = render(256)
     base.save(os.path.join(ROOT, 'favicon.ico'),
               sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
-    render(512).save(os.path.join(ROOT, 'icon-512.png'))          # manifest / apple-touch icon
-    render(192).save(os.path.join(ROOT, 'icon-192.png'))
-    render_maskable(512).save(os.path.join(ROOT, 'icon-maskable-512.png'))
+    render(512).save(os.path.join(ROOT, 'icon-512.png'), optimize=True)          # manifest / apple-touch icon
+    render(192).save(os.path.join(ROOT, 'icon-192.png'), optimize=True)
+    render_maskable(512).save(os.path.join(ROOT, 'icon-maskable-512.png'), optimize=True)
     print('wrote favicon.svg, favicon.ico, icon-192.png, icon-512.png, icon-maskable-512.png',
           f"({os.path.getsize(os.path.join(ROOT, 'favicon.svg'))} B / "
           f"{os.path.getsize(os.path.join(ROOT, 'favicon.ico'))} B / "

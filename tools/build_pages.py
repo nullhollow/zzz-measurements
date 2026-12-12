@@ -18,6 +18,7 @@ import argparse
 import csv
 import html
 import json
+from functools import cache
 from pathlib import Path
 from urllib.parse import quote
 from PIL import Image
@@ -27,14 +28,12 @@ from profile_text import profile_summary
 from analysis_math import matches
 
 ROOT = Path(__file__).resolve().parent.parent
-_WIDTH = {}
 
 
-def intrinsic_width(rel):
-    if rel not in _WIDTH:
-        with Image.open(ROOT / rel) as im:
-            _WIDTH[rel] = im.size[0]
-    return _WIDTH[rel]
+@cache
+def image_size(rel):
+    with Image.open(ROOT / rel) as im:
+        return im.size
 
 
 DATA = json.loads((ROOT / 'tools/data.json').read_text())
@@ -310,16 +309,15 @@ def pct_bars(r, lang='en'):
         for label, p, col in rows)
 
 
-def hero_picture(d, prefix='../', name=None, alt_word='official portrait'):
-    s = d['official']
-    name = name or d['display']
-    sizes = '(max-width:760px) 360px, 340px'
-    height = round(440 / d['ar']) if d.get('ar') else 700
-    w320 = intrinsic_width(f'character_images/thumbs/320/{s}.webp')
-    w640 = intrinsic_width(f'character_images/thumbs/{s}.webp')
-    w1024 = intrinsic_width(f'character_images/thumbs/avif/1024/{s}.avif')
-    w1280 = intrinsic_width(f'character_images/thumbs/avif/1280/{s}.avif')
-    wfull = intrinsic_width(f'character_images/{s}.webp')
+def profile_picture(s, prefix, alt, lazy=False):
+    # The canonical gallery preview can reuse the portrait chosen for the hero.
+    sizes = '(max-width:760px) min(320px, calc(100vw - 40px)), min(340px, 38vw)'
+    load = ' loading="lazy" decoding="async"' if lazy else ''
+    w320 = image_size(f'character_images/thumbs/320/{s}.webp')[0]
+    w640 = image_size(f'character_images/thumbs/{s}.webp')[0]
+    w1024 = image_size(f'character_images/thumbs/avif/1024/{s}.avif')[0]
+    w1280 = image_size(f'character_images/thumbs/avif/1280/{s}.avif')[0]
+    wfull, height = image_size(f'character_images/{s}.webp')
     avif = (f'{prefix}character_images/thumbs/avif/320/{s}.avif {w320}w, '
             f'{prefix}character_images/thumbs/avif/{s}.avif {w640}w, '
             f'{prefix}character_images/thumbs/avif/1024/{s}.avif {w1024}w, '
@@ -329,8 +327,8 @@ def hero_picture(d, prefix='../', name=None, alt_word='official portrait'):
             f'{prefix}character_images/{s}.webp {wfull}w')
     return (f'<picture>'
             f'<source type="image/avif" srcset="{avif}" sizes="{sizes}">'
-            f'<img src="{prefix}character_images/thumbs/{s}.webp" srcset="{webp}" '
-            f'sizes="{sizes}" width="440" height="{height}" alt="{esc(name)} {esc(alt_word)}">'
+            f'<img{load} src="{prefix}character_images/thumbs/{s}.webp" srcset="{webp}" '
+            f'sizes="{sizes}" width="{wfull}" height="{height}" alt="{esc(alt)}">'
             f'</picture>')
 
 
@@ -421,28 +419,27 @@ def character_page(d, prev_d, next_d, lang='en'):
     official=info.get('official',{}).get(lang)
     info_html=f'<h2>{esc(p["agentInfo"])}</h2><dl class="agent-facts">{facts}</dl><div class="reference-links">'+(f'<a href="{esc(official)}">{esc(p["officialProfile"])}</a>' if official else '')+f'<a href="{esc(info.get("source",""))}">{esc(p["referenceSource"])}</a></div>'
     original_items=artwork_items(d,prefix,p,lang)
-    gallery = []
-    gallery.append((f"{prefix}character_images/thumbs/{d['official']}.webp",
-                    f"{d.get('outfit') or nm} — {p['outfit_portrait'] if d.get('outfit') else p['official_portrait']}",
-                    p['measured_outfit'] if d.get('outfit') else p['official_portrait'],
-                    f"{prefix}character_images/thumbs/avif/{d['official']}.avif" if d.get('outfit') else None))
+    portrait_label = d.get('outfit') or p['official_portrait']
+    hero = profile_picture(d['official'], prefix, f"{nm} {portrait_label}")
+    alt = f"{d.get('outfit') or nm} — {p['outfit_portrait'] if d.get('outfit') else p['official_portrait']}"
+    gallery = [(profile_picture(d['official'], prefix, alt, lazy=True), alt,
+                p['measured_outfit'] if d.get('outfit') else p['official_portrait'])]
     if d.get('skin'):
         skin = d['skin']
-        gallery.append((f"{prefix}character_images/{skin['official']}.webp",
-                        f"{skin['outfit']} — {p['measured_outfit']}",
-                        p['measured_outfit'], None))
+        alt = f"{skin['outfit']} — {p['measured_outfit']}"
+        gallery.append((profile_picture(skin['official'], prefix, alt, lazy=True), alt, p['measured_outfit']))
     for it in d['outfits']:
-        avif = f"{prefix}character_images/{it['avif']}" if it.get('avif') else None
-        gallery.append((f"{prefix}character_images/{it['file']}",
-                        f"{p['originalOutfit'] if it.get('original') else it['label']} — {p['outfit_portrait']}",
-                        p['originalArtNote'] if it.get('original') else f"{it['type']} · {p['art_only']}", avif))
-    def gallery_item(index,src, alt, cap, avif=None):
+        alt = f"{p['originalOutfit'] if it.get('original') else it['label']} — {p['outfit_portrait']}"
+        src = prefix + 'character_images/' + it['file']
         img = f'<img loading="lazy" decoding="async" src="{esc(src)}" alt="{esc(alt)}">'
-        if avif:
+        if it.get('avif'):
+            avif = prefix + 'character_images/' + it['avif']
             img = f'<picture><source type="image/avif" srcset="{esc(avif)}">{img}</picture>'
-        return (f'<figure>{img}<figcaption><b>{esc(alt.split(" — ")[0])}</b>'
-                f'{esc(cap)} <a href="{esc(original_items[index]["file"])}" data-art-index="{index}">{esc(p["viewOriginal"])}</a></figcaption></figure>')
-    gallery_html = ''.join(gallery_item(i,*item) for i,item in enumerate(gallery))
+        gallery.append((img, alt, p['originalArtNote'] if it.get('original') else f"{it['type']} · {p['art_only']}"))
+    gallery_html = ''.join(
+        f'<figure>{img}<figcaption><b>{esc(alt.split(" — ")[0])}</b>{esc(cap)} '
+        f'<a href="{esc(original_items[i]["file"])}" data-art-index="{i}">{esc(p["viewOriginal"])}</a></figcaption></figure>'
+        for i, (img, alt, cap) in enumerate(gallery))
     viewer_config=json.dumps({'items':original_items,'copy':{key:p.get(key,{'light':'Light','dark':'Dark','close':'Close'}.get(key,key)) for key in VIEWER_KEYS}},ensure_ascii=False).replace('</','<\\/')
     viewer_script=(ROOT/'tools/artwork.js').read_text()
 
@@ -470,7 +467,7 @@ def character_page(d, prev_d, next_d, lang='en'):
                 home=prefix, path=page_path) + f'''
 <main>
   <section class="hero">
-    {hero_picture(d, prefix=prefix, name=nm, alt_word=d.get('outfit') or p['official_portrait'])}
+    {hero}
     <div>
       <p class="eyebrow">{esc(p['eyebrow'])}</p>
       <h1>{esc(nm)}</h1>

@@ -43,7 +43,7 @@ Optional asset steps (already committed):
 
 ```bash
 python3 tools/refetch_images.py   # official renders at 1280 px tall (needs network)
-python3 tools/make_thumbs.py      # 320/640/1024/1280 WebP + AVIF responsive set
+python3 tools/make_thumbs.py      # 320/640 WebP and 320/640/1024/1280 AVIF
 python3 tools/make_favicon.py     # SVG, ICO, PWA + maskable icons
 python3 tools/make_og.py          # social card (needs Chrome)
 ```
@@ -69,9 +69,10 @@ These facts never enter measurement calculations or rankings.
 
 The original artwork viewer works on profiles and inside the chart. It supports fit,
 true 100% pixel view, zoom/pan, keyboard navigation, background choices and downloads.
-`originals/` contains 77 unmodified source PNGs, approximately 113 MiB.
-They load only when the viewer opens and are not part of the service-worker install
-cache. SHA-256, dimensions, byte sizes and source URLs are recorded in the reference
+`originals/` contains 80 unmodified source PNGs, totalling 116.5 MiB.
+The original viewer and full-resolution poster export load them on demand.
+The service worker caches requested artwork by content hash, so a page update
+can reuse identical images. SHA-256, dimensions, byte sizes and source URLs are recorded in the reference
 manifest. Some source PNGs include backgrounds that are absent from curated previews.
 
 To deliberately refresh the external references and originals, run
@@ -191,7 +192,7 @@ methodology. The public measurement schema is unchanged. Old `#view=distribution
 Tool section changes create browser-history entries; field edits replace the
 current entry. A shared sticky container keeps tool navigation above its controls.
 Navigation carries filters, comparison selections, units, theme and language between
-pages. The packed site contains 54 entries, 162 profiles and 798 files (about 148.2 MB).
+pages. The packed site contains 54 entries, 162 profiles and 798 files (about 148.3 MiB).
 
 ## Measurement analysis
 
@@ -362,15 +363,20 @@ python3 tools/pack_site.py
 
 ## Payload
 
-Cards, the table and the podium use a `<picture>` set: AVIF 320/640/full-1024
-with WebP fallbacks and per-card `sizes`. 1x desktop cards get the 640 set at
-roughly 1:1; 2x desktop and phone cards pick the full 1024 render instead of
-upscaling the 640 thumb. A 2x phone loads ~430 KB of artwork for the first screen
-(podium plus visible cards), and the rest lazy-loads. Character-page heroes use a 1280 px AVIF/source set, the gallery uses 640 px
-thumbs and the detail view uses the 1280 px source render. Outfit art with an
-AVIF source serves AVIF first and WebP as the fallback. The HTML is ~84 KB
-gzipped locally (GitHub Pages serves it compressed), and the page keeps its 54
-static cards.
+The roster ships 54 static cards. Cards and podiums use responsive 320, 640 and
+1024 px AVIF portraits with WebP fallbacks. The closed Leaders panel loads its
+portraits on first open. Tables, similar-agent links, the lineup and the game
+use the 320 px previews. Analysis selects a file for its inspector's display size.
+
+Profiles share responsive sources up to 1280 px between the hero and the first
+gallery preview. Measured outfits have the same size choices. Favourites loads
+the existing close-up portraits as the tiles approach the visible picker.
+The original viewer and poster export retain access to the source PNGs.
+
+On the 54-agent build, a cold Chrome session at 390 × 844 CSS pixels and 3×
+density requested 234 KiB of image bodies for the initial roster. At 1440 × 900
+and 2× density it requested 553 KiB. These measurements exclude the service-worker
+install, headers, HTML and fonts.
 
 Kafka's measurements were calculated by the project owner with AI assistance
 using a 3D model provided by hiragara. Her 172 cm height includes heels,

@@ -316,6 +316,7 @@ html[data-theme="light"]{
   td.num{font-family:var(--num); font-weight:600}
   td .mini{color:var(--dimmer); font-size:9.5px; font-family:var(--num); font-weight:500}
   tbody tr:focus-within td{background:#ffffff10}
+  #tbl picture,.sim picture,.gamefigure picture,.analysis-inspect picture{display:contents}
   .thumb{width:34px; height:64px; object-fit:cover; object-position:center top;
     border:1px solid var(--line2); border-radius:6px; display:block; background:#0c0c10}
   .tname{color:#fff; text-decoration:none; font-weight:700}
@@ -4144,12 +4145,17 @@ function filtered(ignoreRanges=false){
 const THUMB = 'character_images/thumbs';
 const officialSrc = r => `character_images/${r.official}.webp`;
 const imgSrc = d => d.sheet_available===false?officialSrc(d):`images/${d.img}.webp`;
-const thumbSrc = d => state.art==="official"||d.sheet_available===false ? `${THUMB}/320/${d.official}.webp` : `images/${d.img}.webp`;
+function smallPortrait(d, attributes, art='official'){
+  const img = src => `<img ${attributes} decoding="async" src="${src}" alt="">`;
+  if(art==='sheet' && d.sheet_available!==false) return img(imgSrc(d));
+  return `<picture><source type="image/avif" srcset="${THUMB}/avif/320/${d.official}.avif">`+
+    img(`${THUMB}/320/${d.official}.webp`)+'</picture>';
+}
 function mediaFor(d, sizes, opts={}){
   const lazy = opts.lazy !== false;
   const load = lazy ? ' loading="lazy"' : '';
   const prio = opts.priority ? ` fetchpriority="${opts.priority}"` : '';
-  if(state.art==="sheet"&&d.sheet_available!==false) return `<img${load}${prio} decoding="async" src="images/${d.img}.webp" data-fallback="character_images/${d.official}.webp" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="">`;
+  if((opts.art ?? state.art)==="sheet"&&d.sheet_available!==false) return `<img${load}${prio} decoding="async" src="images/${d.img}.webp" data-fallback="character_images/${d.official}.webp" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="">`;
   const s = d.official;
   const dx = d.dx!=null ? ` style="--dx:${d.dx}%"` : '';
   const w320=d.w320||320, w640=d.w640||640, w1024=d.w1024||1024, wfull=d.wfull||w1024;
@@ -4281,7 +4287,7 @@ function renderTable(list){
     const tds = COLS.map(c=>{
       if(c.k==="name"){
         return `<td><div style="display:flex;align-items:center;gap:8px">
-          <img class="thumb" loading="lazy" decoding="async" src="${thumbSrc(d)}" alt="" width="34" height="64">
+          ${smallPortrait(d, 'class="thumb" loading="lazy" width="34" height="64"', state.art)}
           <span><a class="tname" data-slug="${esc(d.slug)}" href="${charHref(d)}">${esc(nameOf(d))}</a>${d.variant_of?`<span class="badge">${esc(t('variant'))}</span>`:''}</span></div></td>`;
       }
       const raw = ROSTER_FIELDS[c.k](d,state.lang);
@@ -4338,11 +4344,12 @@ const PODIUM_CATS = [
     f:d=>`score ${d.hourglass_score.toFixed(3)}`, x:d=>`WHR ${d.whr.toFixed(3)}`},
 ];
 function renderPodium(){
+  if(!$('#leaders').open) return;
   const picks = PODIUM_CATS.map(cat=>{
     const pool = DATA.filter(d=>cat.pick(d)!=null);
     return [...pool].sort((a,b)=> cat.asc ? cat.pick(a)-cat.pick(b) : cat.pick(b)-cat.pick(a)).slice(0,3);
   });
-  const sig = picks.map(p=>p.map(d=>d.name).join(",")).join("|") + "|" + state.unit + state.lang + state.cupSystem;
+  const sig = picks.map(p=>p.map(d=>d.name).join(",")).join("|") + "|" + state.unit + state.lang + state.cupSystem + state.art;
   if(sig === renderPodium._sig) return;
   renderPodium._sig = sig;
   $("#podstrip").innerHTML = PODIUM_CATS.map((cat,i)=>{
@@ -4536,7 +4543,7 @@ function openModal(slug, opts){
           ${noteFor(r)?`<div class="mnote">${esc(t('chartNote'))}: ${esc(noteFor(r))}</div>`:""}
         </div>
         <div class="sect"><h3>${esc(t('similar'))}</h3><button class="btn" id="customizeMatch">${esc(t('customize'))}</button>
-          <div class="simrow">${similarTo(d).map(s=>`<button type="button" class="sim" data-sim="${esc(s.d.slug)}"><img src="${THUMB}/320/${s.d.official}.webp" alt="" width="22" height="34">${esc(nameOf(s.d))}</button>`).join('')}</div>
+          <div class="simrow">${similarTo(d).map(s=>`<button type="button" class="sim" data-sim="${esc(s.d.slug)}">${smallPortrait(s.d, 'width="22" height="34"')}${esc(nameOf(s.d))}</button>`).join('')}</div>
         </div>
         <div class="mfoot">
           <a class="btn primary" href="${charHref(d)}">${esc(t('fullProfile'))}</a>
@@ -4846,6 +4853,7 @@ $("#grid").addEventListener("click", e=>{
   const d = byName.get(a.closest(".card").dataset.name);
   if(d) openModal(d.slug);
 });
+$("#leaders").addEventListener("toggle", renderPodium);
 $("#podstrip").addEventListener("click", e=>{
   const a = e.target.closest(".slot[data-slug]");
   if(!a) return;
@@ -5435,7 +5443,7 @@ function gameHTML(){
   const round=gameRound,figures=round?[bySlug.get(round.left),bySlug.get(round.right)]:[];
   return `<div class="toolform"><label for="gameMetric">${esc(t('metric'))}<select id="gameMetric">${distributionOptions(key)}</select></label>${key!=='cup'?`<label for="gameBasis">${esc(t('basis'))}<select id="gameBasis"${key==='height'?' disabled':''}>${basisOptions(basis)}</select></label>`:''}<button class="btn" id="gameReset">${esc(t('gameReset'))}</button></div>
     <p class="toolnote">${esc(t(key==='cup'?'cupGameNote':'gameNote'))}</p><div class="toolstats"><span>${esc(t('gameScore'))}<strong>${gameScore.correct} / ${gameScore.total}</strong></span><span>${esc(t('streak'))}<strong>${gameScore.streak}</strong></span></div>
-    ${!round?`<p>${esc(t('notEnough'))}</p>`:`<div class="gamepair">${figures.map((d,i)=>`<div class="gamefigure"><img src="${THUMB}/320/${d.official}.webp" width="90" height="140" alt=""><div><h3>${esc(nameOf(d))}</h3><div class="gamevalue">${i===0||round.answer?esc(key==='cup'?cupText(d):valueText(d,key,basis)):'?'}</div>${key==='cup'&&round.answer&&state.cupSystem!=='uk'?`<div class="gamebasis">UK ${esc(d.uk)}</div>`:''}</div></div>`).join('')}</div>
+    ${!round?`<p>${esc(t('notEnough'))}</p>`:`<div class="gamepair">${figures.map((d,i)=>`<div class="gamefigure">${smallPortrait(d, 'width="90" height="140"')}<div><h3>${esc(nameOf(d))}</h3><div class="gamevalue">${i===0||round.answer?esc(key==='cup'?cupText(d):valueText(d,key,basis)):'?'}</div>${key==='cup'&&round.answer&&state.cupSystem!=='uk'?`<div class="gamebasis">UK ${esc(d.uk)}</div>`:''}</div></div>`).join('')}</div>
     <p class="gameresult" role="status">${round.answer?esc(t(round.correct?'correct':'incorrect')+' · '+t(round.outcome)):''}</p><div class="gameactions">${['higher','lower','equal'].map(k=>`<button class="btn" id="guess-${k}" data-guess="${k}"${round.answer?' disabled':''}>${esc(t(k))}</button>`).join('')}<button class="btn primary" id="nextRound"${!round.answer?' hidden disabled':''}>${esc(t('nextRound'))}</button></div>`}`;
 }
 function bindGame(){
@@ -5516,7 +5524,7 @@ function analysisCompareButton(d){
 }
 function analysisInspection(list){
   const d=list.find(d=>d.slug===state.analysisPick);if(!d)return '';
-  return `<section class="analysis-inspect" id="analysisInspection" aria-label="${esc(nameOf(d))}"><img src="character_images/${esc(d.official)}.webp" alt="" width="75" height="112"><div><a href="${esc(charHref(d))}" data-tool-profile="${esc(d.slug)}" class="analysis-name">${esc(nameOf(d))}</a><dl>${METRIC_KEYS.map(k=>`<div><dt>${esc(t(k))}</dt><dd>${esc(valueText(d,k,'raw'))}</dd></div>`).join('')}</dl></div>${analysisCompareButton(d)}</section>`;
+  return `<section class="analysis-inspect" id="analysisInspection" aria-label="${esc(nameOf(d))}">${mediaFor(d, '(max-width:700px) 52px, 75px', {art:'official', lazy:false})}<div><a href="${esc(charHref(d))}" data-tool-profile="${esc(d.slug)}" class="analysis-name">${esc(nameOf(d))}</a><dl>${METRIC_KEYS.map(k=>`<div><dt>${esc(t(k))}</dt><dd>${esc(valueText(d,k,'raw'))}</dd></div>`).join('')}</dl></div>${analysisCompareButton(d)}</section>`;
 }
 function analysisStat(label,value){return `<span>${esc(label)}<strong>${esc(value)}</strong></span>`;}
 function relationshipHTML(list){
@@ -5707,7 +5715,7 @@ function lineupHTML(){
   const metric=(v,precision=1)=>fmt(isCm()?v:v/2.54,isCm()?precision:1)+USUF();
   const track=(height,label)=>`<div class="height-bar" style="height:${height/max*100}%"><span>${esc(label)}</span></div>`;
   const reference=mode==='none'?'':`<div class="lineup-person reference-track ${mode==='door'?'door':''}"><div class="height-track">${mode==='ruler'?Array.from({length:Math.floor(max/20)+1},(_,i)=>`<span class="ruler-mark" style="bottom:${i*20/max*100}%">${esc(metric(i*20))}</span>`).join(''):track(ref,metric(ref))}</div><small>${esc(t(mode==='user'?'yourHeight':mode))}</small></div>`;
-  return `<p class="toolnote">${esc(t('lineupNote'))}</p><div class="lineup-form">${rows.length<8?figurePicker('lineupAdd',DATA.filter(d=>!state.lineupSlugs.includes(d.slug)),'',t('addAgent')):''}<label>${esc(t('lineupOrder'))}<select id="lineupOrder">${[['custom','customOrder'],['short','shortFirst'],['tall','tallFirst'],['faction','faction']].map(([v,k])=>`<option value="${v}" ${state.lineupOrder===v?'selected':''}>${esc(t(k))}</option>`).join('')}</select></label><label>${esc(t('lineupReference'))}<select id="lineupReference">${[['none','noReferenceObject'],['ruler','ruler'],['door','door'],['user','yourHeight']].map(([v,k])=>`<option value="${v}" ${mode===v?'selected':''}>${esc(t(k))}</option>`).join('')}</select></label>${mode==='user'?`<label>${esc(t('yourHeightCm'))}<input id="lineupHeight" class="toolinput" type="number" required min="1" max="300" step="0.1" value="${state.lineupReferenceCm}"></label>`:''}</div>${!rows.length?`<p>${esc(t('lineupEmpty'))}</p>`:''}<div class="lineup-scroll" tabindex="0" role="region" aria-label="${esc(t('lineup'))}"><div class="lineup-stage">${reference}${rows.map((d,i)=>`<div class="lineup-person"><div class="height-track">${track(d.stature_cm,metric(d.stature_cm,d.precision_cm||1))}<img class="lineup-portrait" src="${THUMB}/320/${d.official}.webp" alt="" loading="lazy"></div><a href="${charHref(d)}" data-slug="${d.slug}">${esc(nameOf(d))}</a>${d.stature_basis==='head'?`<small>${fmt(d.cm,d.height_appendage==='horns'?2:1)} cm ${esc(t(d.height_appendage==='horns'?'includingHorns':'charted'))}</small>`:''}${state.lineupOrder==='faction'?`<small>${esc(refLabel(REFERENCE.agents[d.slug]?.faction))}</small>`:''}<div class="lineup-actions"><button class="btn" data-lineup-move="${i}" data-direction="-1" ${i===0?'disabled':''} aria-label="${esc(t('moveUp')+': '+nameOf(d))}">←</button><button class="btn" data-lineup-move="${i}" data-direction="1" ${i===rows.length-1?'disabled':''} aria-label="${esc(t('moveDown')+': '+nameOf(d))}">→</button><button class="btn" data-lineup-remove="${d.slug}" aria-label="${esc(t('removeAgent')+': '+nameOf(d))}">×</button></div></div>`).join('')}</div></div>`;
+  return `<p class="toolnote">${esc(t('lineupNote'))}</p><div class="lineup-form">${rows.length<8?figurePicker('lineupAdd',DATA.filter(d=>!state.lineupSlugs.includes(d.slug)),'',t('addAgent')):''}<label>${esc(t('lineupOrder'))}<select id="lineupOrder">${[['custom','customOrder'],['short','shortFirst'],['tall','tallFirst'],['faction','faction']].map(([v,k])=>`<option value="${v}" ${state.lineupOrder===v?'selected':''}>${esc(t(k))}</option>`).join('')}</select></label><label>${esc(t('lineupReference'))}<select id="lineupReference">${[['none','noReferenceObject'],['ruler','ruler'],['door','door'],['user','yourHeight']].map(([v,k])=>`<option value="${v}" ${mode===v?'selected':''}>${esc(t(k))}</option>`).join('')}</select></label>${mode==='user'?`<label>${esc(t('yourHeightCm'))}<input id="lineupHeight" class="toolinput" type="number" required min="1" max="300" step="0.1" value="${state.lineupReferenceCm}"></label>`:''}</div>${!rows.length?`<p>${esc(t('lineupEmpty'))}</p>`:''}<div class="lineup-scroll" tabindex="0" role="region" aria-label="${esc(t('lineup'))}"><div class="lineup-stage">${reference}${rows.map((d,i)=>`<div class="lineup-person"><div class="height-track">${track(d.stature_cm,metric(d.stature_cm,d.precision_cm||1))}${smallPortrait(d, 'class="lineup-portrait" loading="lazy"')}</div><a href="${charHref(d)}" data-slug="${d.slug}">${esc(nameOf(d))}</a>${d.stature_basis==='head'?`<small>${fmt(d.cm,d.height_appendage==='horns'?2:1)} cm ${esc(t(d.height_appendage==='horns'?'includingHorns':'charted'))}</small>`:''}${state.lineupOrder==='faction'?`<small>${esc(refLabel(REFERENCE.agents[d.slug]?.faction))}</small>`:''}<div class="lineup-actions"><button class="btn" data-lineup-move="${i}" data-direction="-1" ${i===0?'disabled':''} aria-label="${esc(t('moveUp')+': '+nameOf(d))}">←</button><button class="btn" data-lineup-move="${i}" data-direction="1" ${i===rows.length-1?'disabled':''} aria-label="${esc(t('moveDown')+': '+nameOf(d))}">→</button><button class="btn" data-lineup-remove="${d.slug}" aria-label="${esc(t('removeAgent')+': '+nameOf(d))}">×</button></div></div>`).join('')}</div></div>`;
 }
 function bindLineup(){
   const update=focus=>{writeHash(true);renderTool(filtered());if(focus)document.getElementById(focus)?.focus();};

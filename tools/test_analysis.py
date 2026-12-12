@@ -408,6 +408,8 @@ process.stdout.write(JSON.stringify({good:context.parse(good),bad:context.parse(
         script = r"""
 const fs=require('fs'),vm=require('vm'),roster=JSON.parse(fs.readFileSync('tools/data.json'));
 const context=vm.createContext({state:{compare:[]},METRIC_KEYS:[],t:s=>s,esc:s=>String(s),nameOf:d=>d.display,charHref:d=>'characters/'+d.slug+'.html'});
+const template=fs.readFileSync('tools/template.html','utf8');
+vm.runInContext(template.slice(template.indexOf('const THUMB ='),template.indexOf('function cardSizes(')),context);
 vm.runInContext(fs.readFileSync('tools/measurement_tools.js','utf8')+`;this.html=roster=>roster.map(d=>{state.analysisPick=d.slug;return analysisInspection(roster);});`,context);
 process.stdout.write(JSON.stringify(context.html(roster)));
 """
@@ -417,12 +419,17 @@ process.stdout.write(JSON.stringify(context.html(roster)));
                 super().__init__()
                 self.paths = []
             def handle_starttag(self, tag, attrs):
-                if tag == 'img': self.paths.append(dict(attrs)['src'])
+                attrs = dict(attrs)
+                if tag == 'img': self.paths.append(attrs['src'])
+                if 'srcset' in attrs:
+                    self.paths.extend(item.split()[0] for item in attrs['srcset'].split(','))
         for record, markup in zip(ROSTER, html):
             parser = Images()
             parser.feed(markup)
-            self.assertEqual(len(parser.paths), 1, record['slug'])
-            self.assertTrue((ROOT / 'docs' / parser.paths[0]).is_file(), (record['slug'], parser.paths[0]))
+            self.assertIn(f"character_images/thumbs/avif/320/{record['official']}.avif", parser.paths)
+            self.assertIn(f"character_images/{record['official']}.webp", parser.paths)
+            for path in parser.paths:
+                self.assertTrue((ROOT / 'docs' / path).is_file(), (record['slug'], path))
 
     def test_locale_key_parity(self):
         strings = json.loads((ROOT / 'tools/explorer_i18n.json').read_text())

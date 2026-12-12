@@ -2,6 +2,14 @@
 
 ## Unreleased — audit implementation
 
+### Artwork delivery (2026-12-12)
+
+- Load podium portraits when Leaders opens and Favourites tiles as they approach view.
+- Use existing AVIF and WebP variants for compact portraits and profile galleries.
+  Preserve full-resolution artwork for the original viewer and poster export.
+- Keep requested artwork cached across page updates and expire individual files
+  when their bytes change. Compress the three PNG app icons losslessly.
+
 ### Kafka (2026-12-12)
 
 - Use 172 cm including heels and update all five circumferences at the same

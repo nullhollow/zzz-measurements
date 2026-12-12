@@ -26,7 +26,7 @@ docs/
   character_images/        58 portraits + 26 outfit renders + responsive thumbs/
 ```
 
-≈ **798 files / 148.2 MB** (the responsive thumb set adds storage but cuts transfer).
+≈ **798 files / 148.3 MiB** (the responsive thumb set adds storage but cuts transfer).
 
 ## 1. Set the URL
 
@@ -95,7 +95,7 @@ Asset-only steps (outputs are committed):
 
 ```bash
 python3 tools/refetch_images.py   # official portraits at 1280 px tall (network)
-python3 tools/make_thumbs.py      # 320/640/1024/1280 WebP + AVIF (needs Pillow AVIF)
+python3 tools/make_thumbs.py      # 320/640 WebP and 320/640/1024/1280 AVIF
 python3 tools/make_favicon.py     # SVG, ICO, PWA + maskable icons
 python3 tools/make_og.py          # 1200×630 social card (needs Chrome)
 ```

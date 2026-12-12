@@ -270,6 +270,7 @@
   td.num{font-family:var(--num); font-weight:600}
   td .mini{color:var(--dimmer); font-size:9.5px; font-family:var(--num); font-weight:500}
   tbody tr:focus-within td{background:#ffffff10}
+  #tbl picture,.sim picture,.gamefigure picture,.analysis-inspect picture{display:contents}
   .thumb{width:34px; height:64px; object-fit:cover; object-position:center top;
     border:1px solid var(--line2); border-radius:6px; display:block; background:#0c0c10}
   .tname{color:#fff; text-decoration:none; font-weight:700}
@@ -1340,12 +1341,17 @@ function filtered(ignoreRanges=false){
 const THUMB = 'character_images/thumbs';
 const officialSrc = r => `character_images/${r.official}.webp`;
 const imgSrc = d => d.sheet_available===false?officialSrc(d):`images/${d.img}.webp`;
-const thumbSrc = d => state.art==="official"||d.sheet_available===false ? `${THUMB}/320/${d.official}.webp` : `images/${d.img}.webp`;
+function smallPortrait(d, attributes, art='official'){
+  const img = src => `<img ${attributes} decoding="async" src="${src}" alt="">`;
+  if(art==='sheet' && d.sheet_available!==false) return img(imgSrc(d));
+  return `<picture><source type="image/avif" srcset="${THUMB}/avif/320/${d.official}.avif">`+
+    img(`${THUMB}/320/${d.official}.webp`)+'</picture>';
+}
 function mediaFor(d, sizes, opts={}){
   const lazy = opts.lazy !== false;
   const load = lazy ? ' loading="lazy"' : '';
   const prio = opts.priority ? ` fetchpriority="${opts.priority}"` : '';
-  if(state.art==="sheet"&&d.sheet_available!==false) return `<img${load}${prio} decoding="async" src="images/${d.img}.webp" data-fallback="character_images/${d.official}.webp" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="">`;
+  if((opts.art ?? state.art)==="sheet"&&d.sheet_available!==false) return `<img${load}${prio} decoding="async" src="images/${d.img}.webp" data-fallback="character_images/${d.official}.webp" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="">`;
   const s = d.official;
   const dx = d.dx!=null ? ` style="--dx:${d.dx}%"` : '';
   const w320=d.w320||320, w640=d.w640||640, w1024=d.w1024||1024, wfull=d.wfull||w1024;
@@ -1477,7 +1483,7 @@ function renderTable(list){
     const tds = COLS.map(c=>{
       if(c.k==="name"){
         return `<td><div style="display:flex;align-items:center;gap:8px">
-          <img class="thumb" loading="lazy" decoding="async" src="${thumbSrc(d)}" alt="" width="34" height="64">
+          ${smallPortrait(d, 'class="thumb" loading="lazy" width="34" height="64"', state.art)}
           <span><a class="tname" data-slug="${esc(d.slug)}" href="${charHref(d)}">${esc(nameOf(d))}</a>${d.variant_of?`<span class="badge">${esc(t('variant'))}</span>`:''}</span></div></td>`;
       }
       const raw = ROSTER_FIELDS[c.k](d,state.lang);
@@ -1534,11 +1540,12 @@ const PODIUM_CATS = [
     f:d=>`score ${d.hourglass_score.toFixed(3)}`, x:d=>`WHR ${d.whr.toFixed(3)}`},
 ];
 function renderPodium(){
+  if(!$('#leaders').open) return;
   const picks = PODIUM_CATS.map(cat=>{
     const pool = DATA.filter(d=>cat.pick(d)!=null);
     return [...pool].sort((a,b)=> cat.asc ? cat.pick(a)-cat.pick(b) : cat.pick(b)-cat.pick(a)).slice(0,3);
   });
-  const sig = picks.map(p=>p.map(d=>d.name).join(",")).join("|") + "|" + state.unit + state.lang + state.cupSystem;
+  const sig = picks.map(p=>p.map(d=>d.name).join(",")).join("|") + "|" + state.unit + state.lang + state.cupSystem + state.art;
   if(sig === renderPodium._sig) return;
   renderPodium._sig = sig;
   $("#podstrip").innerHTML = PODIUM_CATS.map((cat,i)=>{
@@ -1732,7 +1739,7 @@ function openModal(slug, opts){
           ${noteFor(r)?`<div class="mnote">${esc(t('chartNote'))}: ${esc(noteFor(r))}</div>`:""}
         </div>
         <div class="sect"><h3>${esc(t('similar'))}</h3><button class="btn" id="customizeMatch">${esc(t('customize'))}</button>
-          <div class="simrow">${similarTo(d).map(s=>`<button type="button" class="sim" data-sim="${esc(s.d.slug)}"><img src="${THUMB}/320/${s.d.official}.webp" alt="" width="22" height="34">${esc(nameOf(s.d))}</button>`).join('')}</div>
+          <div class="simrow">${similarTo(d).map(s=>`<button type="button" class="sim" data-sim="${esc(s.d.slug)}">${smallPortrait(s.d, 'width="22" height="34"')}${esc(nameOf(s.d))}</button>`).join('')}</div>
         </div>
         <div class="mfoot">
           <a class="btn primary" href="${charHref(d)}">${esc(t('fullProfile'))}</a>
@@ -2042,6 +2049,7 @@ $("#grid").addEventListener("click", e=>{
   const d = byName.get(a.closest(".card").dataset.name);
   if(d) openModal(d.slug);
 });
+$("#leaders").addEventListener("toggle", renderPodium);
 $("#podstrip").addEventListener("click", e=>{
   const a = e.target.closest(".slot[data-slug]");
   if(!a) return;

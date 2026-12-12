@@ -1,6 +1,7 @@
 """Source-original integrity, metadata coverage and lineup regressions."""
-import hashlib,json,subprocess,unittest
+import hashlib,json,re,subprocess,unittest
 from pathlib import Path
+from urllib.parse import unquote
 from PIL import Image
 ROOT=Path(__file__).resolve().parent.parent
 DATA=json.loads((ROOT/'tools/data.json').read_text())
@@ -18,6 +19,19 @@ class ReferenceTests(unittest.TestCase):
                 self.assertEqual(content,(ROOT/'docs'/art['file']).read_bytes())
                 if art.get('origin')=='owner-upload':self.assertTrue(art['source'].startswith('https://github.com/nullhollow/zzz-measurements/blob/main/originals/'))
                 else:self.assertIn('format=original',art['source'])
+    def test_art_cache_revisions_match_packed_images(self):
+        packed = ROOT / 'docs'
+        worker = (packed / 'sw.js').read_text()
+        revisions = json.loads(re.search(r'const REVISIONS = (.*?);\n', worker)[1])
+        shell = json.loads(re.search(r'const SHELL = (.*?);', worker, re.S)[1])
+        files = {path.relative_to(packed) for folder in ('images', 'character_images', 'originals')
+                 for path in (packed / folder).rglob('*') if path.is_file()}
+        self.assertEqual({Path(unquote(key)) for key in revisions}, files)
+        self.assertTrue(set(shell).isdisjoint(revisions))
+        for key, revision in revisions.items():
+            self.assertEqual(hashlib.sha256((packed / unquote(key)).read_bytes()).hexdigest()[:16],
+                             revision, key)
+
     def test_every_displayed_outfit_has_an_original(self):
         self.assertEqual(set(REF['agents']),{d['slug'] for d in DATA})
         for d in DATA:

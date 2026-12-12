@@ -3,7 +3,7 @@ const posterFrame = {left:188, top:114, width:270, height:624, step:280, shift:1
 
 // A portrait is framed using the eye position (offset from centre, distance
 // from top) and face width, all measured on a 320 px tall proof.
-function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, showPreview, ranked}) {
+function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, loadPickerArt, showPreview, ranked}) {
   const element = id => document.getElementById(id);
   const draftKey = 'zzz-five-poster-v1';
   const slots = element('posterSlots');
@@ -125,6 +125,7 @@ function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, showPr
       button.onclick = () => choose(agent.slug);
       grid.append(button);
     }
+    loadPickerArt(grid);
     if (!visible.length) {
       const empty = document.createElement('span');
       empty.className = 'fav-empty';

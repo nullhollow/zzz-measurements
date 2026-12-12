@@ -85,7 +85,8 @@ if(typeof document!=='undefined')(() => {
   const sortInputs = [$('#favSort'), $('#posterSort')];
   const sortPreference = 'zzz-favourites-sort';
   let pickerSort = 'name';
-  const poster=createPoster({data,bySlug,name,t,rosterButton,pickerAgents,showPreview,ranked:()=>board.tiers.flat().slice(0,5)});
+  const loadPoolArt = pickerImageLoader();
+  const poster=createPoster({data,bySlug,name,t,rosterButton,pickerAgents,loadPickerArt:pickerImageLoader(),showPreview,ranked:()=>board.tiers.flat().slice(0,5)});
   function pickerAgents(agents, search) {
     const query = search.value.trim().toLowerCase();
     return agents.filter(d => [d.display,d.name_ja,d.name_zh,d.slug].some(label => label?.toLowerCase().includes(query)))
@@ -151,6 +152,22 @@ if(typeof document!=='undefined')(() => {
     snapshot();board=FavouriteBoard.move(board,slug,tier,before);selected=slug;commit();
     status(t('favMoved',{name:name(bySlug.get(slug)),tier:tier<0?t('favUnranked'):FavouriteBoard.tiers[tier]}));
   }
+  // Observe the tile. Its zoomed portrait extends well beyond the clipped picker.
+  function pickerImageLoader(){
+    const observer = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        const source = target.querySelector('source');
+        source.srcset = source.dataset.srcset;
+        for (const image of target.querySelectorAll('img')) image.src = image.dataset.src;
+      }
+    }, {rootMargin:'120px 0px', scrollMargin:'80px 0px'});
+    return grid => {
+      observer.disconnect();
+      for (const tile of grid.querySelectorAll('.roster-pick')) observer.observe(tile);
+    };
+  }
   function rosterButton(agent){
     const button=document.createElement('button');
     button.type='button';
@@ -162,12 +179,11 @@ if(typeof document!=='undefined')(() => {
     const picture=document.createElement('picture');
     const source=document.createElement('source');
     source.type='image/avif';
-    source.srcset='character_images/thumbs/avif/1024/'+agent.official+'.avif';
+    source.dataset.srcset='character_images/thumbs/avif/1024/'+agent.official+'.avif';
     const image=new Image();
     image.alt='';
-    image.loading='lazy';
     image.draggable=false;
-    image.src='character_images/thumbs/'+agent.official+'.webp';
+    image.dataset.src='character_images/thumbs/'+agent.official+'.webp';
     const [x,y,face]=agent.portraits[0].focus;
     const scale=51/face;
     image.style.height=(320*scale)+'%';
@@ -183,7 +199,7 @@ if(typeof document!=='undefined')(() => {
     if(agent.rank_icon){
       const rank=new Image();
       rank.className='roster-rank';
-      rank.src=agent.rank_icon;
+      rank.dataset.src=agent.rank_icon;
       rank.alt=agent.rank;
       rank.draggable=false;
       button.append(rank);
@@ -194,7 +210,7 @@ if(typeof document!=='undefined')(() => {
     strip.append(label);
     for(const item of agent.icons){
       const icon=new Image();
-      icon.src=item.file;
+      icon.dataset.src=item.file;
       icon.alt=icon.title=item[lang];
       icon.draggable=false;
       strip.append(icon);
@@ -235,6 +251,7 @@ if(typeof document!=='undefined')(() => {
     const pool=data.filter(d=>!placed.has(d.slug));
     const visible=pickerAgents(pool,$('#favSearch'));
     const poolEl=$('#favPoolItems');poolEl.replaceChildren();visible.forEach(d=>poolEl.append(tile(d)));
+    loadPoolArt(poolEl);
     if(!visible.length){const empty=document.createElement('p');empty.className='fav-empty';empty.textContent=t('favNoResults');poolEl.append(empty);}
     $('#favPoolCount').textContent=pool.length;
     return placed.size;
