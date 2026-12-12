@@ -9,7 +9,7 @@ function tuner(){
       <div class="kicker" id="radioFaction"></div>
       <h1><button id="radioName"></button></h1>
       ${metrics()}
-      <div class="frequency"><output id="frequency" for="needle"></output><span>${unit()}</span></div>
+      <div class="frequency"><output id="frequency" for="needle"></output><span>${unit()}</span><img id="tuneFace" hidden alt=""></div>
       <div class="radio-actions"><button class="action" id="pin"></button><a class="quiet" id="profile">${t('Profile','プロフィール','资料')} ↗</a></div>
       <div id="reference" aria-live="polite"></div>
     </div>
@@ -27,7 +27,13 @@ function tuner(){
       <div id="film"></div>
     </div></section>`;
   const input=$('#needle'),art=$('#radioArt'),film=$('#film');
-  let stops,scale,groups;
+  const tiles=Array.from({length:7},()=>{
+    const button=document.createElement('button');
+    button.innerHTML='<span class="contact"><img alt=""></span><span></span><b></b>';
+    film.append(button);
+    return button;
+  });
+  let stops,scale,groups,keys;
   function calibrate(){
     groups=new Map();
     for(const d of all){
@@ -36,6 +42,7 @@ function tuner(){
       groups.get(n).push(d);
     }
     stops=[...groups.keys()].sort((a,b)=>a-b);
+    keys=stops.flatMap(n=>groups.get(n));
     const low=Math.floor(stops[0]),high=Math.ceil(stops.at(-1));
     scale=n=>100*(n-low)/(high-low);
     input.min=low;input.max=high;input.setAttribute('aria-label',metric(state.metric));
@@ -67,20 +74,28 @@ function tuner(){
     };
     image.src=src;
   }
-  function filmstrip(d){
-    const keys=stops.flatMap(n=>groups.get(n));
+  function filmstrip(d,dragging){
     const at=keys.indexOf(d),left=Math.max(0,Math.min(at-3,keys.length-7));
     const shown=keys.slice(left,left+7);
     const key=state.metric+'-'+d.slug;
     if(film.dataset.show===key)return;
     film.dataset.show=key;
-    const old=new Map([...film.children].map(b=>[b.dataset.id,b.offsetLeft]));
-    film.innerHTML=shown.map(item=>`<button data-id="${item.slug}" class="${value(item)===value(d)?'peer':''}" aria-pressed="${item===d}" title="${esc(name(item))}">
-      <span class="contact"><img alt="" src="${face(item)}"></span><span>${esc(name(item))}</span><b>${format(value(item))}</b>
-    </button>`).join('');
-    const selected=film.querySelector('[aria-pressed=true]');
+    const old=dragging?null:new Map(tiles.map(b=>[b.dataset.id,b.offsetLeft]));
+    shown.forEach((item,i)=>{
+      const b=tiles[i];
+      b.getAnimations().forEach(a=>a.cancel());
+      if(b.dataset.id!==item.slug){
+        b.dataset.id=item.slug;b.title=name(item);
+        b.querySelector('img').src=face(item);
+        b.children[1].textContent=name(item);
+      }
+      b.lastElementChild.textContent=format(value(item));
+      b.classList.toggle('peer',value(item)===value(d));
+      b.setAttribute('aria-pressed',String(item===d));
+    });
+    const selected=tiles[at-left];
     film.scrollLeft=selected.offsetLeft-(film.clientWidth-selected.offsetWidth)/2;
-    for(const button of film.children){
+    if(old)for(const button of tiles){
       const start=old.get(button.dataset.id);
       if(start!=null&&start!==button.offsetLeft)
         animate(button,[{translate:(start-button.offsetLeft)+'px 0'},{translate:'0 0'}],150);
@@ -105,7 +120,10 @@ function tuner(){
     $('#pinMark').hidden=!pin||value(pin)==null;
     if(pin&&value(pin)!=null)$('#pinMark').style.left=scale(value(pin))+'%';
     input.setAttribute('aria-valuetext',name(d)+' '+format(n)+' '+unit());
-    filmstrip(d);
+    filmstrip(d,dragging);
+    const preview=$('#tuneFace');
+    preview.hidden=!dragging;
+    if(dragging&&preview.getAttribute('src')!==face(d))preview.src=face(d);
     if(dragging)return;
     input.value=n;state.agent=d;
     for(const button of root.querySelectorAll('[data-metric]')){
@@ -134,10 +152,22 @@ function tuner(){
     if(next!=null)tune(next);
   }
   $('#radioName').onclick=()=>pick(all,choose);
-  input.oninput=()=>tune(input.valueAsNumber,true);
-  input.onpointerup=()=>requestAnimationFrame(()=>{if(input.isConnected&&art.classList.contains('seeking'))tune(input.valueAsNumber,false);});
-  input.onchange=()=>tune(input.valueAsNumber,false);
-  input.onpointercancel=()=>display(state.agent);
+  let scheduled=0;
+  function cancelScrub(){
+    cancelAnimationFrame(scheduled);scheduled=0;
+  }
+  input.oninput=()=>{
+    if(!scheduled)scheduled=requestAnimationFrame(()=>{
+      scheduled=0;
+      tune(input.valueAsNumber,true);
+    });
+  };
+  function commit(){
+    if(!scheduled&&!art.classList.contains('seeking'))return;
+    cancelScrub();tune(input.valueAsNumber,false);
+  }
+  input.onpointerup=input.onchange=commit;
+  input.onpointercancel=()=>{cancelScrub();display(state.agent);};
   input.onkeydown=e=>{
     if(['ArrowLeft','ArrowDown','ArrowRight','ArrowUp'].includes(e.key)){
       e.preventDefault();step(['ArrowLeft','ArrowDown'].includes(e.key)?-1:1);
@@ -151,5 +181,6 @@ function tuner(){
     choose(bySlug.get(b.dataset.id));film.querySelector('[aria-pressed=true]').focus({preventScroll:true});
   };
   calibrate();display(state.agent);
+  return cancelScrub;
 }
 export {tuner};

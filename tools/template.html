@@ -695,7 +695,7 @@
       <input id="q" type="search" placeholder="Search character, outfit or alias…" autocomplete="off" aria-label="Search roster">
     </div>
     <div class="fdrop" id="fDrop">
-      <button class="btn fbtn" id="fBtn" aria-expanded="false" aria-controls="fPanel"><span data-i18n="filters">Filters</span><span class="fbadge" id="fBadge"></span><span class="car" aria-hidden="true">▾</span></button>
+      <button class="btn fbtn" id="fBtn" aria-expanded="false" aria-controls="fPanel"><span data-i18n="filters">Filters</span><span class="mobile-sort" data-i18n="filterSort">Filter &amp; sort</span><span class="fbadge" id="fBadge"></span><span class="car" aria-hidden="true">▾</span></button>
       <div class="fpanel" id="fPanel" role="group" aria-label="Filters">
         <div class="fhead"><span data-i18n="ranges">Numeric ranges</span><button class="lnk" id="fClearRanges" data-i18n="resetRanges">reset</button></div>
         <div class="fnote" id="fCount" aria-live="polite"></div>
@@ -1300,13 +1300,23 @@ function renderFilterPanel(){
       fill.style.left = L+"%"; fill.style.width = (R-L)+"%";
       row.querySelector(".frv").textContent = `${l.toFixed(dec)}–${h.toFixed(dec)} ${state.unit}`;
     };
+    let dragging=false;
     const apply = ()=>{
       const [b0,b1] = dispBounds(k);
       const loC = (+lo.value) <= b0+1e-9 ? BOUNDS[k][0] : toCmOf(+lo.value);
       const hiC = (+hi.value) >= b1-1e-9 ? BOUNDS[k][1] : toCmOf(+hi.value);
       state.rng[k] = [loC, hiC];
-      paint(); updateFilterBadge(); scheduleRender();
+      paint();updateFilterBadge();
+      if(dragging&&!TOOLS_PAGE){
+        const n=filtered().length;
+        $('#fCount').textContent=n+' / '+DATA.length+' '+t('entries');
+        $('#count').textContent=$('#fCount').textContent;
+      }else scheduleRender();
     };
+    for(const input of [lo,hi]){
+      input.onpointerdown=e=>{dragging=true;input.setPointerCapture(e.pointerId);};
+      input.onlostpointercapture=()=>{dragging=false;scheduleRender();};
+    }
     lo.addEventListener("input", ()=>{ if(+lo.value > +hi.value) hi.value = lo.value; apply(); });
     hi.addEventListener("input", ()=>{ if(+hi.value < +lo.value) lo.value = hi.value; apply(); });
     paint();
@@ -1404,7 +1414,9 @@ function renderCards(list){
   const sig = list.map(d=>d.name).join('|') + '|' + state.sort + state.unit + state.art + state.lang + state.cupSystem;
   if(sig === renderCards._sig && $("#grid").children.length === list.length){ syncCardCompare(); return; }
   renderCards._sig = sig;
+  const before=reduceMotion.matches?null:tilePositions($('#grid'));
   $("#grid").innerHTML = list.map(cardHTML).join("");
+  settleTiles($('#grid'),before);
   syncCardCompare();
 }
 
@@ -1572,7 +1584,7 @@ function openModal(slug, opts){
   const d = bySlug.get(slug);
   if(!d) return;
   const wasOpen = $("#overlay").classList.contains("open");
-  if(!wasOpen) lastFocus = document.activeElement;
+  if(!wasOpen)$('#modal').getAnimations().forEach(a=>a.cancel());
   const same = mctx.slug === slug;
   mctx = Object.assign({slug, src:state.art, skin:false, more:null, section:'stats'}, same?mctx:{}, opts||{});
   const hasSkin = !!d.skin;
@@ -1623,9 +1635,9 @@ function openModal(slug, opts){
             : `${esc(d.outfit?noteFor(d):t('standardOutfitNote'))}${hasSkin?` ${t('measuredOutfitNote').replace('{outfit}', esc(d.skin.outfit))}`:''}${outfits.length?` ${esc(t('extraOutfits').replace('{n}', outfits.length))}`:''}`}</div>` : "";
   const segBtn = (attr, val, on, label, dis) => `<button type="button" data-${attr}="${val}" aria-pressed="${on?'true':'false'}"${dis?' disabled':''}>${label}</button>`;
   const chips = [
-    {label:d.outfit||t('standard'), sel:!skinOn && !moreOn, attrs:'data-card="0"', file:officialSrc(d), type:t('measuredArt')},
-    ...(hasSkin? [{label:d.skin.outfit||"Skin", sel:skinOn, attrs:'data-s="1"', file:officialSrc(d.skin), type:t('measuredArt')}]:[]),
-    ...outfits.map((o,i)=>({label:o.label, sel:moreOn===o, attrs:`data-more="${i}"`, file:DISPLAY_ART[o.file], type:t("artOnlyShort")})),
+    {label:d.outfit||t('standard'), sel:!skinOn && !moreOn, attrs:'data-card="0"', file:faceSrc(d), type:t('measuredArt')},
+    ...(hasSkin? [{label:d.skin.outfit||"Skin", sel:skinOn, attrs:'data-s="1"', file:faceSrc(d.skin), type:t('measuredArt')}]:[]),
+    ...outfits.map((o,i)=>({label:o.label, sel:moreOn===o, attrs:`data-more="${i}"`, file:'character_images/faces/'+o.file, type:t("artOnlyShort")})),
   ];
   const studioUrl='studio.html?'+new URLSearchParams({lang:state.lang,agent:d.slug,look:chips.findIndex(c=>c.sel)});
   const outfitStrip = (hasSkin || outfits.length) ? `
@@ -1744,6 +1756,7 @@ function openModal(slug, opts){
   if(!wasOpen) lastFocus = document.activeElement;
   $("#overlay").classList.add("open");
   $("#overlay").setAttribute("aria-hidden","false");
+  if(!wasOpen&&!reduceMotion.matches)revealProfile();
   document.body.classList.add("modal-open");
   const main = $("#main"); if(main && 'inert' in main) main.inert = true;
   $("#closeModal").focus();
@@ -1768,13 +1781,19 @@ function openModal(slug, opts){
   writeHash(true);
 }
 function closeModal(){
+  const reverse=mctx.slug&&lastFocus?.isConnected&&!reduceMotion.matches&&lastFocus!==document.body;
+  if(reverse)revealProfile(true);
   $("#overlay").classList.remove("open");
   $("#overlay").setAttribute("aria-hidden","true");
   document.body.classList.remove("modal-open");
   const main = $("#main"); if(main && 'inert' in main) main.inert = false;
   mctx = {slug:null, src:state.art, skin:false, more:null};
-  delete $('#modal').dataset.section;
-  if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+  if(!reverse)delete $('#modal').dataset.section;
+  if(lastFocus?.isConnected){
+    lastFocus.focus({preventScroll:true});
+    if(!reduceMotion.matches&&lastFocus.closest('.agent-poster,.card,[data-face]'))
+      lastFocus.animate([{scale:'.97'},{scale:'1'}],{duration:120,easing:'ease-out'});
+  }
   writeHash(true);
 }
 $("#overlay").addEventListener("click", e=>{ if(e.target.id==="overlay") closeModal(); });
@@ -1916,7 +1935,7 @@ $("#shareBtn").addEventListener("click", share);
 /* filter dropdown + mobile sheet */
 function placeFilterPanel(){
   const panel = $("#fPanel");
-  if(window.innerWidth<=640){ panel.style.transform="none"; return; }
+  if(window.innerWidth<=700){ panel.style.transform="none"; return; }
   panel.style.transform = "none";
   const r = panel.getBoundingClientRect();
   if(!r.width) return;
@@ -1961,12 +1980,18 @@ function fillPlot(){
   $("#plotY").innerHTML = PLOT_METRICS.map(m=>`<option value="${m.k}">${esc(t(m.lk))}</option>`).join("");
   $("#plotY").value = state.plotY;
 }
+const narrowSearch=matchMedia('(max-width:700px)');
+function syncSearchHint(){
+  $('#q').placeholder=t(narrowSearch.matches?'searchShort':'searchPh');
+  $('#q').title=t('searchPh');
+}
+narrowSearch.addEventListener('change',syncSearchHint);
 function applyLang(lang, doRender=true){
   state.lang = I18N[lang]? lang : 'en';
   document.documentElement.lang = state.lang;
   document.title = 'ZZZ Measurements';
   $$('[data-i18n]').forEach(el=>{ const k=el.dataset.i18n; if(I18N[state.lang][k]){ el.innerHTML = t(k); } });
-  $("#q").placeholder = t('searchPh');
+  syncSearchHint();
   if(TOOLS_PAGE)$('.controls').setAttribute('aria-label',t('tools'));
   if($('#toolsNav'))$('#toolsNav').setAttribute('aria-label',t('tools'));
   $("#fSort").setAttribute('aria-label', t('sort'));

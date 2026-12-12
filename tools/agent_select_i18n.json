@@ -25,7 +25,9 @@
     "cropY": "Vertical position",
     "studio": "Studio",
     "agentPass": "Agent Pass",
-    "outfitLab": "Outfit Lab"
+    "outfitLab": "Outfit Lab",
+    "filterSort": "Filter & sort",
+    "searchShort": "Search agents"
   },
   "ja": {
     "agentsView": "エージェント",
@@ -53,7 +55,9 @@
     "cropY": "上下の位置",
     "studio": "スタジオ",
     "agentPass": "パス発行",
-    "outfitLab": "衣装ラボ"
+    "outfitLab": "衣装ラボ",
+    "filterSort": "絞り込み・並び替え",
+    "searchShort": "名前で検索"
   },
   "zh": {
     "agentsView": "代理人",
@@ -81,6 +85,8 @@
     "cropY": "垂直位置",
     "studio": "工作室",
     "agentPass": "代理人证",
-    "outfitLab": "试衣间"
+    "outfitLab": "试衣间",
+    "filterSort": "筛选与排序",
+    "searchShort": "搜索代理人"
   }
 }

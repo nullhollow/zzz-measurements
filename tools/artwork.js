@@ -3,8 +3,28 @@ window.ArtworkViewer=(()=>{
   const dialog=document.createElement('dialog');dialog.className='art-viewer';dialog.setAttribute('aria-labelledby','artTitle');dialog.id='artViewer';document.body.append(dialog);
   let items=[],copy={},index=0,zoom=1,fitted=true,trigger=null,pointers=new Map(),pinch=null,pan=null,bodyLocked=false;
   const find=s=>dialog.querySelector(s);
-  function size(){const img=find('img'),box=find('.art-viewport');if(!img||!box)return;const a=items[index];if(fitted)zoom=Math.min((box.clientWidth-32)/a.width,(box.clientHeight-32)/a.height);img.style.width=Math.max(1,a.width*zoom)+'px';find('#artZoom').value=Math.round(zoom*100);}
-  function setZoom(value){const box=find('.art-viewport'),old=zoom;fitted=false;zoom=Math.max(.01,Math.min(3,value));const x=(box.scrollLeft+box.clientWidth/2)*zoom/old-box.clientWidth/2,y=(box.scrollTop+box.clientHeight/2)*zoom/old-box.clientHeight/2;size();box.scrollTo(x,y);}
+  function size(){
+    const img=find('img'),box=find('.art-viewport');
+    if(!img||!box)return;
+    const a=items[index];
+    // Allow panning a detail to the centre even if the art is narrow.
+    img.style.margin=fitted?'':box.clientHeight/2+'px '+box.clientWidth/2+'px';
+    if(fitted)zoom=Math.min((box.clientWidth-32)/a.width,(box.clientHeight-32)/a.height);
+    img.style.width=Math.max(1,a.width*zoom)+'px';
+    find('#artZoom').value=Math.round(zoom*100);
+  }
+  function setZoom(value,anchor){
+    const box=find('.art-viewport'),img=find('img');
+    if(!anchor){
+      const r=box.getBoundingClientRect(),rect=img.getBoundingClientRect();
+      const x=Math.max(rect.left,Math.min(rect.right,r.left+r.width/2));
+      const y=Math.max(rect.top,Math.min(rect.bottom,r.top+r.height/2));
+      anchor={x,y,u:(x-rect.left)/rect.width,v:(y-rect.top)/rect.height};
+    }
+    fitted=false;zoom=Math.max(.01,Math.min(3,value));size();
+    const next=img.getBoundingClientRect();
+    box.scrollBy(next.left+anchor.u*next.width-anchor.x,next.top+anchor.v*next.height-anchor.y);
+  }
   function show(next){
     index=(next+items.length)%items.length;zoom=1;fitted=true;pointers.clear();pinch=pan=null;
     const a=items[index];find('#artChoice').value=index;find('#artStatus').textContent=copy.loadingArt;find('#artRetry').hidden=true;
@@ -27,9 +47,41 @@ window.ArtworkViewer=(()=>{
     const footer=el('div','','art-footer'),status=el('span','');status.id='artStatus';status.setAttribute('role','status');const meta=el('span','');meta.id='artMeta';footer.append(status,meta);
     for(const [id,label] of [['artDownload',copy.downloadOriginal],['artSource',copy.sourceOriginal]]){const a=el('a',label);a.id=id;if(id==='artSource'){a.target='_blank';a.rel='noopener';}footer.append(a);}
     const retry=el('button',copy.retryArt,'btn');retry.id='artRetry';retry.hidden=true;retry.onclick=()=>show(index);footer.append(retry,el('small',copy.artCredit));dialog.append(footer);
-    viewport.onpointerdown=e=>{if(e.button!==0)return;viewport.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});pan={x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};if(pointers.size===2){const [a,b]=[...pointers.values()];pinch={distance:Math.hypot(a.x-b.x,a.y-b.y),zoom};}};
-    viewport.onpointermove=e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2&&pinch){const [a,b]=[...pointers.values()];setZoom(pinch.zoom*Math.hypot(a.x-b.x,a.y-b.y)/Math.max(1,pinch.distance));}else if(pan){viewport.scrollLeft=pan.left+pan.x-e.clientX;viewport.scrollTop=pan.top+pan.y-e.clientY;}};
-    const release=e=>{pointers.delete(e.pointerId);pinch=pan=null;};viewport.onpointerup=release;viewport.onpointercancel=release;
+    function grip(){
+      const [a,b]=pointers.values();
+      return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,distance:Math.hypot(a.x-b.x,a.y-b.y)};
+    }
+    function anchorPan(point){
+      pan={...point,left:viewport.scrollLeft,top:viewport.scrollTop};
+    }
+    viewport.onpointerdown=e=>{
+      if(e.button!==0||pointers.size>=2)return;
+      viewport.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(pointers.size===1)anchorPan(pointers.get(e.pointerId));
+      else{
+        const {x,y,distance}=grip(),rect=img.getBoundingClientRect();
+        pinch={distance,zoom,u:(x-rect.left)/rect.width,v:(y-rect.top)/rect.height};
+      }
+    };
+    viewport.onpointermove=e=>{
+      if(!pointers.has(e.pointerId))return;
+      pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(pinch){
+        const point=grip();
+        setZoom(pinch.zoom*point.distance/Math.max(1,pinch.distance),{...point,u:pinch.u,v:pinch.v});
+      }else{
+        viewport.scrollLeft=pan.left+pan.x-e.clientX;
+        viewport.scrollTop=pan.top+pan.y-e.clientY;
+      }
+    };
+    const release=e=>{
+      if(!pointers.delete(e.pointerId))return;
+      pinch=null;
+      if(pointers.size)anchorPan(pointers.values().next().value);
+      else pan=null;
+    };
+    viewport.onlostpointercapture=viewport.onpointerup=viewport.onpointercancel=release;
     dialog.showModal();show(at);exit.focus();
   }
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});

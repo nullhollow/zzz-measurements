@@ -20,5 +20,8 @@ html[data-theme="light"]{
   --body:var(--site-font);--disp:var(--site-font);--num:var(--site-font);--reading:var(--site-font)}
 html[lang^="zh"]{--site-font:'ZZZ Hongmeng','Noto Sans SC Display','Noto Sans SC',sans-serif}
 body,button,select,input,textarea,option,code,pre,kbd,samp,svg text{font-family:var(--site-font)}
-.zzz-logo{display:inline-block;width:40px;aspect-ratio:3480/5000;flex:none;background:center/contain no-repeat url("__LOGO_PREFIX__images/zzz-logo-dark.webp")}
-html[data-theme="light"] .zzz-logo{background-image:url("__LOGO_PREFIX__images/zzz-logo-light.webp")}
+.zzz-logo{display:inline-block;width:40px;aspect-ratio:3480/5000;flex:none;background:center/contain no-repeat url("__LOGO_PREFIX__images/zzz-logo-dark-ui.webp")}
+html[data-theme="light"] .zzz-logo{background-image:url("__LOGO_PREFIX__images/zzz-logo-light-ui.webp")}
+:root{--focus-ring:#fff}
+html[data-theme="light"]{--focus-ring:#111}
+:where(button,a,select,input,summary):focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}

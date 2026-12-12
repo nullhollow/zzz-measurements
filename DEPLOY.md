@@ -24,11 +24,11 @@ docs/
   phoenix_*.png             two native transparent outfit masters
   fonts/                   22 woff2 + fonts.css + OFL/licence notes (local)
   originals/               80 source-original PNGs, loaded on demand
-  images/                  51 sheet crops + measurement guide + 20 agent icons + 2 supplied logos + 3 stage cutouts
-  character_images/        58 portraits + 26 outfit renders + responsive thumbs/ + 54 native face crops
+  images/                  51 sheet crops + measurement guide + 20 agent icons + 2 supplied logos + 2 UI variants + 3 stage cutouts
+  character_images/        58 portraits + 26 outfit renders + responsive thumbs/ + 54 native face crops + 26 outfit previews
 ```
 
-≈ **868 files / 168.9 MiB**.
+≈ **896 files / 172.3 MiB**.
 
 ## 1. Set the URL
 

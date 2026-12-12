@@ -206,7 +206,7 @@ methodology. The public measurement schema is unchanged. Old `#view=distribution
 Tool section changes create browser-history entries; field edits replace the
 current entry. A shared sticky container keeps tool navigation above its controls.
 Navigation carries filters, comparison selections, units, theme and language between
-pages. The packed site contains 54 entries, 162 profiles and 868 files (about 168.9 MiB).
+pages. The packed site contains 54 entries, 162 profiles and 896 files (about 172.3 MiB).
 
 ## Measurement analysis
 
@@ -272,6 +272,7 @@ at twice the layout resolution, using native portrait sources and the bundled ga
 Choose five agents or import the first five from the tier list. Tap an agent
 again in the picker to remove them. Selecting an agent activates their outfit
 and zoom controls. Reordering moves those choices with the agent.
+The poster shows alignment guides while dragging. They stay out of the export.
 The poster uses a separate local draft. The editor and export share the same portrait master. The preview canvas tracks the display density.
 
 The picker and poster use the game's attribute and specialty PNGs. The picker
@@ -375,7 +376,10 @@ python3 tools/pack_site.py
 
 The agent selector renders the 54 scrollable face tiles from lossless, native-pixel
 WebP crops. Run `python3 tools/make_faces.py` after changing portraits or focus
-points. The picker loads visible tiles on demand. It keeps additional source
+points, outfit artwork or the ZZZ logos. This also builds 26 outfit previews
+under `character_images/faces/` and two 400 px wide logo variants for the
+interface. Outfit Lab fetches the two visible illustrations at full resolution.
+The picker loads visible tiles on demand. It keeps additional source
 pixels around each face so high-density screens can show a wider crop before
 enlarging the source. The selected portrait also limits its zoom to source density.
 

@@ -33,6 +33,24 @@ class ReferenceTests(unittest.TestCase):
                 for look in agent['looks']:
                     self.assertTrue((packed / look['file']).is_file())
                     self.assertGreater(look['focus'][2], 0)
+                    preview = packed / look['preview']
+                    self.assertTrue(preview.is_relative_to(packed / 'character_images/faces'))
+                    self.assertNotEqual(look['preview'], look['file'])
+                    with Image.open(preview) as image:
+                        self.assertEqual(image.format, 'WEBP')
+                        self.assertEqual(image.width, image.height)
+                        if look != agent['looks'][0]:
+                            self.assertLessEqual(image.width, 512)
+
+    def test_small_logos_leave_print_masters_intact(self):
+        for variant in ('dark', 'light'):
+            name = 'zzz-logo-' + variant
+            with Image.open(ROOT / 'docs/images' / (name + '-ui.webp')) as small, \
+                 Image.open(ROOT / 'docs/images' / (name + '.webp')) as master:
+                self.assertEqual(small.width, 400)
+                self.assertGreater(master.width, small.width)
+                self.assertAlmostEqual(small.height, small.width * master.height / master.width, delta=1)
+                self.assertIn('A', small.getbands())
 
     def test_picker_crops_keep_source_pixels(self):
         from make_faces import face_box

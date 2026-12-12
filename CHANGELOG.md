@@ -2,6 +2,13 @@
 
 ## 2026-12-12
 
+### Touch, motion and image delivery
+
+- Keep the current agent visible while the next portrait loads. Interrupt a transition when a new selection arrives and respect reduced motion.
+- Fit the mobile controls into two rows. Group sorting with filters and enlarge tap areas. Pinch around the touched detail and pan with the remaining finger.
+- Add drop placement cues and temporary poster alignment guides. Smooth tuner scrubbing, centre the outfit divider on a near miss and separate pass tilt from flipping.
+- Use compact artwork for outfit buttons and interface logos. Keep original artwork and print dimensions. Redraw just the signature when editing a pass.
+
 ### Agent selection and Studio
 
 - Select an agent in the slanted roster, open a profile, switch outfits and edit comparison slots. The roster supports keyboard navigation and reduced motion.

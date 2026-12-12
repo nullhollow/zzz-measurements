@@ -3,6 +3,12 @@ const posterFrame = {left:188, top:114, width:270, height:624, step:280, shift:1
 
 // A portrait is framed using the eye position (offset from centre, distance
 // from top) and face width, all measured on a 320 px tall proof.
+function posterEye(index,size){
+  const {left,top,width,step,shift,height}=posterFrame;
+  const y=308+(size-100)*1.65;
+  return {x:left+index*step+width/2-(y-top)*shift/height-7,y};
+}
+
 function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, loadPickerArt, showPreview, ranked}) {
   const element = id => document.getElementById(id);
   const draftKey = 'zzz-five-poster-v1';
@@ -220,8 +226,14 @@ function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, loadPi
     return output;
   }
 
-  async function preview() {
-    const request = ++revision;
+  let scheduled=0;
+  function preview(){
+    revision++;
+    if(!scheduled)scheduled=requestAnimationFrame(paintPreview);
+  }
+  async function paintPreview(){
+    scheduled=0;
+    const request=revision;
     const used = new Set(picks.map(item => item?.file));
     for (const key of previews.keys()) if (!used.has(key)) previews.delete(key);
     try {
@@ -265,7 +277,7 @@ function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, loadPi
     next[active] = pick(picks[active].slug, outfit.value, picks[active].size);
     change(next, active);
   };
-const points=new Map();
+  const points=new Map();
   let cropStart,draggedCrop=false;
   function touchFrame(){
     const [a,b]=points.values();
@@ -299,13 +311,22 @@ const points=new Map();
       snapshot();sample=false;draggedCrop=true;render();
     }
     const factor=1600/canvas.getBoundingClientRect().width,p=cropStart.item;
-    updateCrop({x:Math.round(Math.max(-240,Math.min(240,p.x+dx*factor))),
-      y:Math.round(Math.max(-300,Math.min(300,p.y+dy*factor))),
-      size:Math.round(Math.max(55,Math.min(125,p.size*(cropStart.span?frame.span/cropStart.span:1))))});
+    const size=Math.round(Math.max(55,Math.min(125,p.size*(cropStart.span?frame.span/cropStart.span:1))));
+    const eye=posterEye(active,size),target=posterEye(active,100);
+    slots.style.setProperty('--axis-x',target.x/16+'%');
+    slots.style.setProperty('--axis-y',target.y/8+'%');
+    slots.classList.add('guiding');
+    function snap(axis,offset,limit){
+      const aligned=Math.round(target[axis]-eye[axis]);
+      const near=Math.abs(offset-aligned)<=Math.min(14,4*factor);
+      slots.classList.toggle('aligned-'+axis,near);
+      return near?aligned:Math.round(Math.max(-limit,Math.min(limit,offset)));
+    }
+    updateCrop({x:snap('x',p.x+dx*factor,240),y:snap('y',p.y+dy*factor,300),size});
   });
   function endPointer(e){
     if(!points.delete(e.pointerId))return;
-    if(points.size)anchorCrop();else if(draggedCrop){save();setTimeout(()=>draggedCrop=false,0);}
+    if(points.size)anchorCrop();else if(draggedCrop){slots.classList.remove('guiding','aligned-x','aligned-y');save();setTimeout(()=>draggedCrop=false,0);}
   }
   slots.addEventListener('pointerup',endPointer);slots.addEventListener('pointercancel',endPointer);
   for(const axis of ['x','y']){
@@ -434,8 +455,7 @@ function drawPoster(ctx, people, images, title, author, font) {
       const [dx,eyeline,face] = person.art.focus;
       const zoom = 116 * person.size / (100 * face);
       const h = 320 * zoom, w = h * image.naturalWidth / image.naturalHeight;
-      const eyeY = 308 + (person.size-100)*1.65;
-      const eyeX = left + frame.width/2 - (eyeY-frame.top)*lean - 7;
+      const {x:eyeX,y:eyeY}=posterEye(i,person.size);
       ctx.shadowColor = ink;
       ctx.shadowOffsetX = -7 * ctx.getTransform().a;
       ctx.shadowOffsetY = 6 * ctx.getTransform().a;

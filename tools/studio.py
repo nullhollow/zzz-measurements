@@ -25,7 +25,8 @@ def agent(d):
         'faction': LABELS.get(facts['faction']), 'attribute': LABELS.get(facts['attribute']),
         'specialty': LABELS.get(facts['specialty']),
         'looks': [
-            {'file': DISPLAY_ART[file], 'focus': POSTER_FOCUS[file], 'label': label}
+            {'file': DISPLAY_ART[file], 'focus': POSTER_FOCUS[file],
+             'preview': 'character_images/faces/' + file, 'label': label}
             for file, label in choices
         ],
     }

@@ -36,6 +36,7 @@ function finish(){
     const cards=[...folds.querySelectorAll('button')];
     const start=cards.map(card=>card.getBoundingClientRect());
     for(const card of cards){
+      card.getAnimations().forEach(a=>a.cancel());
       const d=bySlug.get(card.dataset.id),n=value(d),r=rank(d,state.metric);
       card.style.order=sorted.indexOf(d);
       card.setAttribute('aria-pressed',String(d===active));
@@ -45,9 +46,10 @@ function finish(){
       card.setAttribute('aria-label',[name(d),metric(state.metric),number,r?'#'+r:''].join(' '));
     }
     const end=cards.map(card=>card.getBoundingClientRect());
+    const shear=new DOMMatrix(getComputedStyle(folds).transform).c;
     cards.forEach((card,i)=>{
       const dx=start[i].x-end[i].x,dy=start[i].y-end[i].y;
-      if(dx||dy)animate(card,[{translate:`${dx}px ${dy}px`},{translate:'0 0'}],195);
+      if(dx||dy)animate(card,[{translate:`${dx-shear*dy}px ${dy}px`},{translate:'0 0'}],195);
     });
     for(const button of root.querySelectorAll('[data-metric]'))button.setAttribute('aria-pressed',String(button.dataset.metric===state.metric));
     for(const b of $('#trackLegend').children)b.setAttribute('aria-pressed',String(b.dataset.id===active.slug));

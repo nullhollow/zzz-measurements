@@ -206,6 +206,7 @@ function openCompare(){
     const index=selected.indexOf(key);
     return `<div class="rowoption"><label><input type="checkbox" id="row-${key}" data-row="${key}"${index>=0?' checked':''}>${esc(rowLabel(key))}</label><button class="btn" id="up-${key}" data-move="${key}" data-direction="-1"${index<=0?' disabled':''} aria-label="${esc(t('moveUp')+': '+rowLabel(key))}">↑</button><button class="btn" id="down-${key}" data-move="${key}" data-direction="1"${index<0||index===selected.length-1?' disabled':''} aria-label="${esc(t('moveDown')+': '+rowLabel(key))}">↓</button></div>`;
   }).join('')}</div><button class="btn" id="restoreRows">${esc(t('restoreRows'))}</button></details>`;
+  $('#modal').getAnimations().forEach(a=>a.cancel());
   delete $('#modal').dataset.section;
   $('#modal').innerHTML=`<button class="x" id="closeModal" aria-label="${esc(t('close'))}">✕</button>
     <div class="mhead"><h2 id="mTitle">${esc(t('compareTitle'))}</h2><button class="btn" id="modalSettings" data-open-settings>${esc(t('settingsButton'))}</button><button class="btn" id="compareSaved">${esc(t('savedComparisons'))}</button><button class="btn" id="exportCompare">${esc(t('exportComparison'))}</button><div class="sub2">${list.length} ${esc(t('picked'))}</div>

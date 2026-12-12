@@ -11,10 +11,10 @@ function pass(){
   const cover=index===0?{file:d.stage,focus:d.focus}:look;
   root.innerHTML=`<section class="printer">
     <div class="press-window">
-      <button class="pass-card" id="card" disabled>
+      <button class="pass-mount" id="card" disabled><span class="pass-card">
         <canvas class="pass-front" width="2160" height="1344"></canvas>
         <canvas class="pass-back" width="2160" height="1344"></canvas>
-      </button>
+      </span></button>
     </div>
     <aside class="press">
       <div class="kicker">${t('Agent pass','パス発行','代理人证')}</div>
@@ -40,38 +40,64 @@ function pass(){
   }
   flip.onclick=()=>{reverse=!reverse;turn();};
   let touchStart=null;
-  card.onpointerdown=e=>{touchStart=e.pointerType==='touch'?e.clientX:null;};
+  card.onpointerdown=e=>{
+    card.setPointerCapture(e.pointerId);
+    touchStart=e.pointerType==='touch'?e.clientX:null;
+  };
   card.onclick=e=>{if(e.detail===0||touchStart==null||Math.abs(e.clientX-touchStart)<6)flip.click();};
   turn();
   const windowEl=$('.press-window');
   windowEl.onpointermove=e=>{
-    if(motion.matches)return;
+    if(motion.matches||e.pointerType==='touch')return;
+    card.classList.add('tracking');
     const rect=windowEl.getBoundingClientRect();
     const x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5;
     card.style.setProperty('--yaw',x*10+'deg');card.style.setProperty('--pitch',-y*10+'deg');
     card.style.setProperty('--shine',50+x*160+'%');
   };
-  windowEl.onpointerleave=windowEl.onpointercancel=()=>card.removeAttribute('style');
-  const art=load(look.file);
-  const portrait=cover.file===look.file?art:load(cover.file);
-  Promise.all([portrait,art,load('images/zzz-logo-dark.webp'),document.fonts.ready]).then(([picture,full,logo])=>{
+  windowEl.onpointerleave=windowEl.onpointercancel=()=>{
+    card.classList.remove('tracking');card.removeAttribute('style');
+  };
+  const portrait=load(cover.file);
+  const art=cover.file===look.file?portrait:load(look.file);
+  const assets=Promise.all([load('images/zzz-logo-dark.webp'),document.fonts.ready]);
+  const sides=[];
+  function paint(side){
+    drawPass(side.canvas,d,side.image,side.logo,look,side.bounds,side.focus);
+    if(signature.trim())sign(side);
+  }
+  function sign(side){
+    // Each signature sits on a solid strip between the art and the footer.
+    // Restore that strip directly, avoiding a GPU readback of the print.
+    const ctx=side.canvas.getContext('2d');
+    ctx.save();ctx.scale(2,2);
+    if(side.focus){
+      ctx.fillStyle='#101014';ctx.fillRect(56,450,380,106);
+      if(signature.trim())letter(ctx,signature.trim(),35,68,524,355,'#f1efe7');
+    }else{
+      ctx.fillStyle=stocks[ink];ctx.fillRect(566,395,446,82);
+      if(signature.trim())letter(ctx,signature.trim(),33,568,453,410,'#101014');
+    }
+    ctx.restore();
+  }
+  async function prepare(canvas,source,focus){
+    const [image,[logo]]=await Promise.all([source,assets]);
     if(!card.isConnected)return;
-    const portraitBounds=artBounds(picture,cover.focus);
-    const outfitBounds=full===picture?portraitBounds:artBounds(full,look.focus);
-    const paint=()=>{
-      status.textContent='';
-      drawPass(front,d,picture,logo,look,portraitBounds,cover.focus);
-      drawPass(back,d,full,logo,look,outfitBounds);
-    };
-    tag.oninput=()=>{signature=tag.value;paint();};
-    $('.swatches').onclick=e=>{
-      const b=e.target.closest('[data-stock]');if(!b)return;
-      ink=Number(b.dataset.stock);
-      for(const option of $('.swatches').children)option.setAttribute('aria-pressed',String(option===b));
-      paint();
-    };
-    signature=tag.value;paint();
-    save.disabled=card.disabled=flip.disabled=false;
+    const side={canvas,image,logo,focus,bounds:sides.find(s=>s.image===image)?.bounds||artBounds(image,focus||look.focus)};
+    sides.push(side);paint(side);
+  }
+  tag.oninput=()=>{
+    signature=tag.value;status.textContent='';
+    sides.forEach(sign);
+  };
+  $('.swatches').onclick=e=>{
+    const b=e.target.closest('[data-stock]');if(!b)return;
+    ink=Number(b.dataset.stock);status.textContent='';
+    for(const option of $('.swatches').children)option.setAttribute('aria-pressed',String(option===b));
+    sides.forEach(paint);
+  };
+  Promise.all([prepare(front,portrait,cover.focus),prepare(back,art)]).then(()=>{
+    if(card.isConnected)save.disabled=card.disabled=flip.disabled=false;
   }).catch(()=>{status.textContent=t('Could not load the portrait.','画像を読み込めません。','立绘加载失败。');});
   save.onclick=()=>{
     const sheet=document.createElement('canvas');
@@ -113,16 +139,17 @@ function artBounds(image,[dx,eye,face]){
   if(320-(bottom-top)<2){top=0;bottom=320;}
   return {width,left,right,top,bottom,crown};
 }
+function letter(ctx,label,size,x,y,width,color){
+  const family=getComputedStyle(document.body).fontFamily;
+  ctx.fillStyle=color;ctx.font=size+'px '+family;
+  while(size>17&&ctx.measureText(label).width>width)ctx.font=(--size)+'px '+family;
+  ctx.fillText(label,x,y,width);
+}
 function drawPass(canvas,d,picture,logo,look,bounds,focus){
   const ctx=canvas.getContext('2d'),accent=stocks[ink],black='#101014',paper='#f1efe7';
-  const family=getComputedStyle(document.body).fontFamily;
   ctx.save();ctx.scale(2,2);ctx.imageSmoothingQuality='high';
   const fill=(color,x,y,w,h)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h);};
-  function text(label,size,x,y,width,color=paper){
-    ctx.fillStyle=color;ctx.font=size+'px '+family;
-    while(size>17&&ctx.measureText(label).width>width)ctx.font=(--size)+'px '+family;
-    ctx.fillText(label,x,y,width);
-  }
+  const text=(label,size,x,y,width,color=paper)=>letter(ctx,label,size,x,y,width,color);
   fill(black,0,0,1080,672);fill(accent,24,24,1032,624);
   fill(black,30,30,1020,612);
   const title=t('AGENT PASS','エージェントパス','代理人通行证');
@@ -154,7 +181,6 @@ function drawPass(canvas,d,picture,logo,look,bounds,focus){
     const role=[d.attribute,d.faction&&d.specialty].filter(Boolean).map(field=>field[state.language]).join(' / ');
     text(role||lookTitle(look),26,68,391,405);
     fill(accent,68,429,94,8);
-    if(signature.trim())text(signature.trim(),35,68,524,355);
   }else{
     ctx.save();
     ctx.beginPath();ctx.rect(30,30,1020,534);ctx.clip();
@@ -180,7 +206,6 @@ function drawPass(canvas,d,picture,logo,look,bounds,focus){
     }else text(agentName,100,620,299,425,black);
     text(lookTitle(look),36,620,365,420,black);
     ctx.restore();
-    if(signature.trim())text(signature.trim(),33,568,453,410,black);
     ctx.restore();
   }
   fill(black,30,563,1020,79);fill(accent,30,563,1020,3);

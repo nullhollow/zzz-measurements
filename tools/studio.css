@@ -65,7 +65,9 @@ h1 button:hover:after{translate:0 4px}
 #radioArt{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 #radioArt img{left:72%;height:min(var(--height),calc(var(--source-height) * var(--pixel)))}
 #radioArt:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#111114 0%,#111114ea 29%,transparent 61%)}
-#radioArt.seeking img{opacity:.35}
+#radioArt.seeking img{opacity:.18}
+#tuneFace{align-self:center;width:clamp(46px,6.5vw,94px);aspect-ratio:1;object-fit:cover;background:#27272b;border-left:4px solid var(--accent)}
+.frequency{font-variant-numeric:tabular-nums}
 .radio-copy{position:relative;padding:clamp(32px,5vh,64px) calc(48% - 6px) 14px calc(var(--pad) + 10px);flex:1;display:flex;flex-direction:column;justify-content:center;align-items:start}
 .radio-copy h1{margin:9px 0 25px;font-size:clamp(53px,6.9vw,105px);max-width:100%}
 #radioName.long,html:not([lang=en]) #radioName{font-size:.65em}
@@ -78,8 +80,8 @@ h1 button:hover:after{translate:0 4px}
 .receiver{position:relative;background:#101012;border-top:5px solid var(--black);padding:13px var(--pad) 24px}
 .ruler-head{justify-content:space-between;gap:12px;color:var(--sub);font-size:13px}
 #matches{color:var(--accent)}
-.station{position:relative;display:grid;grid-template-columns:43px minmax(0,1fr) 43px;align-items:center;gap:25px;margin-top:5px}
-.station>button{font:34px/1 var(--site-font);border-radius:100%;background:#28282d;width:43px;height:43px}
+.station{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:25px;margin-top:5px}
+.station>button{font:34px/1 var(--site-font);border-radius:100%;background:#28282d;width:44px;height:44px}
 .station>button:hover:not(:disabled){background:var(--accent);color:#111}
 .tape{height:78px;position:relative;margin:0 3px;overflow:visible}
 #ticks,#dots{position:absolute;inset:0;pointer-events:none}
@@ -134,13 +136,17 @@ h1 button:hover:after{translate:0 4px}
 .press h1 .long{font-size:.75em;line-height:1.1}
 .looks,.modes{display:flex;flex-wrap:wrap;gap:8px}
 .looks button{display:flex;width:100%;text-align:left;gap:14px;align-items:center;font-size:15px;border:1px solid #49494f}
+.outfit-layer{position:absolute;inset:0}
+.proof.snapping #seam{transition:left 90ms ease-out}
+.proof.snapping[data-mode=wipe] .right-photo{transition:clip-path 90ms ease-out}
+.looks .contact img{inset:0;transform:none;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
 .looks button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 .looks .contact{height:54px;width:67px;flex:none;background:#303035}
 .modes button{font-size:12px;padding:7px 15px}
 #hold{touch-action:none;user-select:none}
 #hold:active{background:var(--accent);color:var(--black)}
 .pass-link{display:flex;align-items:center;gap:16px;background:var(--accent);color:var(--black);padding-right:18px;font-size:clamp(14px,1.25vw,19px);transform:skewX(-6deg)}
-.pass-link .zzz-logo{background-color:var(--paper);background-image:url(images/zzz-logo-light.webp);background-size:auto 70%;border-right:3px dashed #111;width:72px;height:70px}
+.pass-link .zzz-logo{background-color:var(--paper);background-image:url(images/zzz-logo-light-ui.webp);background-size:auto 70%;border-right:3px dashed #111;width:72px;height:70px}
 .pass-link span:last-child{margin-left:auto;font-size:28px;transition:translate .14s}
 .pass-link:hover{background:var(--paper)}
 .pass-link:hover span:last-child{translate:3px -3px}
@@ -159,7 +165,7 @@ h1 button:hover:after{translate:0 4px}
 .fold .score{position:absolute;bottom:0;left:0;right:0;background:var(--black);text-align:left;padding:14px 15px 9px}
 .fold .score strong{display:block;font-size:clamp(15px,1.8vw,29px);line-height:1.08;text-transform:uppercase;overflow-wrap:anywhere}
 .fold .score b{font-size:clamp(14px,1.8vw,28px);color:var(--sub);font-weight:400}
-.fold[aria-pressed=true]{background:var(--accent);border-color:var(--accent);outline:3px solid var(--accent);z-index:1}
+.fold[aria-pressed=true]{background:var(--accent);border-color:var(--accent);outline:3px solid var(--accent);z-index:2}
 .fold[aria-pressed=true] .place,.fold[aria-pressed=true] .score,.fold[aria-pressed=true] .score b{background:var(--accent);color:var(--black)}
 .fold:hover:not([aria-pressed=true]){outline:2px solid white}
 #focusLine{border-block:1px solid var(--edge);padding:14px 0;justify-content:space-between;gap:16px}
@@ -180,14 +186,19 @@ h1 button:hover:after{translate:0 4px}
 .printer{grid-template-columns:minmax(0,1fr) minmax(350px,32%)}
 .press-window{display:grid;place-items:center;perspective:1400px;padding:clamp(34px,5vw,84px);min-width:0;overflow:hidden;
   background:radial-gradient(#ffffff1a 1.2px,transparent 1.5px) 0 0/7px 7px,#28282b}
-.pass-card{touch-action:pan-y;position:relative;aspect-ratio:1080/672;width:100%;transform-style:preserve-3d;transform:rotate(-4deg) rotateX(var(--pitch,0deg)) rotateY(calc(var(--yaw,0deg) + var(--turn,0deg)));transition:transform 185ms ease-out}
-.pass-card.reverse{--turn:180deg}
+.pass-mount{display:block;width:100%;touch-action:pan-y;transform-style:preserve-3d;transform:rotate(-4deg) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));transition:transform 140ms ease-out}
+.pass-mount.tracking{transition:none}
+.pass-card{display:block;pointer-events:none;position:relative;aspect-ratio:1080/672;width:100%;transform-style:preserve-3d;transition:transform 185ms ease-out}
+.pass-mount:disabled{opacity:1;cursor:progress}
+.pass-mount.reverse .pass-card{transform:rotateY(180deg)}
 .pass-card canvas,.pass-card:after,.pass-card:before{position:absolute;inset:0;width:100%;height:100%;border-radius:2.4%;backface-visibility:hidden}
 .pass-back,.pass-card:before{transform:rotateY(180deg)}
 .pass-card:after,.pass-card:before{content:"";pointer-events:none;
   background:linear-gradient(113deg,transparent calc(var(--shine,-60%) - 16%),#ffffff3b var(--shine,-60%),transparent calc(var(--shine,-60%) + 13%))}
 .pass-card:before{z-index:2}
-.pass-card:focus-visible{outline-offset:8px}
+.pass-mount:focus-visible{outline-offset:8px}
+html[data-theme=light] header :focus-visible,html[data-theme=light] footer :focus-visible{outline-color:var(--concrete)}
+main :focus-visible,dialog :focus-visible{outline-color:white}
 .proof[data-mode=twin] .photo-label{white-space:normal}
 .swatches button{background:var(--stock);width:48px;height:48px;border:4px solid #17171b;border-radius:100%;margin-right:8px}
 .swatches button[aria-pressed=true]{outline:2px solid #fff}
@@ -245,8 +256,8 @@ dialog::backdrop{background:#040406ca}
  .radio-actions{gap:5px}.radio-actions .quiet{background:#111114}
  #reference{font-size:11px;min-height:26px;line-height:1.35;padding-top:7px}#reference:not(:empty){background:var(--black);color:white;padding:5px 7px;margin-top:3px}
  .receiver{padding:12px 12px 18px}.ruler-head{font-size:11px}
- .station{grid-template-columns:31px minmax(0,1fr) 31px;gap:11px}
- .station>button{width:31px;height:40px;font-size:24px;border-radius:6px}
+ .station{grid-template-columns:44px minmax(0,1fr) 44px;gap:11px}
+ .station>button{width:44px;height:44px;font-size:24px;border-radius:6px}
  #ticks b{font-size:10px}#ticks i:not(.major){opacity:.45}
  #film{grid-template-columns:repeat(7,minmax(80px,1fr));gap:5px;overflow:auto;padding:7px 4px;scrollbar-width:thin}
  #film .contact{height:65px}#film button{transform:none}#film button>span:not(.contact),#film button>b{padding-inline:4px}
@@ -256,7 +267,12 @@ dialog::backdrop{background:#040406ca}
  #seam span{width:48px;height:48px;font-size:20px}
  .press{padding:16px;gap:13px}.press h1{font-size:32px}.press .kicker{font-size:11px}
  .looks{gap:4px}.looks button{flex:1;flex-direction:column;gap:4px;align-items:stretch;font-size:11px;padding-bottom:5px;text-align:center}
- .looks .contact{width:100%;height:50px}.modes{gap:5px}.modes button{padding:7px 10px;font-size:11px;min-height:35px}
+ .looks .contact{width:100%;height:52px}
+ .looks button{overflow-wrap:anywhere;min-width:0}
+ .looks button:only-child{align-items:center;flex-direction:row;gap:12px;padding:0;font-size:14px}
+ .looks button:only-child .contact{width:72px}
+ .looks:has(button:nth-child(2):last-child) .contact{height:64px}
+ .looks .contact img{max-width:128px;left:50%;transform:translateX(-50%)}.modes{gap:5px}.modes button{padding:7px 10px;font-size:11px;min-height:35px}
  .pass-link{margin-inline:3px;gap:12px;font-size:13px;padding-right:13px}.pass-link .zzz-logo{width:58px;height:53px}
  .finish-top{gap:9px}.finish-top h1{font-size:33px}.finish-top .quiet{font-size:11px;padding:7px 12px;min-height:34px}.finish-top h1{flex-basis:auto}.finish-top .metrics{order:3;flex:1 1 100%}
  #folds{height:clamp(286px,40svh,500px);display:grid;grid-template-columns:1fr 1fr;gap:5px;transform:none;padding:0}

@@ -14,18 +14,46 @@ function faceCrop(d,defer=false){
   const prefix=defer?'data-':'';
   return `<span class="face-crop" style="${faceStyle(d)}"><img${defer?'':' loading="lazy"'} width="${d.face_pixels}" height="${d.face_pixels}" decoding="async" alt="" ${prefix}src="${faceSrc(d)}"></span>`;
 }
+const bank=$('#faceBank');
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function tilePositions(container){
+  const box=container.getBoundingClientRect(),positions=new Map();
+  for(const el of container.children){
+    const rect=el.getBoundingClientRect();
+    if(rect.bottom>=Math.max(0,box.top)&&rect.top<=Math.min(innerHeight,box.bottom))
+      positions.set(el.dataset.face||el.dataset.name,rect);
+  }
+  return positions;
+}
+function settleTiles(container,before){
+  if(!before?.size)return;
+  const shear=container.id==='faceBank'?new DOMMatrix(getComputedStyle(container).transform).c:0;
+  const after=tilePositions(container);
+  for(const el of container.children){
+    const key=el.dataset.face||el.dataset.name,a=before.get(key),b=after.get(key);
+    if(!a||!b)continue;
+    const dy=a.top-b.top,dx=a.left-b.left-dy*shear;
+    if(dx||dy)el.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:140,easing:'ease-out'});
+  }
+}
 function renderAgentSelect(list){
   const ordered=[...list].sort(rosterComparator(CARD_SORTS[state.sort],state.lang));
   const selected=ordered.find(d=>d.slug===state.agent)||ordered[0];
   state.agent=selected.slug;
-  const bank=$('#faceBank'),sig=state.lang+'|'+ordered.map(d=>d.slug).join(',');
-  if(bank.dataset.order!==sig){
-    bank.innerHTML=ordered.map(d=>`<button type="button" class="face-key" aria-keyshortcuts="Enter ArrowLeft ArrowRight ArrowUp ArrowDown" data-face="${d.slug}" aria-label="${esc(nameOf(d))}" title="${esc(nameOf(d))}">${faceCrop(d,true)}<span class="face-label"><span>${esc(nameOf(d))}</span></span></button>`).join('');
+  const sig=state.lang+'|'+ordered.map(d=>d.slug).join(',');
+  const reorder=bank.dataset.order!==sig;
+  const before=reorder&&!reduceMotion.matches?tilePositions(bank):null;
+  if(reorder){
+    bank.innerHTML=ordered.map(d=>`<button type="button" class="face-key" aria-keyshortcuts="Enter ArrowLeft ArrowRight ArrowUp ArrowDown" data-face="${d.slug}" aria-label="${esc(nameOf(d))}" title="${esc(nameOf(d))}">${faceCrop(d,true)}<span class="face-label"><span class="${nameOf(d).length>=12?'long':''}">${esc(nameOf(d))}</span></span></button>`).join('');
     bank.dataset.order=sig;loadFaceBank(bank);
   }
   renderSelectedAgent(selected);
-  const active=bank.querySelector('[aria-pressed="true"]'),tile=active.getBoundingClientRect(),box=bank.getBoundingClientRect();
-  const y=Math.min(0,tile.top-box.top)+Math.max(0,tile.bottom-box.bottom);
+  revealFace(bank.querySelector('[aria-pressed="true"]'));
+  settleTiles(bank,before);
+}
+function revealFace(tile){
+  const rect=tile.getBoundingClientRect(),box=bank.getBoundingClientRect();
+  const y=Math.min(0,rect.top-box.top-4)+Math.max(0,rect.bottom-box.bottom+4);
   if(y)bank.scrollBy({top:y,behavior:'instant'});
 }
 // Trigger the motion only once the new file can paint, including on a cold load.
@@ -34,38 +62,83 @@ function animatePortrait(image, target){
   if(image.complete && image.naturalWidth)enter();
   else image.addEventListener('load',enter,{once:true});
 }
-function renderSelectedAgent(d){
+let incomingPortrait;
+function reading(d,key){
+  const value=shownValue(d,key,'raw');
+  if(value==null)return '—';
+  return value.toFixed(isCm()?(d.precision_cm||1):1)+'<small>'+esc(USUF())+'</small>';
+}
+async function renderSelectedAgent(d,dx=-12,dy=0){
+  const selected=$('#selectedAgent'),sheet=state.art==='sheet'&&d.sheet_available!==false;
+  const src=sheet?imgSrc(d):d.stage.file;
+  const current=selected.querySelector('img');
+  if(incomingPortrait)incomingPortrait.removeAttribute('src');
+  incomingPortrait=null;
+  selected.removeAttribute('aria-busy');
+  let image=current;
+  if(current?.getAttribute('src')!==src){
+    image=new Image();
+    image.alt='';image.fetchPriority='high';image.decoding='async';
+    image.src=src;
+    if(current){
+      incomingPortrait=image;
+      selected.setAttribute('aria-busy','true');
+      syncAgentSelection();
+      try{await image.decode();}
+      catch(error){
+        if(incomingPortrait!==image)return;
+        incomingPortrait=null;
+        selected.removeAttribute('aria-busy');
+        const previous=bank.querySelector('[data-face="'+selected.dataset.agent+'"]');
+        if(previous){
+          state.agent=previous.dataset.face;
+          syncAgentSelection();writeHash(true);
+        }else selected.replaceChildren();
+        toast(t('failedArt'));
+        return;
+      }
+      if(incomingPortrait!==image)return;
+      incomingPortrait=null;
+      selected.removeAttribute('aria-busy');
+    }
+  }
   const fact=REFERENCE.agents[d.slug], stat=sortedStat(d);
   const identity=fact.faction||fact.specialty;
   const traits=[fact.attribute,fact.faction?fact.specialty:null].filter(Boolean).map(refLabel);
   const showCup=CARD_SORTS[state.sort].k!=='uk'||state.cupSystem!=='uk';
   const metrics=['height','bust','waist','hip','thigh'].filter(k=>k!==CARD_SORTS[state.sort].k);
-  const {focus,faceShare,eyeLine,file,height}=d.stage;
-  const [dx,eye,face]=focus;
-  const sheet=state.art==='sheet'&&d.sheet_available!==false;
-  const selected=$('#selectedAgent');
+  const {focus,faceShare,eyeLine,height}=d.stage;
+  const [offset,eye,face]=focus;
   const changed=selected.dataset.agent!==d.slug;
   selected.dataset.agent=d.slug;
-  selected.innerHTML=`<div class="agent-poster${sheet?' sheet-art':''}" style="--art-factor:${320*faceShare/face};--native-height:${height};--eye-x:${dx/320};--eye-y:${eye/320};--eye-line:${eyeLine}">
-    <img fetchpriority="high" decoding="async" src="${sheet?imgSrc(d):file}" alt="">
+  selected.innerHTML=`<div class="agent-poster${sheet?' sheet-art':''}" style="--art-factor:${320*faceShare/face};--native-height:${height};--eye-x:${offset/320};--eye-y:${eye/320};--eye-line:${eyeLine}">
     <h2 class="poster-name">${esc(nameOf(d))}</h2>
     <div class="agent-actions"><button id="inspectAgent" class="btn primary">${esc(t('agentProfile'))} ↗</button><button id="pickAgent" class="btn"></button></div></div>
     <section class="agent-readout" aria-label="${esc(nameOf(d))}"><p class="agent-faction">${identity?`<small>${esc(t(fact.faction?'faction':'specialty'))}</small>${esc(refLabel(identity))}`:''}</p>
     <p class="agent-class">${esc(traits.join(' / '))}</p>
     <div class="active-metric"><span>${esc(stat.label)}</span><strong>${esc(stat.value)}</strong></div>
-    <dl>${metrics.map(k=>`<div><dt>${esc(t(k))}</dt><dd>${esc(valueText(d,k,'raw'))}</dd></div>`).join('')}${showCup?`<div><dt>${esc(cupSystemName())}</dt><dd>${esc(displayCup(d))}</dd></div>`:''}</dl>
+    <dl>${metrics.map(k=>`<div><dt>${esc(t(k))}</dt><dd>${reading(d,k)}</dd></div>`).join('')}${showCup?`<div><dt>${esc(cupSystemName())}</dt><dd>${esc(displayCup(d))}</dd></div>`:''}</dl>
     </section>`;
-  if(changed)animatePortrait(selected.querySelector('img'),selected.querySelector('.agent-poster'));
+  const poster=selected.querySelector('.agent-poster');
+  poster.prepend(image);
+  if(changed){
+    poster.style.setProperty('--arrival-x',dx+'px');
+    poster.style.setProperty('--arrival-y',dy+'px');
+    animatePortrait(image,poster);
+  }
   $('#inspectAgent').onclick=()=>openModal(d.slug);
   $('#pickAgent').onclick=()=>toggleCompare(d.slug);
   syncAgentSelection();
 }
 function syncAgentSelection(){
   const action=$('#pickAgent');
-  if(!action)return;
-  const picked=state.compare.includes(state.agent);
-  action.setAttribute('aria-pressed',String(picked));
-  action.textContent=(picked?'✓ ':'+ ')+t(picked?'added':'compare');
+  if(action){
+    const shown=$('#selectedAgent').dataset.agent;
+    const picked=state.compare.includes(shown);
+    action.setAttribute('aria-pressed',String(picked));
+    action.textContent=(picked?'✓ ':'+ ')+t(picked?'added':'compare');
+    action.disabled=$('#inspectAgent').disabled=shown!==state.agent;
+  }
   for(const key of $$('#faceBank [data-face]')){
     const current=key.dataset.face===state.agent;
     key.setAttribute('aria-pressed',String(current));
@@ -74,11 +147,28 @@ function syncAgentSelection(){
   }
 }
 function selectFace(button){
-  if(state.agent===button.dataset.face)return;
+  revealFace(button);
+  const shown=$('#selectedAgent').dataset.agent;
+  if(state.agent===button.dataset.face&&(incomingPortrait||shown===state.agent))return;
+  const old=$('#faceBank [aria-pressed="true"]');
+  const a=button.getBoundingClientRect(),b=old.getBoundingClientRect();
+  const x=a.left-b.left,y=a.top-b.top;
+  const factor=12/Math.max(1,Math.hypot(x,y));
   state.agent=button.dataset.face;
-  renderSelectedAgent(bySlug.get(state.agent));writeHash(true);
+  renderSelectedAgent(bySlug.get(state.agent),x*factor,y*factor);writeHash(true);
 }
-$('#faceBank').onclick=e=>{const b=e.target.closest('[data-face]');if(b)selectFace(b);};
+let touchedTile;
+function cancelTilePress(){
+  touchedTile?.classList.remove('touching');
+  touchedTile=null;
+}
+bank.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse')return;
+  touchedTile=e.target.closest('[data-face]');
+  touchedTile?.classList.add('touching');
+},{passive:true});
+for(const event of ['pointercancel','pointerup','scroll','lostpointercapture'])bank.addEventListener(event,cancelTilePress,{passive:true});
+bank.onclick=e=>{const b=e.target.closest('[data-face]');if(b)selectFace(b);};
 function moveInGrid(e,buttons,select){
   const index=buttons.indexOf(e.target);if(index<0)return;
   const rect=buttons[0].getBoundingClientRect();
@@ -87,9 +177,9 @@ function moveInGrid(e,buttons,select){
   if(delta===undefined)return;
   e.preventDefault();
   const next=buttons[Math.max(0,Math.min(index+delta,buttons.length-1))];
-  select?.(next);next.focus();
+  select?.(next);next.focus({preventScroll:!!select});
 }
-$('#faceBank').onkeydown=e=>{
+bank.onkeydown=e=>{
   if(e.key==='Enter' && e.target.dataset.face){e.preventDefault();openModal(e.target.dataset.face);return;}
   moveInGrid(e,$$('#faceBank [data-face]'),selectFace);
 };
@@ -111,7 +201,16 @@ function openSlot(index){
     else{state.compare.splice(index,1);if(state.compareBase===old)state.compareBase='';}
     renderCompare();syncCardCompare();
     if($('#overlay').classList.contains('open') && $('#modal .cmptable')){
-      if(state.compare.length<2)closeModal();else openCompare();
+      if(state.compare.length<2)closeModal();
+      else{
+        const left=$('#modal .cmpwrap').scrollLeft,top=$('#modal').scrollTop;
+        openCompare();
+        $('#modal .cmpwrap').scrollLeft=left;$('#modal').scrollTop=top;
+        if(old&&slug&&old!==slug&&!reduceMotion.matches){
+          for(const cell of $$('.cmptable tr > :nth-child('+(index+2)+')'))
+            cell.animate([{backgroundColor:'var(--line2)'},{}],{duration:120,easing:'ease-out'});
+        }
+      }
     }
     if(TOOLS_PAGE)renderTool(filtered());
     writeHash(true);
@@ -131,6 +230,33 @@ function openSlot(index){
   search.oninput=filterChoices;filterChoices();$('#slotClose').onclick=()=>dialog.close();
   if(current){$('#removeSlot').onclick=()=>finish(null);$('#refSlot').onclick=()=>finish(old,true);}
   dialog.showModal();search.focus();
+}
+// The reveal follows the portrait (or the invoking card) even on the stacked layout.
+function profileOrigin(){
+  const source=lastFocus?.closest('.card,.agent-poster,[data-face]')||lastFocus;
+  const box=source?.getBoundingClientRect();
+  if(!box?.width||source===document.body)return [innerWidth/2,innerHeight/2];
+  const x=box.left+box.width*(source.classList.contains('agent-poster') ? .26 : .5);
+  return [x,box.top+box.height*.4];
+}
+function revealProfile(closing=false){
+  const modal=$('#modal'),box=modal.getBoundingClientRect(),[x,y]=profileOrigin();
+  const cx=Math.min(box.width,Math.max(0,x-box.left)),cy=Math.min(box.height,Math.max(0,y-box.top));
+  const d=box.height*Math.tan(14*Math.PI/180);
+  const start='polygon('+(cx-35)+'px '+(cy-20)+'px, '+(cx+25)+'px '+(cy-20)+'px, '+(cx+35)+'px '+(cy+20)+'px, '+(cx-25)+'px '+(cy+20)+'px)';
+  const end='polygon(-'+d+'px 0,100% 0,calc(100% + '+d+'px) 100%,0 100%)';
+  const frames=[{clipPath:start},{clipPath:end}];
+  if(!closing){
+    modal.animate(frames,{duration:150,easing:'cubic-bezier(.2,.72,.28,1)'});
+    return;
+  }
+  const overlay=$('#overlay');
+  overlay.classList.add('dismiss-profile');
+  const exit=modal.animate(frames.reverse(),{duration:120,easing:'ease-in'});
+  exit.onfinish=exit.oncancel=()=>{
+    overlay.classList.remove('dismiss-profile');
+    if(!overlay.classList.contains('open'))delete modal.dataset.section;
+  };
 }
 function setProfileSection(section){
   mctx.section=section;
@@ -153,7 +279,16 @@ function moveProfile(delta){
 }
 function initActions(){
   const menu=$('#moreActions > div');
-  if(!TOOLS_PAGE){menu.append($('#artToggle'),$('#settingsBtn'));}
+  if(!TOOLS_PAGE){
+    menu.append($('#artToggle'),$('#settingsBtn'));
+    const phone=matchMedia('(max-width:700px)');
+    function placeSort(){
+      const sort=$('#sortGroup');
+      if(phone.matches)$('#fPanel').prepend(sort);
+      else $('#fDrop').after(sort);
+    }
+    phone.addEventListener('change',placeSort);placeSort();
+  }
   for(const id of ['savedCompareBtn','shareBtn','reset'])menu.append($('#'+id));
   menu.append(document.querySelector('.controls [data-help]'));
   const disclosure=$('#moreActions');

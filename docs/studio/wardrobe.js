@@ -9,14 +9,14 @@ function wardrobe(){
   root.innerHTML=`<section class="wardrobe">
     <div class="proof" data-crop="${crop}" data-mode="${mode}">
       <div class="photo left-photo"><img decoding="async" style="${focusStyle(base.focus,.163,.34)}" src="${base.file}" alt=""><span class="photo-label"></span></div>
-      <div class="photo right-photo"><img alt=""><span class="photo-label"></span></div>
+      <div class="photo right-photo"><div class="outfit-layer"></div><span class="photo-label"></span></div>
       <div id="seam"><span>‹ ›</span></div>
       <input type="range" id="wipe" min="0" max="100" value="${split}" aria-label="${t('Reveal outfit','衣装の表示幅','服装对比滑块')}">
     </div>
     <aside class="press">
       <div class="kicker">${t('Outfit lab','衣装ラボ','试衣间')}</div>
       <h1><button class="change" id="model">${esc(name(d))}</button></h1>
-      <div class="looks">${d.looks.slice(1).map((look,i)=>`<button data-look="${i+1}"><span class="contact"><img alt="" src="${look.file}" style="${focusStyle(look.focus,.39,.42)}"></span>${esc(lookTitle(look))}</button>`).join('')}</div>
+      <div class="looks">${d.looks.slice(1).map((look,i)=>`<button data-look="${i+1}"><span class="contact"><img alt="" src="${look.preview}"></span>${esc(lookTitle(look))}</button>`).join('')}</div>
       <div class="modes">
         <button id="twin"></button>
         <button id="align"></button>
@@ -25,14 +25,32 @@ function wardrobe(){
       <a class="pass-link" data-scene="pass"><span class="zzz-logo" aria-hidden="true"></span>${t('Make agent pass','パスを発行','制作代理人证')}<span aria-hidden="true">↗</span></a>
     </aside></section>`;
   const proof=$('.proof'),input=$('#wipe');
-  function showLook(index){
-    const look=d.looks[index],alt=$('.right-photo img');
+  const layer=$('.outfit-layer');
+  let pending;
+  async function showLook(index){
+    const look=d.looks[index],alt=new Image();
     state.look=look;
+    const replacing=!!layer.firstChild;
+    pending=alt;
+    alt.alt='';
     alt.style.cssText=focusStyle(look.focus,.163,.34);
     alt.src=look.file;
+    if(!replacing)layer.append(alt);
     for(const button of root.querySelectorAll('[data-look]'))button.setAttribute('aria-pressed',String(+button.dataset.look===index));
     $('.left-photo .photo-label').textContent=lookTitle(base);
+    layer.setAttribute('aria-busy','true');
+    try{await alt.decode();}
+    catch(error){
+      if(pending!==alt||!layer.isConnected)return;
+      layer.removeAttribute('aria-busy');
+      $('.right-photo .photo-label').textContent=t('Tap to retry','タップで再試行','点击重试');
+      return;
+    }
+    if(pending!==alt||!layer.isConnected)return;
+    if(replacing)layer.replaceChildren(alt);
+    layer.removeAttribute('aria-busy');
     $('.right-photo .photo-label').textContent=lookTitle(look);
+    if(replacing)animate(layer,[{clipPath:'inset(0 '+(mode==='wipe'?100-split:100)+'% 0 0)'},{clipPath:'inset(0)'}],145);
   }
   function controls(){
     proof.dataset.mode=mode;
@@ -49,10 +67,17 @@ function wardrobe(){
   $('.looks').onclick=e=>{
     const button=e.target.closest('[data-look]');if(!button)return;
     showLook(Number(button.dataset.look));sync();
-    animate($('.right-photo img'),[{clipPath:'inset(0 0 24% 0)'},{clipPath:'inset(0)'}]);
   };
-  input.oninput=()=>{split=input.valueAsNumber;controls();};
-  input.ondblclick=()=>{input.value=split=50;controls();};
+  function centre(){
+    proof.classList.add('snapping');
+    input.value=split=50;controls();
+  }
+  input.oninput=()=>{
+    proof.classList.remove('snapping');
+    split=input.valueAsNumber;controls();
+  };
+  input.onpointerup=()=>{if(Math.abs(split-50)<=3)centre();};
+  input.ondblclick=centre;
   $('#twin').onclick=()=>{
     const a=$('.left-photo'),b=$('.right-photo');
     const from=mode;

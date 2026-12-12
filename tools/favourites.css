@@ -27,8 +27,13 @@ body[data-page="favourites"]{color:var(--concrete)}
 .fav-agent[aria-pressed="true"] picture{outline:3px solid var(--acid);outline-offset:3px}
 .fav-agent:hover picture{outline:2px solid var(--acid);outline-offset:2px}
 .fav-agent.dragging{opacity:.45}
-.fav-members.drop-target,.fav-pool.drop-target{outline:2px solid var(--acid);outline-offset:-2px}
-.fav-agent.insert-before picture{outline:3px solid var(--acid);outline-offset:3px}
+.fav-tier.drop-target,.fav-pool.drop-target{outline:2px solid var(--acid);outline-offset:-2px}
+.fav-members .fav-agent{transition:translate 110ms ease-out}
+.fav-members .insert-before{translate:6px 0}
+.fav-members .insert-after,.fav-members .fav-agent:has(+ .insert-before){translate:-6px 0}
+.fav-members :is(.insert-before,.insert-after):after{content:"";position:absolute;inset:0 auto 0 -12px;width:3px;background:var(--acid);pointer-events:none}
+.fav-members .insert-after:after{left:auto;right:-12px}
+@media(prefers-reduced-motion:no-preference){.fav-members .placed{animation:seat 120ms ease-out}}
 .fav-pool{position:sticky;top:86px;min-width:0}
 .picker-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .picker-heading label{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:12px;max-width:100%}
@@ -96,6 +101,10 @@ body[data-page="favourites"]{color:var(--concrete)}
 .poster-stage{position:relative;background:#0b0b0e;margin-bottom:16px}
 #posterCanvas{display:block;width:100%;height:auto}
 #posterSlots{position:absolute;inset:0;container-type:inline-size}
+#posterSlots.guiding:before,#posterSlots.guiding:after{content:"";position:absolute;pointer-events:none;z-index:1;box-shadow:0 0 0 1px #0006;background:#fffd}
+#posterSlots.guiding:before{top:14.25%;height:67%;width:1px;left:var(--axis-x)}
+#posterSlots.guiding:after{top:var(--axis-y);left:2%;right:2%;height:1px}
+#posterSlots.aligned-x:before,#posterSlots.aligned-y:after{background:var(--accent-fill);box-shadow:0 0 0 1px #171717}
 #posterSlots button{
   position:absolute;transform-origin:top left;cursor:pointer;background:transparent;
   border:0;padding:0;transition:box-shadow .12s;
@@ -226,12 +235,21 @@ html[lang="en"] .roster-strip .fav-agent-name{
 #quickTiers{display:none}#posterSlots button{touch-action:none}
 .poster-tools input[type="range"]{max-width:125px;accent-color:var(--acid)}
 @media(max-width:700px){
- #quickTiers:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:4px 0 8px}
- #quickTiers strong{flex:1 1 100%;font:14px var(--disp)}#quickTiers button{min-height:36px;min-width:29px;border:0;border-radius:3px;background:var(--tier-fill);color:#101010;font:14px var(--disp);cursor:pointer}
- #quickTiers button.quick-undo{background:var(--panel2);color:var(--concrete);border:1px solid var(--line2);margin-left:auto;font-size:11px}
+ #quickTiers:not([hidden]){display:grid;grid-template-columns:repeat(7,minmax(44px,1fr));align-items:center;gap:4px;margin:4px 0 8px}
+ #quickTiers strong{grid-column:1/-1;padding-right:78px;grid-row:1;font:14px var(--disp)}#quickTiers button{min-height:44px;min-width:44px;flex:1;border:0;border-radius:3px;background:var(--tier-fill);color:#101010;font:14px var(--disp);cursor:pointer}
+ #quickTiers button.quick-undo{grid-column:-3/-1;grid-row:1;padding:0 7px;background:var(--panel2);color:var(--concrete);border:1px solid var(--line2);margin-left:auto;font-size:11px}
  .fav-selection{position:static}.poster-tools input[type=range]{flex:1;max-width:100%}
 }
 
+#tierEditor>.fav-actions{position:sticky;top:0;background:var(--ink);z-index:31;margin-block:10px;padding:6px 0}
+.fav-selection{top:56px}
+.fav-pool{top:132px}
+.poster-move .btn:is(#posterLeft,#posterRight){width:44px;min-height:44px}
+@media(max-width:380px){
+ #quickTiers:not([hidden]){display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+ #quickTiers strong{padding-right:0}
+ #quickTiers button.quick-undo{grid-column:auto;grid-row:auto;margin:0}
+}
 @media(max-width:700px){#favSelection[data-ranked="false"],#tierEditor>.fav-hint{display:none}}
 .board-tape{border-radius:2px 8px 2px 2px;border-width:2px 2px 2px 10px;background:#dad9c9;color:#151514;min-height:54px;padding:4px 8px;box-shadow:inset 0 3px #262628,inset 0 -4px #262628}
 .board-tape .face-crop{border:1px solid #555}.board-tape small{color:#3f403b;border-left:1px solid #777;padding-left:8px}.board-tape[aria-pressed="true"]{outline:2px solid var(--acid)}
