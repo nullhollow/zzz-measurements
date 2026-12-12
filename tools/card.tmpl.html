@@ -3,11 +3,12 @@
     <a class="img-link" href="{{href}}" aria-hidden="true" tabindex="-1"></a>
     {{media}}
     {{stick}}
+    <strong class="art-name">{{display}}</strong>
     <button class="cmp" type="button" data-cmp="1" aria-pressed="false" aria-label="{{cmpAria}}"><span class="cmp-ico" aria-hidden="true">{{cmpIco}}</span><span class="cmp-lbl">{{cmpLbl}}</span></button>
   </div>
-  <a class="card-main" href="{{href}}">
+  <a class="card-main" href="{{href}}" aria-label="{{display}}">
     <div class="body">
-      <div class="name">{{display}}<small>{{heightLine}}</small></div>
+      <div class="card-feature"><b>{{feature}}</b><span>{{featureLabel}}</span></div><small>{{heightLine}}</small>
       <div class="pct" title="{{pctTitle}}">
         <div class="prow"><span>{{bustWord}}</span><div class="pbar"><i style="width:{{pBust}}%;background:var(--bust)"></i></div><b>{{pBust}}</b></div>
         <div class="prow"><span>{{waistWord}}</span><div class="pbar"><i style="width:{{pWaist}}%;background:var(--waist)"></i></div><b>{{pWaist}}</b></div>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta name="description" content="Explore Zenless Zone Zero agents with Stat Tuner, compare outfits, follow Photo Finish rankings and print a custom Agent Pass.">
+  <title>ZZZ Studio</title>
+  <link rel="canonical" href="__SITE_URL__studio.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>/*__THEME_JS__*/</script>
+  <link rel="icon" href="favicon.svg">
+  <link rel="preload" href="fonts/ZZZ-Hongmeng-web.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <style>/*__STUDIO_CSS__*/</style>
+  <script id="studioRoster" type="application/json">/*__ROSTER__*/</script>
+  <script type="module" src="studio/app.js"></script>
+</head>
+<body data-page="studio">
+  <a class="skip" href="#scene">Skip to Studio</a>
+  <header>
+    <a class="brand" href="index.html"><span aria-hidden="true">←</span><span class="zzz-logo"></span><span id="backLabel">Agents</span></a>
+    <nav aria-label="Studio"></nav>
+    <div class="utilities">
+      <select id="lang" aria-label="Language"><option value="en">EN</option><option value="ja">日本語</option><option value="zh">中文</option></select>
+      <button id="ideas" class="action"></button>
+    </div>
+  </header>
+  <main id="scene" tabindex="-1"><noscript>Studio requires JavaScript. <a href="index.html">Return to the roster</a></noscript></main>
+  <footer></footer>
+  <dialog id="picker" aria-labelledby="pickTitle"></dialog>
+  <dialog id="catalog" aria-labelledby="catalogTitle"></dialog>
+</body>
+</html>

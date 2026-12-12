@@ -1,0 +1,30 @@
+{
+  "cecilia.webp": {
+    "file": "images/stage/cecilia.png",
+    "source": "https://fastcdn.hoyoverse.com/content-v2/nap/167498/45d68139d088257f6e9bff3e867cb779_3415799568138469840.png",
+    "sha256": "af08e8da8fa1c09944d0a104c37cc9043311939c738e545c4141a5fe75e82d27",
+    "focus": [4.4, 85.7, 25.3],
+    "faceShare": 0.145,
+    "eyeLine": 0.36
+  },
+  "kafka.webp": {
+    "file": "images/stage/kafka.png",
+    "source": "Kafka_ZZZ.png",
+    "sha256": "1a4f6e114b7a5c5db94e4c3311a622fa6b78ee490d9ce139184915630ecba8b7",
+    "focus": [-2.7, 103.6, 34.1],
+    "faceShare": 0.15,
+    "eyeLine": 0.37
+  },
+  "evelyn.webp": {
+    "file": "images/stage/evelyn.png",
+    "source": "https://fastcdn.hoyoverse.com/content-v2/nap/127403/3378105dfec7ed696aa1979d40fb7144_8196301255857819366.png",
+    "sha256": "8dc5e0bf4ecb93d12396afe93037adf61a836eb9cb9e240ba68da4956a969b2f",
+    "focus": [-18, 107, 42.7],
+    "faceShare": 0.165,
+    "eyeLine": 0.34
+  },
+  "promeia.webp": {
+    "faceShare": 0.118,
+    "eyeLine": 0.265
+  }
+}

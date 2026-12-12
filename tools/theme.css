@@ -15,3 +15,10 @@ html[data-theme="light"]{
   --bust:#B4402D;--waist:#006F87;--hips:#485D00;--thighs:#7B6000;
   --signal:#B4402D;--holo:#006F87;--blue:#3659B7;--brass:#80601F;--track:#D2D9E0;
 }
+
+:root{--site-font:'ZZZ Hongmeng','Noto Sans JP 900','Noto Sans JP',sans-serif;
+  --body:var(--site-font);--disp:var(--site-font);--num:var(--site-font);--reading:var(--site-font)}
+html[lang^="zh"]{--site-font:'ZZZ Hongmeng','Noto Sans SC Display','Noto Sans SC',sans-serif}
+body,button,select,input,textarea,option,code,pre,kbd,samp,svg text{font-family:var(--site-font)}
+.zzz-logo{display:inline-block;width:40px;aspect-ratio:3480/5000;flex:none;background:center/contain no-repeat url("__LOGO_PREFIX__images/zzz-logo-dark.webp")}
+html[data-theme="light"] .zzz-logo{background-image:url("__LOGO_PREFIX__images/zzz-logo-light.webp")}

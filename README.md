@@ -12,10 +12,11 @@ Live site: <https://nullhollow.github.io/zzz-measurements/>
 index.html                 generated roster page
 tools.html                 generated comparison/exploration page
 favourites.html            generated personal tier-ranking page and JPG export
+docs/studio.html           generated Studio page with modules in docs/studio/
 measurements3.3.csv        source sheet (the only hand-edited data)
-character_images/          58 official portraits + 26 outfit renders + thumbs/
+character_images/          58 official portraits, outfit renders, thumbs/ and lossless faces/
 images/                    51 sheet crops, measurement guide and 20 agent icons
-fonts/                     ZZZ Hongmeng subset + Anton / Chakra / Inter / Noto fallbacks
+fonts/                     Inpin Hongmengti subset with bundled CJK fallbacks
 tools/                     build pipeline, scrapers and the alignment lab
 docs/                      the packed site (served by GitHub Pages)
 ```
@@ -36,17 +37,30 @@ python3 tools/validate.py  --site-url https://<user>.github.io/<repo>/
 1. `build_data.py` — CSV → `tools/data.json` (ratios, classes, percentiles, provenance)
 2. `describe.py` — generated profile text in English, Japanese and Simplified Chinese (cm + inches)
 3. `build_html.py` — `index.html`, `tools.html` and `favourites.html`, localized data and JSON-LD
-4. `build_pages.py` — 54 character pages × 3 languages, 3 methodology/FAQ pages, dataset exports, offline page
-5. crawler files, PWA manifest, service worker, link check
+4. `studio.py` packs Studio and its modules alongside shared assets.
+5. `build_pages.py` creates 54 character pages × 3 languages, 3 methodology/FAQ pages, dataset exports and the offline page.
+6. The packer builds the PWA manifest, service worker and sitemap, then checks every local link.
 
 Optional asset steps (already committed):
 
 ```bash
 python3 tools/refetch_images.py   # official renders at 1280 px tall (needs network)
 python3 tools/make_thumbs.py      # 320/640 WebP and 320/640/1024/1280 AVIF
+python3 tools/make_faces.py       # native-pixel crops for the agent pickers
 python3 tools/make_favicon.py     # SVG, ICO, PWA + maskable icons
 python3 tools/make_og.py          # social card (needs Chrome)
 ```
+
+## Studio
+
+[Studio](https://nullhollow.github.io/zzz-measurements/studio.html) opens with the selected agent. Profile artwork links carry the chosen outfit into **Outfit Lab** or **Agent Pass**. The artwork views use the art manifest and game details. The separate measurement module loads when **Stat Tuner** or **Photo Finish** opens.
+
+- **Stat Tuner** snaps to the nearest value on a centimetre scale. Pin an agent to keep a reference mark while exploring.
+- **Outfit Lab** compares two looks using a slider or side by side. Choose **Make agent pass** to use the outfit on the right.
+- **Agent Pass** prints the portrait and full outfit on opposite sides of a 2160 × 2688 PNG. The front uses eye position, face width and the visible silhouette to frame each portrait.
+- **Photo Finish** orders four agents by the selected measurement. **Trace ranks** shows how their positions change across the five measurements. Ties share a rank.
+
+The packer builds `docs/studio.html` and `docs/studio/` from `tools/studio.py`, `tools/studio.tmpl.html`, `tools/studio.css` and the modules under `tools/studio/`.
 
 ## Visual reference tools
 
@@ -70,7 +84,7 @@ These facts never enter measurement calculations or rankings.
 The original artwork viewer works on profiles and inside the chart. It supports fit,
 true 100% pixel view, zoom/pan, keyboard navigation, background choices and downloads.
 `originals/` contains 80 unmodified source PNGs, totalling 116.5 MiB.
-The original viewer and full-resolution poster export load them on demand.
+Full portraits, the artwork viewer and the poster editor use the matching master at its native resolution.
 The service worker caches requested artwork by content hash, so a page update
 can reuse identical images. SHA-256, dimensions, byte sizes and source URLs are recorded in the reference
 manifest. Some source PNGs include backgrounds that are absent from curated previews.
@@ -192,7 +206,7 @@ methodology. The public measurement schema is unchanged. Old `#view=distribution
 Tool section changes create browser-history entries; field edits replace the
 current entry. A shared sticky container keeps tool navigation above its controls.
 Navigation carries filters, comparison selections, units, theme and language between
-pages. The packed site contains 54 entries, 162 profiles and 798 files (about 148.3 MiB).
+pages. The packed site contains 54 entries, 162 profiles and 868 files (about 168.9 MiB).
 
 ## Measurement analysis
 
@@ -249,19 +263,16 @@ changes and removed saved boards. Copy link includes the title, author, ordered
 slugs and numbering mode; a shared board takes precedence over the local draft.
 Personal rankings never change measurement data or comparison state.
 
-Export image creates a 2160 px wide JPG (90% quality) with content-driven height, localized
-names, the optional title/author, tier colours and artwork credit. Preview and
-Save JPG use the same generated image. Empty tiers and unranked entries are
+Export image creates a 2160 px wide JPG (maximum encoder quality) with content-driven height, localized
+names, the optional title/author, tier colours and artwork credit. Preview uses the lossless PNG rendering of the same canvas. Empty tiers and unranked entries are
 omitted. English names split within a word receive a hyphen. The canvas renders
-at twice the layout resolution, using the existing optimized official
-portraits and bundled fonts.
+at twice the layout resolution, using native portrait sources and the bundled game font.
 
 **Top 5 poster** (`favourites.html#mode=poster`) creates a 3200 × 1600 JPG.
 Choose five agents or import the first five from the tier list. Tap an agent
 again in the picker to remove them. Selecting an agent activates their outfit
 and zoom controls. Reordering moves those choices with the agent.
-The poster uses a separate local draft. The editor previews optimized artwork
-and loads matching higher-resolution originals when exporting.
+The poster uses a separate local draft. The editor and export share the same portrait master. The preview canvas tracks the display density.
 
 The picker and poster use the game's attribute and specialty PNGs. The picker
 also displays agent rank. `tools/agent_icons.json` records the source URLs of
@@ -345,8 +356,7 @@ Two notes:
   [inpin](https://inpin.cn/). See `fonts/LICENSE-ZZZ-Hongmeng.txt`.
 - The available GB2312 cut does not contain 58 Japanese characters used by the
   profiles, including `見`, `長`, `開`, `時` and `・`. Those glyphs fall back to a
-  weight-matched **Noto Sans JP 900** subset, with Noto Sans JP and Dela Gothic
-  One as further fallbacks. Chinese display/body fallbacks use the Noto Sans SC
+  weight-matched **Noto Sans JP 900** subset, with Noto Sans JP as a further fallback. Chinese display/body fallbacks use the Noto Sans SC
   variable and 900 subsets. This avoids tofu while keeping the ZZZ face wherever
   it has a glyph.
 
@@ -363,20 +373,27 @@ python3 tools/pack_site.py
 
 ## Payload
 
-The roster ships 54 static cards. Cards and podiums use responsive 320, 640 and
-1024 px AVIF portraits with WebP fallbacks. The closed Leaders panel loads its
-portraits on first open. Tables, similar-agent links, the lineup and the game
-use the 320 px previews. Analysis selects a file for its inspector's display size.
+The agent selector renders the 54 scrollable face tiles from lossless, native-pixel
+WebP crops. Run `python3 tools/make_faces.py` after changing portraits or focus
+points. The picker loads visible tiles on demand. It keeps additional source
+pixels around each face so high-density screens can show a wider crop before
+enlarging the source. The selected portrait also limits its zoom to source density.
 
-Profiles share responsive sources up to 1280 px between the hero and the first
-gallery preview. Measured outfits have the same size choices. Favourites loads
-the existing close-up portraits as the tiles approach the visible picker.
-The original viewer and poster export retain access to the source PNGs.
+The main selection view and the face tiles share the same framing references.
+`tools/stage_art.json` records the three higher-detail cutouts, their hashes
+and four framing adjustments. The eye line and face width are fractions of
+the visible stage height. A separate reference point on the 320 px proof locates
+the eyes in each image. The source for Kafka is the supplied `Kafka_ZZZ.png`.
+The two other close-ups come from HoYoverse's desktop character art for
+[Cecilia](https://zenless.hoyoverse.com/en-us/character?id=167498) and
+[Evelyn](https://zenless.hoyoverse.com/en-us/character?id=127403).
 
-On the 54-agent build, a cold Chrome session at 390 × 844 CSS pixels and 3×
-density requested 234 KiB of image bodies for the initial roster. At 1440 × 900
-and 2× density it requested 553 KiB. These measurements exclude the service-worker
-install, headers, HTML and fonts.
+Cards, tools, static profiles, galleries and poster previews use the display
+master selected by `tools/reference.py`. Phoenix keeps her curated portrait and
+the two full-resolution transparent outfit PNGs. The archive viewer still serves
+the unmodified reference originals. Legacy sheet crops retain the source chart's
+native resolution and are encoded losslessly. Poster and tier previews use PNG,
+and the JPG download keeps its established filename and export dimensions.
 
 Kafka's measurements were calculated by the project owner with AI assistance
 using a 3D model provided by hiragara. Her 172 cm height includes heels,

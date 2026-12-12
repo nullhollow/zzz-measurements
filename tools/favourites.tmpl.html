@@ -15,18 +15,26 @@
     <label><span data-i18n="theme">Theme</span><select id="theme"><option value="system" data-i18n="systemTheme">System</option><option value="dark" data-i18n="dark">Dark</option><option value="light" data-i18n="light">Light</option></select></label>
   </div>
   <div id="tierEditor">
+  <div class="fav-actions">
+    <button class="btn" id="favUndo" data-i18n="favUndo" disabled>Undo</button>
+    <button class="btn" id="favReset" data-i18n="favReset">Clear board</button>
+    <button class="btn" id="favShare" data-i18n="favShare">Copy link</button>
+
+    <span id="favCount" class="fav-count"></span>
+  </div>
+  <details class="board-file"><summary class="btn primary" data-i18n="saveExport">Save &amp; export</summary><div class="board-file-body">
   <div class="fav-toolbar">
     <label><span data-i18n="favTitle">Title</span><input id="favTitle" maxlength="80" autocomplete="off"></label>
     <label><span data-i18n="favAuthor">Author (optional)</span><input id="favAuthor" maxlength="40" autocomplete="off"></label>
     <label><span data-i18n="favNumbering">Numbers</span><select id="favNumbering"><option value="overall" data-i18n="favOverall">Overall ranking</option><option value="tier" data-i18n="favPerTier">Within each tier</option></select></label>
   </div>
-  <div class="fav-actions">
-    <button class="btn" id="favUndo" data-i18n="favUndo" disabled>Undo</button>
-    <button class="btn" id="favReset" data-i18n="favReset">Clear board</button>
-    <button class="btn" id="favShare" data-i18n="favShare">Copy link</button>
-    <button class="btn primary" id="favExport" data-i18n="favExport" disabled>Export image</button>
-    <span id="favCount" class="fav-count"></span>
+  <div class="fav-saved">
+    <span data-i18n="favLocal">Drafts are saved on this device.</span>
+    <button class="btn" id="favSave" data-i18n="favSave">Save named board</button>
+    <button class="btn" id="favDelete" data-i18n="favDelete" disabled>Delete</button>
   </div>
+    <button class="btn primary" id="favExport" data-i18n="favExport" disabled>Export image</button>
+    <div id="tapeShelf" role="group" aria-label="Saved boards"></div></div></details>
   <div class="fav-selection" id="favSelection">
     <strong id="favSelected" data-i18n="favSelect">Select an agent</strong>
     <label><span data-i18n="favTier">Tier</span><select id="favTier" disabled></select></label>
@@ -42,7 +50,7 @@
         <label><span data-i18n="sort">Sort</span><select id="favSort"></select></label>
       </div>
       <input type="search" id="favSearch" autocomplete="off" data-placeholder="favSearch" aria-label="Search agents" placeholder="Search agents">
-      <div class="roster-track"><div id="favPoolItems" class="fav-pool-items"></div></div>
+      <div id="quickTiers"></div><div class="roster-track"><div id="favPoolItems" class="fav-pool-items"></div></div>
     </section>
   </div>
   <section id="favSummary" class="fav-summary" hidden>
@@ -57,13 +65,7 @@
       <p class="fav-hint" id="favCupNotes"></p>
     </details>
   </section>
-  <div class="fav-saved">
-    <span data-i18n="favLocal">Drafts are saved on this device.</span>
-    <button class="btn" id="favSave" data-i18n="favSave">Save named board</button>
-    <label><span class="sr" data-i18n="favSaved">Saved boards</span><select id="favSaved"></select></label>
-    <button class="btn" id="favLoad" data-i18n="favLoad" disabled>Load</button>
-    <button class="btn" id="favDelete" data-i18n="favDelete" disabled>Delete</button>
-  </div>
+
   </div>
   <section id="posterEditor" hidden>
     <div class="poster-workspace">
@@ -76,6 +78,8 @@
           <strong id="posterSelection"></strong>
           <label><span data-i18n="posterOutfit">Outfit</span><select id="posterOutfit"></select></label>
           <label><span data-i18n="posterZoom">Zoom</span><input id="posterZoom" type="range" min="55" max="125" step="5" value="100"></label>
+          <label><span data-i18n="cropX">Horizontal position</span><input id="posterX" type="range" min="-240" max="240" value="0"></label>
+          <label><span data-i18n="cropY">Vertical position</span><input id="posterY" type="range" min="-300" max="300" value="0"></label>
           <div class="poster-move">
             <button class="btn" id="posterLeft">←</button>
             <button class="btn" id="posterRight">→</button>
@@ -112,13 +116,14 @@
   <div class="fav-preview-actions"><h2 id="favPreviewTitle" data-i18n="favPreview">Image preview</h2><button class="btn" id="favPreviewClose" data-i18n="favClose">Close</button><a class="btn primary" id="favDownload" download="zzz-favourites.jpg" data-i18n="favDownload">Save JPG</a></div>
   <img id="favPreviewImage" alt="Favourite agents in ranked tiers">
 </dialog>
-<footer><div class="fbox"><div class="mark"><span>ZZZ MEASUREMENTS</span></div><div class="flinks"><a href="methodology.html" id="methodologyLink" data-i18n="methodology">Methodology &amp; FAQ</a><a href="/*__REPO__*/" data-i18n="sourceRepository">Source repository</a></div><span data-i18n="favCredits">Character artwork © HoYoverse. Personal rankings are saved separately from measurements.</span></div></footer>
+<footer><div class="fbox"><div class="mark"><span>ZZZ MEASUREMENTS</span><i></i><span style="color:var(--dim)"><b data-i18n="mainSource">Data</b>: modelmetrics.net</span></div><div class="flinks"><a href="methodology.html" id="methodologyLink" data-i18n="methodology">Methodology &amp; FAQ</a><a href="/*__REPO__*/" data-i18n="sourceRepository">Source repository</a></div><span data-i18n="favCredits">Character artwork © HoYoverse. Personal rankings are saved separately from measurements.</span></div></footer>
 <script>
 'use strict';
 const FAVOURITES_DATA = /*__FAVOURITES_DATA__*/;
 const FAVOURITES_I18N = /*__FAVOURITES_I18N__*/;
 /*__ANALYSIS_JS__*/
 /*__ROSTER_SORT_JS__*/
+/*__PICKER_ART_JS__*/
 /*__POSTER_JS__*/
 /*__FAVOURITES_JS__*/
 </script>

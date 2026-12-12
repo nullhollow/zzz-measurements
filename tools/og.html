@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<base href="__BASE__">
 <meta charset="UTF-8">
 <title>OG card</title>
 <link rel="stylesheet" href="../fonts/fonts.css">
@@ -8,12 +9,12 @@
   :root{
     --acid:#D8FA00; --hazard:#FFDE00; --signal:#FF5E41;
     --ink:#0B0B0C; --dim:#9A9AA3;
-    --disp:'Anton','Arial Narrow',Impact,sans-serif;
-    --num:'Chakra Petch',ui-monospace,Menlo,monospace;
+    --disp:'ZZZ Hongmeng','Noto Sans JP',sans-serif;
+    --num:'ZZZ Hongmeng','Noto Sans JP',sans-serif;
   }
   *{box-sizing:border-box}
   html,body{margin:0; width:1200px; height:630px; overflow:hidden; background:var(--ink); color:#fff;
-    font-family:'Inter',-apple-system,sans-serif}
+    font-family:'ZZZ Hongmeng','Noto Sans JP',sans-serif}
   .wrap{position:relative; width:1200px; height:630px; overflow:hidden}
   /* top band: halftone dots on the left, acid diagonal field on the right */
   .hero{position:absolute; left:0; right:0; top:0; height:352px; overflow:hidden}
@@ -32,7 +33,7 @@
   .sticker b span{color:var(--acid); -webkit-text-stroke:0}
   h2{font-family:var(--disp); font-weight:400; font-size:26px; line-height:1.14; margin:22px 0 10px;
     text-transform:uppercase; letter-spacing:.02em}
-  .src{font-family:var(--num); font-size:13.5px; letter-spacing:.15em; text-transform:uppercase; color:var(--dim)}
+  .src{font-family:var(--num); font-size:14px; letter-spacing:.05em; color:var(--dim)}
   .chat{position:absolute; right:44px; top:60px; width:440px; text-align:right; font-family:var(--num);
     font-size:17px; letter-spacing:.1em; text-transform:uppercase; color:#0b0b0c; font-weight:700; line-height:1.5}
   .chat small{display:block; font-size:12.5px; letter-spacing:.2em; opacity:.75; margin-top:6px}
@@ -57,6 +58,11 @@
   .cell.lead .plate{background:var(--acid); color:#0b0b0c; border-top-color:#fff}
   .tape{position:absolute; left:0; right:0; bottom:0; height:30px;
     background:repeating-linear-gradient(135deg,var(--hazard) 0 16px,#0B0B0C 16px 32px)}
+
+  .sticker{display:inline-flex;align-items:center;gap:12px}.sticker img{width:44px}
+  .sticker b{font-size:53px;color:var(--acid);-webkit-text-stroke:0;text-transform:uppercase}
+  .strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .cell{min-width:0}.cell img{width:100%;height:242px;object-fit:contain}
 </style>
 </head>
 <body>
@@ -65,47 +71,16 @@
     <div class="dots"></div>
     <div class="diag"></div>
     <div class="head">
-      <span class="sticker"><b>ZZZ <span>FEMALE</span></b></span>
-      <h2>Measurements, proportions &amp; silhouette reads for 48 agents</h2>
-      <div class="src">modelmetrics.net · cm / inches · UK·US·EU bra sizing</div>
+      <span class="sticker"><img src="../images/zzz-logo-dark.webp" alt="ZZZ"><b>Measurements</b></span>
+      <h2>Measurements and proportions</h2>
+      <div class="src">Data: modelmetrics.net · cm / inches · UK·US·EU bra sizing</div>
     </div>
-    <div class="chat">48 female agents<small>height · bust · under-bust · waist · hips · thighs</small><u></u></div>
+    <div class="chat">__COUNT__ agents<small>height · bust · under-bust · waist · hips · thighs</small><u></u></div>
   </div>
   <div class="stage"></div>
-  <div class="strip" id="strip"></div>
+  <div class="strip" id="strip">__AGENTS__</div>
   <div class="tape"></div>
 </div>
-<script>
-/* five agents from the same roster the site plots, with their podium wins */
-const PICKS = [
-  ['zhu_yuan', 'Zhu Yuan',  '3', '54.3 cm'],
-  ['astra_yao', 'Astra Yao', '1', '176 cm'],
-  ['yidhari',  'Yidhari',   '2', '25.6 cm'],
-  ['remielle', 'Remielle',  '1', 'WHR 0.501'],
-  ['rina',     'Rina',      '3', '23.5 cm'],
-];
-const strip = document.getElementById('strip');
-strip.innerHTML = PICKS.map(p=>`
-  <div class="cell${p[2] === '1' ? ' lead' : ''}">
-    <img src="../character_images/${p[0]}.webp" alt="${p[1]}">
-    <div class="plate"><b>${p[2]}</b> · ${p[1]} · ${p[3]}</div>
-  </div>`).join('');
 
-/* self-check: no art distorted, no plate wrapped, nothing overflowing the strip */
-function ogCheck(){
-  let ok = strip.scrollWidth <= strip.clientWidth + 1;
-  strip.querySelectorAll('img').forEach(i=>{
-    const want = i.naturalWidth / i.naturalHeight, got = i.width / i.height;
-    if (Math.abs(want - got) > want * 0.01) ok = false;
-  });
-  strip.querySelectorAll('.plate').forEach(p=>{ if (p.scrollWidth > p.clientWidth + 1) ok = false; });
-  const plates = [...strip.querySelectorAll('.plate')].map(p=>Math.round(p.getBoundingClientRect().height));
-  if (new Set(plates).size !== 1) ok = false;   // one-line plates must share a baseline
-  document.documentElement.dataset.ogcheck = ok ? 'ok' : 'FAIL';
-  document.title = 'OG card ' + document.documentElement.dataset.ogcheck + ' plates:' + plates.join('/');
-}
-window.addEventListener('load', ogCheck);
-setTimeout(ogCheck, 400);
-</script>
 </body>
 </html>

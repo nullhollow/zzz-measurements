@@ -10,6 +10,7 @@ docs/
   index.html               interactive chart (54 cards pre-rendered)
   tools.html               distributions, matching, game, sandbox, lineup and guide
   favourites.html          personal tier rankings and shareable JPG export
+  studio.html, studio/     Stat Tuner, Outfit Lab, Photo Finish and Agent Pass
   methodology.html         method, classes, FAQ
   characters/*.html        54 English profiles
   ja/, zh/                 localized profiles + methodology
@@ -20,13 +21,14 @@ docs/
   404.html                 absolute-base not-found page
   robots.txt sitemap.xml .nojekyll
   og.png favicon.* icon-*.png
+  phoenix_*.png             two native transparent outfit masters
   fonts/                   22 woff2 + fonts.css + OFL/licence notes (local)
   originals/               80 source-original PNGs, loaded on demand
-  images/                  51 sheet crops + measurement guide + 20 agent icons
-  character_images/        58 portraits + 26 outfit renders + responsive thumbs/
+  images/                  51 sheet crops + measurement guide + 20 agent icons + 2 supplied logos + 3 stage cutouts
+  character_images/        58 portraits + 26 outfit renders + responsive thumbs/ + 54 native face crops
 ```
 
-≈ **798 files / 148.3 MiB** (the responsive thumb set adds storage but cuts transfer).
+≈ **868 files / 168.9 MiB**.
 
 ## 1. Set the URL
 
@@ -84,9 +86,10 @@ python3 tools/validate.py             # data, assets, links, JSON-LD, crawler fi
 
 1. `build_data.py` — `measurements3.3.csv` → `tools/data.json`
 2. `describe.py` — generated profile text (cm + in)
-3. `build_html.py` — `index.html` with static cards and JSON-LD
-4. `build_pages.py` — character pages, methodology, exports, offline page
-5. copies assets, writes `sw.js` / sitemap / manifest / 404, checks every local link
+3. `build_html.py` generates the roster, tools and favourites pages.
+4. `studio.py` packs Studio and its modules. The packer copies the shared assets.
+5. `build_pages.py` generates character pages, methodology, exports and the offline page.
+6. The packer writes the service worker, sitemap, manifest and 404 page, then checks local links.
 
 Useful flags: `--no-rebuild` packs the current `index.html`; `--out DIR` writes
 somewhere else.
@@ -96,6 +99,7 @@ Asset-only steps (outputs are committed):
 ```bash
 python3 tools/refetch_images.py   # official portraits at 1280 px tall (network)
 python3 tools/make_thumbs.py      # 320/640 WebP and 320/640/1024/1280 AVIF
+python3 tools/make_faces.py       # lossless native-density picker crops
 python3 tools/make_favicon.py     # SVG, ICO, PWA + maskable icons
 python3 tools/make_og.py          # 1200×630 social card (needs Chrome)
 ```
@@ -107,8 +111,8 @@ python3 tools/make_og.py          # 1200×630 social card (needs Chrome)
 * installs `requirements.txt`
 * builds and packs the site
 * runs `tools/validate.py`
-* fails if the rebuild differs from the committed `docs/`, `index.html` or
-  `tools/data.json` (reproducibility check)
+* fails if the rebuild differs from the committed `docs/`, `index.html`, `tools.html`,
+  `favourites.html` or `tools/data.json` (reproducibility check)
 * uploads `docs/` as an artifact
 
 So: build locally, commit `docs/`, push. If CI reports a diff, run the same
@@ -135,9 +139,7 @@ search-console verification files (`google*.html`, `BingSiteAuth.xml`, `yandex_*
 * 162 static profile pages (EN/JA/ZH) plus three methodology pages in the sitemap
 * a `<noscript>` table and 54 pre-rendered cards, so crawlers and no-JS visitors get
   every measurement
-* local fonts, responsive `srcset` artwork (AVIF first, WebP fallback, 320/640 px),
-  full 1280 px art in character-page heroes and the detail view, one
-  `fetchpriority="high"` podium image, lazy loading below the fold
+* local Inpin Hongmengti with CJK glyph fallbacks, full-resolution display masters, on-demand face crops and lazy loading below the fold
 * shareable URL state (filters, sort, view, unit, language, comparison, open character)
 * official localized character names from the HoYoverse pages, stored in
   `tools/localized_names.json`

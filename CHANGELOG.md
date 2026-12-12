@@ -1,12 +1,18 @@
 # Changelog
 
-## Unreleased — audit implementation
+## 2026-12-12
+
+### Agent selection and Studio
+
+- Select an agent in the slanted roster, open a profile, switch outfits and edit comparison slots. The roster supports keyboard navigation and reduced motion.
+- Open Studio to use Stat Tuner, Outfit Lab, Photo Finish or Agent Pass. Pass exports include a close portrait and the full outfit illustration.
+- Reposition poster artwork with touch or a pointer, undo changes and reopen saved favourites boards.
+- Credit modelmetrics.net as the measurement source. The artwork views and printed passes retain the art credit.
 
 ### Artwork delivery (2026-12-12)
 
 - Load podium portraits when Leaders opens and Favourites tiles as they approach view.
-- Use existing AVIF and WebP variants for compact portraits and profile galleries.
-  Preserve full-resolution artwork for the original viewer and poster export.
+- Use lossless face crops for agent pickers and full-resolution display artwork for the selection stage, profiles, galleries and exports.
 - Keep requested artwork cached across page updates and expire individual files
   when their bytes change. Compress the three PNG app icons losslessly.
 

@@ -7,6 +7,7 @@ import re
 import sys
 from pathlib import Path
 from PIL import Image
+from make_faces import face_box, face_window
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -14,7 +15,7 @@ import card  # noqa: E402
 from theme import THEME_JS, adaptive_css
 from profile_text import profile_summary  # noqa: E402
 from analysis_math import cup_size
-from reference import LABELS, REFERENCE
+from reference import DISPLAY_ART, LABELS, POSTER_FOCUS, REFERENCE, STAGE_ART, stage_art
 
 DATA = json.loads((ROOT / 'tools/data.json').read_text())
 META = json.loads((ROOT / 'tools/meta.json').read_text())
@@ -27,6 +28,7 @@ for d in DATA:
     checks = {
         'official render': ROOT / f"character_images/{d['official']}.webp",
     }
+    checks['native face crop'] = ROOT / 'character_images' / 'faces' / (d['official'] + '.webp')
     if d.get('sheet_available', True):checks['sheet crop']=ROOT / f"images/{d['img']}.webp"
     for prefix in THUMBS:
         ext = 'avif' if 'avif' in prefix else 'webp'
@@ -46,21 +48,6 @@ if MISSING:
     raise SystemExit('missing artwork (run tools/make_thumbs.py):\n  ' + '\n  '.join(MISSING))
 print(f'artwork: all {N} entries and their responsive variants present')
 
-# ---- exact intrinsic widths for srcset ------------------------------------
-_WIDTH = {}
-def intrinsic_width(rel):
-    if rel not in _WIDTH:
-        with Image.open(ROOT / rel) as im:
-            _WIDTH[rel] = im.size[0]
-    return _WIDTH[rel]
-
-for d in DATA:
-    o = d['official']
-    d['w320'] = intrinsic_width(f'character_images/thumbs/320/{o}.webp')
-    d['w640'] = intrinsic_width(f'character_images/thumbs/{o}.webp')
-    d['w1024'] = intrinsic_width(f'character_images/thumbs/avif/1024/{o}.avif')
-    d['wfull'] = intrinsic_width(f'character_images/{o}.webp')
-
 DESC = (f"Measurements for all {N} female Zenless Zone Zero agents: height, bust, under-bust, waist, "
         "hips and thigh circumference in cm and inches, with waist-to-hip proportions "
         "and UK, US and EU bra sizes.")
@@ -78,7 +65,7 @@ jsonld = {
             "name": META['title'],
             "description": DESC,
             "inLanguage": "en",
-            "publisher": {"@type": "Organization", "name": META['source']},
+            "publisher": {"@type": "Organization", "name": TITLE},
         },
         {
             "@type": "WebPage",
@@ -95,7 +82,7 @@ jsonld = {
             "name": f"Zenless Zone Zero female character measurements ({N} agents)",
             "description": DESC,
             "url": "__SITE_URL__",
-            "creator": [{"@type": "Organization", "name": META['source']}, {"@type": "Organization", "name": "ZZZ Measurements project"}],
+            "creator": {"@type": "Organization", "name": TITLE},
             "inLanguage": "en",
             "isAccessibleForFree": True,
             "dateModified": META['data_updated'],
@@ -178,18 +165,31 @@ def slim(d):
     if out.get('skin'):
         out['skin'] = {k: v for k, v in out['skin'].items() if k not in JS_SKIP}
     return out
+for d in DATA:
+    key = d['official'] + '.webp'
+    stage_file, focus = stage_art(key)
+    frame = STAGE_ART.get(key, {})
+    with Image.open(ROOT / stage_file) as source:
+        left, _, right, _ = face_box(source.size, focus)
+        d['face_pixels'] = right - left
+        d['face_window'] = face_window(source.height, focus[2])
+        d['stage'] = {
+            'file': stage_file, 'height': source.height, 'focus': focus,
+            'faceShare': frame.get('faceShare', 0.155), 'eyeLine': frame.get('eyeLine', 0.35),
+        }
+agent_copy = json.loads((ROOT / 'tools/agent_select_i18n.json').read_text())
 data_js = json.dumps([slim(d) for d in DATA], ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 explorer_i18n = json.loads((ROOT / 'tools/explorer_i18n.json').read_text())
 sort_i18n = json.loads((ROOT / 'tools/roster_sort_i18n.json').read_text())
 roster_sort_js = (ROOT / 'tools/roster_sort.js').read_text()
 tpl = tpl.replace('/*__ROSTER_SORT_JS__*/', roster_sort_js)
 for lang, strings in explorer_i18n.items():
-    strings = {**strings, **sort_i18n[lang]}
+    strings = {**strings, **sort_i18n[lang], **agent_copy[lang]}
     copy = ',\n    '.join(f'{key}: {json.dumps(value, ensure_ascii=False)}' for key, value in strings.items()) + ','
     tpl = tpl.replace(f'/*__EXPLORER_I18N_{lang.upper()}__*/', copy)
-for token, source in (('ANALYSIS_JS', 'analysis.js'), ('EXPLORER_JS', 'explorer.js'), ('MEASUREMENT_JS', 'measurement_tools.js'), ('MEASUREMENT_CSS', 'measurement_tools.css'), ('SETTINGS_JS', 'settings.js'), ('ROSTER_JS', 'roster.js'), ('VISUAL_JS','visual_tools.js'), ('ARTWORK_JS','artwork.js'), ('VISUAL_CSS','visual_tools.css'), ('EXPLORER_CSS', 'explorer.css')):
+for token, source in (('PICKER_ART_JS','picker_art.js'), ('AGENT_SELECT_JS','agent_select.js'), ('AGENT_SELECT_CSS','agent_select.css'), ('ANALYSIS_JS', 'analysis.js'), ('EXPLORER_JS', 'explorer.js'), ('MEASUREMENT_JS', 'measurement_tools.js'), ('MEASUREMENT_CSS', 'measurement_tools.css'), ('SETTINGS_JS', 'settings.js'), ('ROSTER_JS', 'roster.js'), ('VISUAL_JS','visual_tools.js'), ('ARTWORK_JS','artwork.js'), ('VISUAL_CSS','visual_tools.css'), ('EXPLORER_CSS', 'explorer.css')):
     tpl = tpl.replace(f'/*__{token}__*/', (ROOT / 'tools' / source).read_text())
-tpl=tpl.replace('/*__REFERENCE__*/{}',json.dumps(REFERENCE,ensure_ascii=False).replace('</','<\\/')).replace('/*__REFERENCE_LABELS__*/{}',json.dumps(LABELS,ensure_ascii=False).replace('</','<\\/'))
+tpl=tpl.replace('/*__DISPLAY_ART__*/{}',json.dumps(DISPLAY_ART)).replace('/*__REFERENCE__*/{}',json.dumps(REFERENCE,ensure_ascii=False).replace('</','<\\/')).replace('/*__REFERENCE_LABELS__*/{}',json.dumps(LABELS,ensure_ascii=False).replace('</','<\\/'))
 tpl = tpl.replace('/*__THEME_JS__*/', THEME_JS)
 tpl = re.sub(r'<style>(.*?)</style>', lambda m: '<style>' + adaptive_css(m[1]) + '</style>', tpl, flags=re.S)
 
@@ -206,13 +206,14 @@ def render_interactive(tools=False):
                                  'description': description, 'inLanguage': ['en', 'ja', 'zh'],
                                  'isPartOf': {'@id': '__SITE_URL__#website'}}, ensure_ascii=False)
         page = re.sub(r'<header class="hero">.*?<div class="film".*?</div>',
-                      '<header class="toolsheader"><h1 data-i18n="toolsTitle">Comparison tools</h1></header>', page, flags=re.S)
+                      '<header class="toolsheader"><h1><span class="zzz-logo" aria-hidden="true"></span><span data-i18n="toolsTitle">Comparison tools</span></h1></header>', page, flags=re.S)
         page = page.replace('data-i18n="skip">Skip to the roster', 'data-i18n="skipTools">Skip to the tools')
-        nav = '<div class="tools-shell"><nav class="tooltabs" id="toolsNav" aria-label="Tools">' + ''.join(
-            f'<a href="tools.html#view={key}" data-tool-link="{key}" data-i18n="{key}">{_html.escape(explorer_i18n["en"][key])}</a>'
-            for key in ('distribution', 'analysis', 'matches', 'game', 'sandbox', 'lineup', 'guide')) + settings_button + '</nav>'
-        picker='<select id="toolSelect" class="tool-picker" aria-label="Tools">'+''.join(f'<option value="{key}" data-i18n="{key}">{_html.escape(explorer_i18n["en"][key])}</option>' for key in ('distribution','analysis','matches','game','sandbox','lineup','guide'))+'</select>'
-        nav=nav.replace('aria-label="Tools">','aria-label="Tools">'+picker,1)
+        groups = {'groupCompare': ('matches','lineup','sandbox'), 'groupExplore': ('distribution','analysis','guide'), 'groupPlay': ('game',)}
+        items = []
+        for group, keys in groups.items():
+            links = ''.join(f'<a href="tools.html#view={key}" data-tool-link="{key}" data-i18n="{key}">{_html.escape(explorer_i18n["en"][key])}</a>' for key in keys)
+            items.append(f'<section><h3 data-i18n="{group}">{agent_copy["en"][group]}</h3>{links}</section>')
+        nav = '<div class="tools-shell"><nav id="toolsNav" class="commission-nav" aria-label="Tools"><details id="commissionMenu" open><summary data-i18n="commissionList">Commissions</summary><div class="commission-groups">' + ''.join(items) + '</div></details>' + settings_button + '</nav>'
         page = page.replace('  <div class="wrap">', '</div>\n  <div class="wrap">', 1)
     fallback = ('<p data-i18n="toolsNoScript">' + _html.escape(explorer_i18n['en']['toolsNoScript']) +
                 '</p><a href="index.html">Measurements</a>') if tools else noscript
@@ -254,12 +255,13 @@ for filename, is_tools in (('index.html', False), ('tools.html', True)):
 favourite_copy = json.loads((ROOT / 'tools/favourites_i18n.json').read_text())
 for lang, labels in sort_i18n.items():
     favourite_copy[lang].update(labels)
+    favourite_copy[lang].update(agent_copy[lang])
+    favourite_copy[lang]['mainSource'] = explorer_i18n[lang]['mainSource']
 base = render_interactive(False)
 head = base.split('</head>', 1)[0]
 head = head.replace('<title>ZZZ Measurements</title>', '<title>Favourites · ZZZ Measurements</title>')
 head = head.replace(_html.escape(DESC, quote=True), _html.escape(favourite_copy['en']['favDescription'], quote=True))
 head = head.replace('content="ZZZ Female Measurements"', 'content="Favourites · ZZZ Measurements"')
-head = head.replace('content="modelmetrics.net"', 'content="ZZZ Measurements"')
 head = head.replace('href="https://nullhollow.github.io/zzz-measurements/"', 'href="https://nullhollow.github.io/zzz-measurements/favourites.html"')
 head = head.replace('property="og:url" content="https://nullhollow.github.io/zzz-measurements/"', 'property="og:url" content="https://nullhollow.github.io/zzz-measurements/favourites.html"')
 head = re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + json.dumps({
@@ -274,8 +276,7 @@ hero = re.search(r'<header class="hero">.*?<div class="film".*?</div>', base, re
 hero = hero.replace('MEASUREMENTS', 'FAVOURITES')
 hero = re.sub(r'<h2>.*?</h2>', '<h2 data-i18n="favSubtitle">Your agents. Your order.</h2>', hero, flags=re.S)
 hero = re.sub(r'    <div class="meta">.*?</div>', '', hero, flags=re.S)
-favourite_data = [{k: d[k] for k in ('slug', 'display', 'name_ja', 'name_zh', 'official', 'tags', 'tags_ja', 'tags_zh', 'bust_cm', 'band_cm', 'waist_cm', 'hip_cm', 'thigh_cm', 'stature_cm', 'whr', 'whtr', 'thr', 'thh', 'uk', 'us', 'eu', 'thigh_pin')} for d in DATA]
-poster_focus = json.loads((ROOT / 'tools/poster_focus.json').read_text())
+favourite_data = [{k: d[k] for k in ('slug', 'display', 'name_ja', 'name_zh', 'official', 'face_pixels', 'face_window', 'tags', 'tags_ja', 'tags_zh', 'bust_cm', 'band_cm', 'waist_cm', 'hip_cm', 'thigh_cm', 'stature_cm', 'whr', 'whtr', 'thr', 'thh', 'uk', 'us', 'eu', 'thigh_pin')} for d in DATA]
 agent_icons = json.loads((ROOT / 'tools/agent_icons.json').read_text())
 for agent, record in zip(favourite_data, DATA):
     facts = REFERENCE['agents'][record['slug']]
@@ -295,20 +296,16 @@ for agent, record in zip(favourite_data, DATA):
                    for item in record['outfits'])
     agent['portraits'] = []
     for file, label in choices:
-        source = REFERENCE['art'][file]
-        with Image.open(ROOT / 'character_images' / file) as image:
-            width, height = image.size
-        # Some source PNGs show a different composition from the curated cutout.
-        same_crop = abs(width / height - source['width'] / source['height']) < 0.01
         agent['portraits'].append({
-            'file': file, 'label': label, 'focus': poster_focus.get(file, [0, 50, 24]),
-            'original': source['file'] if same_crop and source['height'] > height else None,
+            'file': file, 'label': label, 'focus': POSTER_FOCUS.get(file, [0, 50, 24]),
+            'displaySrc': DISPLAY_ART[file],
         })
 page = (ROOT / 'tools/favourites.tmpl.html').read_text()
 for token, value in {
     'HEAD': head, 'NAV': nav, 'HERO': hero, 'REPO': PERMALINK,
     'FAVOURITES_CSS': (ROOT / 'tools/favourites.css').read_text(),
     'ANALYSIS_JS': (ROOT / 'tools/analysis.js').read_text(),
+    'PICKER_ART_JS': (ROOT / 'tools/picker_art.js').read_text(),
     'FAVOURITES_JS': (ROOT / 'tools/favourites.js').read_text(),
     'ROSTER_SORT_JS': roster_sort_js,
     'POSTER_JS': (ROOT / 'tools/poster.js').read_text(),

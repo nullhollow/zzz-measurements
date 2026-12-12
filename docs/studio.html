@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta name="description" content="Explore Zenless Zone Zero agents with Stat Tuner, compare outfits, follow Photo Finish rankings and print a custom Agent Pass.">
+  <title>ZZZ Studio</title>
+  <link rel="canonical" href="https://nullhollow.github.io/zzz-measurements/studio.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>/* Run before styles paint. An explicit URL or saved choice overrides the browser. */
+const siteTheme = (() => {
+  const valid = value => ['system', 'light', 'dark'].includes(value);
+  const media = window.matchMedia('(prefers-color-scheme: light)');
+  let preference = 'system';
+  try {
+    const saved = localStorage.getItem('zzz-theme');
+    if (valid(saved)) preference = saved;
+  } catch (_) {}
+  const shared = new URLSearchParams(location.hash.slice(1)).get('th');
+  if (valid(shared)) preference = shared;
+  function paint() {
+    const resolved = preference === 'system' ? (media.matches ? 'light' : 'dark') : preference;
+    document.documentElement.dataset.theme = resolved;
+    document.documentElement.dataset.themePreference = preference;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = resolved === 'light' ? '#F2F4F6' : '#0B0B0C';
+  }
+  media.addEventListener('change', () => { if (preference === 'system') paint(); });
+  paint();
+  return {
+    get preference() { return preference; },
+    set(value) {
+      preference = valid(value) ? value : 'system';
+      try { localStorage.setItem('zzz-theme', preference); } catch (_) {}
+      paint();
+    }
+  };
+})();
+</script>
+  <link rel="icon" href="favicon.svg">
+  <link rel="preload" href="fonts/ZZZ-Hongmeng-web.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <style>/* Accent text and accent surfaces have separate roles in both palettes. */
+:root{
+  color-scheme:dark;
+  --acid:#D8FA00;--acid-deep:#C6E800;--accent-fill:#D8FA00;--accent-fill-deep:#C6E800;--on-accent:#0B0B0C;
+  --hazard:#FFDE00;--hazard-fill:#FFDE00;--signal:#FF7057;--holo:#29D4FF;--blue:#879BFF;
+  --brass:#DB9A45;--tan:#D3BC8E;--ink:#0B0B0C;--coal:#121214;--panel:#17171C;--panel2:#101014;
+  --concrete:#EFEFEF;--dim:#A6A6B0;--dimmer:#9696A3;--line:#ffffff1f;--line2:#ffffff33;--control-line:#73737F;
+  --bust:#FF7057;--waist:#29D4FF;--hips:#D8FA00;--thighs:#FFDE00;--track:#ffffff24;
+}
+html[data-theme="light"]{
+  color-scheme:light;
+  --ink:#F2F4F6;--coal:#E7EBEF;--panel:#FFFFFF;--panel2:#F7F9FB;
+  --line:#DCE1E6;--line2:#BAC3CD;--control-line:#77838F;--dim:#505B68;--dimmer:#606B77;
+  --concrete:#20262E;--acid:#485D00;--acid-deep:#394B00;--hazard:#7B6000;--tan:#75612E;
+  --bust:#B4402D;--waist:#006F87;--hips:#485D00;--thighs:#7B6000;
+  --signal:#B4402D;--holo:#006F87;--blue:#3659B7;--brass:#80601F;--track:#D2D9E0;
+}
+
+:root{--site-font:'ZZZ Hongmeng','Noto Sans JP 900','Noto Sans JP',sans-serif;
+  --body:var(--site-font);--disp:var(--site-font);--num:var(--site-font);--reading:var(--site-font)}
+html[lang^="zh"]{--site-font:'ZZZ Hongmeng','Noto Sans SC Display','Noto Sans SC',sans-serif}
+body,button,select,input,textarea,option,code,pre,kbd,samp,svg text{font-family:var(--site-font)}
+.zzz-logo{display:inline-block;width:40px;aspect-ratio:3480/5000;flex:none;background:center/contain no-repeat url("images/zzz-logo-dark.webp")}
+html[data-theme="light"] .zzz-logo{background-image:url("images/zzz-logo-light.webp")}
+*{box-sizing:border-box}
+:root{--paper:#f1f0e7;--black:#0a0a0b;--accent:#dbfc15;--edge:#37373b;--sub:#b2b1b8;
+  --pad:clamp(16px,3vw,48px);color:var(--paper);background:var(--black);font:16px/1.35 var(--site-font)}
+:root[data-scene="wardrobe"]{--accent:#ff7449}
+:root[data-scene="finish"]{--accent:#ffda25}
+body{margin:0}
+.skip{position:fixed;left:12px;top:-100px;padding:10px;background:var(--accent);color:var(--black);z-index:5}
+.skip:focus{top:10px}
+html[data-theme="light"] body{background:var(--ink);min-height:100svh}
+html[data-theme="light"] :is(header,footer){color:var(--concrete)}
+html[data-theme="light"] nav a{color:var(--dim)}
+html[data-theme="light"] nav a:is(:hover,[aria-current]),html[data-theme="light"] footer a:hover{color:#111}
+html[data-theme="light"] nav a:after{background:var(--concrete)}
+html[data-theme="light"] header select{background:var(--panel);color:var(--concrete);border-color:var(--line2)}
+main,dialog{color-scheme:dark}
+h1,h2,p{margin:0}
+button,select,input,a{font:inherit;color:inherit}
+button,select,a{cursor:pointer;transition:color .12s,background-color .12s,scale .12s}
+a{text-decoration:none}
+button{border:0;background:none;padding:0}
+button:disabled{opacity:.36;cursor:default}
+button:active:not(:disabled){scale:.97}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+main:focus{outline:0}
+[hidden]{display:none!important}
+::selection{background:var(--accent);color:var(--black)}
+header,footer,main{max-width:1620px;margin:auto}
+header,footer,.brand,nav,.utilities,.dialog-head,.radio-actions,.ruler-head,.metrics,.finish-top,.finish-actions,.print-actions,.swatches{display:flex;align-items:center}
+header{padding:12px var(--pad);justify-content:space-between;gap:18px;min-height:78px}
+.brand{font-size:clamp(17px,1.6vw,25px);text-transform:uppercase;letter-spacing:-.04em;white-space:nowrap;gap:11px;transform:skewX(-7deg)}
+.brand .zzz-logo{width:34px}
+nav{gap:clamp(14px,2.4vw,42px)}
+nav a{color:var(--sub);position:relative;font-size:clamp(13px,1.08vw,17px);padding:10px 0;white-space:nowrap}
+nav a:after{position:absolute;content:"";inset:auto -2px 0;height:4px;transform:skewX(-30deg);scale:0 1;background:var(--accent);transition:scale 145ms;transform-origin:left}
+nav a[aria-current],nav a:hover{color:white}
+nav a[aria-current]:after,nav a:hover:after{scale:1}
+.utilities{gap:15px}
+select{background:#111114;border:1px solid var(--edge);border-radius:7px;font-size:13px;padding:10px 6px}
+.action,.quiet,.modes button,.study-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;border-radius:22px;font-size:14px;padding:10px 19px}
+.action,.study-link{background:var(--accent);color:var(--black)}
+.action:hover,.study-link:hover{background:white;color:var(--black)}
+.quiet,.modes button{border:1px solid #606065}
+.quiet:hover,.modes button:hover,.looks button:hover,.metrics button:hover,.result-list button:hover{color:var(--accent);border-color:var(--accent)}
+footer{justify-content:space-between;padding:14px var(--pad);gap:10px;color:var(--sub);font-size:11px}
+footer #method{margin-left:auto}
+footer a:hover{color:var(--accent)}
+main{border-block:1px solid var(--edge);position:relative}
+.kicker{font-size:clamp(12px,1.08vw,16px);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(40px,5.45vw,88px);line-height:1.02;letter-spacing:-.012em;text-transform:uppercase;font-weight:400}
+h1 button,.finish h1{transform:skewX(-7deg);text-align:left;text-transform:inherit;letter-spacing:inherit;max-width:100%;overflow-wrap:anywhere}
+h1 button:after{content:'⌄';display:inline-block;vertical-align:middle;margin-left:.48em;color:var(--accent);font-size:.46em}
+h1 button:hover:after{translate:0 4px}
+.contact{position:relative;display:block;overflow:hidden;isolation:isolate}
+.contact img,#radioArt img,.fold-crop img,.proof[data-crop=eyes] .photo img{position:absolute;left:50%;top:var(--eyes);height:var(--height);width:auto;max-width:none;transform:translate(calc(-1 * var(--x)),calc(-1 * var(--y)));pointer-events:none}
+.metrics{gap:5px;flex-wrap:wrap}
+.metrics button{font-size:14px;color:var(--sub);border:1px solid var(--edge);padding:8px 13px;min-height:40px;transform:skewX(-8deg);background:#151519}
+.metrics button[aria-pressed=true]{background:var(--paper);color:var(--black);border-color:var(--paper)}
+/* The tuner uses one calibrated track, including the gaps between agents. */
+.radio{isolation:isolate;position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:clamp(630px,calc(100svh - 130px),940px);
+  background:repeating-linear-gradient(-52deg,#ffffff03 0 2px,transparent 2px 8px),#111114}
+.radio:before{content:'';position:absolute;inset:0;background:radial-gradient(#16161845 1.1px,transparent 1.2px) 0 0/6px 6px,var(--accent);
+  clip-path:polygon(58% 0,100% 0,100% 100%,36% 100%);z-index:-3}
+.radio:after{content:'';position:absolute;inset:0;background:url(images/zzz-logo-light.webp) right -40px top 32%/43% auto no-repeat;
+  opacity:.14;z-index:-2;pointer-events:none}
+#radioArt{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#radioArt img{left:72%;height:min(var(--height),calc(var(--source-height) * var(--pixel)))}
+#radioArt:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#111114 0%,#111114ea 29%,transparent 61%)}
+#radioArt.seeking img{opacity:.35}
+.radio-copy{position:relative;padding:clamp(32px,5vh,64px) calc(48% - 6px) 14px calc(var(--pad) + 10px);flex:1;display:flex;flex-direction:column;justify-content:center;align-items:start}
+.radio-copy h1{margin:9px 0 25px;font-size:clamp(53px,6.9vw,105px);max-width:100%}
+#radioName.long,html:not([lang=en]) #radioName{font-size:.65em}
+.frequency{display:flex;color:var(--accent);align-items:baseline;gap:20px;line-height:1;letter-spacing:-.06em;
+  margin:8px 0 14px;font-size:clamp(32px,3.4vw,56px);transform:skewX(-6deg)}
+#frequency{font-size:clamp(90px,10.4vw,166px);letter-spacing:-.018em}
+.radio-actions{gap:10px}
+#reference{padding-top:10px;font-size:14px;min-height:31px;color:var(--sub);white-space:pre}
+#pin[aria-pressed=true]{background:var(--paper)}
+.receiver{position:relative;background:#101012;border-top:5px solid var(--black);padding:13px var(--pad) 24px}
+.ruler-head{justify-content:space-between;gap:12px;color:var(--sub);font-size:13px}
+#matches{color:var(--accent)}
+.station{position:relative;display:grid;grid-template-columns:43px minmax(0,1fr) 43px;align-items:center;gap:25px;margin-top:5px}
+.station>button{font:34px/1 var(--site-font);border-radius:100%;background:#28282d;width:43px;height:43px}
+.station>button:hover:not(:disabled){background:var(--accent);color:#111}
+.tape{height:78px;position:relative;margin:0 3px;overflow:visible}
+#ticks,#dots{position:absolute;inset:0;pointer-events:none}
+#ticks{border-top:1px solid #626267;top:25px}
+#ticks i,#dots i{position:absolute;width:1px;background:#777;height:10px}
+#ticks i.major{height:21px;background:var(--paper);width:2px}
+#ticks b{font:13px var(--site-font);position:absolute;top:24px;left:0;transform:translateX(-50%)}
+#dots i{background:var(--paper);width:3px;bottom:53px}
+#pinMark{position:absolute;top:0;height:51px;box-shadow:0 0 0 1px var(--paper)}
+#pinMark:before{position:absolute;content:'';width:10px;height:10px;translate:-5px -1px;rotate:45deg;background:var(--paper)}
+#needle{margin:0;position:absolute;top:0;left:-5px;width:calc(100% + 10px);height:55px;appearance:none;background:transparent;cursor:ew-resize;touch-action:pan-y}
+#needle::-webkit-slider-thumb{appearance:none;width:10px;height:51px;background:var(--accent);border:1px solid #151517;clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%)}
+#needle::-moz-range-thumb{width:10px;height:51px;background:var(--accent);border:1px solid #151517}
+#film{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;padding-top:9px}
+#film button{position:relative;background:#242429;min-width:0;text-align:left;padding-bottom:7px;transform:skewX(-5deg);border-bottom:3px solid #47474d}
+#film .contact{height:clamp(58px,9vh,95px);margin-bottom:6px}
+#film .contact img{height:auto;width:100%;top:40%;transform:translate(-50%,-42%) skewX(5deg) scale(1.07)}
+#film button>span:not(.contact),#film button>b{font-size:clamp(10px,1.1vw,16px);display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:0 8px}
+#film button>b{font-size:12px;color:var(--sub);font-weight:400}
+#film button.peer{border-color:var(--accent)}
+#film button[aria-pressed=true]{background:var(--accent);color:var(--black);outline:2px solid var(--accent)}
+#film button[aria-pressed=true] b{color:var(--black)}
+#film button:hover{translate:0 -3px}
+#film button{transition:translate 120ms ease-out}
+@media(hover:hover){
+ .fold .fold-crop,.looks .contact img{transition:scale 165ms ease-out}
+ .fold:hover .fold-crop,.looks button:hover img{scale:1.025}
+}
+/* Outfit viewer */
+.wardrobe,.printer{display:grid;grid-template-columns:minmax(0,1fr) minmax(370px,34%);min-height:clamp(630px,calc(100svh - 130px),920px)}
+.proof{position:relative;overflow:hidden;isolation:isolate;--split:50%;min-height:520px;background:#ddd}
+.photo{position:absolute;inset:0;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.left-photo{background:repeating-linear-gradient(135deg,transparent 0 10px,#00000009 10px 12px),#e8e5da}
+.right-photo{background:radial-gradient(#19141433 1px,transparent 1.2px) 0 0/6px 6px,var(--accent)}
+.proof[data-mode=wipe] .right-photo{clip-path:inset(0 0 0 var(--split))}
+.proof[data-mode=twin] .left-photo{right:50%}
+.proof[data-mode=twin] .right-photo{left:50%}
+.proof[data-mode=twin] #seam{display:none}
+.photo-label{position:absolute;top:18px;left:21px;padding:6px 13px;background:var(--black);font-size:14px;transform:skewX(-8deg);color:#fff;max-width:85%}
+.right-photo .photo-label{left:auto;right:21px}
+#seam{position:absolute;top:0;bottom:0;left:var(--split);width:3px;background:white;pointer-events:none;box-shadow:0 0 0 1px #1116}
+#seam span{position:absolute;display:grid;place-items:center;width:61px;height:61px;top:50%;transform:translate(-50%,-50%);border:3px solid var(--paper);border-radius:100%;background:var(--black);font-size:24px}
+#wipe{appearance:none;background:transparent;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y}
+#wipe::-webkit-slider-thumb{appearance:none;width:1px;height:1px}
+#wipe::-moz-range-thumb{width:1px;height:1px;background:none;border:none}
+#wipe:focus-visible{outline-offset:-5px}
+.proof.peek .right-photo,.proof.peek #seam{visibility:hidden}
+.press{min-width:0;background:#17171b;padding:clamp(20px,3vw,48px);display:flex;flex-direction:column;gap:23px;justify-content:center}
+.press h1{font-size:clamp(34px,4vw,70px);line-height:1.14}
+.press h1 button{display:flex;align-items:center;text-wrap:balance}
+.press h1 .long{font-size:.75em;line-height:1.1}
+.looks,.modes{display:flex;flex-wrap:wrap;gap:8px}
+.looks button{display:flex;width:100%;text-align:left;gap:14px;align-items:center;font-size:15px;border:1px solid #49494f}
+.looks button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.looks .contact{height:54px;width:67px;flex:none;background:#303035}
+.modes button{font-size:12px;padding:7px 15px}
+#hold{touch-action:none;user-select:none}
+#hold:active{background:var(--accent);color:var(--black)}
+.pass-link{display:flex;align-items:center;gap:16px;background:var(--accent);color:var(--black);padding-right:18px;font-size:clamp(14px,1.25vw,19px);transform:skewX(-6deg)}
+.pass-link .zzz-logo{background-color:var(--paper);background-image:url(images/zzz-logo-light.webp);background-size:auto 70%;border-right:3px dashed #111;width:72px;height:70px}
+.pass-link span:last-child{margin-left:auto;font-size:28px;transition:translate .14s}
+.pass-link:hover{background:var(--paper)}
+.pass-link:hover span:last-child{translate:3px -3px}
+
+/* Comparison strips and shared-rank plot */
+.finish{overflow:clip;padding:clamp(18px,3vh,42px) var(--pad);background:#131316}
+.finish-top,.finish-actions,#focusLine,#trackLegend{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.finish-top h1{font-size:clamp(34px,4vw,64px);letter-spacing:-.01em;text-transform:uppercase;margin-right:auto}
+.rank-guide{margin:10px 0 0;color:var(--sub);font-size:14px}
+#folds,#tracks{height:clamp(335px,47vh,650px);margin:16px 0}
+#folds{display:flex;gap:6px;transform:skewX(-6deg);margin-inline:clamp(21px,3.2vh,40px)}
+.fold{position:relative;min-width:0;flex:1;isolation:isolate;overflow:hidden;background:#37373c;border-bottom:6px solid #111}
+.fold-crop{position:absolute;inset:0;z-index:-1;transform:skewX(6deg);background:radial-gradient(#0003 1px,transparent 1.3px) 0 0/5px 5px}
+.finish .metrics [aria-pressed=true]:after{content:" ↓"}
+.fold .place{position:absolute;top:0;left:0;padding:5px 14px 5px 8px;font-size:clamp(20px,2.7vw,44px);background:var(--black);color:white}
+.fold .score{position:absolute;bottom:0;left:0;right:0;background:var(--black);text-align:left;padding:14px 15px 9px}
+.fold .score strong{display:block;font-size:clamp(15px,1.8vw,29px);line-height:1.08;text-transform:uppercase;overflow-wrap:anywhere}
+.fold .score b{font-size:clamp(14px,1.8vw,28px);color:var(--sub);font-weight:400}
+.fold[aria-pressed=true]{background:var(--accent);border-color:var(--accent);outline:3px solid var(--accent);z-index:1}
+.fold[aria-pressed=true] .place,.fold[aria-pressed=true] .score,.fold[aria-pressed=true] .score b{background:var(--accent);color:var(--black)}
+.fold:hover:not([aria-pressed=true]){outline:2px solid white}
+#focusLine{border-block:1px solid var(--edge);padding:14px 0;justify-content:space-between;gap:16px}
+#focusLine h2{color:var(--accent);font-size:clamp(20px,2.5vw,39px);font-weight:400;line-height:1.15;max-width:42%;overflow-wrap:anywhere}
+#focusLine div span,#focusLine>span{color:var(--sub);font-size:13px;display:block}
+#focusLine div b{font-size:23px;font-weight:400}
+.finish-actions{padding-top:18px}.finish-actions .action{margin-left:auto}
+#tracks{display:flex;flex-direction:column;gap:20px}
+#trackLegend{gap:6px;justify-content:space-evenly}
+#trackLegend button{display:flex;align-items:center;gap:6px;background:#222228;padding-right:12px}
+#trackLegend img{width:44px;height:44px}
+#trackLegend [aria-pressed=true]{background:var(--accent);color:#121214}
+.chart-area{display:flex;flex-direction:column;flex:1;min-height:0}
+#race{flex:1;display:block;width:100%;min-height:0;height:0}
+#plotKeys{display:grid;grid-template-columns:repeat(5,1fr);padding:10px 0}
+#plotKeys [aria-pressed=true]{color:var(--accent)}
+/* Two-sided keepsake */
+.printer{grid-template-columns:minmax(0,1fr) minmax(350px,32%)}
+.press-window{display:grid;place-items:center;perspective:1400px;padding:clamp(34px,5vw,84px);min-width:0;overflow:hidden;
+  background:radial-gradient(#ffffff1a 1.2px,transparent 1.5px) 0 0/7px 7px,#28282b}
+.pass-card{touch-action:pan-y;position:relative;aspect-ratio:1080/672;width:100%;transform-style:preserve-3d;transform:rotate(-4deg) rotateX(var(--pitch,0deg)) rotateY(calc(var(--yaw,0deg) + var(--turn,0deg)));transition:transform 185ms ease-out}
+.pass-card.reverse{--turn:180deg}
+.pass-card canvas,.pass-card:after,.pass-card:before{position:absolute;inset:0;width:100%;height:100%;border-radius:2.4%;backface-visibility:hidden}
+.pass-back,.pass-card:before{transform:rotateY(180deg)}
+.pass-card:after,.pass-card:before{content:"";pointer-events:none;
+  background:linear-gradient(113deg,transparent calc(var(--shine,-60%) - 16%),#ffffff3b var(--shine,-60%),transparent calc(var(--shine,-60%) + 13%))}
+.pass-card:before{z-index:2}
+.pass-card:focus-visible{outline-offset:8px}
+.proof[data-mode=twin] .photo-label{white-space:normal}
+.swatches button{background:var(--stock);width:48px;height:48px;border:4px solid #17171b;border-radius:100%;margin-right:8px}
+.swatches button[aria-pressed=true]{outline:2px solid #fff}
+.print-field{display:grid;gap:8px;color:var(--sub);font-size:14px}
+.print-field select{padding:12px;font-size:15px;min-width:0;width:100%;color:var(--paper)}
+.signature input,#picker input{background:#0f0f13;border:1px solid #65656e;padding:14px;color:var(--paper);width:100%;font-size:17px}
+.print-actions{gap:9px;flex-wrap:wrap}
+#printStatus{min-height:18px;font-size:13px;color:var(--sub)}
+/* Search and the idea index */
+dialog{width:min(730px,94vw);max-height:87svh;padding:0 26px 28px;background:#151519;color:var(--paper);border:1px solid #52525c}
+dialog::backdrop{background:#040406ca}
+.dialog-head{justify-content:space-between;position:sticky;top:0;background:#151519;z-index:2;padding:20px 0}
+.dialog-head h2{font-size:clamp(24px,3vw,40px);font-weight:400;line-height:1.1}
+.close{font-size:25px;width:44px;height:44px;flex:none;border:1px solid #666;border-radius:100%}
+.result-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px;overflow:auto;max-height:55svh}
+.result-list button{display:flex;align-items:center;gap:10px;padding-right:7px;background:#25252b;text-align:left;font-size:14px;overflow-wrap:anywhere}
+.result-list img{width:60px;height:62px;object-fit:cover}
+.result-list button:focus-visible{outline-offset:-3px}
+#catalog section{margin-bottom:22px}
+#catalog li{padding:10px;border-bottom:1px solid #414146;font-size:15px;line-height:1.5}#catalog li::marker{color:var(--accent)}
+#catalog ol{margin:10px 0 0}
+.study-link{min-height:34px;padding:5px 17px}
+@media(max-width:960px){
+ header{flex-wrap:wrap;gap:8px;padding-block:9px 4px}
+ nav{order:3;flex-basis:100%;justify-content:space-between;gap:5px}
+ nav a{font-size:14px}
+ .brand .zzz-logo{width:28px}
+ .metrics button{font-size:12px;padding:7px 9px}
+ .radio-copy{padding-right:46%}
+ .wardrobe,.printer{grid-template-columns:minmax(0,1fr) 325px}.press{padding:20px;gap:17px}
+ .print-actions button{font-size:12px;padding:9px 12px}
+ .finish-top h1{flex-basis:100%}
+ .finish-top .metrics{margin-right:auto}
+ #focusLine h2{font-size:22px;max-width:36%}
+}
+@media(max-width:700px){
+ header{gap:5px;padding-inline:13px}
+ .brand{gap:6px}.utilities{gap:8px}.utilities .action,.utilities select{font-size:12px;min-height:35px;padding:7px 10px}
+ nav{overflow-x:auto}nav a{font-size:clamp(10px,2.95vw,14px);padding:10px 0;letter-spacing:-.02em}
+ footer{font-size:10px;flex-wrap:wrap}footer span{flex-basis:100%}footer #method{margin-left:0}
+ .rank-guide{font-size:12px}
+ .radio{min-height:0}
+ .radio-copy{padding:18px 15px 10px;min-height:clamp(305px,44svh,460px);justify-content:flex-start}
+ #radioArt img{left:72%;top:36%}
+ #radioArt:after{background:linear-gradient(90deg,#111114 0%,#111114b0 18%,transparent 62%)}
+ .radio:before{clip-path:polygon(63% 0,100% 0,100% 100%,35% 100%)}
+ .radio-copy h1{font-size:clamp(31px,8.9vw,58px);width:61%;margin:7px 0 14px}
+ .radio-copy h1 button,.radio-copy .kicker{background:var(--black);padding:4px 8px}
+ .radio-copy .kicker{font-size:10px;max-width:58%}
+ .metrics{gap:3px}.metrics button{font-size:11px;min-height:33px;padding:5px 7px}
+ .radio-copy .metrics{margin-top:auto}
+ .frequency{margin:3px 0 8px;font-size:21px;gap:7px;padding:2px 8px;background:#111114}
+ #frequency{font-size:clamp(52px,14vw,74px)}
+ .radio-actions .action,.radio-actions .quiet{min-height:34px;font-size:11px;padding:7px 12px}
+ .radio-actions{gap:5px}.radio-actions .quiet{background:#111114}
+ #reference{font-size:11px;min-height:26px;line-height:1.35;padding-top:7px}#reference:not(:empty){background:var(--black);color:white;padding:5px 7px;margin-top:3px}
+ .receiver{padding:12px 12px 18px}.ruler-head{font-size:11px}
+ .station{grid-template-columns:31px minmax(0,1fr) 31px;gap:11px}
+ .station>button{width:31px;height:40px;font-size:24px;border-radius:6px}
+ #ticks b{font-size:10px}#ticks i:not(.major){opacity:.45}
+ #film{grid-template-columns:repeat(7,minmax(80px,1fr));gap:5px;overflow:auto;padding:7px 4px;scrollbar-width:thin}
+ #film .contact{height:65px}#film button{transform:none}#film button>span:not(.contact),#film button>b{padding-inline:4px}
+ .wardrobe,.printer{grid-template-columns:minmax(0,1fr);min-height:auto}
+ .proof{height:clamp(290px,43svh,460px);min-height:0}
+ .photo-label{font-size:10px;padding:5px 8px;max-width:85%;left:10px;top:12px}.right-photo .photo-label{right:10px}
+ #seam span{width:48px;height:48px;font-size:20px}
+ .press{padding:16px;gap:13px}.press h1{font-size:32px}.press .kicker{font-size:11px}
+ .looks{gap:4px}.looks button{flex:1;flex-direction:column;gap:4px;align-items:stretch;font-size:11px;padding-bottom:5px;text-align:center}
+ .looks .contact{width:100%;height:50px}.modes{gap:5px}.modes button{padding:7px 10px;font-size:11px;min-height:35px}
+ .pass-link{margin-inline:3px;gap:12px;font-size:13px;padding-right:13px}.pass-link .zzz-logo{width:58px;height:53px}
+ .finish-top{gap:9px}.finish-top h1{font-size:33px}.finish-top .quiet{font-size:11px;padding:7px 12px;min-height:34px}.finish-top h1{flex-basis:auto}.finish-top .metrics{order:3;flex:1 1 100%}
+ #folds{height:clamp(286px,40svh,500px);display:grid;grid-template-columns:1fr 1fr;gap:5px;transform:none;padding:0}
+ .fold{min-width:0;border-width:3px}.fold-crop{transform:none}.fold .place{font-size:17px;padding:2px 8px}
+ .fold .score{padding:3px 6px;display:flex;justify-content:space-between;gap:5px;align-items:center}
+ .fold .score strong{font-size:13px}.fold .score b{font-size:11px;white-space:nowrap}
+ #focusLine{gap:5px}#focusLine h2{flex-basis:100%;max-width:100%}#focusLine div span,#focusLine>span{font-size:11px}#focusLine div b{font-size:15px}
+ .finish-actions{gap:8px}.finish-actions .action,.finish-actions .quiet{font-size:11px;padding:7px 12px;min-height:35px}.finish-actions .action{margin-left:0}
+ #tracks{height:350px}#trackLegend{display:grid;grid-template-columns:1fr 1fr}#trackLegend button{font-size:11px;text-align:left;min-width:0}#trackLegend img{width:36px;height:36px}
+ #plotKeys button{font-size:12px}#folds,#tracks{margin:16px 0}
+ .press-window{padding:30px 25px;min-height:260px}
+ .result-list{grid-template-columns:repeat(2,minmax(0,1fr))}.result-list button{font-size:12px;gap:6px}.result-list img{width:42px;height:49px}
+ dialog{padding-inline:14px}#catalog li{font-size:13px}
+}
+@media(max-width:360px){
+  .brand span:last-child{font-size:14px}
+  .brand .zzz-logo{width:23px}
+  .utilities{gap:4px}
+  .utilities .action,.utilities select{font-size:11px;padding:6px 7px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+ .pass-card:before,.pass-card:after{display:none}
+}
+
+@media(prefers-color-scheme:light){
+html:not([data-theme]){
+  color-scheme:light;
+  --ink:#F2F4F6;--coal:#E7EBEF;--panel:#FFFFFF;--panel2:#F7F9FB;
+  --line:#DCE1E6;--line2:#BAC3CD;--control-line:#77838F;--dim:#505B68;--dimmer:#606B77;
+  --concrete:#20262E;--acid:#485D00;--acid-deep:#394B00;--hazard:#7B6000;--tan:#75612E;
+  --bust:#B4402D;--waist:#006F87;--hips:#485D00;--thighs:#7B6000;
+  --signal:#B4402D;--holo:#006F87;--blue:#3659B7;--brass:#80601F;--track:#D2D9E0;
+}
+html:not([data-theme]) .zzz-logo{background-image:url("images/zzz-logo-light.webp")}
+html:not([data-theme]) body{background:var(--ink);min-height:100svh}
+html:not([data-theme]) :is(header,footer){color:var(--concrete)}
+html:not([data-theme]) nav a{color:var(--dim)}
+html:not([data-theme]) nav a:is(:hover,[aria-current]),html:not([data-theme]) footer a:hover{color:#111}
+html:not([data-theme]) nav a:after{background:var(--concrete)}
+html:not([data-theme]) header select{background:var(--panel);color:var(--concrete);border-color:var(--line2)}
+}</style>
+  <script id="studioRoster" type="application/json">[{"slug":"zhao","official":"zhao","display":"Zhao","name_ja":"照","name_zh":"照","stage":"originals/zhao.png","focus":[-46,94,32],"faction":{"en":"Krampus Compliance Authority","ja":"「クランプスの黒枝」","zh":"「坎卜斯黑枝」"},"attribute":{"en":"Ice","ja":"氷属性","zh":"冰属性"},"specialty":{"en":"Defense","ja":"防護","zh":"防护"},"looks":[{"file":"originals/zhao.png","focus":[-46,94,32],"label":null}]},{"slug":"ju_fufu","official":"ju_fufu","display":"Ju Fufu","name_ja":"橘福福","name_zh":"橘福福","stage":"originals/ju_fufu.png","focus":[-37,77,26],"faction":{"en":"Yunkui Summit","ja":"雲嶽山","zh":"云岿山"},"attribute":{"en":"Fire","ja":"炎属性","zh":"火属性"},"specialty":{"en":"Stun","ja":"撃破","zh":"击破"},"looks":[{"file":"originals/ju_fufu.png","focus":[-37,77,26],"label":null}]},{"slug":"soukaku","official":"soukaku","display":"Soukaku","name_ja":"蒼角","name_zh":"苍角","stage":"originals/soukaku.png","focus":[28,51,28],"faction":{"en":"Hollow Special Operations Section 6","ja":"対ホロウ特別行動部第六課","zh":"对空洞特别行动部第六课"},"attribute":{"en":"Ice","ja":"氷属性","zh":"冰属性"},"specialty":{"en":"Support","ja":"支援","zh":"支援"},"looks":[{"file":"originals/soukaku.png","focus":[28,51,28],"label":null}]},{"slug":"sunna","official":"sunna","display":"Sunna","name_ja":"千夏","name_zh":"千夏","stage":"originals/sunna.png","focus":[7,52,23],"faction":{"en":"Angels of Delusion","ja":"「妄想エンジェル」","zh":"「妄想天使」"},"attribute":{"en":"Physical","ja":"物理","zh":"物理"},"specialty":{"en":"Support","ja":"支援","zh":"支援"},"looks":[{"file":"originals/sunna.png","focus":[7,52,23],"label":null},{"file":"originals/skins_sunna_afternoon_tea_break.png","focus":[-8,48,24],"label":"Afternoon Tea Break"},{"file":"originals/skins_sunna_delusions_in_business.png","focus":[-11,40,23],"label":"Delusions in Business"}]},{"slug":"roxy","official":"roxy","display":"Roxy","name_ja":"ロクシー・イフリータ・プライス","name_zh":"洛克茜·伊芙莉塔·普莱斯","stage":"originals/roxy.png","focus":[-4,39,23],"faction":{"en":"Flint Workshop","ja":"フリンツ工房","zh":"弗林特工坊"},"attribute":{"en":"Wind","ja":"風","zh":"风"},"specialty":{"en":"Stun","ja":"撃破","zh":"击破"},"looks":[{"file":"originals/roxy.png","focus":[-4,39,23],"label":null}]},{"slug":"aria","official":"aria","display":"Aria","name_ja":"アリア","name_zh":"爱芮","stage":"originals/aria.png","focus":[7,35,25],"faction":{"en":"Angels of Delusion","ja":"「妄想エンジェル」","zh":"「妄想天使」"},"attribute":{"en":"Ether","ja":"エーテル","zh":"以太"},"specialty":{"en":"Anomaly","ja":"異常","zh":"异常"},"looks":[{"file":"originals/aria.png","focus":[7,35,25],"label":null},{"file":"originals/skins_aria_cuteness_loading.png","focus":[2,58,22],"label":"Cuteness Loading"},{"file":"originals/skins_aria_discordant_note.png","focus":[-6,55,21],"label":"Discordant Note"}]},{"slug":"aria_construct","official":"aria_construct","display":"Aria (Construct)","name_ja":"アリア","name_zh":"爱芮","stage":"originals/aria_construct.png","focus":[-14,80,25],"faction":{"en":"Angels of Delusion","ja":"「妄想エンジェル」","zh":"「妄想天使」"},"attribute":{"en":"Ether","ja":"エーテル","zh":"以太"},"specialty":{"en":"Anomaly","ja":"異常","zh":"异常"},"looks":[{"file":"originals/aria_construct.png","focus":[-14,80,25],"label":null}]},{"slug":"koleda","official":"koleda","display":"Koleda","name_ja":"クレタ・ベロボーグ","name_zh":"珂蕾妲·贝洛伯格","stage":"originals/koleda.png","focus":[3,70,26],"faction":{"en":"Belobog Heavy Industries","ja":"白祇重工","zh":"白祇重工"},"attribute":{"en":"Fire","ja":"炎属性","zh":"火属性"},"specialty":{"en":"Stun","ja":"撃破","zh":"击破"},"looks":[{"file":"originals/koleda.png","focus":[3,70,26],"label":null}]},{"slug":"norma","official":"norma","display":"Norma","name_ja":"ノルムー・ホローウェル","name_zh":"诺姆·霍洛维尔","stage":"originals/norma.png","focus":[-26,77,24],"faction":{"en":"External Strategy Department","ja":"外務計策局","zh":"外务筹策局"},"attribute":{"en":"Fire","ja":"炎属性","zh":"火属性"},"specialty":{"en":"Stun","ja":"撃破","zh":"击破"},"looks":[{"file":"originals/norma.png","focus":[-26,77,24],"label":null}]},{"slug":"lucy","official":"lucy","display":"Lucy","name_ja":"ルーシー","name_zh":"露西","stage":"originals/lucy.png","focus":[22,51,26],"faction":{"en":"Sons of Calydon","ja":"カリュドーンの子","zh":"卡吕冬之子"},"attribute":{"en":"Fire","ja":"炎属性","zh":"火属性"},"specialty":{"en":"Support","ja":"支援","zh":"支援"},"looks":[{"file":"originals/lucy.png","focus":[22,51,26],"label":null},{"file":"originals/lucy_swimsuit.png","focus":[23,45,23],"label":"Princess on Holiday"}]},{"slug":"nangong_yu","official":"nangong_yu","display":"Nangong Yu","name_ja":"南宮羽","name_zh":"南宫羽","stage":"originals/nangong_yu.png","focus":[42,65,21],"faction":{"en":"Angels of Delusion","ja":"「妄想エンジェル」","zh":"「妄想天使」"},"attribute":{"en":"Ether","ja":"エーテル","zh":"以太"},"specialty":{"en":"Stun","ja":"撃破","zh":"击破"},"looks":[{"file":"originals/nangong_yu.png","focus":[42,65,21],"label":null},{"file":"originals/skins_nangong_yu_heartfelt_support.png","focus":[3,64,20],"label":"Heartfelt Support"},{"file":"originals/skins_nangong_yu_rhapsody_s_muse.png","focus":[-12,59,22],"label":"Rhapsody's Muse"}]},{"slug":"dialyn","official":"dialyn","display":"Dialyn","name_ja":"ダイアリン","name_zh":"琉音","stage":"originals/dialyn.png","focus":[-4,51,22],"faction":{"en":"Krampus Compliance Authority","ja":"「クランプスの黒枝」","zh":"「坎卜斯黑枝」"},"attribute":{"en":"Physical","ja":"物理","zh":"物理"},"specialty":{"en":"Stun","ja":"撃破","zh":"击破"},"looks":[{"file":"originals/dialyn.png","focus":[-4,51,22],"label":null}]},{"slug":"piper","official":"piper","display":"Piper","name_ja":"パイパー・ウィール","name_zh":"派派·韦尔","stage":"originals/piper.png","focus":[-17,70,23],"faction":{"en":"Sons of Calydon","ja":"カリュドーンの子","zh":"卡吕冬之子"},"attribute":{"en":"Physical","ja":"物理","zh":"物理"},"specialty":{"en":"Anomaly","ja":"異常","zh":"异常"},"looks":[{"file":"originals/piper.png","focus":[-17,70,23],"label":null}]},{"slug":"corin","official":"corin","display":"Corin","name_ja":"カリン・ウィクス","name_zh":"可琳·威克斯","stage":"originals/corin.png","focus":[27,45,24],"faction":{"en":"Victoria Housekeeping Co.","ja":"ヴィクトリア家政","zh":"维多利亚家政"},"attribute":{"en":"Physical","ja":"物理","zh":"物理"},"specialty":{"en":"Attack","ja":"強攻","zh":"强攻"},"looks":[{"file":"originals/corin.png","focus":[27,45,24],"label":null}]},{"slug":"nekomata","official":"nekomata","display":"Nekomata","name_ja":"猫宮又奈","name_zh":"猫宫又奈","stage":"originals/nekomata.png","focus":[21,70,29],"faction":{"en":"Cunning Hares","ja":"邪兎屋","zh":"狡兔屋"},"attribute":{"en":"Physical","ja":"物理","zh":"物理"},"specialty":{"en":"Attack","ja":"強攻","zh":"强攻"},"looks":[{"file":"originals/nekomata.png","focus":[21,70,29],"label":null}]},{"slug":"qingyi","official":"qingyi","display":"Qingyi","name_ja":"青衣","name_zh":"青衣","stage":"originals/qingyi.png","focus":[5,54,22],"faction":{"en":"Criminal Investigation Special Response Team","ja":"特務捜査班","zh":"刑侦特勤组"},"attribute":{"en":"Electric","ja":"電気属性","zh":"电属性"},"specialty":{"en":"Stun","ja":"撃破","zh":"击破"},"looks":[{"file":"originals/qingyi.png","focus":[5,54,22],"label":null}]},{"slug":"phoenix","official":"phoenix","display":"Phoenix","name_ja":"フィオニー・レファエラ","name_zh":"菲欧妮·蕾法爱菈","stage":"character_images/phoenix.webp","focus":[-32,58,22],"faction":{"en":"Krampus Compliance Authority","ja":"「クランプスの黒枝」","zh":"「坎卜斯黑枝」"},"attribute":{"en":"Fire","ja":"炎属性","zh":"火属性"},"specialty":{"en":"Anomaly","ja":"異常","zh":"异常"},"looks":[{"file":"character_images/phoenix.webp","focus":[-32,58,22],"label":null},{"file":"phoenix_the_illness_called_life.png","focus":[-3,38,23],"label":"The Illness Called Life"},{"file":"phoenix_daydream_complex.png","focus":[-3,38,23],"label":"Daydream Complex"}]},{"slug":"seed","official":"seed","display":"Seed","name_ja":"「シード」","name_zh":"「席德」","stage":"originals/seed.png","focus":[9,39,21],"faction":{"en":"Obol Squad","ja":"オボルス小隊","zh":"奥波勒斯小队"},"attribute":{"en":"Electric","ja":"電気属性","zh":"电属性"},"specialty":{"en":"Attack","ja":"強攻","zh":"强攻"},"looks":[{"file":"originals/seed.png","focus":[9,39,21],"label":null}]},{"slug":"yuzuha","official":"yuzuha","display":"Yuzuha","name_ja":"浮波柚葉","name_zh":"浮波柚叶","stage":"originals/yuzuha.png","focus":[9,79,22],"faction":{"en":"Spook Shack","ja":"怪啖屋","zh":"怪啖屋"},"attribute":{"en":"Physical","ja":"物理","zh":"物理"},"specialty":{"en":"Support","ja":"支援","zh":"支援"},"looks":[{"file":"originals/yuzuha.png","focus":[9,79,22],"label":null},{"file":"originals/skins_yuzuha_tanuki_in_broad_daylight.png","focus":[-23,40,26],"label":"Tanuki in Broad Daylight"}]},{"slug":"miyabi","official":"miyabi","display":"Miyabi","name_ja":"星見雅","name_zh":"星见雅","stage":"originals/miyabi.png","focus":[0,87,18],"faction":{"en":"Hollow Special Operations Section 6","ja":"対ホロウ特別行動部第六課","zh":"对空洞特别行动部第六课"},"attribute":{"en":"Frost","ja":"霜烈","zh":"烈霜"},"specialty":{"en":"Anomaly","ja":"異常","zh":"异常"},"looks":[{"file":"originals/miyabi.png","focus":[0,87,18],"label":null},{"file":"originals/skins_miyabi_dignified_blossom.png","focus":[0,58,20],"label":"Dignified Blossom"}]},{"slug":"vivian","official":"vivian","display":"Vivian","name_ja":"ビビアン","name_zh":"薇薇安","stage":"originals/vivian.png","focus":[25,88,21],"faction":{"en":"Mockingbird","ja":"「モッキンバード」","zh":"「反舌鸟」"},"attribute":{"en":"Ether","ja":"エーテル","zh":"以太"},"specialty":{"en":"Anomaly","ja":"異常","zh":"异常"},"looks":[{"file":"originals/vivian.png","focus":[25,88,21],"label":null},{"file":"originals/vivian_swimsuit.png","focus":[2,91,19],"label":"Iris of the Shore"}]},{"slug":"belle","official":"belle","display":"Belle","name_ja":"リン","name_zh":"铃","stage":"originals/belle.png","focus":[4,35,23],"faction":{"en":"Phaethon","ja":"「パエトーン」","zh":"「法厄同」"},"attribute":null,"specialty":null,"looks":[{"file":"originals/belle.png","focus":[4,35,23],"label":null},{"file":"originals/belle_summer.png","focus":[-4,32,23],"label":"Summer Skies"},{"file":"originals/skins_belle_brilliance_of_stars.png","focus":[-1,45,19],"label":"Brilliance of Stars"},{"file":"originals/skins_belle_delicate_sunlight.png","focus":[-8,36,23],"label":"Delicate Sunlight"}]},{"slug":"anby","official":"anby","display":"Anby","name_ja":"アンビー・デマラ","name_zh":"安比·德玛拉","stage":"originals/anby.png","focus":[46,40,27],"faction":{"en":"Cunning Hares","ja":"邪兎屋","zh":"狡兔屋"},"attribute":{"en":"Electric","ja":"電気属性","zh":"电属性"},"specialty":{"en":"Stun","ja":"撃破","zh":"击破"},"looks":[{"file":"originals/anby.png","focus":[46,40,27],"label":null}]},{"slug":"soldier_11","official":"soldier_11","display":"Soldier 11","name_ja":"「11号」","name_zh":"11号","stage":"originals/soldier_11.png","focus":[4,55,22],"faction":{"en":"Obol Squad","ja":"オボルス小隊","zh":"奥波勒斯小队"},"attribute":{"en":"Fire","ja":"炎属性","zh":"火属性"},"specialty":{"en":"Attack","ja":"強攻","zh":"强攻"},"looks":[{"file":"originals/soldier_11.png","focus":[4,55,22],"label":null}]},{"slug":"lucia","official":"lucia","display":"Lucia","name_ja":"リュシア","name_zh":"卢西娅","stage":"originals/lucia.png","focus":[-22,55,21],"faction":{"en":"Spook Shack","ja":"怪啖屋","zh":"怪啖屋"},"attribute":{"en":"Ether","ja":"エーテル","zh":"以太"},"specialty":{"en":"Support","ja":"支援","zh":"支援"},"looks":[{"file":"originals/lucia.png","focus":[-22,55,21],"label":null}]},{"slug":"promeia","official":"promeia","display":"Promeia","name_ja":"プロメイア","name_zh":"普罗米娅","stage":"originals/promeia.png","focus":[-7,30,18],"faction":{"en":"Krampus Compliance Authority","ja":"「クランプスの黒枝」","zh":"「坎卜斯黑枝」"},"attribute":{"en":"Ice","ja":"氷属性","zh":"冰属性"},"specialty":{"en":"Anomaly","ja":"異常","zh":"异常"},"looks":[{"file":"originals/promeia.png","focus":[-7,30,18],"label":null}]},{"slug":"claret","official":"claret","display":"Claret","name_ja":"クラレッタ・フリンツ","name_zh":"克拉蕾·弗林特","stage":"originals/claret.png","focus":[36,77,21],"faction":{"en":"Flint Workshop","ja":"フリンツ工房","zh":"弗林特工坊"},"attribute":{"en":"Electric","ja":"電気属性","zh":"电属性"},"specialty":{"en":"Armorer","ja":"鋭御","zh":"锋御"},"looks":[{"file":"originals/claret.png","focus":[36,77,21],"label":null}]},{"slug":"ellen_joe","official":"ellen_joe","display":"Ellen Joe","name_ja":"エレン・ジョー","name_zh":"艾莲·乔","stage":"originals/ellen_joe.png","focus":[26,42,21],"faction":{"en":"Victoria Housekeeping Co.","ja":"ヴィクトリア家政","zh":"维多利亚家政"},"attribute":{"en":"Ice","ja":"氷属性","zh":"冰属性"},"specialty":{"en":"Attack","ja":"強攻","zh":"强攻"},"looks":[{"file":"originals/ellen_joe.png","focus":[26,42,21],"label":null},{"file":"originals/skins_ellen_joe_on_campus.png","focus":[-14,37,20],"label":"On Campus"}]},{"slug":"alice","official":"alice","display":"Alice","name_ja":"アリス・タイムフィールド","name_zh":"爱丽丝·泰姆菲尔德","stage":"originals/alice.png","focus":[-13,39,24],"faction":{"en":"Spook Shack","ja":"怪啖屋","zh":"怪啖屋"},"attribute":{"en":"Physical","ja":"物理","zh":"物理"},"specialty":{"en":"Anomaly","ja":"異常","zh":"异常"},"looks":[{"file":"originals/alice.png","focus":[-13,39,24],"label":null},{"file":"originals/skins_alice_sea_of_thyme.png","focus":[6,49,23],"label":"Sea of Thyme"}]},{"slug":"ye_shunguang","official":"ye_shunguang","display":"Ye Shunguang","name_ja":"葉瞬光","name_zh":"叶瞬光","stage":"originals/ye_shunguang.png","focus":[1,47,20],"faction":{"en":"Yunkui Summit","ja":"雲嶽山","zh":"云岿山"},"attribute":{"en":"Honed Edge","ja":"凛刃","zh":"凛刃"},"specialty":{"en":"Attack","ja":"強攻","zh":"强攻"},"looks":[{"file":"originals/ye_shunguang.png","focus":[1,47,20],"label":null},{"file":"originals/skins_ye_shunguang_touch_of_dawnlight.png","focus":[24,47,20],"label":"Touch of Dawnlight"}]},{"slug":"orphie","official":"orphie","display":"Orphie","name_ja":"オルペウス＆「鬼火」","name_zh":"奥菲丝&「鬼火」","stage":"originals/orphie.png","focus":[-48,66,23],"faction":{"en":"Obol Squad","ja":"オボルス小隊","zh":"奥波勒斯小队"},"attribute":{"en":"Fire","ja":"炎属性","zh":"火属性"},"specialty":{"en":"Attack","ja":"強攻","zh":"强攻"},"looks":[{"file":"originals/orphie.png","focus":[-48,66,23],"label":null}]},{"slug":"burnice","official":"burnice","display":"Burnice","name_ja":"バーニス","name_zh":"柏妮思","stage":"originals/burnice.png","focus":[14,52,24],"faction":{"en":"Sons of Calydon","ja":"カリュドーンの子","zh":"卡吕冬之子"},"attribute":{"en":"Fire","ja":"炎属性","zh":"火属性"},"specialty":{"en":"Anomaly","ja":"異常","zh":"异常"},"looks":[{"file":"originals/burnice.png","focus":[14,52,24],"label":null}]},{"slug":"cissia","official":"cissia","display":"Cissia","name_ja":"シーシィア","name_zh":"希希芙","stage":"originals/cissia.png","focus":[24,51,24],"faction":{"en":"Metropolitan Order Division","ja":"都市秩序部","zh":"都市秩序部"},"attribute":{"en":"Electric","ja":"電気属性","zh":"电属性"},"specialty":{"en":"Attack","ja":"強攻","zh":"强攻"},"looks":[{"file":"originals/cissia.png","focus":[24,51,24],"label":null}]},{"slug":"nicole","official":"nicole","display":"Nicole","name_ja":"ニコ・デマラ","name_zh":"妮可·德玛拉","stage":"originals/nicole.png","focus":[45,51,26],"faction":{"en":"Cunning Hares","ja":"邪兎屋","zh":"狡兔屋"},"attribute":{"en":"Ether","ja":"エーテル","zh":"以太"},"specialty":{"en":"Support","ja":"支援","zh":"支援"},"looks":[{"file":"originals/nicole.png","focus":[45,51,26],"label":null},{"file":"originals/skins_nicole_cunning_cutie.png","focus":[-20,40,21],"label":"Cunning Cutie"}]},{"slug":"trigger","official":"trigger","display":"Trigger","name_ja":"「トリガー」","name_zh":"「扳机」","stage":"originals/trigger.png","focus":[-13,30,21],"faction":{"en":"Obol Squad","ja":"オボルス小隊","zh":"奥波勒斯小队"},"attribute":{"en":"Electric","ja":"電気属性","zh":"电属性"},"specialty":{"en":"Stun","ja":"撃破","zh":"击破"},"looks":[{"file":"originals/trigger.png","focus":[-13,30,21],"label":null}]},{"slug":"jane_doe","official":"jane_doe_skin","display":"Jane Doe","name_ja":"ジェーン・ドゥ","name_zh":"简·杜","stage":"originals/jane_doe_skin.png","focus":[3,33,20],"faction":{"en":"Criminal Investigation Special Response Team","ja":"特務捜査班","zh":"刑侦特勤组"},"attribute":{"en":"Physical","ja":"物理","zh":"物理"},"specialty":{"en":"Anomaly","ja":"異常","zh":"异常"},"looks":[{"file":"originals/jane_doe_skin.png","focus":[3,33,20],"label":"Nocturne of Light"},{"file":"originals/jane_doe.png","focus":[-2,30,19],"label":"Original outfit"}]},{"slug":"zhu_yuan","official":"zhu_yuan","display":"Zhu Yuan","name_ja":"朱鳶","name_zh":"朱鸢","stage":"originals/zhu_yuan.png","focus":[3,38,19],"faction":{"en":"Criminal Investigation Special Response Team","ja":"特務捜査班","zh":"刑侦特勤组"},"attribute":{"en":"Ether","ja":"エーテル","zh":"以太"},"specialty":{"en":"Attack","ja":"強攻","zh":"强攻"},"looks":[{"file":"originals/zhu_yuan.png","focus":[3,38,19],"label":null}]},{"slug":"sigrid","official":"sigrid","display":"Sigrid","name_ja":"シグリッド・ドゥ・ラズール","name_zh":"希格莉德·德拉叙尔","stage":"originals/sigrid.png","focus":[-41,61,21],"faction":{"en":"Airspace Patrol Department","ja":"空域巡警局","zh":"空域巡戍局"},"attribute":{"en":"Ice","ja":"氷属性","zh":"冰属性"},"specialty":{"en":"Attack","ja":"強攻","zh":"强攻"},"looks":[{"file":"originals/sigrid.png","focus":[-41,61,21],"label":null},{"file":"originals/skins_sigrid_majestic_wavechaser.png","focus":[14,102,17],"label":"Majestic Wavechaser"}]},{"slug":"astra_yao","official":"astra_yao","display":"Astra Yao","name_ja":"アストラ・ヤオ","name_zh":"耀嘉音","stage":"originals/astra_yao.png","focus":[-8,45,19],"faction":{"en":"Stars of Lyra","ja":"スターズ・オブ・リラ","zh":"天琴座"},"attribute":{"en":"Ether","ja":"エーテル","zh":"以太"},"specialty":{"en":"Support","ja":"支援","zh":"支援"},"looks":[{"file":"originals/astra_yao.png","focus":[-8,45,19],"label":null},{"file":"originals/skins_astra_yao_chandelier.png","focus":[-8,51,18],"label":"Chandelier"}]},{"slug":"evelyn","official":"evelyn","display":"Evelyn","name_ja":"イヴリン・シェヴァリエ","name_zh":"伊芙琳·舒瓦利耶","stage":"images/stage/evelyn.png","focus":[-18,107,42.7],"faction":{"en":"Stars of Lyra","ja":"スターズ・オブ・リラ","zh":"天琴座"},"attribute":{"en":"Fire","ja":"炎属性","zh":"火属性"},"specialty":{"en":"Attack","ja":"強攻","zh":"强攻"},"looks":[{"file":"originals/evelyn.png","focus":[16,30,21],"label":null}]},{"slug":"remielle","official":"remielle","display":"Remielle","name_ja":"レミエール・ダン","name_zh":"蕾米埃尔·丹","stage":"originals/remielle.png","focus":[5,31,22],"faction":{"en":"Covenant of Dayat","ja":"ダアト結社","zh":"达识结社"},"attribute":{"en":"Lumiflux","ja":"流明","zh":"流明"},"specialty":{"en":"Anomaly","ja":"異常","zh":"异常"},"looks":[{"file":"originals/remielle.png","focus":[5,31,22],"label":null},{"file":"originals/skins_remielle_moonlight_whispers.png","focus":[34,35,23],"label":"Moonlight Whispers"},{"file":"originals/skins_remielle_seashade_pas_seul.png","focus":[-30,37,21],"label":"Seashade Pas Seul"}]},{"slug":"pulchra","official":"pulchra","display":"Pulchra","name_ja":"プルクラ・フェリーニ","name_zh":"波可娜·费雷尼","stage":"originals/pulchra.png","focus":[3,82,24],"faction":{"en":"Sons of Calydon","ja":"カリュドーンの子","zh":"卡吕冬之子"},"attribute":{"en":"Physical","ja":"物理","zh":"物理"},"specialty":{"en":"Stun","ja":"撃破","zh":"击破"},"looks":[{"file":"originals/pulchra.png","focus":[3,82,24],"label":null}]},{"slug":"yi_xuan","official":"yi_xuan","display":"Yi Xuan","name_ja":"儀玄","name_zh":"仪玄","stage":"originals/yi_xuan.png","focus":[16,38,19],"faction":{"en":"Yunkui Summit","ja":"雲嶽山","zh":"云岿山"},"attribute":{"en":"Auric Ink","ja":"玄墨","zh":"玄墨"},"specialty":{"en":"Rupture","ja":"命破","zh":"命破"},"looks":[{"file":"originals/yi_xuan.png","focus":[16,38,19],"label":null},{"file":"originals/skins_yi_xuan_trails_of_ink.png","focus":[4,39,21],"label":"Trails of Ink"}]},{"slug":"yanagi","official":"yanagi","display":"Yanagi","name_ja":"月城柳","name_zh":"月城柳","stage":"originals/yanagi.png","focus":[-34,40,21],"faction":{"en":"Hollow Special Operations Section 6","ja":"対ホロウ特別行動部第六課","zh":"对空洞特别行动部第六课"},"attribute":{"en":"Electric","ja":"電気属性","zh":"电属性"},"specialty":{"en":"Anomaly","ja":"異常","zh":"异常"},"looks":[{"file":"originals/yanagi.png","focus":[-34,40,21],"label":null}]},{"slug":"grace","official":"grace","display":"Grace","name_ja":"グレース・ハワード","name_zh":"格莉丝·霍华德","stage":"originals/grace.png","focus":[6,33,20],"faction":{"en":"Belobog Heavy Industries","ja":"白祇重工","zh":"白祇重工"},"attribute":{"en":"Electric","ja":"電気属性","zh":"电属性"},"specialty":{"en":"Anomaly","ja":"異常","zh":"异常"},"looks":[{"file":"originals/grace.png","focus":[6,33,20],"label":null}]},{"slug":"velina","official":"velina","display":"Velina","name_ja":"ヴェリナ・エガード","name_zh":"维琳娜·艾嘉德","stage":"originals/velina.png","focus":[11,46,21],"faction":{"en":"External Strategy Department","ja":"外務計策局","zh":"外务筹策局"},"attribute":{"en":"Wind","ja":"風","zh":"风"},"specialty":{"en":"Anomaly","ja":"異常","zh":"异常"},"looks":[{"file":"originals/velina.png","focus":[11,46,21],"label":null},{"file":"originals/skins_velina_shade_of_leisure.png","focus":[-20,35,18],"label":"Shade of Leisure"}]},{"slug":"caesar","official":"caesar","display":"Caesar","name_ja":"キング・シーザー","name_zh":"凯撒·金","stage":"originals/caesar.png","focus":[21,55,21],"faction":{"en":"Sons of Calydon","ja":"カリュドーンの子","zh":"卡吕冬之子"},"attribute":{"en":"Physical","ja":"物理","zh":"物理"},"specialty":{"en":"Defense","ja":"防護","zh":"防护"},"looks":[{"file":"originals/caesar.png","focus":[21,55,21],"label":null}]},{"slug":"yidhari","official":"yidhari","display":"Yidhari","name_ja":"イドリー","name_zh":"伊德海莉","stage":"originals/yidhari.png","focus":[-20,41,20],"faction":{"en":"Spook Shack","ja":"怪啖屋","zh":"怪啖屋"},"attribute":{"en":"Ice","ja":"氷属性","zh":"冰属性"},"specialty":{"en":"Rupture","ja":"命破","zh":"命破"},"looks":[{"file":"originals/yidhari.png","focus":[-20,41,20],"label":null}]},{"slug":"rina","official":"rina","display":"Rina","name_ja":"アレクサンドリナ・セバスチャン","name_zh":"亚历山德丽娜·莎芭丝缇安","stage":"originals/rina.png","focus":[-26,44,21],"faction":{"en":"Victoria Housekeeping Co.","ja":"ヴィクトリア家政","zh":"维多利亚家政"},"attribute":{"en":"Electric","ja":"電気属性","zh":"电属性"},"specialty":{"en":"Support","ja":"支援","zh":"支援"},"looks":[{"file":"originals/rina.png","focus":[-26,44,21],"label":null}]},{"slug":"eldreda_sunbringer","official":"eldreda_sunbringer","display":"Eldreda Sunbringer","name_ja":"エルダ・サンブリンガー","name_zh":"艾尔妲·挽昼","stage":"originals/eldreda_sunbringer.png","focus":[20,66,16],"faction":null,"attribute":{"en":"Genesis Flare","ja":"燎源","zh":"燎源"},"specialty":{"en":"Armorer","ja":"鋭御","zh":"锋御"},"looks":[{"file":"originals/eldreda_sunbringer.png","focus":[20,66,16],"label":null}]},{"slug":"kafka","official":"kafka","display":"Kafka","name_ja":"カフカ","name_zh":"卡芙卡","stage":"images/stage/kafka.png","focus":[-2.7,103.6,34.1],"faction":null,"attribute":{"en":"Electric","ja":"電気属性","zh":"电属性"},"specialty":{"en":"Anomaly","ja":"異常","zh":"异常"},"looks":[{"file":"originals/kafka.png","focus":[-3,48,16],"label":null}]},{"slug":"cecilia","official":"cecilia","display":"Cecilia","name_ja":"セシリア・ローレイ","name_zh":"塞西莉亚·罗蕾","stage":"images/stage/cecilia.png","focus":[4.4,85.7,25.3],"faction":{"en":"Angels of Delusion","ja":"「妄想エンジェル」","zh":"「妄想天使」"},"attribute":{"en":"Wind","ja":"風","zh":"风"},"specialty":{"en":"Support","ja":"支援","zh":"支援"},"looks":[{"file":"originals/cecilia.png","focus":[-5,43,17],"label":null}]},{"slug":"dracaene_sunbringer","official":"dracaene_sunbringer","display":"Dracaene Sunbringer","name_ja":"ドラキナ・サンブリンガー","name_zh":"德蕾琪娜·挽昼","stage":"originals/dracaene_sunbringer.png","focus":[-34,29,20],"faction":null,"attribute":{"en":"Genesis Flare","ja":"燎源","zh":"燎源"},"specialty":{"en":"Armorer","ja":"鋭御","zh":"锋御"},"looks":[{"file":"originals/dracaene_sunbringer.png","focus":[-34,29,20],"label":null}]},{"slug":"lindverne_sunbringer","official":"lindverne_sunbringer","display":"Lindverne Sunbringer","name_ja":"リンドヴェルヌ・サンブリンガー","name_zh":"林德薇恩·挽昼","stage":"originals/lindverne_sunbringer.png","focus":[6,58,20],"faction":null,"attribute":{"en":"Genesis Flare","ja":"燎源","zh":"燎源"},"specialty":{"en":"Armorer","ja":"鋭御","zh":"锋御"},"looks":[{"file":"originals/lindverne_sunbringer.png","focus":[6,58,20],"label":null}]}]</script>
+  <script type="module" src="studio/app.js"></script>
+</head>
+<body data-page="studio">
+  <a class="skip" href="#scene">Skip to Studio</a>
+  <header>
+    <a class="brand" href="index.html"><span aria-hidden="true">←</span><span class="zzz-logo"></span><span id="backLabel">Agents</span></a>
+    <nav aria-label="Studio"></nav>
+    <div class="utilities">
+      <select id="lang" aria-label="Language"><option value="en">EN</option><option value="ja">日本語</option><option value="zh">中文</option></select>
+      <button id="ideas" class="action"></button>
+    </div>
+  </header>
+  <main id="scene" tabindex="-1"><noscript>Studio requires JavaScript. <a href="index.html">Return to the roster</a></noscript></main>
+  <footer></footer>
+  <dialog id="picker" aria-labelledby="pickTitle"></dialog>
+  <dialog id="catalog" aria-labelledby="catalogTitle"></dialog>
+</body>
+</html>

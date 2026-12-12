@@ -102,11 +102,11 @@ function pageHref(tools,params,view){
   p.set('unit',state.unit);p.set('cups',state.cupSystem);
   p.set('lang',state.lang);p.set('th',siteTheme.preference);
   if(tools){
-    if(!TOOLS_PAGE && ['table','plot'].includes(state.view))p.set('from',state.view);
+    if(!TOOLS_PAGE && ['cards','table','plot'].includes(state.view))p.set('from',state.view);
     p.set('view',view||'distribution');
   }else{
     const roster=p.get('from');p.delete('from');
-    if(TOOL_VIEWS.includes(p.get('view'))){if(['table','plot'].includes(roster))p.set('view',roster);else p.delete('view');}
+    if(TOOL_VIEWS.includes(p.get('view'))){if(['cards','table','plot'].includes(roster))p.set('view',roster);else p.delete('view');}
   }
   return (tools?'tools.html':'index.html')+(p.size?'#'+p.toString():'');
 }
@@ -116,6 +116,9 @@ function syncPageLinks(params){
   $('#toolsLink').href=pageHref(true,params,TOOL_VIEWS.includes(state.view)?state.view:'distribution');
   const favouriteParams=new URLSearchParams(params);favouriteParams.set('lang',state.lang);favouriteParams.set('th',siteTheme.preference);
   $('#favouritesLink').href='favourites.html#'+favouriteParams;
+  const studioParams=new URLSearchParams({lang:state.lang});
+  if(state.agent)studioParams.set('agent',state.agent);
+  $('#studioLink').href='studio.html?'+studioParams+'#tuner';
   $$('#toolsNav [data-tool-link]').forEach(a=>a.href=pageHref(true,params,a.dataset.toolLink));
 }
 function openTool(view,source){
@@ -124,6 +127,7 @@ function openTool(view,source){
   if(source) state.matchSource=source;
   if(!TOOLS_PAGE){writeHash(true);location.href=pageHref(true,new URLSearchParams(location.hash.slice(1)),view);return;}
   const changed=state.view!==view;
+  $('#commissionMenu').open=false;
   state.view=view; writeHash(!changed); render(true);
   $('#toolTitle').focus({preventScroll:true});
   $('#toolsView').scrollIntoView({block:'start',behavior:'instant'});
@@ -192,7 +196,9 @@ function openCompare(){
         const suffix=decimals===3?'':basis==='height'&&key!=='height'?' '+t('pp'):USUF();
         if(diff!=null){ const rounded=Number(diff.toFixed(decimals)); delta=`<small class="cmpdelta">${rounded>0?'+':''}${fmt(rounded,decimals)}${esc(suffix)}</small>`; }
       }
-      return `<td class="${best[key]&&ranked[i]!=null&&ranked[i]===target?'win':''}${key==='figureRead'?' cmdesc':''}">${esc(comparisonText(d,key,basis))}${delta}</td>`;
+      const winner=best[key]&&ranked[i]!=null&&ranked[i]===target;
+      const mark=winner?`<span class="win-mark" aria-label="${esc(t(nums.filter(n=>n===target).length>1?'tiedMark':'winnerMark'))}" title="${esc(t(nums.filter(n=>n===target).length>1?'tiedMark':'winnerMark'))}">${nums.filter(n=>n===target).length>1?'=':'◆'}</span>`:'';
+      return `<td class="${winner?'win':''}${key==='figureRead'?' cmdesc':''}">${mark}${esc(comparisonText(d,key,basis))}${delta}</td>`;
     }).join('')}</tr>`;
   }).join('');
   const selected=state.compareRows||DEFAULT_COMPARE_ROWS, options=[...selected,...COMPARE_ROWS.filter(k=>!selected.includes(k))];
@@ -200,13 +206,13 @@ function openCompare(){
     const index=selected.indexOf(key);
     return `<div class="rowoption"><label><input type="checkbox" id="row-${key}" data-row="${key}"${index>=0?' checked':''}>${esc(rowLabel(key))}</label><button class="btn" id="up-${key}" data-move="${key}" data-direction="-1"${index<=0?' disabled':''} aria-label="${esc(t('moveUp')+': '+rowLabel(key))}">↑</button><button class="btn" id="down-${key}" data-move="${key}" data-direction="1"${index<0||index===selected.length-1?' disabled':''} aria-label="${esc(t('moveDown')+': '+rowLabel(key))}">↓</button></div>`;
   }).join('')}</div><button class="btn" id="restoreRows">${esc(t('restoreRows'))}</button></details>`;
+  delete $('#modal').dataset.section;
   $('#modal').innerHTML=`<button class="x" id="closeModal" aria-label="${esc(t('close'))}">✕</button>
     <div class="mhead"><h2 id="mTitle">${esc(t('compareTitle'))}</h2><button class="btn" id="modalSettings" data-open-settings>${esc(t('settingsButton'))}</button><button class="btn" id="compareSaved">${esc(t('savedComparisons'))}</button><button class="btn" id="exportCompare">${esc(t('exportComparison'))}</button><div class="sub2">${list.length} ${esc(t('picked'))}</div>
       <div class="cmpcontrols"><div class="seg" role="group" aria-label="${esc(t('compareBasis'))}">${['raw','height','scaled'].map(k=>`<button id="basis-${k}" data-compare-mode="${k}" aria-pressed="${basis===k}">${esc(t(k==='raw'?'rawMeasurements':k==='height'?'heightAdjusted':'sameHeight'))}</button>`).join('')}</div>
       ${basis==='scaled'?targetControl('compareTarget'):''}
-      ${figurePicker('compareReference',list,state.compareBase,t('reference'),true)}
-      ${basis!=='raw'?`<p class="fnote" id="compareBasisNote">${esc(t(basis==='height'?'heightAdjustedNote':'scaledNote'))}</p>`:''}${state.cupSystem!=='uk'?`<p class="fnote">${esc(t('cupRankNote'))}</p>`:''}${rowPicker}<div class="compare-edit">${list.map((d,i)=>figurePicker('replaceAgent'+i,DATA.filter(x=>x.slug===d.slug||!state.compare.includes(x.slug)),d.slug,t('replaceAgent')+': '+nameOf(d))).join('')}${list.length<4?figurePicker('addAgent',DATA.filter(d=>!state.compare.includes(d.slug)),'',t('addAgent')):''}</div></div></div>
-    <div class="cmpwrap"><table class="cmptable"${basis!=='raw'?' aria-describedby="compareBasisNote"':''}><thead><tr><th scope="col"></th>${list.map(d=>`<th scope="col">${esc(nameOf(d))}${d.temporary?`<small class="cmpdelta">${esc(t('temporary'))}</small>`:''}${d.slug===state.compareBase?`<small class="cmpdelta">${esc(t('referenceMark'))}</small>`:''}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+      ${basis!=='raw'?`<p class="fnote" id="compareBasisNote">${esc(t(basis==='height'?'heightAdjustedNote':'scaledNote'))}</p>`:''}${state.cupSystem!=='uk'?`<p class="fnote">${esc(t('cupRankNote'))}</p>`:''}${rowPicker}${list.length<4?`<button class="btn" id="addColumn">+ ${esc(t('addAgent'))}</button>`:''}</div></div>
+    <div class="cmpwrap"><table class="cmptable"${basis!=='raw'?' aria-describedby="compareBasisNote"':''}><thead><tr><th scope="col"></th>${list.map((d,i)=>`<th scope="col"><button class="column-agent" id="column-${i}" data-column="${i}" aria-label="${esc(t('slotEdit')+': '+nameOf(d))}">${esc(nameOf(d))} ⌄</button>${d.temporary?`<small class="cmpdelta">${esc(t('temporary'))}</small>`:''}${d.slug===state.compareBase?`<small class="cmpdelta">${esc(t('referenceMark'))}</small>`:''}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
   if(!$('#overlay').classList.contains('open')) lastFocus=active;
   mctx={slug:null,src:state.art,skin:false,more:null};
   $('#toast').classList.remove('show'); $('#overlay').classList.add('open'); $('#overlay').setAttribute('aria-hidden','false');
@@ -216,9 +222,8 @@ function openCompare(){
   $('#closeModal').onclick=closeModal;
   const update=()=>{ openCompare(); writeHash(true); };
   $$('#modal [data-compare-mode]').forEach(b=>b.onclick=()=>{state.compareMode=b.dataset.compareMode;update();});
-  bindFigurePicker('compareReference',list,slug=>{state.compareBase=slug;update();},true);
-  list.forEach((d,i)=>bindFigurePicker('replaceAgent'+i,DATA.filter(x=>x.slug===d.slug||!state.compare.includes(x.slug)),slug=>{if(!slug||state.compare.includes(slug))return;state.compare[i]=slug;renderCompare();update();}));
-  if($('#addAgent'))bindFigurePicker('addAgent',DATA.filter(d=>!state.compare.includes(d.slug)),slug=>{if(slug&&state.compare.length<4&&!state.compare.includes(slug)){state.compare.push(slug);renderCompare();update();}});
+  for(const b of $$('#modal [data-column]'))b.onclick=()=>openSlot(Number(b.dataset.column));
+  if($('#addColumn'))$('#addColumn').onclick=()=>openSlot(list.length);
   $('#compareSaved').onclick=openSavedComparisons;
   $('#exportCompare').onclick=exportComparison;
   if($('#compareTarget')) $('#compareTarget').onchange=e=>{if(setTarget(e.target)) update();};
@@ -335,7 +340,7 @@ function distributionOptions(key){
 }
 function distributionResults(records,label,value){
   const selected=!!state.distSelection;
-  const rows=records.map(d=>`<tr><td><a href="${esc(charHref(d))}" data-tool-profile="${esc(d.slug)}">${esc(nameOf(d))}</a></td><td>${esc(value(d))}</td><td><button class="btn" id="dist-add-${esc(d.slug)}" data-dist-add="${esc(d.slug)}" aria-pressed="${state.compare.includes(d.slug)}" aria-label="${esc((state.compare.includes(d.slug)?t('removeFromCompare'):t('addCompare'))+': '+nameOf(d))}">${esc(t(state.compare.includes(d.slug)?'added':'cmpShort'))}</button></td></tr>`).join('');
+  const rows=records.map(d=>`<tr><td><a href="${esc(charHref(d))}" data-tool-profile="${esc(d.slug)}">${esc(nameOf(d))}</a></td><td>${esc(value(d))}${state.distMetric==='cup'&&d[state.cupSystem]?.startsWith('≈')?`<small class="estimate-note">${esc(t('estimatedSizesNote'))}</small>`:''}</td><td><button class="btn" id="dist-add-${esc(d.slug)}" data-dist-add="${esc(d.slug)}" aria-pressed="${state.compare.includes(d.slug)}" aria-label="${esc((state.compare.includes(d.slug)?t('removeFromCompare'):t('addCompare'))+': '+nameOf(d))}">${esc(t(state.compare.includes(d.slug)?'added':'cmpShort'))}</button></td></tr>`).join('');
   const table=`<table class="tooltable"><thead><tr><th scope="col">${esc(t('name'))}</th><th scope="col">${esc(t('value'))}</th><th scope="col"><span class="sr">${esc(t('compare'))}</span></th></tr></thead><tbody>${rows}</tbody></table>`;
   return selected?`<section class="distresults" id="distResults" aria-labelledby="distResultTitle"><div class="selectionhead"><h3 id="distResultTitle" tabindex="-1">${esc(label)} · ${records.length} ${esc(t('entries'))}</h3><button class="btn" id="clearDistribution">${esc(t('showAllValues'))}</button></div>${table}</section>`:`<details class="tooldata"><summary>${esc(t('dataTable'))}</summary>${table}</details>`;
 }
@@ -359,7 +364,7 @@ function cupDistributionHTML(list){
   }
   const parts=state.distSelection.split(':'),selected=measured.filter(m=>parts[0]==='cup'?m.s.cup===parts[1]:parts[0]==='size'?m.s.band===+parts[1]&&m.s.cup===parts[2]:true);
   const label=parts[0]==='cup'?cupSystemName()+' '+parts[1]:parts[0]==='size'?cupSystemName()+' '+parts[1]+parts[2]:cupSizeLabel();
-  return `<div class="toolform"><label for="distMetric">${esc(t('metric'))}<select id="distMetric">${distributionOptions('cup')}</select></label><label for="distCupView">${esc(t('chartView'))}<select id="distCupView"><option value="letters"${state.distCupView==='letters'?' selected':''}>${esc(t('cupLetters'))}</option><option value="matrix"${state.distCupView==='matrix'?' selected':''}>${esc(t('bandByCup'))}</option></select></label></div><p class="toolnote">${esc(t('cupDistributionNote').replace('{system}',cupSystemName()))}</p>${measured.some(m=>m.d[system]?.startsWith('≈'))?`<p class="toolnote">${esc(t('estimatedSizesNote'))}</p>`:''}${summary.count?`<div class="toolstats"><span>${esc(t('population'))}<strong>${summary.count}</strong></span><span>${esc(t('mostCommon'))}<strong>${esc(summary.modes.join(' / '))}</strong></span></div>${chart}<div class="markerlist">${markers.map((m,i)=>`<span>${i+1}. ${esc(nameOf(m.d))}: ${esc(cupText(m.d))}</span>`).join('')}</div>`:`<p>${esc(t('noValues'))}</p>`}<button class="btn" id="openCupProfiles">${esc(t('cupProfiles'))}</button>${distributionResults(selected.map(m=>m.d),label,cupText)}`;
+  return `<div class="toolform"><label for="distMetric">${esc(t('metric'))}<select id="distMetric">${distributionOptions('cup')}</select></label><label for="distCupView">${esc(t('chartView'))}<select id="distCupView"><option value="letters"${state.distCupView==='letters'?' selected':''}>${esc(t('cupLetters'))}</option><option value="matrix"${state.distCupView==='matrix'?' selected':''}>${esc(t('bandByCup'))}</option></select></label></div>${summary.count?`<div class="toolstats"><span>${esc(t('population'))}<strong>${summary.count}</strong></span><span>${esc(t('mostCommon'))}<strong>${esc(summary.modes.join(' / '))}</strong></span></div>${chart}<div class="markerlist">${markers.map((m,i)=>`<span>${i+1}. ${esc(nameOf(m.d))}: ${esc(cupText(m.d))}</span>`).join('')}</div>`:`<p>${esc(t('noValues'))}</p>`}<button class="btn" id="openCupProfiles">${esc(t('cupProfiles'))}</button>${distributionResults(selected.map(m=>m.d),label,cupText)}<details class="chart-note"><summary>${esc(t('chartNotes'))}</summary><p>${esc(t('cupDistributionNote').replace('{system}',cupSystemName()))}</p></details>`;
 }
 
 /* Filtered roster distribution; references are markers, never observations. */
@@ -385,7 +390,7 @@ function distributionHTML(list){
   const selected=bin?measured.filter(m=>Analysis.binIndex(m.v,summary.bins)===index):measured;
   const label=bin?fmt(bin.lo)+'–'+fmt(bin.hi)+valueSuffix(key,basis):t(key);
   return `<div class="toolform"><label for="distMetric">${esc(t('metric'))}<select id="distMetric">${distributionOptions(key)}</select></label><label for="distBasis">${esc(t('basis'))}<select id="distBasis"${key==='height'?' disabled':''}>${basisOptions(basis,true)}</select></label>${basis==='scaled'?targetControl('distTarget'):''}</div>
-    <p class="toolnote">${esc(t('distributionNote'))}</p>${summary.count?`<div class="toolstats"><span>${esc(t('population'))}<strong>${summary.count}</strong></span><span>${esc(t('median'))}<strong>${esc(fmt(summary.median)+valueSuffix(key,basis))}</strong></span></div>${chart}<div class="markerlist">${markers.map((m,i)=>`<span>${i+1}. ${esc(nameOf(m.d))}: ${esc(fmt(m.v)+valueSuffix(key,basis))}</span>`).join('')}</div>`:`<p>${esc(t('noValues'))}</p>`}${distributionResults(selected.sort((a,b)=>a.v-b.v).map(m=>m.d),label,d=>valueText(d,key,basis))}`;
+    ${summary.count?`<div class="toolstats"><span>${esc(t('population'))}<strong>${summary.count}</strong></span><span>${esc(t('median'))}<strong>${esc(fmt(summary.median)+valueSuffix(key,basis))}</strong></span></div>${chart}<div class="markerlist">${markers.map((m,i)=>`<span>${i+1}. ${esc(nameOf(m.d))}: ${esc(fmt(m.v)+valueSuffix(key,basis))}</span>`).join('')}</div>`:`<p>${esc(t('noValues'))}</p>`}${distributionResults(selected.sort((a,b)=>a.v-b.v).map(m=>m.d),label,d=>valueText(d,key,basis))}<details class="chart-note"><summary>${esc(t('chartNotes'))}</summary><p>${esc(t('distributionNote'))}</p></details>`;
 }
 function toolUpdate(id,fn){
   const focused=document.activeElement?.id;fn();render();if(focused===id)document.getElementById(id)?.focus();
@@ -446,7 +451,18 @@ function gameHTML(){
   return `<div class="toolform"><label for="gameMetric">${esc(t('metric'))}<select id="gameMetric">${distributionOptions(key)}</select></label>${key!=='cup'?`<label for="gameBasis">${esc(t('basis'))}<select id="gameBasis"${key==='height'?' disabled':''}>${basisOptions(basis)}</select></label>`:''}<button class="btn" id="gameReset">${esc(t('gameReset'))}</button></div>
     <p class="toolnote">${esc(t(key==='cup'?'cupGameNote':'gameNote'))}</p><div class="toolstats"><span>${esc(t('gameScore'))}<strong>${gameScore.correct} / ${gameScore.total}</strong></span><span>${esc(t('streak'))}<strong>${gameScore.streak}</strong></span></div>
     ${!round?`<p>${esc(t('notEnough'))}</p>`:`<div class="gamepair">${figures.map((d,i)=>`<div class="gamefigure">${smallPortrait(d, 'width="90" height="140"')}<div><h3>${esc(nameOf(d))}</h3><div class="gamevalue">${i===0||round.answer?esc(key==='cup'?cupText(d):valueText(d,key,basis)):'?'}</div>${key==='cup'&&round.answer&&state.cupSystem!=='uk'?`<div class="gamebasis">UK ${esc(d.uk)}</div>`:''}</div></div>`).join('')}</div>
-    <p class="gameresult" role="status">${round.answer?esc(t(round.correct?'correct':'incorrect')+' · '+t(round.outcome)):''}</p><div class="gameactions">${['higher','lower','equal'].map(k=>`<button class="btn" id="guess-${k}" data-guess="${k}"${round.answer?' disabled':''}>${esc(t(k))}</button>`).join('')}<button class="btn primary" id="nextRound"${!round.answer?' hidden disabled':''}>${esc(t('nextRound'))}</button></div>`}`;
+    ${round.answer?roundRuler(figures,key,basis):''}<p class="gameresult" role="status">${round.answer?esc(t(round.correct?'correct':'incorrect')+' · '+t(round.outcome)):''}</p><div class="gameactions">${['higher','lower','equal'].map(k=>`<button class="btn" id="guess-${k}" data-guess="${k}" aria-pressed="${round.answer===k}"${round.answer?' disabled':''}>${esc(t(k))}</button>`).join('')}<button class="btn primary" id="nextRound"${!round.answer?' hidden disabled':''}>${esc(t('nextRound'))}</button></div>`}`;
+}
+function roundRuler(figures,key,basis){
+  const cupSteps=key==='cup'?[...new Set(DATA.map(cupScore).filter(n=>n!=null))].sort((a,b)=>a-b):[];
+  const value=d=>key==='cup'?(cupScore(d)==null?null:cupSteps.indexOf(cupScore(d))):Analysis.displayed(shownValue(d,key,basis));
+  const values=DATA.map(value).filter(n=>n!=null),lo=Math.min(...values),hi=Math.max(...values);
+  const ticks=figures.map((d,i)=>{
+    const label=key==='cup'?'UK '+d.uk:valueText(d,key,basis);
+    const position=hi===lo?50:100*(value(d)-lo)/(hi-lo);
+    return `<div class="ruler-lane" style="--at:${position}%"><span class="ruler-pin"></span><span>${esc(nameOf(d))} <b>${esc(label)}</b></span></div>`;
+  });
+  return `<div class="round-ruler">${ticks.join('')}</div>`;
 }
 function bindGame(){
   $('#gameMetric').onchange=e=>toolUpdate('gameMetric',()=>{state.gameMetric=e.target.value;gameRound=null;});

@@ -6,7 +6,7 @@
 <title>__TITLE__</title>
 <meta name="description" content="__DESC__">
 <meta name="keywords" content="Zenless Zone Zero, ZZZ, female measurements, character measurements, height, bust, waist, hips, thigh circumference, bra size, UK US EU sizing, hourglass, proportions, modelmetrics.net">
-<meta name="author" content="modelmetrics.net">
+<meta name="author" content="ZZZ Measurements">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="theme-color" content="#0B0B0C">
 <meta name="color-scheme" content="dark light">
@@ -30,25 +30,13 @@
 <meta name="twitter:image:alt" content="ZZZ Female Measurements: Zenless Zone Zero character renders over a hazard-tape strip">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
-<link rel="preload" href="fonts/Anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/Inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/ChakraPetch-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">/*__JSONLD__*/</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="preload" href="fonts/ZZZ-Hongmeng-web.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-  :root{
-    --disp:'ZZZ Hongmeng','Anton','Noto Sans JP 900','Dela Gothic One','Arial Narrow',Impact,sans-serif;
-    --num:'Chakra Petch','ZZZ Hongmeng','Noto Sans JP 900','Noto Sans JP',ui-monospace,SFMono-Regular,Menlo,monospace;
-    --body:'ZZZ Hongmeng',Inter,'Noto Sans JP 900','Noto Sans JP',-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-    --radius:18px;
-  }
-  html[lang^="zh"]{
-    --disp:'ZZZ Hongmeng','Anton','Noto Sans SC Display','Arial Narrow',Impact,sans-serif;
-    --body:'ZZZ Hongmeng',Inter,'Noto Sans SC Display','Noto Sans SC',-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-    --num:'Chakra Petch','ZZZ Hongmeng','Noto Sans SC Display','Noto Sans SC',ui-monospace,SFMono-Regular,Menlo,monospace;
-  }
+  :root{--radius:18px}
   *{box-sizing:border-box}
   [hidden]{display:none !important}
   html{scroll-behavior:smooth}
@@ -672,6 +660,7 @@
 /*__EXPLORER_CSS__*/
 /*__MEASUREMENT_CSS__*/
 /*__VISUAL_CSS__*/
+/*__AGENT_SELECT_CSS__*/
 </style>
 </head>
 <body data-page="__PAGE__">
@@ -682,15 +671,16 @@
   <a href="index.html" id="measurementsLink" data-i18n="measurementsNav" /*__ROSTER_CURRENT__*/>Measurements</a>
   <a href="tools.html" id="toolsLink" data-i18n="tools" /*__TOOLS_CURRENT__*/>Tools</a>
   <a href="favourites.html" id="favouritesLink" data-i18n="favouritesNav">Favourites</a>
+  <a href="studio.html" id="studioLink" data-i18n="studio">Studio</a>
 </nav>
 
 <header class="hero">
   <div class="dots"></div>
   <span class="hero-side">ZENLESS ZONE ZERO · MEASUREMENTS</span>
   <div class="hero-inner">
-    <h1 style="margin:0"><span class="sticker"><b>ZZZ <span>MEASUREMENTS</span></b></span></h1>
+    <h1 style="margin:0"><span class="sticker"><b><span class="sr">ZZZ </span><span class="zzz-logo" aria-hidden="true"></span><span>MEASUREMENTS</span></b></span></h1>
     <h2><span id="agentCount">/*__COUNT__*/</span> <span data-i18n="heroSuffix">female agents · measurements &amp; proportions</span></h2>
-    <div class="meta"><span data-i18n="mainSource">Main source</span>: <b>modelmetrics.net</b> · <span data-i18n="updated">Data updated</span> <time datetime="__DATA_UPDATED__">__DATA_UPDATED__</time></div>
+    <div class="meta"><span data-i18n="mainSource">Data</span>: <b>modelmetrics.net</b> · <span data-i18n="updated">Data updated</span> <time datetime="__DATA_UPDATED__">__DATA_UPDATED__</time></div>
   </div>
   <div class="tape"></div>
 </header>
@@ -756,6 +746,7 @@
       <button id="aSheet" aria-pressed="false" data-i18n="sheet">SHEET</button><button id="aOff" aria-pressed="true" data-i18n="official">OFFICIAL</button>
     </div>
     <div class="viewtoggle" id="rosterViews" role="group" aria-label="View">
+      <button id="vAgents" aria-pressed="false" data-i18n="agentsView">Agents</button>
       <button id="vCards" aria-pressed="true" data-i18n="cards">CARDS</button>
       <button id="vTable" aria-pressed="false" data-i18n="table">TABLE</button>
       <button id="vPlot" aria-pressed="false" data-i18n="plot">PLOT</button>
@@ -766,14 +757,16 @@
     <button class="btn" data-help="overview" data-i18n="measurementHelp">Measurement help</button>
     <button class="btn" id="shareBtn" data-i18n="share">SHARE</button>
     <button class="btn" id="reset" data-i18n="reset">RESET</button>
+    <details id="moreActions"><summary class="btn" data-i18n="moreActions">More</summary><div></div></details>
     <div class="count" id="count" aria-live="polite" aria-atomic="true"></div>
   </div>
 
   <div id="activeFilters" class="active-filters"></div>
-  <details id="leaders" class="leaders"><summary data-i18n="leaders">Leaders</summary><section class="podstrip" id="podstrip" aria-label="Roster leaders"></section></details>
   <div class="wrap">
     <noscript><style>#grid{display:none}.controls,#settingsBtn{display:none}</style></noscript>
-    <div id="cardsView"><div class="grid" id="grid">/*__CARDS__*/</div></div>
+    <section id="agentSelect" hidden><div id="selectedAgent"></div><div class="agent-selector"><div id="faceBank"></div></div></section>
+  <details id="leaders" class="leaders"><summary data-i18n="leaders">Leaders</summary><section class="podstrip" id="podstrip" aria-label="Roster leaders"></section></details>
+    <div id="cardsView" hidden><div class="grid" id="grid">/*__CARDS__*/</div></div>
     <section id="plotView" hidden aria-label="Scatter plot">
       <div class="plotbar">
         <label for="plotY" data-i18n="plotY">Y axis</label>
@@ -800,6 +793,7 @@
   <button class="btn" id="cmpClear" data-i18n="clear">Clear</button>
 </div>
 
+<dialog id="slotDialog" class="settings-dialog" aria-labelledby="slotHeading"></dialog>
 <div class="overlay" id="overlay" aria-hidden="true"><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"></div></div>
 
 <dialog class="settings-dialog" id="settingsDialog" aria-modal="true" aria-labelledby="settingsTitle">
@@ -821,7 +815,7 @@
 
 <footer>
   <div class="fbox">
-    <div class="mark"><span>ZZZ MEASUREMENTS</span><i></i><span style="color:var(--dim)">MODELMETRICS.NET</span></div>
+    <div class="mark"><span>ZZZ MEASUREMENTS</span><i></i><span style="color:var(--dim)"><b data-i18n="mainSource">Data</b>: modelmetrics.net</span></div>
     <div class="flinks">
       <a href="methodology.html" id="methodologyLink" data-i18n="methodology">Methodology &amp; FAQ</a>
       <a href="data/measurements.json" download data-i18n="downloadJson">Download JSON</a>
@@ -829,7 +823,7 @@
       <a href="__REPO__/blob/main/CHANGELOG.md" rel="noopener" data-i18n="changelog">Changelog</a>
       <a href="__REPO__" rel="noopener" data-i18n="sourceRepository">Source repository</a>
     </div>
-    <b data-i18n="mainSource">Main source</b>: modelmetrics.net · <i data-i18n="sourceTitle">Zenless Zone Zero · Female Character Measurements</i>. <span data-i18n="schema">Schema</span> v__SCHEMA_VERSION__ · <span data-i18n="updated">Data updated</span> <time datetime="__DATA_UPDATED__">__DATA_UPDATED__</time>.<br>
+    <i data-i18n="sourceTitle">Zenless Zone Zero · Female Character Measurements</i>. <span data-i18n="schema">Schema</span> v__SCHEMA_VERSION__ · <span data-i18n="updated">Data updated</span> <time datetime="__DATA_UPDATED__">__DATA_UPDATED__</time>.<br>
     <span data-i18n="footHeight"><b>Height:</b> the charted figure may include ears, footwear or accessories. Height uses head height where the chart notes an appendage (Miyabi: 170 cm charted, 152.1 cm used); the charted figure stays visible as a note.</span><br>
     <span data-i18n="footBasis"><b>Basis:</b> cards, filters and rankings use the <b>standard model</b>, except Jane Doe, whose canonical record is Nocturne of Light. Other measured outfits are separate records with their own deltas; art-only outfits never touch a number.</span><br>
     <span data-i18n="footClasses"><b>Classes:</b> waist (Cinched / Average / Fuller), hips (Compact / Average-width / Wide) and thighs (Slim / Average / Thick) are roster terciles of the raw circumference in cm. Build compares raw bust and hip percentiles; the cup group follows the source UK cup letter. Thirteen agents are hand-pinned to Thick by curator read. Shape uses bust, waist and hips: Hourglass needs bust/waist and hip/waist ≥1.45 and a bust–hip balance within 15%; Straight is a flare below 1.30 or a mismatch over 25%; the rest is Balanced.</span><br>
@@ -1140,8 +1134,8 @@ for(const m of RANGES){
   BOUNDS[m.k] = [Math.floor(Math.min(...vals)), Math.ceil(Math.max(...vals))];
 }
 const state = {q:"", cup:"all", shape:"all", balance:"all", thighs:"all", height:"all",
-               sort:"cup-desc", view:"cards", unit:"cm", cupSystem:"uk", art:"official", lang:"en",
-               rng:{}, compare:[], compareMode:"raw", plotY:"whr", rosterView:"cards", compareRows:null, compareBase:"", compareHeight:160,
+               sort:"cup-desc", view:"agents", agent:"", unit:"cm", cupSystem:"uk", art:"official", lang:"en",
+               rng:{}, compare:[], compareMode:"raw", plotY:"whr", rosterView:"agents", compareRows:null, compareBase:"", compareHeight:160,
                sandbox:null, matchSource:"", matchBasis:"raw", matchWeights:null, distMetric:"cup", distBasis:"raw",
                gameMetric:"waist", gameBasis:"raw"};
 function nameOf(d){
@@ -1191,7 +1185,7 @@ function readHash(){
   const p = new URLSearchParams(location.hash.replace(/^#/, ''));
   const out = {};
   const take = (key, target) => { if(p.has(key)){ const v=p.get(key); if(v) out[target]=v; } };
-  take('q','q'); take('sort','sort'); take('view','view'); take('unit','unit');
+  take('agent','agent'); take('q','q'); take('sort','sort'); take('view','view'); take('unit','unit');
   take('cups','cupSystem');
   take('art','art'); take('cup','cup'); take('shape','shape'); take('bal','balance');
   take('thigh','thighs'); take('h','height'); take('y','plotY');
@@ -1212,6 +1206,7 @@ function readHash(){
   if(p.has('lang')) out.lang = p.get('lang');
   if(['system','light','dark'].includes(p.get('th'))) out.theme = p.get('th');
   out.tableSort=p.get('ts'); out.tableColumns=p.get('cols');
+  if(p.get('section')==='art')out.section='art';
   if(p.has('p')) out.p = p.get('p');
   return out;
 }
@@ -1221,8 +1216,9 @@ function writeHash(replace=true){
   if(tableColumns)p.set('cols',tableColumns.join(','));
   if(state.q) p.set('q', state.q);
   if(state.sort!=="cup-desc") p.set('sort', state.sort);
-  if(state.view!=="cards") p.set('view', state.view);
-  if(TOOLS_PAGE && state.rosterView!=="cards")p.set('from',state.rosterView);
+  if(state.agent) p.set("agent",state.agent);
+  if(state.view!=="agents") p.set('view', state.view);
+  if(TOOLS_PAGE && state.rosterView!=="agents")p.set('from',state.rosterView);
   p.set('unit',state.unit);
   p.set('cups',state.cupSystem);
   if(state.art!=="official") p.set('art', state.art);
@@ -1239,7 +1235,7 @@ function writeHash(replace=true){
   if(state.compare.length) p.set('c', state.compare.join(','));
   if(state.compareMode!=="raw") p.set('basis', state.compareMode);
   writeExplorerHash(p);
-  if(mctx.slug) p.set('p', mctx.slug);
+  if(mctx.slug){p.set('p',mctx.slug);if(mctx.section==='art')p.set('section','art');}
   syncPageLinks(p);
   const hash = p.toString();
   const url = location.pathname + location.search + (hash ? '#'+hash : '');
@@ -1338,35 +1334,17 @@ function filtered(ignoreRanges=false){
 }
 
 /* ---------------- cards (shared template) ---------------- */
-const THUMB = 'character_images/thumbs';
-const officialSrc = r => `character_images/${r.official}.webp`;
+const DISPLAY_ART = /*__DISPLAY_ART__*/{};
+const officialSrc = d => DISPLAY_ART[d.official+'.webp'];
 const imgSrc = d => d.sheet_available===false?officialSrc(d):`images/${d.img}.webp`;
 function smallPortrait(d, attributes, art='official'){
-  const img = src => `<img ${attributes} decoding="async" src="${src}" alt="">`;
-  if(art==='sheet' && d.sheet_available!==false) return img(imgSrc(d));
-  return `<picture><source type="image/avif" srcset="${THUMB}/avif/320/${d.official}.avif">`+
-    img(`${THUMB}/320/${d.official}.webp`)+'</picture>';
+  return `<img ${attributes} decoding="async" src="${art==='sheet'?imgSrc(d):officialSrc(d)}" alt="">`;
 }
-function mediaFor(d, sizes, opts={}){
-  const lazy = opts.lazy !== false;
-  const load = lazy ? ' loading="lazy"' : '';
-  const prio = opts.priority ? ` fetchpriority="${opts.priority}"` : '';
-  if((opts.art ?? state.art)==="sheet"&&d.sheet_available!==false) return `<img${load}${prio} decoding="async" src="images/${d.img}.webp" data-fallback="character_images/${d.official}.webp" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="">`;
-  const s = d.official;
-  const dx = d.dx!=null ? ` style="--dx:${d.dx}%"` : '';
-  const w320=d.w320||320, w640=d.w640||640, w1024=d.w1024||1024, wfull=d.wfull||w1024;
-  const avif = `${THUMB}/avif/320/${s}.avif ${w320}w, ${THUMB}/avif/${s}.avif ${w640}w, ${THUMB}/avif/1024/${s}.avif ${w1024}w`;
-  const webp = `${THUMB}/320/${s}.webp ${w320}w, ${THUMB}/${s}.webp ${w640}w, character_images/${s}.webp ${wfull}w`;
-  return `<picture><source type="image/avif" srcset="${avif}" sizes="${sizes}">`+
-    `<img${load}${prio} decoding="async" src="${THUMB}/${s}.webp" srcset="${webp}" sizes="${sizes}" alt=""${dx}></picture>`;
-}
-function cardSizes(d){
-  const ar=d.ar||0.6;
-  return `(max-width:560px) ${Math.max(132,Math.round(ar*377))}px, ${Math.max(1,Math.round(ar*497))}px`;
-}
-function podiumSizes(d){
-  const ar=d.ar||0.6;
-  return `(max-width:640px) ${Math.max(100,Math.round(ar*150))}px, ${Math.max(150,Math.round(ar*300))}px`;
+function mediaFor(d, opts={}){
+  const sheet=(opts.art??state.art)==='sheet'&&d.sheet_available!==false;
+  const priority=opts.priority?` fetchpriority="${opts.priority}"`:'';
+  const shift=!sheet&&d.dx!=null?` style="--dx:${d.dx}%"`:'';
+  return `<img${opts.lazy===false?'':' loading="lazy"'}${priority} decoding="async" src="${sheet?imgSrc(d):officialSrc(d)}" alt=""${shift}>`;
 }
 function heightNote(d){return d.stature_basis==='head'?` · ${fmt(d.cm,d.height_appendage==='horns'?2:0)} cm ${t(d.height_appendage==='horns'?'includingHorns':'charted')}`:'';}
 function heightLine(d){
@@ -1391,17 +1369,19 @@ function chipsHTML(d){
 
 function cardValues(d){
   const u = isCm()? 'cm' : 'in';
+  const feature=sortedStat(d);
   const dx = (d.dx!=null && state.art==="official") ? ` style="--dx:${d.dx}%"` : '';
   const note = noteFor(d) ? `<div class="note">${esc(noteFor(d))}</div>` : '';
   const stick = (d.outfit || d.variant_of) ? `<span class="stick">${esc(d.outfit||"variant")}</span>` : '';
   const cmpOn = state.compare.includes(d.slug);
   return {
     name: esc(d.name),
+    feature:esc(feature.value), featureLabel:esc(feature.label),
     cmpAria: esc(`${cmpOn?t('removeFromCompare'):t('addCompare')}: ${nameOf(d)}`),
     cmpIco: cmpOn?'✓':'+',
     cmpLbl: cmpOn?t('added'):t('cmpShort'),
     href: charHref(d),
-    media: mediaFor(d, cardSizes(d)),
+    media: mediaFor(d),
     stick,
     display: esc(nameOf(d)),
     heightLine: esc(heightLine(d)),
@@ -1421,7 +1401,7 @@ function cardHTML(d){
   return CARD_TMPL.replace(/\{\{(\w+)\}\}/g, (_,k)=> v[k] ?? '');
 }
 function renderCards(list){
-  const sig = list.map(d=>d.name).join('|') + '|' + state.unit + state.art + state.lang + state.cupSystem;
+  const sig = list.map(d=>d.name).join('|') + '|' + state.sort + state.unit + state.art + state.lang + state.cupSystem;
   if(sig === renderCards._sig && $("#grid").children.length === list.length){ syncCardCompare(); return; }
   renderCards._sig = sig;
   $("#grid").innerHTML = list.map(cardHTML).join("");
@@ -1560,7 +1540,7 @@ function renderPodium(){
       <div class="stage">
         ${slots.map((d,i)=> !d ? `<div class="slot blank p${rank[i]}" style="--g:0.42"><div class="pimg"></div><div class="step">${rank[i]}</div><div class="plate"></div></div>`
         : `<a class="slot p${rank[i]}" href="${charHref(d)}" data-slug="${esc(d.slug)}" title="${esc(nameOf(d))} — ${esc(cat.f(d))}"${d.dx<0?' data-dxn="1"':''} style="--g:${wgt(d).toFixed(3)};--k:${nudge(d)}">
-            <div class="pimg">${mediaFor(d, podiumSizes(d), {lazy:false, priority:rank[i]===1?'high':'low'})}</div>
+            <div class="pimg">${mediaFor(d, {lazy:false, priority:rank[i]===1?'high':'low'})}</div>
             <div class="step">${rank[i]}</div>
             <div class="plate"><b>${esc(nameOf(d))}</b><i>${esc(cat.f(d))}</i>${cat.x(d)?`<u>${esc(cat.x(d))}</u>`:""}</div>
           </a>`).join("")}
@@ -1594,7 +1574,7 @@ function openModal(slug, opts){
   const wasOpen = $("#overlay").classList.contains("open");
   if(!wasOpen) lastFocus = document.activeElement;
   const same = mctx.slug === slug;
-  mctx = Object.assign({slug, src:state.art, skin:false, more:null}, same?mctx:{}, opts||{});
+  mctx = Object.assign({slug, src:state.art, skin:false, more:null, section:'stats'}, same?mctx:{}, opts||{});
   const hasSkin = !!d.skin;
   const outfits = (d.outfits || []).map(o=>o.original?{...o,label:t('originalOutfit'),type:t('artOnlyLabel')}:o);
   const moreOn = (mctx.more!=null && outfits[mctx.more]) ? outfits[mctx.more] : null;
@@ -1643,36 +1623,39 @@ function openModal(slug, opts){
             : `${esc(d.outfit?noteFor(d):t('standardOutfitNote'))}${hasSkin?` ${t('measuredOutfitNote').replace('{outfit}', esc(d.skin.outfit))}`:''}${outfits.length?` ${esc(t('extraOutfits').replace('{n}', outfits.length))}`:''}`}</div>` : "";
   const segBtn = (attr, val, on, label, dis) => `<button type="button" data-${attr}="${val}" aria-pressed="${on?'true':'false'}"${dis?' disabled':''}>${label}</button>`;
   const chips = [
-    {label:d.outfit||t('standard'), sel:!skinOn && !moreOn, attrs:'data-card="0"', type:t('standard')},
-    ...(hasSkin? [{label:d.skin.outfit||"Skin", sel:skinOn, attrs:'data-s="1"', dot:true, type:"measured"}]:[]),
-    ...outfits.map((o,i)=>({label:o.label, sel:moreOn===o, attrs:`data-more="${i}"`, type:o.type})),
+    {label:d.outfit||t('standard'), sel:!skinOn && !moreOn, attrs:'data-card="0"', file:officialSrc(d), type:t('measuredArt')},
+    ...(hasSkin? [{label:d.skin.outfit||"Skin", sel:skinOn, attrs:'data-s="1"', file:officialSrc(d.skin), type:t('measuredArt')}]:[]),
+    ...outfits.map((o,i)=>({label:o.label, sel:moreOn===o, attrs:`data-more="${i}"`, file:DISPLAY_ART[o.file], type:t("artOnlyShort")})),
   ];
+  const studioUrl='studio.html?'+new URLSearchParams({lang:state.lang,agent:d.slug,look:chips.findIndex(c=>c.sel)});
   const outfitStrip = (hasSkin || outfits.length) ? `
         <div class="moutfits" style="flex-basis:100%">
           <div class="olabel">${esc(t('outfits'))}</div>
-          <div class="ochips">${chips.map(c=>`<button type="button" class="ochip${c.sel?' on':''}" ${c.attrs} aria-pressed="${c.sel?'true':'false'}" title="${esc(c.type)}">${esc(c.label)}${c.dot?'<i class="mdot" aria-hidden="true"></i>':''}</button>`).join("")}</div>
+          <div class="ochips">${chips.map(c=>`<button type="button" class="ochip${c.sel?' on':''}" ${c.attrs} aria-pressed="${c.sel?'true':'false'}" title="${esc(c.type)}"><img loading="lazy" src="${esc(c.file)}" alt=""><span>${esc(c.label)}<small>${esc(c.type)}</small></span></button>`).join("")}</div>
         </div>` : "";
   const cmpOn = state.compare.includes(d.slug);
   const sourcePage=r.source_page?.startsWith('(')?r.source_file:r.source_page;
   const srcLink = r.art_source_type==='owner-upload' ? `<a href="${esc(REFERENCE.art[r.official+'.webp'].source)}" target="_blank" rel="noopener">${esc(t('sourceOriginal'))}</a>` : sourcePage ? `<a href="https://zenless-zone-zero.fandom.com/wiki/${encodeURIComponent(sourcePage.replace(/ /g,'_'))}" target="_blank" rel="noopener">${esc(r.source_page?.startsWith('(')?nameOf(d):sourcePage)}</a>` : '—';
-  const artSrc = moreOn ? `character_images/${moreOn.file}` : official ? officialSrc(r) : imgSrc(d);
-  const artAvif = moreOn && moreOn.avif ? `character_images/${moreOn.avif}` : null;
-  const artTag = artAvif
-    ? `<picture><source type="image/avif" srcset="${artAvif}"><img id="mimg" decoding="async" src="${artSrc}" alt="${esc(moreOn?moreOn.label:nameOf(r))} portrait"></picture>`
-    : `<img id="mimg" decoding="async" src="${artSrc}" alt="${esc(moreOn?moreOn.label:nameOf(r))} portrait">`;
+  const artSrc = moreOn ? DISPLAY_ART[moreOn.file] : official ? officialSrc(r) : imgSrc(d);
+  const artTag = `<img id="mimg" decoding="async" src="${artSrc}" alt="${esc(moreOn?moreOn.label:nameOf(r))}">`;
   $("#modal").innerHTML = `
     <button class="x" id="closeModal" aria-label="${esc(t('close'))}">✕</button>
     <div class="mhead">
       <h2 id="mTitle">${esc(nameOf(d))}</h2><button class="btn" id="modalSettings" data-open-settings>${esc(t('settingsButton'))}</button>
       <div class="sub2">${r.outfit?`${esc(t('outfits'))}: ${esc(r.outfit)} · `:(r.variant_of?`${esc(t('variantOf'))} ${esc(r.variant_of)} · `:"")}${isCm()? `${fmt(r.stature_cm,r.precision_cm||1)} cm (${r.ftin_stature})` : `${r.ftin_stature} (${fmt(r.stature_cm,r.precision_cm||1)} cm)`}${esc(heightNote(r))} · ${esc(cupText(r))}</div>
     </div>
+    <nav class="profile-nav"><button class="btn" data-step="-1" aria-label="${esc(t('previousAgent'))}">←</button><div class="seg"><button data-section="stats">${esc(t('statTab'))}</button><button data-section="art">${esc(t('artTab'))}</button></div><button class="btn" data-step="1" aria-label="${esc(t('nextAgent'))}">→</button></nav>
     <div class="mbody">
       <div class="mimg">
         <div class="mtools">
           <div class="seg" role="group" aria-label="Portrait">${segBtn('v','sheet',!official && !moreOn,t('sheet'),!!moreOn||d.sheet_available===false)}${segBtn('v','official',official,t('official'))}</div>
         </div>
         ${outfitStrip}
-        <button class="btn" id="viewOriginal" ${official?'':'hidden'}>${esc(t('viewOriginal'))}</button>
+        <div class="art-links">
+          <button class="btn" id="viewOriginal" ${official?'':'hidden'}>${esc(t('viewOriginal'))}</button>
+          <a class="btn" href="${studioUrl}#pass">${esc(t('agentPass'))} ↗</a>
+          ${chips.length>1?`<a class="btn" href="${studioUrl}#wardrobe">${esc(t('outfitLab'))} ↗</a>`:''}
+        </div>
         ${artTag}
         <div class="scale">${cap}</div>
         ${outfitNote}
@@ -1749,8 +1732,14 @@ function openModal(slug, opts){
         </div>
       </div>
     </div>`;
+  setProfileSection(mctx.section);
+  for(const button of $$('#modal [data-section]'))button.onclick=()=>{setProfileSection(button.dataset.section);writeHash(true);};
+  const order=sortedAgents();for(const b of $$('#modal [data-step]')){
+    b.disabled=order.length<2||!order.some(item=>item.slug===slug);b.onclick=()=>moveProfile(Number(b.dataset.step));
+  }
   $('#viewOriginal').onclick=()=>ArtworkViewer.open(artworkItems(d),I18N[state.lang],moreOn?(hasSkin?2:1)+mctx.more:skinOn?1:0,$('#viewOriginal'));
   const mimg = $("#mimg");
+  if(wasOpen && (!same || opts?.more!=null || opts?.skin!=null))animatePortrait(mimg,mimg);
   if(mimg) mimg.onerror = () => { mimg.onerror = null; mimg.src = officialSrc(r); };
   if(!wasOpen) lastFocus = document.activeElement;
   $("#overlay").classList.add("open");
@@ -1759,7 +1748,7 @@ function openModal(slug, opts){
   const main = $("#main"); if(main && 'inert' in main) main.inert = true;
   $("#closeModal").focus();
   $("#closeModal").addEventListener("click", closeModal);
-  $$("#modal .seg button, #modal .ochip").forEach(b=>{
+  $$("#modal .mtools .seg button, #modal .ochip").forEach(b=>{
     b.addEventListener("click", ()=>{
       if(b.disabled) return;
       const patch = {};
@@ -1768,13 +1757,14 @@ function openModal(slug, opts){
       if(b.dataset.s){ patch.skin = true; patch.more = null; }
       if(b.dataset.more){ patch.more = Number(b.dataset.more); patch.skin = false; }
       openModal(slug, patch);
+      const active=b.classList.contains("ochip")?$(".ochip.on"):$(".mtools [aria-pressed=true]");active?.focus({preventScroll:true});
     });
   });
   $("#customizeMatch").addEventListener("click", ()=>openTool("matches",d.slug));
   $("#mCompare").addEventListener("click", ()=>{ toggleCompare(d.slug); openModal(slug); });
   $$("#modal [data-sim]").forEach(b=>b.addEventListener("click", ()=>openModal(b.dataset.sim)));
   const img = $("#mimg");
-  img.addEventListener("click", ()=>img.classList.toggle("zoom"));
+  img.addEventListener("click", ()=>{if(mctx.section==='stats'){setProfileSection('art');writeHash(true);}else img.classList.toggle('zoom');});
   writeHash(true);
 }
 function closeModal(){
@@ -1783,7 +1773,8 @@ function closeModal(){
   document.body.classList.remove("modal-open");
   const main = $("#main"); if(main && 'inert' in main) main.inert = false;
   mctx = {slug:null, src:state.art, skin:false, more:null};
-  if(lastFocus && lastFocus.focus) lastFocus.focus();
+  delete $('#modal').dataset.section;
+  if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
   writeHash(true);
 }
 $("#overlay").addEventListener("click", e=>{ if(e.target.id==="overlay") closeModal(); });
@@ -1815,10 +1806,12 @@ function renderCompare(){
   $("#cmpCount").textContent = n;
   $("#cmpOpen").disabled = n<2;
   $("#cmpHint").textContent = n===0 ? "" : n===1 ? t('cmpAddOne') : t('cmpReady');
-  chips.innerHTML = state.compare.map(slug=>{
-    const d = comparisonRecord(slug); if(!d) return "";
-    return `<span class="cchip">${esc(nameOf(d))}<button type="button" data-uncmp="${esc(slug)}" aria-label="${esc(t('removeFromCompare'))}: ${esc(nameOf(d))}">×</button></span>`;
-  }).join("");
+  syncAgentSelection();
+  const signature=JSON.stringify([state.lang,state.compare,state.sandbox?.name]);
+  if(chips.dataset.slots!==signature){
+    chips.innerHTML=squadSlots(renderCompare.previous||[]);
+    chips.dataset.slots=signature;renderCompare.previous=state.compare.slice();
+  }
 }
 function syncCardCompare(){
   $$("#grid .card").forEach(card=>{
@@ -1868,10 +1861,12 @@ function render(skipHash){
   const fcount = $("#fCount"); if(fcount) fcount.textContent = `${list.length} / ${DATA.length} ${t('entries')}`;
   $("#empty").hidden = list.length>0 || TOOL_VIEWS.includes(state.view);
   const v = state.view;
+  $('#agentSelect').hidden = v!=='agents' || !list.length;
+  if(v==='agents' && list.length) renderAgentSelect(list);
   $("#cardsView").hidden = v!=="cards";
   $("#plotView").hidden = v!=="plot";
   $("#tableView").hidden = v!=="table";
-  $("#sortGroup").hidden = v!=="cards";
+  $("#sortGroup").hidden = !["agents","cards"].includes(v);
   if(v==="table") renderTable(list);
   else if(v==="plot") renderPlot(list);
   else if(v==="cards") renderCards([...list].sort(rosterComparator(CARD_SORTS[state.sort],state.lang)));
@@ -1882,6 +1877,7 @@ function render(skipHash){
     $$('#toolsNav [data-tool-link]').forEach(a=>{if(a.dataset.toolLink===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   }
   if(TOOL_VIEWS.includes(v)) renderTool(list);
+  $("#vAgents").setAttribute("aria-pressed",String(v==="agents"));
   $("#vCards").setAttribute("aria-pressed", v==="cards"?"true":"false");
   $("#vTable").setAttribute("aria-pressed", v==="table"?"true":"false");
   $("#vPlot").setAttribute("aria-pressed", v==="plot"?"true":"false");
@@ -1901,20 +1897,19 @@ $("#fPanel").addEventListener("click", e=>{
   updateFilterBadge(); scheduleRender();
 });
 $("#fSort").addEventListener("change", e=>{ state.sort = e.target.value; render(); });
-[["#vCards","cards"],["#vTable","table"],["#vPlot","plot"]].forEach(([id,v])=>{
+[["#vAgents","agents"],["#vCards","cards"],["#vTable","table"],["#vPlot","plot"]].forEach(([id,v])=>{
   $(id).addEventListener("click", ()=>{ state.view = v; render(); });
 });
 $("#plotY").addEventListener("change", e=>{ state.plotY = e.target.value; renderPlot(filtered()); writeHash(true); });
 $("#compareBtn").addEventListener("click", ()=>{
-  if(!state.compare.length){ toast(t('cmpStart')); return; }
-  if(state.compare.length<2){ toast(t('cmpAddOne')); return; }
+  if(!state.compare.length){openSlot(0);return;}
+  if(state.compare.length<2){openSlot(state.compare.length);return;}
   openCompare();
 });
 $("#cmpOpen").addEventListener("click", openCompare);
 $("#cmpClear").addEventListener("click", ()=>{ state.compare=[]; state.compareBase=""; renderCompare(); syncCardCompare(); if(["distribution","analysis"].includes(state.view)) renderTool(filtered()); writeHash(true); });
 $("#cmpChips").addEventListener("click", e=>{
-  const b = e.target.closest("[data-uncmp]");
-  if(b){ toggleCompare(b.dataset.uncmp); }
+  const slot=e.target.closest("[data-slot]"); if(slot)openSlot(Number(slot.dataset.slot));
 });
 $("#shareBtn").addEventListener("click", share);
 
@@ -2000,7 +1995,7 @@ $("#theme").addEventListener("change", e=>applyTheme(e.target.value));
 /* reset */
 function resetAll(){
   Object.assign(state,{q:"",cup:"all",shape:"all",balance:"all",thighs:"all",height:"all",
-    sort:"cup-desc",view:TOOLS_PAGE?"distribution":"cards",rng:{},compare:[],compareMode:"raw", ...explorerDefaults()});
+    sort:"cup-desc",view:TOOLS_PAGE?"distribution":"agents",agent:"",rng:{},compare:[],compareMode:"raw", ...explorerDefaults()});
   gameRound=null; gameScore={correct:0,total:0,streak:0};
   tblSort={k:"uk",dir:-1};tableColumns=null;
   $("#q").value="";
@@ -2014,7 +2009,7 @@ $("#fShare").addEventListener("click", share);
 
 /* keyboard + routing */
 document.addEventListener("keydown", e=>{
-  if($("#artViewer")?.open)return;
+  if($("#slotDialog").open || $("#artViewer")?.open)return;
   if($("#measurementHelp")?.open)return;
   if($("#savedDialog").open){trapDialogFocus($("#savedDialog"),e);return;}
   if($("#settingsDialog").open){trapSettingsFocus(e);return;}
@@ -2101,8 +2096,9 @@ function applyHashState(){
   const sortAlias = {"bust-desc":"cup-desc", "bust-asc":"cup-asc"};
   const wantedSort = sortAlias[h.sort] || h.sort;
   state.sort = Object.hasOwn(CARD_SORTS,wantedSort) ? wantedSort : "cup-desc";
-  state.view = TOOLS_PAGE ? (TOOL_VIEWS.includes(h.view)?h.view:"distribution") : (["cards","table","plot"].includes(h.view)?h.view:"cards");
-  state.rosterView = TOOLS_PAGE ? (["table","plot"].includes(h.rosterView)?h.rosterView:"cards") : state.view;
+  state.view = TOOLS_PAGE ? (TOOL_VIEWS.includes(h.view)?h.view:"distribution") : (["agents","cards","table","plot"].includes(h.view)?h.view:"agents");
+  state.agent = bySlug.has(h.agent)?h.agent:"";
+  state.rosterView = TOOLS_PAGE ? (["cards","table","plot"].includes(h.rosterView)?h.rosterView:"agents") : state.view;
   state.unit = h.unit ? (h.unit==="in"?"in":"cm") : state.unit;
   state.cupSystem = h.cupSystem ? (["uk","us","eu"].includes(h.cupSystem)?h.cupSystem:"uk") : state.cupSystem;
   state.art = h.art ? (h.art==="sheet"?"sheet":"official") : state.art;
@@ -2122,7 +2118,7 @@ function applyHashState(){
   render(true);
   renderCompare();
   syncPageLinks(new URLSearchParams(location.hash.slice(1)));
-  if(h.p && bySlug.has(h.p)) openModal(h.p, {src:state.art});
+  if(h.p && bySlug.has(h.p)) openModal(h.p, {src:state.art,section:h.section||'stats'});
   else if($("#overlay").classList.contains("open")) closeModal();
 }
 
@@ -2131,6 +2127,8 @@ function applyHashState(){
 /*__EXPLORER_JS__*/
 /*__MEASUREMENT_JS__*/
 /*__ROSTER_JS__*/
+/*__PICKER_ART_JS__*/
+/*__AGENT_SELECT_JS__*/
 /*__VISUAL_JS__*/
 /*__ARTWORK_JS__*/
 
@@ -2144,7 +2142,7 @@ function applyHashState(){
   if($("#agentCount"))$("#agentCount").textContent = DATA.length;
   /* the HTML already contains the 48 default cards; only rebuild when a saved
      preference or URL state differs from that initial render */
-  renderCards._sig = [...DATA].sort(rosterComparator(CARD_SORTS["cup-desc"],state.lang)).map(d=>d.name).join('|') + '|cmofficialenuk';
+  renderCards._sig = [...DATA].sort(rosterComparator(CARD_SORTS["cup-desc"],state.lang)).map(d=>d.name).join('|') + '|cup-desccmofficialenuk';
   applyLang(state.lang, false);
   syncControls();
   applyHashState();

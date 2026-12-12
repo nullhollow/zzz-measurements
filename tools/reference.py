@@ -12,3 +12,20 @@ def artwork_items(d,prefix,p,lang='en'):
     if d.get('skin'):choices.append((d['skin']['official']+'.webp',d['skin']['outfit']))
     choices += [(o['file'],p['originalOutfit'] if o.get('original') else o['label']) for o in d['outfits']]
     return [dict(REFERENCE['art'][key],file=prefix+REFERENCE['art'][key]['file'],label=(d.get("name_"+lang) or d["display"])+" · "+name) for key,name in choices if key in REFERENCE['art']]
+
+# These three curated transparencies have different framing from the archive viewer.
+CURATED_ART = {
+    'phoenix.webp': 'character_images/phoenix.webp',
+    'skins/phoenix_the_illness_called_life.webp': 'phoenix_the_illness_called_life.png',
+    'skins/phoenix_daydream_complex.webp': 'phoenix_daydream_complex.png',
+}
+DISPLAY_ART = {key: CURATED_ART.get(key, item['file']) for key, item in REFERENCE['art'].items()}
+
+# The selection stage and picker share tighter art. Profiles and exports keep full-length framing.
+POSTER_FOCUS = json.loads((TOOLS / 'poster_focus.json').read_text())
+STAGE_ART = json.loads((TOOLS / 'stage_art.json').read_text())
+
+
+def stage_art(key):
+    framing = STAGE_ART.get(key, {})
+    return framing.get('file', DISPLAY_ART[key]), framing.get('focus', POSTER_FOCUS[key])

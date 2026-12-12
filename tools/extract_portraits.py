@@ -14,9 +14,7 @@ Now:
 """
 from pathlib import Path
 from PIL import Image
-import numpy as np, sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from optimize_images import convert as convert_to_webp
+import numpy as np
 import json
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -109,12 +107,8 @@ for n, (x0, x1, y0, y1) in zip(NAMES, labels):
     bcx = cx0 + (xs.min() + xs.max()) // 2 if len(xs) else c
     center = c + max(-15, min(15, bcx - c))
     left = max(0, min(center - TW // 2, W - TW))
-    tile = OUT / f'{slug(n)}.png'
-    Image.fromarray(a.astype(np.uint8)).crop((left, Y0, left + TW, Y1)).save(tile)
-    try:
-        convert_to_webp(str(tile))
-        tile.unlink(missing_ok=True)          # keep only the webp in images/
-    except Exception as e: print('  webp conversion failed:', e)
+    tile = Image.fromarray(a[Y0:Y1, left:left + TW].astype(np.uint8))
+    tile.save(OUT / f'{slug(n)}.webp', 'WEBP', lossless=True, method=6)
     tiles[slug(n)] = {"name": n, "left": int(left), "y0": Y0, "y1": Y1, "w": TW,
                       "label": [int(x0), int(x1), int(y0), int(y1)]}
 json.dump(tiles, open(ROOT / 'tools/tiles.json', 'w'), indent=1)

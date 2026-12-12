@@ -23,7 +23,8 @@ SOURCES = {
 
 def used_chars(lang):
     chars = set()
-    paths = [*(ROOT / 'docs' / lang).rglob('*.html'), ROOT / 'docs/index.html', ROOT / 'docs/tools.html', ROOT / 'docs/favourites.html']
+    paths = [*(ROOT / 'docs' / lang).rglob('*.html'), ROOT / 'docs/index.html', ROOT / 'docs/tools.html', ROOT / 'docs/favourites.html',
+             ROOT / 'docs/studio.html', *(ROOT / 'docs/studio').glob('*.js')]
     for path in paths:
         for ch in path.read_text(errors='ignore'):
             o = ord(ch)
@@ -36,14 +37,15 @@ def used_chars(lang):
 
 def write_subset(source, text, out, weight=None):
     font = TTFont(BytesIO(source))
-    if weight is not None:
-        instantiateVariableFont(font, {'wght': weight}, inplace=True)
     wanted = {ord(ch) for ch in text} & font.getBestCmap().keys()
     options = subset.Options()
     options.flavor = 'woff2'
     sub = subset.Subsetter(options=options)
     sub.populate(unicodes=wanted)
+    # Instancing first drops empty gvar entries still needed by the subsetter.
     sub.subset(font)
+    if weight is not None:
+        instantiateVariableFont(font, {'wght': weight}, inplace=True)
     font.flavor = 'woff2'
     result = BytesIO()
     font.save(result)

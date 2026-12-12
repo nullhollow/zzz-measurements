@@ -15,11 +15,11 @@
 <meta property="og:title" content="铃的三围 — 身高、胸围、腰围、臀围 | ZZZ">
 <meta property="og:description" content="铃身高158厘米，胸围61.9厘米、腰围41.2厘米、臀围75.5厘米。UK 21D，匀称型轮廓。">
 <meta property="og:url" content="https://nullhollow.github.io/zzz-measurements/zh/characters/belle.html">
-<meta property="og:image" content="https://nullhollow.github.io/zzz-measurements/character_images/belle.webp">
+<meta property="og:image" content="https://nullhollow.github.io/zzz-measurements/originals/belle.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="铃的三围 — 身高、胸围、腰围、臀围 | ZZZ">
 <meta name="twitter:description" content="铃身高158厘米，胸围61.9厘米、腰围41.2厘米、臀围75.5厘米。UK 21D，匀称型轮廓。">
-<meta name="twitter:image" content="https://nullhollow.github.io/zzz-measurements/character_images/belle.webp">
+<meta name="twitter:image" content="https://nullhollow.github.io/zzz-measurements/originals/belle.png">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="stylesheet" href="../../fonts/fonts.css">
@@ -71,6 +71,13 @@ html[data-theme="light"]{
   --bust:#B4402D;--waist:#006F87;--hips:#485D00;--thighs:#7B6000;
   --signal:#B4402D;--holo:#006F87;--blue:#3659B7;--brass:#80601F;--track:#D2D9E0;
 }
+
+:root{--site-font:'ZZZ Hongmeng','Noto Sans JP 900','Noto Sans JP',sans-serif;
+  --body:var(--site-font);--disp:var(--site-font);--num:var(--site-font);--reading:var(--site-font)}
+html[lang^="zh"]{--site-font:'ZZZ Hongmeng','Noto Sans SC Display','Noto Sans SC',sans-serif}
+body,button,select,input,textarea,option,code,pre,kbd,samp,svg text{font-family:var(--site-font)}
+.zzz-logo{display:inline-block;width:40px;aspect-ratio:3480/5000;flex:none;background:center/contain no-repeat url("../../images/zzz-logo-dark.webp")}
+html[data-theme="light"] .zzz-logo{background-image:url("../../images/zzz-logo-light.webp")}
 /* Data graphics remain separate from illustrative portraits. */
 .lineup-form{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:18px 0}.lineup-form label{display:grid;gap:6px;color:var(--dim);font-size:12px}.lineup-form input{max-width:230px}
 .lineup-scroll{overflow:auto;border-block:1px solid var(--line);padding:24px 0 12px}.lineup-stage{display:flex;align-items:stretch;gap:18px;min-width:max-content;height:430px;padding:30px 14px 0}.lineup-person{width:120px;display:flex;flex-direction:column;min-width:0}.height-track{height:300px;position:relative;border-bottom:2px solid var(--concrete)}.height-bar{position:absolute;bottom:0;left:18px;width:7px;background:var(--acid);border-radius:3px 3px 0 0}.height-bar span{position:absolute;bottom:100%;left:0;white-space:nowrap;color:var(--concrete);font:700 14px var(--num);padding-bottom:6px}.lineup-portrait{position:absolute;bottom:8px;left:38px;width:70px;height:100px;object-fit:contain}.lineup-person>a{font:14px/1.2 var(--disp);margin-top:10px;overflow-wrap:anywhere;color:var(--concrete)}.lineup-person small{font-size:10px;color:var(--dim)}.lineup-actions{display:flex;gap:4px;margin-top:auto}.lineup-actions button{min-width:36px;min-height:40px;padding:4px}.reference-track{width:80px}.reference-track .height-bar{background:var(--waist)}.reference-track.door .height-bar{width:48px;background:none;border:3px solid var(--waist);border-bottom:0}.ruler-mark{position:absolute;left:0;width:70px;border-top:1px solid var(--line2);font:11px var(--num);color:var(--dim)}
@@ -91,12 +98,7 @@ body.modal-open{overflow:hidden}
 
 .lineup-stage{justify-content:center}.lineup-actions button{min-height:44px}
 
-:root{--dim2:var(--dimmer);--disp:'ZZZ Hongmeng','Anton','Noto Sans JP 900','Dela Gothic One','Arial Narrow',Impact,sans-serif;
-  --body:'ZZZ Hongmeng',Inter,'Noto Sans JP 900','Noto Sans JP',system-ui,-apple-system,sans-serif;
-  --num:'Chakra Petch','ZZZ Hongmeng','Noto Sans JP 900','Noto Sans JP',ui-monospace,Menlo,monospace}
-html[lang^="zh"]{--disp:'ZZZ Hongmeng','Anton','Noto Sans SC Display','Arial Narrow',Impact,sans-serif;
-  --body:'ZZZ Hongmeng',Inter,'Noto Sans SC Display','Noto Sans SC',system-ui,-apple-system,sans-serif;
-  --num:'Chakra Petch','ZZZ Hongmeng','Noto Sans SC Display','Noto Sans SC',ui-monospace,Menlo,monospace}
+:root{--dim2:var(--dimmer)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--concrete);font:14px/1.6 var(--body);
   -webkit-font-smoothing:antialiased}
@@ -107,7 +109,7 @@ a{color:var(--acid)}
   text-transform:uppercase}
 .top a{text-decoration:none;color:var(--dim)}
 .top a:hover{color:var(--acid)}
-.top b{font-family:var(--num);color:var(--acid)}
+.home-brand{display:inline-flex;align-items:center;gap:8px}.home-brand .zzz-logo{width:22px}.top b{font-family:var(--num);color:var(--acid)}
 .langnav{display:flex;gap:10px;margin-left:auto}.langnav a{text-decoration:none}.langnav a[data-lang]{color:var(--dim)}.langnav a:hover{color:var(--acid);opacity:1}.langnav a.on{color:var(--acid);opacity:1}
 main{max-width:1100px;margin:0 auto;padding:22px 20px 60px}
 .hero{display:grid;grid-template-columns:min(340px,38vw) 1fr;gap:26px;align-items:center;
@@ -166,6 +168,7 @@ footer .rule{border-top:1px solid var(--line);padding-top:14px}
 .small{font-size:11px;color:var(--dim2)}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero img{max-width:320px}
   .grid2{grid-template-columns:1fr}}
+@media(max-width:360px){h1{font-size:27px;overflow-wrap:anywhere}}
 @media print{body{background:#fff;color:#000}.top,footer,.nav,.btns{display:none}
   .hero img{max-height:300px;width:auto}.card{background:#fff}.lead,.card p{color:#333}
   a{color:#000}}
@@ -179,12 +182,13 @@ html:not([data-theme]){
   --bust:#B4402D;--waist:#006F87;--hips:#485D00;--thighs:#7B6000;
   --signal:#B4402D;--holo:#006F87;--blue:#3659B7;--brass:#80601F;--track:#D2D9E0;
 }
+html:not([data-theme]) .zzz-logo{background-image:url("../../images/zzz-logo-light.webp")}
 }</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://nullhollow.github.io/zzz-measurements/zh/characters/belle.html#page","url":"https://nullhollow.github.io/zzz-measurements/zh/characters/belle.html","name":"铃的三围 — 身高、胸围、腰围、臀围 | ZZZ","description":"铃身高158厘米，胸围61.9厘米、腰围41.2厘米、臀围75.5厘米。UK 21D，匀称型轮廓。","dateModified":"2026-12-12","inLanguage":"zh","isPartOf":{"@id":"https://nullhollow.github.io/zzz-measurements/#website"},"mainEntity":{"@id":"https://nullhollow.github.io/zzz-measurements/zh/characters/belle.html#person"},"about":{"@type":"VideoGame","name":"Zenless Zone Zero"}},{"@type":"Person","@id":"https://nullhollow.github.io/zzz-measurements/zh/characters/belle.html#person","name":"铃","alternateName":["Belle","リン","铃"],"description":"铃身高158厘米（5'2.4\"），和全榜平均差不多。胸围61.9厘米（UK 21D），和全榜平均差不多。腰围41.2厘米（腰高比0.26），在这批角色里属于中等。往下是中等宽度的臀围（75.5厘米），配上纤细的大腿（44.3厘米）；大腿围排在全榜中段。胸腰比1.50、臀腰比1.83，胸胯平衡度82%。整体是匀称型，胸围与臀围在全榜中的排名接近。","image":"https://nullhollow.github.io/zzz-measurements/character_images/belle.webp","additionalProperty":[{"@type":"PropertyValue","name":"身高","value":158.0,"unitText":"cm"},{"@type":"PropertyValue","name":"胸围","value":61.9,"unitText":"cm"},{"@type":"PropertyValue","name":"下胸围","value":51.8,"unitText":"cm"},{"@type":"PropertyValue","name":"腰围","value":41.2,"unitText":"cm"},{"@type":"PropertyValue","name":"臀围","value":75.5,"unitText":"cm"},{"@type":"PropertyValue","name":"大腿","value":44.3,"unitText":"cm"},{"@type":"PropertyValue","name":"内衣尺码 (UK)","value":"21D"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ZZZ Measurements","item":"https://nullhollow.github.io/zzz-measurements/"},{"@type":"ListItem","position":2,"name":"铃","item":"https://nullhollow.github.io/zzz-measurements/zh/characters/belle.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://nullhollow.github.io/zzz-measurements/zh/characters/belle.html#page","url":"https://nullhollow.github.io/zzz-measurements/zh/characters/belle.html","name":"铃的三围 — 身高、胸围、腰围、臀围 | ZZZ","description":"铃身高158厘米，胸围61.9厘米、腰围41.2厘米、臀围75.5厘米。UK 21D，匀称型轮廓。","dateModified":"2026-12-12","inLanguage":"zh","isPartOf":{"@id":"https://nullhollow.github.io/zzz-measurements/#website"},"mainEntity":{"@id":"https://nullhollow.github.io/zzz-measurements/zh/characters/belle.html#person"},"about":{"@type":"VideoGame","name":"Zenless Zone Zero"}},{"@type":"Person","@id":"https://nullhollow.github.io/zzz-measurements/zh/characters/belle.html#person","name":"铃","alternateName":["Belle","リン","铃"],"description":"铃身高158厘米（5'2.4\"），和全榜平均差不多。胸围61.9厘米（UK 21D），和全榜平均差不多。腰围41.2厘米（腰高比0.26），在这批角色里属于中等。往下是中等宽度的臀围（75.5厘米），配上纤细的大腿（44.3厘米）；大腿围排在全榜中段。胸腰比1.50、臀腰比1.83，胸胯平衡度82%。整体是匀称型，胸围与臀围在全榜中的排名接近。","image":"https://nullhollow.github.io/zzz-measurements/originals/belle.png","additionalProperty":[{"@type":"PropertyValue","name":"身高","value":158.0,"unitText":"cm"},{"@type":"PropertyValue","name":"胸围","value":61.9,"unitText":"cm"},{"@type":"PropertyValue","name":"下胸围","value":51.8,"unitText":"cm"},{"@type":"PropertyValue","name":"腰围","value":41.2,"unitText":"cm"},{"@type":"PropertyValue","name":"臀围","value":75.5,"unitText":"cm"},{"@type":"PropertyValue","name":"大腿","value":44.3,"unitText":"cm"},{"@type":"PropertyValue","name":"内衣尺码 (UK)","value":"21D"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ZZZ Measurements","item":"https://nullhollow.github.io/zzz-measurements/"},{"@type":"ListItem","position":2,"name":"铃","item":"https://nullhollow.github.io/zzz-measurements/zh/characters/belle.html"}]}]}</script>
 </head>
 <body>
 <header class="top">
-  <a href="../../">← ZZZ 测量</a>
+  <a class="home-brand" href="../../"><span class="zzz-logo" aria-hidden="true"></span>← ZZZ 测量</a>
   <nav class="langnav" aria-label="语言">
     <a href="../../characters/belle.html" data-lang="en" class="" onclick="try{localStorage.setItem('zzz-lang','en')}catch(e){}">EN</a>
     <a href="../../ja/characters/belle.html" data-lang="ja" class="" onclick="try{localStorage.setItem('zzz-lang','ja')}catch(e){}">日本語</a>
@@ -195,7 +199,7 @@ html:not([data-theme]){
 
 <main>
   <section class="hero">
-    <picture><source type="image/avif" srcset="../../character_images/thumbs/avif/320/belle.avif 104w, ../../character_images/thumbs/avif/belle.avif 209w, ../../character_images/thumbs/avif/1024/belle.avif 334w, ../../character_images/thumbs/avif/1280/belle.avif 418w" sizes="(max-width:760px) min(320px, calc(100vw - 40px)), min(340px, 38vw)"><img src="../../character_images/thumbs/belle.webp" srcset="../../character_images/thumbs/320/belle.webp 104w, ../../character_images/thumbs/belle.webp 209w, ../../character_images/belle.webp 418w" sizes="(max-width:760px) min(320px, calc(100vw - 40px)), min(340px, 38vw)" width="418" height="1280" alt="铃 官方立绘"></picture>
+    <img decoding="async" src="../../originals/belle.png" width="652" height="2000" alt="铃 官方立绘">
     <div>
       <p class="eyebrow">绝区零 · 三围</p>
       <h1>铃</h1>
@@ -212,6 +216,7 @@ html:not([data-theme]){
       <div class="btns">
         <a class="btn primary" href="../../#p=belle&amp;lang=zh">在图表中打开</a>
         <a class="btn" href="../../originals/belle.png" data-art-index="0">查看原图</a>
+        <a class="btn" href="../../studio.html?lang=zh&amp;agent=belle#pass">代理人证</a><a class="btn" href="../../studio.html?lang=zh&amp;agent=belle#wardrobe">试衣间</a>
         <a class="btn" href="../../data/measurements.json" download>数据集</a>
         <a class="btn" href="https://github.com/nullhollow/zzz-measurements/issues/new?title=%5Bdata%5D%20%E9%93%83&body=Character%3A%20%E9%93%83%0AField%3A%20%0ACurrent%20value%3A%20%0ASource%3A%20%0A%0AWhat%20looks%20wrong%3F%0A" rel="noopener">报告错误</a>
       </div>
@@ -279,7 +284,7 @@ window.ArtworkViewer=(()=>{
 })();
 </script>
   <h2>服装</h2>
-  <div class="gallery"><figure><picture><source type="image/avif" srcset="../../character_images/thumbs/avif/320/belle.avif 104w, ../../character_images/thumbs/avif/belle.avif 209w, ../../character_images/thumbs/avif/1024/belle.avif 334w, ../../character_images/thumbs/avif/1280/belle.avif 418w" sizes="(max-width:760px) min(320px, calc(100vw - 40px)), min(340px, 38vw)"><img loading="lazy" decoding="async" src="../../character_images/thumbs/belle.webp" srcset="../../character_images/thumbs/320/belle.webp 104w, ../../character_images/thumbs/belle.webp 209w, ../../character_images/belle.webp 418w" sizes="(max-width:760px) min(320px, calc(100vw - 40px)), min(340px, 38vw)" width="418" height="1280" alt="铃 — 官方立绘"></picture><figcaption><b>铃</b>官方立绘 <a href="../../originals/belle.png" data-art-index="0">查看原图</a></figcaption></figure><figure><picture><source type="image/avif" srcset="../../character_images/thumbs/avif/320/belle_summer.avif 106w, ../../character_images/thumbs/avif/belle_summer.avif 212w, ../../character_images/thumbs/avif/1024/belle_summer.avif 340w, ../../character_images/thumbs/avif/1280/belle_summer.avif 425w" sizes="(max-width:760px) min(320px, calc(100vw - 40px)), min(340px, 38vw)"><img loading="lazy" decoding="async" src="../../character_images/thumbs/belle_summer.webp" srcset="../../character_images/thumbs/320/belle_summer.webp 106w, ../../character_images/thumbs/belle_summer.webp 212w, ../../character_images/belle_summer.webp 425w" sizes="(max-width:760px) min(320px, calc(100vw - 40px)), min(340px, 38vw)" width="425" height="1280" alt="Summer Skies — 已测量服装 · 有独立数据"></picture><figcaption><b>Summer Skies</b>已测量服装 · 有独立数据 <a href="../../originals/belle_summer.png" data-art-index="1">查看原图</a></figcaption></figure><figure><img loading="lazy" decoding="async" src="../../character_images/skins/belle_brilliance_of_stars.webp" alt="Brilliance of Stars — 服装立绘"><figcaption><b>Brilliance of Stars</b>Commission Reward · 仅立绘 <a href="../../originals/skins_belle_brilliance_of_stars.png" data-art-index="2">查看原图</a></figcaption></figure><figure><img loading="lazy" decoding="async" src="../../character_images/skins/belle_delicate_sunlight.webp" alt="Delicate Sunlight — 服装立绘"><figcaption><b>Delicate Sunlight</b>Commission Reward · 仅立绘 <a href="../../originals/skins_belle_delicate_sunlight.png" data-art-index="3">查看原图</a></figcaption></figure></div>
+  <div class="gallery"><figure><img loading="lazy" decoding="async" src="../../originals/belle.png" width="652" height="2000" alt="铃 — 官方立绘"><figcaption><b>铃</b>官方立绘 <a href="../../originals/belle.png" data-art-index="0">查看原图</a></figcaption></figure><figure><img loading="lazy" decoding="async" src="../../originals/belle_summer.png" width="1920" height="5790" alt="Summer Skies — 已测量服装 · 有独立数据"><figcaption><b>Summer Skies</b>已测量服装 · 有独立数据 <a href="../../originals/belle_summer.png" data-art-index="1">查看原图</a></figcaption></figure><figure><img loading="lazy" decoding="async" src="../../originals/skins_belle_brilliance_of_stars.png" alt="Brilliance of Stars — 服装立绘"><figcaption><b>Brilliance of Stars</b>Commission Reward · 仅立绘 <a href="../../originals/skins_belle_brilliance_of_stars.png" data-art-index="2">查看原图</a></figcaption></figure><figure><img loading="lazy" decoding="async" src="../../originals/skins_belle_delicate_sunlight.png" alt="Delicate Sunlight — 服装立绘"><figcaption><b>Delicate Sunlight</b>Commission Reward · 仅立绘 <a href="../../originals/skins_belle_delicate_sunlight.png" data-art-index="3">查看原图</a></figcaption></figure></div>
 
   <h2>来源</h2>
   <table><tbody>
@@ -294,7 +299,7 @@ window.ArtworkViewer=(()=>{
   </nav>
 </main>
 <footer><div class="rule">
-<b>主要来源:</b> modelmetrics.net · <i>绝区零 · 女性角色测量</i>. 数据更新 <time datetime="2026-12-12">2026-12-12</time>.<br>
+<b>数据来源:</b> modelmetrics.net · <i>绝区零 · 女性角色测量</i>. 数据更新 <time datetime="2026-12-12">2026-12-12</time>.<br>
 官方立绘来自 HoYoverse 官网和 ZZZ Fandom wiki，© HoYoverse（合理使用）。自动生成的解读并非游戏内设定。<br>
 卡芙卡的尺寸由站主在AI辅助下，依据hiragara提供的3D模型计算；UK、US、EU内衣尺码均为按本数据集标注方式作出的估计。<br>
 <a href="../../zh/methodology.html">方法与常见问题</a> · <a href="../../data/measurements.json" download>数据集 (JSON)</a> ·

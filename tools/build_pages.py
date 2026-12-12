@@ -22,7 +22,7 @@ from functools import cache
 from pathlib import Path
 from urllib.parse import quote
 from PIL import Image
-from reference import REFERENCE, VIEWER_KEYS, artwork_items, label as reference_label
+from reference import DISPLAY_ART, REFERENCE, VIEWER_KEYS, artwork_items, label as reference_label
 from theme import THEME_JS, adaptive_css
 from profile_text import profile_summary
 from analysis_math import matches
@@ -68,7 +68,7 @@ PAGE = {
         'chart_note': 'Chart note', 'source': 'Source', 'source_repository': 'Source repository',
         'source_title': 'Zenless Zone Zero · Female Character Measurements',
         'rights': 'Official art via HoYoverse and the ZZZ Fandom wiki, © HoYoverse (fair use). Auto-generated commentary is not in-game canon.',
-        'methodology': 'Methodology &amp; FAQ', 'data_updated': 'Data updated', 'back': 'Back to the chart',
+        'methodology': 'Methodology & FAQ', 'data_updated': 'Data updated', 'back': 'Back to the chart',
         'shape': 'Shape', 'build_word': 'build', 'hand_pinned': 'hand-pinned', 'language': 'Language', 'roster_nav': 'Roster navigation',
     },
     'ja': {
@@ -130,8 +130,10 @@ PAGE = {
 }
 
 
+agent_copy = json.loads((ROOT / 'tools/agent_select_i18n.json').read_text())
 for _lang, _strings in json.loads((ROOT / 'tools/explorer_i18n.json').read_text()).items():
     PAGE[_lang].update(_strings)
+    PAGE[_lang].update(agent_copy[_lang])
     PAGE[_lang].update(dict(zip(['close','light','dark'],{'en':['Close','Light','Dark'],'ja':['閉じる','ライト','ダーク'],'zh':['关闭','浅色','深色']}[_lang])))
 
 
@@ -155,12 +157,7 @@ def similar(d):
 
 
 CSS = (ROOT/'tools/visual_tools.css').read_text()+'''
-:root{--dim2:var(--dimmer);--disp:'ZZZ Hongmeng','Anton','Noto Sans JP 900','Dela Gothic One','Arial Narrow',Impact,sans-serif;
-  --body:'ZZZ Hongmeng',Inter,'Noto Sans JP 900','Noto Sans JP',system-ui,-apple-system,sans-serif;
-  --num:'Chakra Petch','ZZZ Hongmeng','Noto Sans JP 900','Noto Sans JP',ui-monospace,Menlo,monospace}
-html[lang^="zh"]{--disp:'ZZZ Hongmeng','Anton','Noto Sans SC Display','Arial Narrow',Impact,sans-serif;
-  --body:'ZZZ Hongmeng',Inter,'Noto Sans SC Display','Noto Sans SC',system-ui,-apple-system,sans-serif;
-  --num:'Chakra Petch','ZZZ Hongmeng','Noto Sans SC Display','Noto Sans SC',ui-monospace,Menlo,monospace}
+:root{--dim2:var(--dimmer)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--concrete);font:14px/1.6 var(--body);
   -webkit-font-smoothing:antialiased}
@@ -171,7 +168,7 @@ a{color:var(--acid)}
   text-transform:uppercase}
 .top a{text-decoration:none;color:var(--dim)}
 .top a:hover{color:var(--acid)}
-.top b{font-family:var(--num);color:var(--acid)}
+.home-brand{display:inline-flex;align-items:center;gap:8px}.home-brand .zzz-logo{width:22px}.top b{font-family:var(--num);color:var(--acid)}
 .langnav{display:flex;gap:10px;margin-left:auto}.langnav a{text-decoration:none}.langnav a[data-lang]{color:var(--dim)}.langnav a:hover{color:var(--acid);opacity:1}.langnav a.on{color:var(--acid);opacity:1}
 main{max-width:1100px;margin:0 auto;padding:22px 20px 60px}
 .hero{display:grid;grid-template-columns:min(340px,38vw) 1fr;gap:26px;align-items:center;
@@ -230,6 +227,7 @@ footer .rule{border-top:1px solid var(--line);padding-top:14px}
 .small{font-size:11px;color:var(--dim2)}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero img{max-width:320px}
   .grid2{grid-template-columns:1fr}}
+@media(max-width:360px){h1{font-size:27px;overflow-wrap:anywhere}}
 @media print{body{background:#fff;color:#000}.top,footer,.nav,.btns{display:none}
   .hero img{max-height:300px;width:auto}.card{background:#fff}.lead,.card p{color:#333}
   a{color:#000}}
@@ -265,12 +263,12 @@ def head(title, desc, canonical, og_image, extra_ld='', prefix='../', lang='en',
 <link rel="stylesheet" href="{prefix}fonts/fonts.css">
 <meta name="color-scheme" content="dark light">
 <script>{THEME_JS}</script>
-<style>{adaptive_css(CSS)}</style>
+<style>{adaptive_css(CSS, prefix)}</style>
 {extra_ld}
 </head>
 <body>
 <header class="top">
-  <a href="{home}">{p['home']}</a>
+  <a class="home-brand" href="{home}"><span class="zzz-logo" aria-hidden="true"></span>{p['home']}</a>
   <nav class="langnav" aria-label="{p['language']}">
     <a href="{prefix}{path}" data-lang="en" class="{ 'on' if lang=='en' else ''}" onclick="try{{localStorage.setItem('zzz-lang','en')}}catch(e){{}}">EN</a>
     <a href="{prefix}ja/{path}" data-lang="ja" class="{ 'on' if lang=='ja' else ''}" onclick="try{{localStorage.setItem('zzz-lang','ja')}}catch(e){{}}">日本語</a>
@@ -310,26 +308,11 @@ def pct_bars(r, lang='en'):
 
 
 def profile_picture(s, prefix, alt, lazy=False):
-    # The canonical gallery preview can reuse the portrait chosen for the hero.
-    sizes = '(max-width:760px) min(320px, calc(100vw - 40px)), min(340px, 38vw)'
-    load = ' loading="lazy" decoding="async"' if lazy else ''
-    w320 = image_size(f'character_images/thumbs/320/{s}.webp')[0]
-    w640 = image_size(f'character_images/thumbs/{s}.webp')[0]
-    w1024 = image_size(f'character_images/thumbs/avif/1024/{s}.avif')[0]
-    w1280 = image_size(f'character_images/thumbs/avif/1280/{s}.avif')[0]
-    wfull, height = image_size(f'character_images/{s}.webp')
-    avif = (f'{prefix}character_images/thumbs/avif/320/{s}.avif {w320}w, '
-            f'{prefix}character_images/thumbs/avif/{s}.avif {w640}w, '
-            f'{prefix}character_images/thumbs/avif/1024/{s}.avif {w1024}w, '
-            f'{prefix}character_images/thumbs/avif/1280/{s}.avif {w1280}w')
-    webp = (f'{prefix}character_images/thumbs/320/{s}.webp {w320}w, '
-            f'{prefix}character_images/thumbs/{s}.webp {w640}w, '
-            f'{prefix}character_images/{s}.webp {wfull}w')
-    return (f'<picture>'
-            f'<source type="image/avif" srcset="{avif}" sizes="{sizes}">'
-            f'<img{load} src="{prefix}character_images/thumbs/{s}.webp" srcset="{webp}" '
-            f'sizes="{sizes}" width="{wfull}" height="{height}" alt="{esc(alt)}">'
-            f'</picture>')
+    src = DISPLAY_ART[s + '.webp']
+    width, height = image_size(src)
+    load = ' loading="lazy"' if lazy else ''
+    return (f'<img{load} decoding="async" src="{esc(prefix + src)}" width="{width}" '
+            f'height="{height}" alt="{esc(alt)}">')
 
 
 def character_page(d, prev_d, next_d, lang='en'):
@@ -361,7 +344,7 @@ def character_page(d, prev_d, next_d, lang='en'):
     else:
         title = f"{nm}的三围 — 身高、胸围、腰围、臀围 | ZZZ"
     desc = profile_summary(d, lang)
-    og = f"{SITE}character_images/{d['official']}.webp"
+    og = SITE + DISPLAY_ART[d['official'] + '.webp']
     ld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -430,11 +413,8 @@ def character_page(d, prev_d, next_d, lang='en'):
         gallery.append((profile_picture(skin['official'], prefix, alt, lazy=True), alt, p['measured_outfit']))
     for it in d['outfits']:
         alt = f"{p['originalOutfit'] if it.get('original') else it['label']} — {p['outfit_portrait']}"
-        src = prefix + 'character_images/' + it['file']
+        src = prefix + DISPLAY_ART[it['file']]
         img = f'<img loading="lazy" decoding="async" src="{esc(src)}" alt="{esc(alt)}">'
-        if it.get('avif'):
-            avif = prefix + 'character_images/' + it['avif']
-            img = f'<picture><source type="image/avif" srcset="{esc(avif)}">{img}</picture>'
         gallery.append((img, alt, p['originalArtNote'] if it.get('original') else f"{it['type']} · {p['art_only']}"))
     gallery_html = ''.join(
         f'<figure>{img}<figcaption><b>{esc(alt.split(" — ")[0])}</b>{esc(cap)} '
@@ -461,6 +441,8 @@ def character_page(d, prev_d, next_d, lang='en'):
     chart_note = ''
     if note and note.rstrip('.。') not in profile_cm and not (d['stature_basis'] == 'head' and d['notes'].lower().startswith('height includes ears')):
         chart_note = f'<p class="note">{esc(p["chart_note"])}: {esc(note)}</p>'
+    studio_url = f"{prefix}studio.html?lang={lang}&amp;agent={quote(d['slug'])}"
+    wardrobe_link = f'<a class="btn" href="{studio_url}#wardrobe">{esc(p["outfitLab"])}</a>' if len(original_items) > 1 else ''
     chart_link = f"{prefix}#p={quote(d['slug'])}&amp;lang={lang}"
 
     return head(title, desc, canonical, og, ld_tag, prefix=prefix, lang=lang, alts=alts,
@@ -484,6 +466,7 @@ def character_page(d, prev_d, next_d, lang='en'):
       <div class="btns">
         <a class="btn primary" href="{chart_link}">{esc(p['open'])}</a>
         <a class="btn" href="{esc(original_items[0]['file'])}" data-art-index="0">{esc(p['viewOriginal'])}</a>
+        <a class="btn" href="{studio_url}#pass">{esc(p['agentPass'])}</a>{wardrobe_link}
         <a class="btn" href="{prefix}data/measurements.json" download>{esc(p['dataset'])}</a>
         <a class="btn" href="{report}" rel="noopener">{esc(p['report'])}</a>
       </div>
@@ -861,9 +844,9 @@ OFFLINE = f'''<!DOCTYPE html>
 <meta name="color-scheme" content="dark light">
 <script>{THEME_JS}</script>
 <style>{adaptive_css("")}
-  body{{margin:0;background:var(--ink);color:var(--concrete);font-family:Inter,system-ui,sans-serif;
+  body{{margin:0;background:var(--ink);color:var(--concrete);font-family:var(--body);
     display:grid;place-items:center;min-height:100vh;text-align:center}}
-  h1{{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(36px,9vw,80px);
+  h1{{font-family:var(--disp);font-weight:400;font-size:clamp(36px,9vw,80px);
     text-transform:uppercase;margin:0 0 10px}} h1 span{{color:var(--acid)}}
   p{{color:var(--dim);margin:0 0 22px}} a{{display:inline-block;background:#D8FA00;color:#0b0b0c;
     text-decoration:none;font-weight:800;padding:12px 22px;border-radius:999px;font-size:13px;

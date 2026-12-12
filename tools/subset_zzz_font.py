@@ -25,7 +25,7 @@ def main():
     if not src.exists():
         raise SystemExit(f'source font not found: {src}')
     chars = set()
-    for path in list((ROOT / 'docs').rglob('*.html')) + list((ROOT / 'docs/data').glob('*.json')):
+    for path in list((ROOT / 'docs').rglob('*.html')) + list((ROOT / 'docs/data').glob('*.json')) + list((ROOT / 'docs/studio').glob('*.js')):
         chars.update(path.read_text(errors='ignore'))
     chars.update(chr(c) for r in ((0x20, 0x7f), (0xa0, 0x100), (0x2000, 0x2070),
                                   (0x3000, 0x3100), (0xfe30, 0xfe50), (0xff00, 0xfff0))

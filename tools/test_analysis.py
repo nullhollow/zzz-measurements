@@ -408,8 +408,8 @@ process.stdout.write(JSON.stringify({good:context.parse(good),bad:context.parse(
         script = r"""
 const fs=require('fs'),vm=require('vm'),roster=JSON.parse(fs.readFileSync('tools/data.json'));
 const context=vm.createContext({state:{compare:[]},METRIC_KEYS:[],t:s=>s,esc:s=>String(s),nameOf:d=>d.display,charHref:d=>'characters/'+d.slug+'.html'});
-const template=fs.readFileSync('tools/template.html','utf8');
-vm.runInContext(template.slice(template.indexOf('const THUMB ='),template.indexOf('function cardSizes(')),context);
+const template=fs.readFileSync('docs/index.html','utf8');
+vm.runInContext(template.slice(template.indexOf('const DISPLAY_ART ='),template.indexOf('function heightNote(')),context);
 vm.runInContext(fs.readFileSync('tools/measurement_tools.js','utf8')+`;this.html=roster=>roster.map(d=>{state.analysisPick=d.slug;return analysisInspection(roster);});`,context);
 process.stdout.write(JSON.stringify(context.html(roster)));
 """
@@ -426,8 +426,8 @@ process.stdout.write(JSON.stringify(context.html(roster)));
         for record, markup in zip(ROSTER, html):
             parser = Images()
             parser.feed(markup)
-            self.assertIn(f"character_images/thumbs/avif/320/{record['official']}.avif", parser.paths)
-            self.assertIn(f"character_images/{record['official']}.webp", parser.paths)
+            from reference import DISPLAY_ART
+            self.assertEqual(parser.paths, [DISPLAY_ART[record['official'] + '.webp']])
             for path in parser.paths:
                 self.assertTrue((ROOT / 'docs' / path).is_file(), (record['slug'], path))
 
@@ -469,9 +469,11 @@ process.stdout.write(JSON.stringify(context.html(roster)));
 
         strings = json.loads((ROOT / 'tools/explorer_i18n.json').read_text())
         favourites = json.loads((ROOT / 'tools/favourites_i18n.json').read_text())
+        agent_select = json.loads((ROOT / 'tools/agent_select_i18n.json').read_text())
         primary = set(TTFont(ROOT / 'fonts/ZZZ-Hongmeng-web.woff2').getBestCmap())
         for lang, face in (('ja', 'NotoSansJP'), ('zh', 'NotoSansSC')):
-            content = ''.join(strings[lang].values()) + ''.join(favourites[lang].values())
+            content = ''.join(strings[lang].values()) + ''.join(favourites[lang].values()) + ''.join(agent_select[lang].values())
+            content += ''.join(p.read_text() for p in (ROOT / 'docs/studio').glob('*.js'))
             for path in (ROOT / 'docs' / lang).rglob('*.html'):
                 parser = Text()
                 parser.feed(path.read_text())

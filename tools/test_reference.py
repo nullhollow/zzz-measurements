@@ -19,6 +19,37 @@ class ReferenceTests(unittest.TestCase):
                 self.assertEqual(content,(ROOT/'docs'/art['file']).read_bytes())
                 if art.get('origin')=='owner-upload':self.assertTrue(art['source'].startswith('https://github.com/nullhollow/zzz-measurements/blob/main/originals/'))
                 else:self.assertIn('format=original',art['source'])
+    def test_studio_art_is_complete_and_separate_from_readings(self):
+        packed = ROOT / 'docs'
+        page = (packed / 'studio.html').read_text()
+        roster = json.loads(re.search(r'<script id="studioRoster" type="application/json">(.*?)</script>', page)[1])
+        self.assertEqual([a['slug'] for a in roster], [d['slug'] for d in DATA])
+        self.assertNotIn('_cm"', json.dumps(roster))
+        self.assertNotIn('readings.js', page)
+        for agent, d in zip(roster, DATA):
+            with self.subTest(agent=d['slug']):
+                self.assertTrue((packed / agent['stage']).is_file())
+                self.assertEqual(len(agent['looks']), 1 + bool(d.get('skin')) + len(d['outfits']))
+                for look in agent['looks']:
+                    self.assertTrue((packed / look['file']).is_file())
+                    self.assertGreater(look['focus'][2], 0)
+
+    def test_picker_crops_keep_source_pixels(self):
+        from make_faces import face_box
+        from reference import STAGE_ART, stage_art
+        for entry in STAGE_ART.values():
+            if 'file' in entry:
+                content = (ROOT/'docs'/entry['file']).read_bytes()
+                self.assertEqual(hashlib.sha256(content).hexdigest(), entry['sha256'])
+        for d in DATA:
+            key = d['official'] + '.webp'
+            file, focus = stage_art(key)
+            with self.subTest(agent=d['slug']), Image.open(ROOT/file) as source:
+                expected = source.convert('RGBA').crop(face_box(source.size, focus))
+                with Image.open(ROOT/'docs/character_images/faces'/key) as face:
+                    self.assertEqual(face.size, expected.size)
+                    self.assertEqual(face.convert('RGBA').tobytes(), expected.tobytes())
+
     def test_art_cache_revisions_match_packed_images(self):
         packed = ROOT / 'docs'
         worker = (packed / 'sw.js').read_text()
@@ -26,6 +57,8 @@ class ReferenceTests(unittest.TestCase):
         shell = json.loads(re.search(r'const SHELL = (.*?);', worker, re.S)[1])
         files = {path.relative_to(packed) for folder in ('images', 'character_images', 'originals')
                  for path in (packed / folder).rglob('*') if path.is_file()}
+        from reference import CURATED_ART
+        files.update(Path(name) for name in CURATED_ART.values() if name.endswith('.png'))
         self.assertEqual({Path(unquote(key)) for key in revisions}, files)
         self.assertTrue(set(shell).isdisjoint(revisions))
         for key, revision in revisions.items():
@@ -69,7 +102,7 @@ class ReferenceTests(unittest.TestCase):
             for value in ('172.1','174.1','181.1','/images/kafka.webp'):
                 self.assertNotIn(value,html)
             for size in ('≈22G','≈22I','≈46K'): self.assertIn(size,html)
-            self.assertIn('character_images/kafka.webp',html)
+            self.assertIn('originals/kafka.png',html)
 
     def test_lineup_uses_effective_height_and_preserves_order(self):
         source=(ROOT/'tools/visual_tools.js').read_text().replace('/*__REFERENCE__*/{}',json.dumps(REF)).replace('/*__REFERENCE_LABELS__*/{}',json.dumps(LABELS))

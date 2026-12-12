@@ -21,7 +21,7 @@ function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, loadPi
     const agent = bySlug.get(slug);
     if (!agent) return null;
     const portrait = agent.portraits.find(item => item.file === file) || agent.portraits[0];
-    return {slug, file:portrait.file, size};
+    return {slug, file:portrait.file, size, x:0, y:0};
   }
 
   function restore() {
@@ -38,7 +38,12 @@ function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, loadPi
         if (!item || seen.has(item.slug)) return null;
         seen.add(item.slug);
         const size = Number.isInteger(item.size) && item.size >= 55 && item.size <= 125 ? item.size : 100;
-        return pick(item.slug, item.file, size);
+        const result=pick(item.slug,item.file,size);
+        if(result){
+          result.x=Number.isFinite(item.x)?Math.max(-240,Math.min(240,item.x)):0;
+          result.y=Number.isFinite(item.y)?Math.max(-300,Math.min(300,item.y)):0;
+        }
+        return result;
       });
       for (const id of ['posterTitle', 'posterAuthor']) {
         if (typeof saved[id] === 'string') element(id).value = saved[id].slice(0,32);
@@ -111,6 +116,9 @@ function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, loadPi
     outfit.disabled = outfit.length <= 1;
     zoom.parentElement.hidden = !current;
     zoom.value = current?.size ?? 100;
+    for(const axis of ['x','y']){
+      const input=element('poster'+axis.toUpperCase());input.parentElement.hidden=!current;input.value=current?.[axis]||0;
+    }
     element('posterLeft').disabled = !current || index === 0;
     element('posterRight').disabled = !current || index === 4;
     element('posterRemove').disabled = !current;
@@ -171,22 +179,15 @@ function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, loadPi
       if (!item) return null;
       const agent = bySlug.get(item.slug);
       return {
-        name:name(agent), size:item.size, icons:agent.icons,
+        name:name(agent), size:item.size, x:item.x, y:item.y, icons:agent.icons,
         art:agent.portraits.find(p => p.file === item.file)
       };
     });
     const text = title + author + people.map(person => person?.name).join('');
     const assets = people.map(async person => {
       if (!person) return null;
-      const {file, original} = person.art;
-      if (fullSize && original) {
-        try {
-          return await loadImage(original);
-        } catch {
-          // The optimized cutout also works offline if the original isn't cached.
-        }
-      }
-      if (!previews.has(file)) previews.set(file, loadImage('character_images/' + file));
+      const {file,displaySrc} = person.art;
+      if (!previews.has(file)) previews.set(file, loadImage(displaySrc));
       return previews.get(file);
     });
     const badges = people.map(async person => {
@@ -202,13 +203,13 @@ function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, loadPi
       }));
     });
     const [images] = await Promise.all([Promise.all(assets), Promise.all(badges), document.fonts.load('42px ' + font, text),
-      document.fonts.load('60px Anton', '0123456789')]);
+      document.fonts.load('60px '+font, '0123456789')]);
     if (!fullSize && request !== revision) return;
     const output = fullSize ? document.createElement('canvas') : canvas;
-    const scale = fullSize ? 2 : 1;
-    if (fullSize) {
-      output.width = 1600 * scale;
-      output.height = 800 * scale;
+    const width=fullSize?3200:Math.max(1600,2*Math.ceil(canvas.clientWidth*devicePixelRatio/2));
+    const scale=width/1600;
+    if(output.width!==width || output.height!==width/2){
+      output.width=width;output.height=width/2;
     }
     const ctx = output.getContext('2d');
     ctx.save();
@@ -233,6 +234,8 @@ function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, loadPi
     }
   }
 
+  new ResizeObserver(()=>{if(canvas.clientWidth && picks)preview();}).observe(canvas);
+
   function open() {
     if (!picks) restore();
     element('posterTitle').placeholder = t('posterDefault');
@@ -252,7 +255,8 @@ function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, loadPi
     button.style.height = height / 8 + '%';
     button.style.transform = 'skewX(' + Math.atan(-shift / height) + 'rad)';
     button.style.borderRadius = radius / 16 + 'cqw 0';
-    button.onclick = () => sample ? change(picks,i) : selectSlot(i);
+    button.dataset.slotIndex=i;
+    button.onclick = () => {if(!draggedCrop){if(sample)change(picks,i);else selectSlot(i);}};
     slots.append(button);
   }
   search.oninput = roster;
@@ -261,6 +265,55 @@ function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, loadPi
     next[active] = pick(picks[active].slug, outfit.value, picks[active].size);
     change(next, active);
   };
+const points=new Map();
+  let cropStart,draggedCrop=false;
+  function touchFrame(){
+    const [a,b]=points.values();
+    return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,span:Math.hypot(b.x-a.x,b.y-a.y)}:{...a,span:0};
+  }
+  function anchorCrop(){
+    cropStart={...touchFrame(),item:picks[active]};
+  }
+  function updateCrop(fields){
+    picks=picks.map((p,i)=>i===active?{...p,...fields}:p);
+    zoom.value=picks[active].size;
+    element('posterX').value=picks[active].x;element('posterY').value=picks[active].y;
+    element('posterUndo').disabled=false;preview();
+  }
+  slots.addEventListener('pointerdown',e=>{
+    const b=e.target.closest('[data-slot-index]');
+    if(!b || e.button!==0 || points.size>=2)return;
+    if(!points.size){
+      draggedCrop=false;
+      if(!picks[Number(b.dataset.slotIndex)])return;
+      selectSlot(Number(b.dataset.slotIndex));
+    }
+    b.setPointerCapture(e.pointerId);points.set(e.pointerId,{x:e.clientX,y:e.clientY});anchorCrop();
+  });
+  slots.addEventListener('pointermove',e=>{
+    if(!points.has(e.pointerId))return;
+    points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    const frame=touchFrame(),dx=frame.x-cropStart.x,dy=frame.y-cropStart.y;
+    if(!draggedCrop){
+      if(Math.hypot(dx,dy)<3 && Math.abs(frame.span-cropStart.span)<3)return;
+      snapshot();sample=false;draggedCrop=true;render();
+    }
+    const factor=1600/canvas.getBoundingClientRect().width,p=cropStart.item;
+    updateCrop({x:Math.round(Math.max(-240,Math.min(240,p.x+dx*factor))),
+      y:Math.round(Math.max(-300,Math.min(300,p.y+dy*factor))),
+      size:Math.round(Math.max(55,Math.min(125,p.size*(cropStart.span?frame.span/cropStart.span:1))))});
+  });
+  function endPointer(e){
+    if(!points.delete(e.pointerId))return;
+    if(points.size)anchorCrop();else if(draggedCrop){save();setTimeout(()=>draggedCrop=false,0);}
+  }
+  slots.addEventListener('pointerup',endPointer);slots.addEventListener('pointercancel',endPointer);
+  for(const axis of ['x','y']){
+    const input=element('poster'+axis.toUpperCase());
+    let editing=false;
+    input.oninput=()=>{if(!editing)snapshot();editing=true;updateCrop({[axis]:input.valueAsNumber});save();};
+    input.onchange=()=>{editing=false;};
+  }
   let adjusting = false;
   zoom.oninput = () => {
     if (!adjusting) snapshot();
@@ -386,7 +439,7 @@ function drawPoster(ctx, people, images, title, author, font) {
       ctx.shadowColor = ink;
       ctx.shadowOffsetX = -7 * ctx.getTransform().a;
       ctx.shadowOffsetY = 6 * ctx.getTransform().a;
-      ctx.drawImage(image,eyeX - w/2 - dx*zoom,eyeY - eyeline*zoom,w,h);
+      ctx.drawImage(image,eyeX - w/2 - dx*zoom + person.x,eyeY - eyeline*zoom + person.y,w,h);
     } else {
       ctx.fillStyle = '#101014';
       ctx.beginPath();
@@ -404,7 +457,7 @@ function drawPoster(ctx, people, images, title, author, font) {
     ctx.beginPath();
     ctx.arc(0,0,29,0,2*Math.PI);
     ctx.fill();
-    ctx.font = '34px Anton';
+    ctx.font = '34px '+font;
     ctx.textAlign = 'center';
     ctx.fillStyle = colour;
     ctx.fillText('0'+(i+1),0,14);

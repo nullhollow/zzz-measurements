@@ -56,6 +56,11 @@
    "url": "./favourites.html"
   },
   {
+   "name": "Studio",
+   "short_name": "Studio",
+   "url": "./studio.html"
+  },
+  {
    "name": "Methodology",
    "short_name": "Method",
    "url": "./methodology.html"

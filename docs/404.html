@@ -53,6 +53,13 @@ html[data-theme="light"]{
   --signal:#B4402D;--holo:#006F87;--blue:#3659B7;--brass:#80601F;--track:#D2D9E0;
 }
 
+:root{--site-font:'ZZZ Hongmeng','Noto Sans JP 900','Noto Sans JP',sans-serif;
+  --body:var(--site-font);--disp:var(--site-font);--num:var(--site-font);--reading:var(--site-font)}
+html[lang^="zh"]{--site-font:'ZZZ Hongmeng','Noto Sans SC Display','Noto Sans SC',sans-serif}
+body,button,select,input,textarea,option,code,pre,kbd,samp,svg text{font-family:var(--site-font)}
+.zzz-logo{display:inline-block;width:40px;aspect-ratio:3480/5000;flex:none;background:center/contain no-repeat url("images/zzz-logo-dark.webp")}
+html[data-theme="light"] .zzz-logo{background-image:url("images/zzz-logo-light.webp")}
+
 @media(prefers-color-scheme:light){
 html:not([data-theme]){
   color-scheme:light;
@@ -62,10 +69,11 @@ html:not([data-theme]){
   --bust:#B4402D;--waist:#006F87;--hips:#485D00;--thighs:#7B6000;
   --signal:#B4402D;--holo:#006F87;--blue:#3659B7;--brass:#80601F;--track:#D2D9E0;
 }
+html:not([data-theme]) .zzz-logo{background-image:url("images/zzz-logo-light.webp")}
 }
-  body{margin:0; background:var(--ink); color:var(--concrete); font-family:'Inter',system-ui,sans-serif;
+  body{margin:0; background:var(--ink); color:var(--concrete); font-family:var(--body);
     display:grid; place-items:center; min-height:100vh; text-align:center}
-  h1{font-family:'Anton','Arial Narrow',Impact,sans-serif; font-weight:400; font-size:clamp(40px,9vw,90px);
+  h1{font-family:var(--disp); font-weight:400; font-size:clamp(40px,9vw,90px);
     line-height:1; margin:0 0 10px; text-transform:uppercase}
   h1 span{color:var(--acid)}
   p{color:var(--dim); margin:0 0 22px}

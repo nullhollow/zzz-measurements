@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 import subprocess
 import unittest
+from reference import DISPLAY_ART
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -124,7 +125,7 @@ assert.deepEqual(B.parse(JSON.parse(new URLSearchParams(url.hash.slice(1)).get('
                 self.assertIn(f'favMeasure_{field}', copy[lang])
         page = (ROOT / 'docs/favourites.html').read_text()
         for marker in ('data-page="favourites"', 'id="favBoard"', 'id="favDownload"',
-                       'id="favPreview"', 'const siteTheme', "'image/jpeg',0.9", 'download="zzz-favourites.jpg"', 'const FAVOURITES_DATA'):
+                       'id="favPreview"', 'const siteTheme', "encode('image/jpeg')", 'download="zzz-favourites.jpg"', 'const FAVOURITES_DATA'):
             self.assertIn(marker, page)
         payload = json.loads(re.search(r'const FAVOURITES_DATA = (.*?);\n', page)[1])
         source = {d['slug']: d for d in json.loads((ROOT / 'tools/data.json').read_text())}
@@ -156,8 +157,8 @@ assert.deepEqual(B.parse(JSON.parse(new URLSearchParams(url.hash.slice(1)).get('
                 self.assertIn(outfit['file'], files)
             for portrait in portraits:
                 self.assertTrue((ROOT / 'docs/character_images' / portrait['file']).is_file())
-                if portrait['original']:
-                    self.assertTrue((ROOT / 'docs' / portrait['original']).is_file())
+                self.assertEqual(portrait['displaySrc'], DISPLAY_ART[portrait['file']])
+                self.assertTrue((ROOT / 'docs' / portrait['displaySrc']).is_file())
                 _, eye_line, face_width = portrait['focus']
                 self.assertTrue(0 < eye_line < 320 and face_width > 0)
         for path in ('index.html', 'tools.html'):

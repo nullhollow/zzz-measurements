@@ -13,6 +13,7 @@ import html as htmllib
 import json
 import re
 import sys
+from reference import DISPLAY_ART
 from datetime import date
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -214,10 +215,10 @@ def check_assets(out):
                 hero = html.split('<section class="hero">', 1)[-1].split('</section>', 1)[0]
                 gallery = html.split('<div class="gallery">', 1)[-1].split('</div>', 1)[0]
                 for label, section in (('hero', hero), ('gallery', gallery)):
-                    if f"/{d['official']}.webp" not in section or d['outfit'] not in section:
+                    if DISPLAY_ART[d['official'] + '.webp'] not in section or d['outfit'] not in section:
                         err(f'{d["slug"]} ({lang}): canonical outfit missing from {label}')
     # exports & crawler files
-    for rel in ('index.html', 'tools.html', 'favourites.html', 'methodology.html', 'offline.html', 'sw.js', '404.html',
+    for rel in ('index.html', 'tools.html', 'favourites.html', 'studio.html', 'methodology.html', 'offline.html', 'sw.js', '404.html',
                 'robots.txt', 'sitemap.xml', 'manifest.webmanifest', '.nojekyll',
                 'ja/methodology.html', 'zh/methodology.html',
                 'data/measurements.json', 'data/measurements.csv', 'data/schema.json'):
@@ -287,6 +288,17 @@ def check_html(out, site):
     idx = (out / 'index.html').read_text()
     tools = (out / 'tools.html').read_text()
     favourites = (out / 'favourites.html').read_text()
+    studio = (out / 'studio.html').read_text()
+    for rel, page in (('index.html', idx), ('tools.html', tools), ('favourites.html', favourites)):
+        if 'id="studioLink"' not in page:
+            err(f'{rel}: missing Studio navigation')
+    for needle in ('id="studioRoster"', 'src="studio/app.js"', f'rel="canonical" href="{site}studio.html"'):
+        if needle not in studio:
+            err(f'studio.html: missing {needle}')
+    for module in (out / 'studio').glob('*.js'):
+        for dep in re.findall(r"""(?:from |import\()['"]\./([\w.-]+\.js)['"]""", module.read_text()):
+            if not (module.parent / dep).is_file():
+                err(f'{module.name}: missing Studio module {dep}')
     for needle in ('data-page="favourites"', 'id="favBoard"', 'id="favDownload"',
                    f'rel="canonical" href="{site}favourites.html"'):
         if needle not in favourites:
@@ -323,7 +335,7 @@ def check_html(out, site):
     for d in DATA:
         if d.get('outfit'):
             card = re.search(r'<article class="card" data-name="' + re.escape(htmllib.escape(d['name'], quote=True)) + r'">(.*?)</article>', idx, re.S)
-            if not card or f"/{d['official']}.webp" not in card[1] or d['outfit'] not in card[1]:
+            if not card or DISPLAY_ART[d['official'] + '.webp'] not in card[1] or d['outfit'] not in card[1]:
                 err(f'index.html: canonical outfit missing from {d["display"]} card')
     # All marked strings, including footer controls, need all three translations.
     i18n = re.search(r'const I18N = \{(.*?)\n\};', idx, re.S)
@@ -358,6 +370,8 @@ def check_html(out, site):
     sm = (out / 'sitemap.xml').read_text()
     if f'{site}tools.html' not in sm:
         err('sitemap missing tools.html')
+    if f'{site}studio.html' not in sm:
+        err('sitemap missing studio.html')
     if f'{site}favourites.html' not in sm:
         err('sitemap missing favourites.html')
     for d in DATA:
@@ -367,7 +381,7 @@ def check_html(out, site):
     if '<base href=' not in notfound:
         err('404.html needs a <base href> so nested URLs resolve assets')
     sw = (out / 'sw.js').read_text()
-    for needle in ('offline.html', 'tools.html', 'favourites.html', 'cache', 'fetch'):
+    for needle in ('offline.html', 'tools.html', 'favourites.html', 'studio.html', 'studio/app.js', 'cache', 'fetch'):
         if needle not in sw:
             err(f'sw.js missing {needle}')
     # generated copy must agree with the roster size

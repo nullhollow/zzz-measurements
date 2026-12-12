@@ -8,6 +8,7 @@ The card markup lives in tools/card.tmpl.html and is used twice:
 
 Both sides fill the same {{placeholders}}, so the markup cannot drift.
 """
+from reference import DISPLAY_ART
 import html
 from pathlib import Path
 
@@ -38,49 +39,10 @@ def height_line(d, unit='cm'):
     return f"{d['ftin_stature']} · {fmt(d['stature_cm'], d.get('precision_cm',1))} cm{head}"
 
 
-def thumb(d, size=None):
-    base = f"character_images/thumbs/{size + '/' if size else ''}{d['official']}.webp"
-    return base
-
-
-def card_sizes(d):
-    """CSS width of the art before the imgbox crops it.
-
-    Desktop art is height-driven (height:100%, width:auto), so a wide character
-    can render much wider than the 260 px card. Telling the browser the real
-    width makes it pick the full 1024 variant on 2x screens instead of upscaling
-    the 640 thumb. Phones use a 132x377 box with object-fit:cover.
-    """
-    ar = d.get('ar') or 0.6
-    mobile = max(132, round(ar * 377))
-    desktop = max(1, round(ar * 497))
-    return f'(max-width:560px) {mobile}px, {desktop}px'
-
-
-def media(d, sizes, art='official', lazy=True, priority=None):
-    """AVIF + WebP <picture> for official art; a plain crop for sheet mode."""
-    if art == 'sheet' and d.get('sheet_available',True):
-        return (f'<img loading="lazy" decoding="async" src="images/{d["img"]}.webp" '
-                f'data-fallback="character_images/{d["official"]}.webp" '
-                f'onerror="this.onerror=null;this.src=this.dataset.fallback" alt="">')
-    load = ' loading="lazy"' if lazy else ''
-    prio = f' fetchpriority="{priority}"' if priority else ''
-    slug = d['official']
-    base = 'character_images/thumbs'
+def media(d):
+    src = DISPLAY_ART[d['official'] + '.webp']
     dx = f' style="--dx:{d["dx"]}%"' if d.get('dx') is not None else ''
-    w320, w640 = d.get('w320', 320), d.get('w640', 640)
-    w1024, wfull = d.get('w1024', 1024), d.get('wfull', 1024)
-    avif = (f'{base}/avif/320/{slug}.avif {w320}w, '
-            f'{base}/avif/{slug}.avif {w640}w, '
-            f'{base}/avif/1024/{slug}.avif {w1024}w')
-    webp = (f'{base}/320/{slug}.webp {w320}w, '
-            f'{base}/{slug}.webp {w640}w, '
-            f'character_images/{slug}.webp {wfull}w')
-    return (f'<picture>'
-            f'<source type="image/avif" srcset="{avif}" sizes="{sizes}">'
-            f'<img{load}{prio} decoding="async" src="{base}/{slug}.webp" '
-            f'srcset="{webp}" sizes="{sizes}" alt=""{dx}>'
-            f'</picture>')
+    return f'<img loading="lazy" decoding="async" src="{esc(src)}" alt=""{dx}>'
 
 
 def chips_html(d):
@@ -113,9 +75,10 @@ def values(d, unit='cm', lang='en'):
         'name': esc(d['name']),
         'cmpAria': esc(f"Add {d['display']} to comparison"),
         'cmpIco': '+',
+        'feature': esc(d['uk']), 'featureLabel': 'UK',
         'cmpLbl': 'Compare',
         'href': f"characters/{d['slug']}.html",
-        'media': media(d, card_sizes(d)),
+        'media': media(d),
         'stick': stick,
         'display': esc(d['display']),
         'heightLine': esc(height_line(d, unit)),
