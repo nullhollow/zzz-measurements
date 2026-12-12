@@ -209,11 +209,16 @@ function toggleCompare(slug){
 }
 
 
-function showDialog(title,body){
+function closeButton(){
+  return `<button class="x" id="closeModal" aria-label="${t('close')}">✕</button>`;
+}
+function dialogHeading(title){
+  return `<div class="mhead"><h2 id="mTitle">${esc(title)}</h2><button class="btn" id="modalSettings">${t('settingsButton')}</button></div>`;
+}
+function showDialog(body){
   const modal=$('#modal'),overlay=$('#overlay');
   if(!overlay.classList.contains('open'))lastFocus=document.activeElement;
-  modal.innerHTML=`<button class="x" id="closeModal" aria-label="${t('close')}">✕</button>
-    <div class="mhead"><h2 id="mTitle">${esc(title)}</h2><button class="btn" id="modalSettings">${t('settingsButton')}</button></div>${body}`;
+  modal.innerHTML=body;
   overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
   document.body.classList.add('modal-open');modal.scrollTop=0;
   $('#closeModal').onclick=closeModal;$('#modalSettings').onclick=openSettings;
@@ -238,21 +243,33 @@ function openModal(slug,{section='stats',look}={}){
     <a class="btn" href="stage.html?${params}#stage">${t('artStage')} ↗</a>
     <a class="btn" href="${studio}#pass">${t('agentPass')} ↗</a>
     ${looks.length>1?`<a class="btn" href="${studio}#wardrobe">${t('outfitLab')} ↗</a>`:''}</div>`;
-  showDialog(nameOf(d),`<nav class="profile-nav">
+  showDialog(`<nav class="profile-nav">
     <button class="btn" data-step="-1" aria-label="${t('previousAgent')}">←</button>
     <div class="seg"><button data-section="stats">${t('statTab')}</button><button data-section="art">${t('artTab')}</button></div>
-    <button class="btn" data-step="1" aria-label="${t('nextAgent')}">→</button></nav>
-    <div class="mbody"><div class="mimg">
+    <button class="btn" data-step="1" aria-label="${t('nextAgent')}">→</button>${closeButton()}</nav>
+    <div class="profile-content">
+      <div class="mimg">
       ${looks.length>1?`<div class="ochips">${looks.map((l,i)=>`<button class="ochip${i===index?' on':''}" data-look="${i}" aria-pressed="${i===index}"><img alt="" src="${l.preview}">${esc(l.label||t('originalSkin'))}</button>`).join('')}</div>`:''}
       <div class="art-links"><button class="btn" id="viewOriginal">${t('viewOriginal')}</button>${actions}</div>
-      <img id="mimg" src="${current.file}" alt="${esc(nameOf(d))}"></div>
+      </div>
+      <button class="profile-portrait" style="--portrait-ink:${current.ink??d.stage.ink}">
+        <img id="mimg" width="${current.width}" height="${current.height}" src="${current.file}" alt="${esc(nameOf(d))}">
+      </button>
+      ${dialogHeading(nameOf(d))}
       <div class="mdata"><div class="active-metric"><span>${t('height')}</span><strong>${height(d)}</strong>
         ${d.stature_basis==='head'?`<small> · ${d.cm} cm ${t('charted')}</small>`:''}</div>
         ${agentInfoHTML(d)}${actions}<div class="art-links"><a class="btn" href="${charHref(d)}">${t('agentProfile')} ↗</a>
         <button class="btn" id="modalCompare"></button></div></div></div>`);
   $('#modal .agent-details').open=true;
-  setProfileSection(section);
-  for(const b of $$('#modal [data-section]'))b.onclick=()=>{setProfileSection(b.dataset.section);writeHash();};
+  const portrait=$('#modal .profile-portrait');
+  function showSection(next){
+    setProfileSection(next);
+    portrait.setAttribute('aria-label',t(next==='art'?'viewOriginal':'artTab')+' · '+nameOf(d));
+    $('#modal').scrollTop=0;
+    writeHash();
+  }
+  showSection(section);
+  for(const b of $$('#modal [data-section]'))b.onclick=()=>showSection(b.dataset.section);
   for(const b of $$('#modal [data-step]'))b.onclick=()=>moveProfile(Number(b.dataset.step));
   for(const b of $$('#modal [data-look]'))b.onclick=()=>{
     openModal(slug,{section:'art',look:+b.dataset.look});$('#modal .ochip.on').focus();
@@ -260,9 +277,9 @@ function openModal(slug,{section='stats',look}={}){
   $('#viewOriginal').onclick=()=>ArtworkViewer.open(looks.map(l=>({
     ...REFERENCE.art[l.preview.slice('character_images/faces/'.length)],label:nameOf(d)+' · '+(l.label||t('originalSkin'))
   })),I18N[state.lang],index);
-  $('#mimg').onclick=()=>{
+  portrait.onclick=()=>{
     if(mctx.section==='art')$('#viewOriginal').click();
-    else{setProfileSection('art');writeHash();}
+    else showSection('art');
   };
   const picked=()=>$('#modalCompare').textContent=state.compare.includes(slug)?'✓ '+t('added'):'+ '+t('compare');
   picked();$('#modalCompare').onclick=()=>{toggleCompare(slug);picked();};
@@ -274,7 +291,7 @@ function openCompare(){
   mctx=null;delete $('#modal').dataset.section;
   const list=state.compare.map(comparisonRecord),base=comparisonRecord(state.compareBase);
   const high=Math.max(...list.map(d=>d.stature_cm));
-  showDialog(t('compare'),`<div class="cmpwrap"><table class="cmptable" style="--table-width:${78+list.length*94}px">
+  showDialog(`${closeButton()}${dialogHeading(t('compare'))}<div class="cmpwrap"><table class="cmptable" style="--table-width:${78+list.length*94}px">
     <thead><tr><th>${t('name')}</th>${list.map((d,i)=>`<th><button id="column-${i}" class="column-agent" data-slot="${i}">${faceCrop(d)}${esc(nameOf(d))} ▾</button></th>`).join('')}</tr></thead>
     <tbody>${fields.map(k=>`<tr><th>${t(k)}</th>${list.map(d=>{
       if(k!=='height')return `<td>${esc(fact(d,k))}</td>`;

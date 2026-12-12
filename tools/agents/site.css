@@ -22,6 +22,36 @@
 .gallery a{max-width:122px;display:grid;gap:6px;font:14px var(--disp)}
 .gallery img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--panel)}
 .profile .active-metric strong,.mdata .active-metric strong{font-size:30px}
+#modal[data-section="stats"]{width:min(100%,520px);max-height:92dvh}
+#modal .profile-nav{
+ position:sticky;top:0;z-index:3;margin:0;padding:8px 10px;gap:6px;
+ background:var(--panel);border-bottom:1px solid var(--line)
+}
+#modal .profile-nav .x{position:static;margin-left:auto;flex:none}
+#modal .profile-nav .seg button{padding-inline:clamp(5px,2vw,13px);letter-spacing:.02em}
+#modal .profile-nav .seg{min-width:0}
+.profile-content{display:flex;flex-direction:column}
+.profile-content .mhead{padding:16px 18px 8px;align-items:center;border:0}
+.profile-content #mTitle{font-size:clamp(24px,6vw,34px);overflow-wrap:anywhere;text-wrap:balance}
+.profile-content .mdata{padding-top:6px}
+.profile-content .active-metric{margin-bottom:12px}
+.profile-content .agent-facts{margin-top:4px}
+.profile-content .agent-facts dd{overflow-wrap:anywhere}
+.profile-portrait{
+ display:block;width:100%;padding:0;border:0;overflow:hidden;cursor:zoom-in;
+ background:color-mix(in srgb,var(--panel) 90%,var(--portrait-ink));
+ background-image:radial-gradient(var(--line) .7px,transparent 1px);
+ background-size:6px 6px
+}
+.profile-portrait:focus-visible{outline:3px solid var(--acid);outline-offset:-3px}
+#modal .profile-portrait #mimg{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+#modal[data-section="stats"] .mimg{display:none}
+#modal[data-section="art"] .profile-content .mhead{order:-1}
+#modal[data-section="art"] .profile-portrait #mimg{max-height:78dvh}
+@media(max-width:360px){
+ #modal .profile-nav{gap:3px;padding:6px}
+ #modal .profile-nav .seg button{font-size:9px;padding-inline:4px}
+}
 .art-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-block:14px}
 .art-links .art-links{margin:0}
 .agent-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
