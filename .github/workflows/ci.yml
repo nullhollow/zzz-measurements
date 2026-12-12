@@ -42,6 +42,9 @@ jobs:
       - name: Theme preferences and palette contrast
         run: python3 tools/test_theme.py
 
+      - name: Verify the separate height and artwork edition
+        run: python3 tools/pack_site.py --edition agents --no-rebuild --out "$RUNNER_TEMP/zzz"
+
       - name: Rebuild is reproducible
         run: |
           git diff --stat

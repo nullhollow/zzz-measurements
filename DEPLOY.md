@@ -106,6 +106,23 @@ python3 tools/make_favicon.py     # SVG, ICO, PWA + maskable icons
 python3 tools/make_og.py          # 1200×630 social card (needs Chrome)
 ```
 
+## Publishing ZZZ Agents
+
+The public `nullhollow/zzz` repository serves the root of `main` at
+<https://nullhollow.github.io/zzz/>. It has independent history. Keep this repository's
+source, CSV, `docs/`, working files and Actions workflows out of that destination.
+
+1. Run `python3 tools/pack_site.py --edition agents --out build/zzz` with a fresh output
+   path. The production URL is the default for this edition. Use the pinned Pillow and Node.js
+   versions from CI. Inspect the generated site under the `/zzz/` path before publishing.
+2. Compare the build to the separate deployment checkout and sync only generated files.
+   Check the file list for obsolete assets, review the diff and publish only after approval.
+3. Follow the Pages build for `nullhollow/zzz` and verify the public roster, localized profiles,
+   gallery, Studio and offline reload. The only runtime dependency on the other site is the
+   existing `fonts/ZZZ-Hongmeng-web.woff2` URL. Verify it loads without copying it into `zzz`.
+
+The default pack command and `--edition measurements` still build `docs/` for the original site.
+
 ## 4. CI
 
 `.github/workflows/ci.yml` runs on every push/PR:

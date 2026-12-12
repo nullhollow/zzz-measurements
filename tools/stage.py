@@ -42,7 +42,7 @@ def record(row):
     return item
 
 
-def pack_stage(out, site, data):
+def pack_stage(out, site, data, *, font='fonts/ZZZ-Hongmeng-web.woff2'):
     dest = out / 'stage'
     dest.mkdir()
     for source in sorted((TOOLS / 'stage').iterdir()):
@@ -53,5 +53,6 @@ def pack_stage(out, site, data):
     pages = ['stage.html', 'colours.html']
     for page in pages:
         template = TOOLS / page.replace('.html', '.tmpl.html')
-        (out / page).write_text(template.read_text().replace('__SITE_URL__', site))
+        html = template.read_text().replace('__SITE_URL__', site)
+        (out / page).write_text(html.replace('fonts/ZZZ-Hongmeng-web.woff2', font))
     return pages + [p.relative_to(out).as_posix() for p in sorted(dest.iterdir())]

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13
+
+- Add [ZZZ Agents](https://nullhollow.github.io/zzz/) as a separate build for artwork, game profiles and height. The original site keeps all its existing data and tools.
+- Use height for the lineup, comparison tray, Stat Tuner and Photo Finish in the new edition. Keep tier lists and poster drafts separate between the two sites.
+
 ## 2026-12-12
 
 ### Stage and lenticular passes

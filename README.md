@@ -6,6 +6,19 @@ proportions and UK/US/EU bra sizing.
 
 Live site: <https://nullhollow.github.io/zzz-measurements/>
 
+## ZZZ Agents
+
+[ZZZ Agents](https://nullhollow.github.io/zzz/) is the separate artwork and height edition.
+Build it with `python3 tools/pack_site.py --edition agents --out build/zzz` in a fresh directory.
+It shares the roster, face crops, Studio, Stage, palettes, Favourites board and fonts.
+Only identity, artwork, game facts and height belong in this edition. It loads the existing
+Inpin font from the original Pages site. Saved boards, settings and offline caches are separate.
+
+`tools/agents_site.py` selects the allowed fields, assets and shared template sections.
+`tools/agents/` supplies the height-specific interaction code, styles and translations.
+`tools/test_agents.py` runs during packing and checks the generated pages and scripts.
+See [DEPLOY.md](DEPLOY.md) for the independent publication target.
+
 ## What is in here
 
 ```
