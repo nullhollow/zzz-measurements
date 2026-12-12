@@ -13,16 +13,16 @@ function readRoute(){
   if(metricKeys.includes(params.get('metric')))state.metric=params.get('metric');
   let language=params.get('lang');
   if(!language)try{language=localStorage.getItem('zzz-lang');}catch{}
-  state.language=['en','ja','zh'].includes(language)?language:'en';
+  state.language=['en','ja','zh','zh-Hant'].includes(language)?language:'en';
 }
 readRoute();
-const t=(en,ja,zh)=>({en,ja,zh})[state.language];
+const t=(en,ja,zh,hant)=>({en,ja,zh,'zh-Hant':hant})[state.language];
 const name=d=>d['name_'+state.language]||d.display;
 const metric=k=>({
-  height:t('Height','身長','身高'),bust:t('Bust','バスト','胸围'),waist:t('Waist','ウエスト','腰围'),
-  hip:t('Hips','ヒップ','臀围'),thigh:t('Thigh','太もも','大腿围')
+  height:t('Height','身長','身高','身高'),bust:t('Bust','バスト','胸围','胸圍'),waist:t('Waist','ウエスト','腰围','腰圍'),
+  hip:t('Hips','ヒップ','臀围','臀圍'),thigh:t('Thigh','太もも','大腿围','大腿圍')
 })[k];
-const unit=()=>t('cm','cm','厘米');
+const unit=()=>t('cm','cm','厘米','釐米');
 const usesMeasurements=scene=>scene==='tuner'||scene==='finish';
 let readings;
 async function loadReadings(){
@@ -36,8 +36,8 @@ const faction=d=>d.faction?.[state.language]||d.specialty?.[state.language]||nam
 const face=d=>'character_images/faces/'+d.official+'.webp';
 const portrait=d=>d.stage;
 const profile=d=>(state.language==='en'?'':state.language+'/')+'characters/'+d.slug+'.html';
-const dataCredit=()=>t('Data: modelmetrics.net','データ出典：modelmetrics.net','数据来源：modelmetrics.net');
-const closeLabel=()=>t('Close','閉じる','关闭');
+const dataCredit=()=>t('Data: modelmetrics.net','データ出典：modelmetrics.net','数据来源：modelmetrics.net','資料來源：modelmetrics.net');
+const closeLabel=()=>t('Close','閉じる','关闭','關閉');
 function focusStyle(focus,share=.23,eyes=.35){
   const [dx,y,faceWidth]=focus;
   const ratio=share*320/faceWidth;
@@ -46,7 +46,7 @@ function focusStyle(focus,share=.23,eyes=.35){
 function metrics(){
   return `<div class="metrics">${metricKeys.map(key=>`<button data-metric="${key}" aria-pressed="${state.metric===key}">${metric(key)}</button>`).join('')}</div>`;
 }
-const lookTitle=look=>look.label==='Original outfit'?t('Original outfit','初期衣装','初始服装'):look.label||t('Standard','通常衣装','默认服装');
+const lookTitle=look=>look.label==='Original outfit'?t('Original outfit','初期衣装','初始服装','初始服裝'):look.label||t('Standard','通常衣装','默认服装','初始服裝');
 const lookIndex=scene=>Math.max(scene==='wardrobe'?1:0,state.agent.looks.indexOf(state.look));
 function route(scene){
   const params=new URLSearchParams({lang:state.language,agent:state.agent.slug});
@@ -65,17 +65,17 @@ function sync(){
     link.href='stage.html?'+params+'#'+link.dataset.gallery;
   }
 }
-function pick(records,choose,heading=t('Select an agent','エージェントを選択','选择代理人')){
+function pick(records,choose,heading=t('Select an agent','エージェントを選択','选择代理人','選擇代理人')){
   const dialog=$('#picker');
   dialog.innerHTML=`<div class="dialog-head"><h2 id="pickTitle">${esc(heading)}</h2><button class="close" aria-label="${closeLabel()}">×</button></div>
-    <input type="search" aria-label="${t('Search','検索','搜索')}" placeholder="${t('Search by name or faction','名前・陣営で検索','搜索姓名或阵营')}">
+    <input type="search" aria-label="${t('Search','検索','搜索','搜尋')}" placeholder="${t('Search by name or faction','名前・陣営で検索','搜索姓名或阵营','搜尋姓名或陣營')}">
     <div class="result-list"></div>`;
   const input=dialog.querySelector('input'),list=dialog.querySelector('.result-list');
   function filter(){
     const q=input.value.trim().toLowerCase();
-    list.innerHTML=records.filter(d=>[d.slug,d.display,d.name_ja,d.name_zh,faction(d)].some(s=>s?.toLowerCase().includes(q))).map(d=>
+    list.innerHTML=records.filter(d=>[d.slug,d.display,d.name_ja,d.name_zh,d['name_zh-Hant'],faction(d)].some(s=>s?.toLowerCase().includes(q))).map(d=>
       `<button data-id="${d.slug}"><img loading="lazy" src="${face(d)}" alt=""><span>${esc(name(d))}</span></button>`).join('')||
-      `<p>${t('No matches','該当なし','没有匹配的代理人')}</p>`;
+      `<p>${t('No matches','該当なし','没有匹配的代理人','沒有匹配的代理人')}</p>`;
     list.scrollTop=0;
   }
   dialog.querySelector('.close').onclick=()=>dialog.close();

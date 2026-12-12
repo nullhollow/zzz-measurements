@@ -766,7 +766,13 @@
   <div id="activeFilters" class="active-filters"></div>
   <div class="wrap">
     <noscript><style>#grid{display:none}.controls,#settingsBtn{display:none}</style></noscript>
-    <section id="agentSelect" hidden><div id="selectedAgent"></div><div class="agent-selector"><div id="faceBank"></div></div></section>
+    <section id="agentSelect" hidden><div id="selectedAgent"></div><div class="agent-selector">
+      <button type="button" id="expandAgents" aria-expanded="false" aria-controls="faceBank">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>
+        <span></span>
+      </button>
+      <div id="faceBank"></div>
+    </div></section>
   <details id="leaders" class="leaders"><summary data-i18n="leaders">Leaders</summary><section class="podstrip" id="podstrip" aria-label="Roster leaders"></section></details>
     <div id="cardsView" hidden><div class="grid" id="grid">/*__CARDS__*/</div></div>
     <section id="plotView" hidden aria-label="Scatter plot">
@@ -808,7 +814,7 @@
     <div class="viewtoggle" id="cupSystemToggle"><button id="cup-uk" type="button" data-cup-system="uk" aria-pressed="true">UK</button><button id="cup-us" type="button" data-cup-system="us" aria-pressed="false">US</button><button id="cup-eu" type="button" data-cup-system="eu" aria-pressed="false">EU</button></div>
   </fieldset>
   <div class="settings-selects">
-    <label for="lang"><span data-i18n="language">Language</span><select id="lang"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label>
+    <label for="lang"><span data-i18n="language">Language</span><select id="lang"><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="zh-Hant">繁體中文</option></select></label>
     <label for="theme"><span data-i18n="theme">Theme</span><select id="theme"><option value="system" data-i18n="systemTheme">System</option><option value="dark" data-i18n="dark">Dark</option><option value="light" data-i18n="light">Light</option></select></label>
   </div>
   <button class="btn primary" id="settingsDone" type="button" data-i18n="doneSettings">Done</button>
@@ -1142,36 +1148,29 @@ const state = {q:"", cup:"all", shape:"all", balance:"all", thighs:"all", height
                gameMetric:"waist", gameBasis:"raw"};
 function nameOf(d){
   if(!d) return '';
-  return state.lang==='ja' ? (d.name_ja || d.display)
-       : state.lang==='zh' ? (d.name_zh || d.display)
-       : d.display;
+  return d['name_'+state.lang] || d.display;
 }
 function charHref(d){
-  const base = `characters/${d.slug}.html`;
-  return state.lang==='ja' ? `ja/${base}` : state.lang==='zh' ? `zh/${base}` : base;
+  return (state.lang==='en'?'':state.lang+'/')+`characters/${d.slug}.html`;
 }
 function descFor(d){
-  const u = state.unit==='cm' ? 'cm' : 'in';
-  const text=state.lang==='ja'?(d[`desc_ja_${u}`]||d[`desc_${u}`]||''):state.lang==='zh'?(d[`desc_zh_${u}`]||d[`desc_${u}`]||''):(d[`desc_${u}`]||'');
-  return text.replace('UK '+d.uk,cupText(d));
+  const key='desc_'+(state.lang==='en'?'':state.lang+'_')+state.unit;
+  return (d[key]||'').replace('UK '+d.uk,cupText(d));
 }
 function readFor(d){
-  return state.lang==='ja' ? (d.read_ja || d.read)
-       : state.lang==='zh' ? (d.read_zh || d.read)
-       : d.read || '';
+  return d['read_'+state.lang] || d.read || '';
 }
 function tagsFor(d){
   // tags are derived from the live percentiles; tagText() localizes the labels
   return d.tags || {};
 }
 function noteFor(d){
-  if(state.lang==='ja' && Object.prototype.hasOwnProperty.call(d,'notes_ja')) return d.notes_ja || '';
-  if(state.lang==='zh' && Object.prototype.hasOwnProperty.call(d,'notes_zh')) return d.notes_zh || '';
-  return d.notes || '';
+  return (state.lang==='en'?d.notes:d['notes_'+state.lang]) || '';
 }
 function tagText(v){
   if(state.lang==='ja') return ({Petite:'小柄',Mid:'中背',Tall:'高身長',Cinched:'くびれ',Average:'平均',Fuller:'しっかり',Compact:'コンパクト','Average-width':'平均的',Wide:'広め',Slim:'細め',Thick:'太め',Hourglass:'砂時計型',Balanced:'バランス型',Straight:'直線型','Top-heavy':'上半身寄り','Bottom-heavy':'下半身寄り','n/a':'計測なし'})[v] || v;
   if(state.lang==='zh') return ({Petite:'娇小',Mid:'中等',Tall:'高挑',Cinched:'纤细',Average:'适中',Fuller:'丰满',Compact:'窄胯','Average-width':'适中',Wide:'宽胯',Slim:'纤细',Thick:'丰满',Hourglass:'沙漏型',Balanced:'匀称型',Straight:'直线型','Top-heavy':'上围偏重','Bottom-heavy':'下围偏重','n/a':'无数据'})[v] || v;
+  if(state.lang==='zh-Hant') return ({Petite:'嬌小',Mid:'中等',Tall:'高挑',Cinched:'纖細',Average:'適中',Fuller:'豐滿',Compact:'窄胯','Average-width':'適中',Wide:'寬胯',Slim:'纖細',Thick:'豐滿',Hourglass:'沙漏型',Balanced:'勻稱型',Straight:'直線型','Top-heavy':'上圍偏重','Bottom-heavy':'下圍偏重','n/a':'無資料'})[v] || v;
   return v;
 }
 /*__ROSTER_SORT_JS__*/
@@ -1336,7 +1335,7 @@ function renderFilterPanel(){
 function filtered(ignoreRanges=false){
   const q = norm(state.q.trim());
   return DATA.filter(d=>{
-    if(q && !(norm(nameOf(d)).includes(q) || norm(d.name_ja||'').includes(q) || norm(d.name_zh||'').includes(q) || norm(d.display).includes(q) || d.aliases.some(a=>norm(a).includes(q)))) return false;
+    if(q && !(norm(nameOf(d)).includes(q) || norm(d.name_ja||'').includes(q) || norm(d.name_zh||'').includes(q) || norm(d['name_zh-Hant']||'').includes(q) || norm(d.display).includes(q) || d.aliases.some(a=>norm(a).includes(q)))) return false;
     if(!ignoreRanges)for(const m of RANGES) if(!inRange(d, m.k)) return false;
     if(state.cup!=="all" && d.cup_group!==state.cup) return false;
     if(state.shape!=="all" && d.shape!==state.shape) return false;
@@ -1570,9 +1569,10 @@ function renderPodium(){
 let mctx = {slug:null, src:"official", skin:false, more:null};
 let lastFocus = null;
 function rankword(p){
-  if(p==null) return state.lang==='ja'?'順位なし':state.lang==='zh'?'无排名':'unranked';
+  if(p==null) return state.lang==='ja'?'順位なし':state.lang==='zh-Hant'?'無排名':state.lang==='zh'?'无排名':'unranked';
   const x = p>=0.85 ? Math.max(1,Math.round((1-p)*100)) : Math.max(1,Math.round(p*100));
   if(state.lang==='ja') return p>=0.85?`上位${x}%`:p<=0.15?`下位${x}%`:'中位';
+  if(state.lang==='zh-Hant') return p>=0.85?`前${x}%`:p<=0.15?`後${x}%`:'中游';
   if(state.lang==='zh') return p>=0.85?`前${x}%`:p<=0.15?`后${x}%`:'中游';
   return p>=0.85?`top ${x}%`:p<=0.15?`bottom ${x}%`:'mid-pack';
 }
@@ -2002,7 +2002,7 @@ function applyLang(lang, doRender=true){
   $("#lang").value = state.lang;
   syncMeasurementSettings();
   const ml = $("#methodologyLink");
-  if(ml) ml.href = state.lang==='ja'?'ja/methodology.html':state.lang==='zh'?'zh/methodology.html':'methodology.html';
+  if(ml) ml.href = (state.lang==='en'?'':state.lang+'/')+'methodology.html';
   fillSort(); fillPlot(); renderFilterPanel();
   try{ localStorage.setItem("zzz-lang", state.lang); }catch(e){}
   if(doRender){

@@ -6,7 +6,7 @@ const categories=['faction','attribute','specialty'];
 const fields=['height',...categories,'rank','release','version'];
 const state={};
 const t=k=>I18N[state.lang][k], nameOf=d=>d['name_'+state.lang]||d.display;
-const isCm=()=>state.unit==='cm', USUF=()=>isCm()?(state.lang==='zh'?' 厘米':' cm'):({en:' in',ja:' インチ',zh:' 英寸'})[state.lang];
+const isCm=()=>state.unit==='cm', USUF=()=>isCm()?(({zh:' 厘米','zh-Hant':' 釐米'})[state.lang]||' cm'):({en:' in',ja:' インチ',zh:' 英寸','zh-Hant':' 英吋'})[state.lang];
 const fmt=(n,digits)=>Number(n.toFixed(digits)).toString();
 const height=d=>fmt(d.stature_cm/(isCm()?1:2.54),isCm()?d.precision_cm||1:1)+USUF();
 const fact=(d,k)=>refLabel(REFERENCE.agents[d.slug][k]);
@@ -89,7 +89,7 @@ function filtered(){
   const q=state.query.trim().toLowerCase();
   return DATA.filter(d=>categories.every(k=>!state[k]||REFERENCE.agents[d.slug][k]===state[k])
     &&(state.min==null||d.stature_cm>=state.min)&&(state.max==null||d.stature_cm<=state.max)
-    &&(!q||[d.display,d.name_ja,d.name_zh,d.slug,...d.aliases,...d.stage.looks.map(l=>l.label),...categories.map(k=>fact(d,k))]
+    &&(!q||[d.display,d.name_ja,d.name_zh,d['name_zh-Hant'],d.slug,...d.aliases,...d.stage.looks.map(l=>l.label),...categories.map(k=>fact(d,k))]
       .some(s=>s?.toLowerCase().includes(q))));
 }
 function localize(){

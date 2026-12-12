@@ -37,3 +37,20 @@ function openSkinPicker(agent, selected, labels, chooseLook) {
   picker.showModal();
   options.children[selected].focus();
 }
+
+// Vertical gestures scroll the page or the picker. Only a horizontal drag on the art changes agents.
+function bindRosterSwipe(stage,compact,step){
+  let start;
+  stage.addEventListener('pointerdown',e=>{
+    start=compact.matches&&e.isPrimary&&e.pointerType==='touch'&&
+      !e.target.closest('button,.agent-selector,.rack')?e:null;
+  });
+  stage.addEventListener('pointercancel',()=>{start=null;});
+  stage.addEventListener('pointerup',e=>{
+    const from=start;
+    start=null;
+    if(!from||from.pointerId!==e.pointerId)return;
+    const dx=e.clientX-from.clientX,dy=e.clientY-from.clientY;
+    if(Math.abs(dx)>=38&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);
+  });
+}

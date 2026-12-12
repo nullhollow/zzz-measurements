@@ -471,6 +471,8 @@ process.stdout.write(JSON.stringify(context.html(roster)));
         favourites = json.loads((ROOT / 'tools/favourites_i18n.json').read_text())
         agent_select = json.loads((ROOT / 'tools/agent_select_i18n.json').read_text())
         primary = set(TTFont(ROOT / 'fonts/ZZZ-Hongmeng-web.woff2').getBestCmap())
+        # The language menu and Studio contain all four scripts even on Japanese pages.
+        common = set(TTFont(ROOT / 'fonts/NotoSansTC-900-zh-Hant.woff2').getBestCmap())
         for lang, face in (('ja', 'NotoSansJP'), ('zh', 'NotoSansSC')):
             content = ''.join(strings[lang].values()) + ''.join(favourites[lang].values()) + ''.join(agent_select[lang].values())
             content += ''.join(p.read_text() for p in (ROOT / 'docs/studio').glob('*.js'))
@@ -484,14 +486,28 @@ process.stdout.write(JSON.stringify(context.html(roster)));
                 wanted.update(map(ord, '・見長開時'))
             for weight in ('var', '900'):
                 fallback = set(TTFont(ROOT / f'fonts/{face}-{weight}-{lang if lang == "zh" else "jp"}.woff2').getBestCmap())
-                self.assertFalse(wanted - (primary | fallback), ''.join(map(chr, sorted(wanted - (primary | fallback)))))
+                missing = wanted - (primary | fallback | common)
+                self.assertFalse(missing, ''.join(map(chr, sorted(missing))))
+                if lang == 'ja':
+                    self.assertTrue(set(map(ord, '・見長開時')) <= primary | fallback)
+
+    def test_traditional_font_coverage(self):
+        from traditional import traditional
+        fonts = ['ZZZ-Hongmeng-web', 'NotoSansTC-900-zh-Hant']
+        covered = {code for name in fonts for code in TTFont(ROOT / 'fonts' / f'{name}.woff2').getBestCmap()}
+        text = ''.join(p.read_text() for p in (ROOT / 'docs/zh-Hant').rglob('*.html'))
+        for filename in ('agent_select_i18n', 'explorer_i18n', 'favourites_i18n', 'roster_sort_i18n'):
+            labels = json.loads((ROOT / f'tools/{filename}.json').read_text())['zh']
+            text += ''.join(traditional(labels).values())
+        missing = {c for c in text if 0x3400 <= ord(c) <= 0x9fff and ord(c) not in covered}
+        self.assertFalse(missing, ''.join(sorted(missing)))
 
     def test_stage_font_coverage(self):
-        # Each Stage bundle includes both Japanese and Simplified Chinese strings.
-        paths = [ROOT / 'docs/colours.html', ROOT / 'docs/stage.html', *(ROOT / 'docs/stage').glob('*.js')]
+        # Artwork bundles include Japanese and both Chinese scripts.
+        paths = [*(ROOT / 'docs/studio').glob('*.js'), ROOT / 'docs/colours.html', ROOT / 'docs/stage.html', *(ROOT / 'docs/stage').glob('*.js')]
         used = {ord(c) for p in paths for c in p.read_text()
                 if 0x3000 <= ord(c) <= 0x30ff or 0x3400 <= ord(c) <= 0x9fff or 0xff00 <= ord(c) <= 0xffef}
-        fonts = ['ZZZ-Hongmeng-web', 'NotoSansJP-900-jp', 'NotoSansSC-900-zh']
+        fonts = ['ZZZ-Hongmeng-web', 'NotoSansJP-900-jp', 'NotoSansSC-900-zh', 'NotoSansTC-900-zh-Hant']
         covered = {code for name in fonts for code in TTFont(ROOT / 'fonts' / f'{name}.woff2').getBestCmap()}
         self.assertFalse(used - covered, ''.join(map(chr, sorted(used - covered))))
 

@@ -1,7 +1,7 @@
 # Deploying ZZZ Female Measurements
 
-Everything the site needs lives in **`docs/`** — the roster and tools pages, 162 static
-character pages (54 agents × English/Japanese/Simplified Chinese), three
+Everything the site needs lives in **`docs/`** — the roster and tools pages, 216 static
+character pages (54 agents × English/Japanese/Simplified Chinese/Traditional Chinese), four
 methodology/FAQ pages, the dataset exports, WebP artwork, bundled fonts, icons, the
 service worker and the crawler files. Nothing else in the repository is served.
 
@@ -15,7 +15,7 @@ docs/
   colours.html             agent palette
   methodology.html         method, classes, FAQ
   characters/*.html        54 English profiles
-  ja/, zh/                 localized profiles + methodology
+  ja/, zh/, zh-Hant/       localized profiles + methodology
   data/                    measurements.json · measurements.csv · schema.json
   offline.html             service-worker fallback
   sw.js                    versioned cache
@@ -30,7 +30,7 @@ docs/
   character_images/        58 portraits + 26 outfit renders + responsive thumbs/ + 54 native face crops + 26 outfit previews
 ```
 
-≈ **905 files / 172.5 MiB**.
+≈ **962 files / 174.9 MiB**.
 
 ## 1. Set the URL
 
@@ -155,7 +155,7 @@ search-console verification files (`google*.html`, `BingSiteAuth.xml`, `yandex_*
 * JSON-LD: `WebSite`, `WebPage`, `Dataset` (with `dateModified`, `distribution`,
   `measurementTechnique`, rights), `ItemList`, `ProfilePage` + `Person`,
   `BreadcrumbList`, `FAQPage`
-* 162 static profile pages (EN/JA/ZH) plus three methodology pages in the sitemap
+* 216 static profile pages (EN/JA/zh-Hans/zh-Hant) plus four methodology pages in the sitemap
 * a `<noscript>` table and 54 pre-rendered cards, so crawlers and no-JS visitors get
   every measurement
 * local Inpin Hongmengti with CJK glyph fallbacks, full-resolution display masters, on-demand face crops and lazy loading below the fold

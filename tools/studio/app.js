@@ -12,10 +12,10 @@ window.addEventListener('resize',syncDensity);
 $('.skip').onclick=e=>{e.preventDefault();root.focus();};
 const scenes={tuner,wardrobe,finish,pass};
 const titles=()=>({
-  tuner:t('Stat tuner','チューナー','调频台'),wardrobe:t('Outfit lab','衣装ラボ','试衣间'),
-  finish:t('Photo finish','順位レース','排位赛'),pass:t('Agent pass','パス発行','代理人证')
+  tuner:t('Stat tuner','チューナー','调频台','調頻台'),wardrobe:t('Outfit lab','衣装ラボ','试衣间','試衣間'),
+  finish:t('Photo finish','順位レース','排位赛','排位賽'),pass:t('Agent pass','パス発行','代理人证','代理人證')
 });
-const ideaLabel=()=>t('Guide','使い方','指南');
+const ideaLabel=()=>t('Guide','使い方','指南','指南');
 const catalog=$('#catalog');
 $('#ideas').onclick=()=>{
   catalog.innerHTML=`<div class="dialog-head"><h2 id="catalogTitle">${ideaLabel()}</h2><button class="close" aria-label="${closeLabel()}">×</button></div>`+
@@ -38,14 +38,14 @@ async function render(){
   document.documentElement.dataset.scene=scene;
   document.title=titles()[scene]+' · ZZZ Studio';
   $('#lang').value=state.language;
-  $('#lang').setAttribute('aria-label',t('Language','言語','语言'));
-  $('#backLabel').textContent=t('Agents','一覧','代理人');
-  $('.skip').textContent=t('Skip to Studio','スタジオへ移動','跳转到工作室');
+  $('#lang').setAttribute('aria-label',t('Language','言語','语言','語言'));
+  $('#backLabel').textContent=t('Agents','一覧','代理人','代理人');
+  $('.skip').textContent=t('Skip to Studio','スタジオへ移動','跳转到工作室','跳轉到工作室');
   $('#ideas').textContent=ideaLabel();
   $('nav').innerHTML=Object.entries(titles()).map(([key,label])=>`<a href="${route(key)}" data-scene="${key}" ${scene===key?'aria-current="page"':''}>${label}</a>`).join('');
   const prefix=state.language==='en'?'':state.language+'/';
   $('footer').innerHTML=measured?`<span>ZZZ Measurements　/　Art © HoYoverse</span>
-    <a id="method" href="${prefix}methodology.html">${t('Methodology','測定方法','测量方法')}</a>
+    <a id="method" href="${prefix}methodology.html">${t('Methodology','測定方法','测量方法','測量方法')}</a>
     <a id="source" href="https://modelmetrics.net/" target="_blank" rel="noopener">${dataCredit()} ↗</a>`:
     '<span>Art © HoYoverse</span>';
   cleanup=scenes[scene]();

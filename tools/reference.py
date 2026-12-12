@@ -1,9 +1,15 @@
 """Cited game metadata and source-original gallery records, separate from measurements."""
 import json
 from pathlib import Path
+from traditional import traditional
 TOOLS=Path(__file__).resolve().parent
 REFERENCE=json.loads((TOOLS/'reference.json').read_text())
 LABELS=json.loads((TOOLS/'reference_labels.json').read_text())
+names = json.loads((TOOLS / 'localized_names.json').read_text())
+for slug, facts in REFERENCE['agents'].items():
+    facts['official']['zh-Hant'] = names[slug]['source_zh-Hant']
+for labels in LABELS.values():
+    labels['zh-Hant'] = traditional(labels['zh'])
 VIEWER_KEYS=['originalViewer','previousArt','nextArt','zoomArt','fitArt','backgroundArt','neutralArt','light','dark','close','loadingArt','failedArt','downloadOriginal','sourceOriginal','retryArt','artCredit']
 def label(value,lang,unknown):return LABELS.get(value,{}).get(lang,value) if value else unknown
 

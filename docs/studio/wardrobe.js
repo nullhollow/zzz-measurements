@@ -11,19 +11,19 @@ function wardrobe(){
       <div class="photo left-photo"><img decoding="async" style="${focusStyle(base.focus,.163,.34)}" src="${base.file}" alt=""><span class="photo-label"></span></div>
       <div class="photo right-photo"><div class="outfit-layer"></div><span class="photo-label"></span></div>
       <div id="seam"><span>‹ ›</span></div>
-      <input type="range" id="wipe" min="0" max="100" value="${split}" aria-label="${t('Reveal outfit','衣装の表示幅','服装对比滑块')}">
+      <input type="range" id="wipe" min="0" max="100" value="${split}" aria-label="${t('Reveal outfit','衣装の表示幅','服装对比滑块','服裝比較滑塊')}">
     </div>
     <aside class="press">
-      <div class="kicker">${t('Outfit lab','衣装ラボ','试衣间')}</div>
+      <div class="kicker">${t('Outfit lab','衣装ラボ','试衣间','試衣間')}</div>
       <h1><button class="change" id="model">${esc(name(d))}</button></h1>
       <div class="looks">${d.looks.slice(1).map((look,i)=>`<button data-look="${i+1}"><span class="contact"><img alt="" src="${look.preview}"></span>${esc(lookTitle(look))}</button>`).join('')}</div>
       <div class="modes">
         <button id="twin"></button>
         <button id="align"></button>
-        <button id="hold">${t('Hold for original','長押しで通常衣装','按住看原装')}</button>
+        <button id="hold">${t('Hold for original','長押しで通常衣装','按住看原装','按住看原始造型')}</button>
       </div>
-      <a class="pass-link" data-scene="pass"><span class="zzz-logo" aria-hidden="true"></span>${t('Make agent pass','パスを発行','制作代理人证')}<span aria-hidden="true">↗</span></a>
-      <a class="gallery-link" data-gallery="looks" href="stage.html#looks">${t('Lookbook','ルックブック','造型册')} ↗</a>
+      <a class="pass-link" data-scene="pass"><span class="zzz-logo" aria-hidden="true"></span>${t('Make agent pass','パスを発行','制作代理人证','制作代理人證')}<span aria-hidden="true">↗</span></a>
+      <a class="gallery-link" data-gallery="looks" href="stage.html#looks">${t('Lookbook','ルックブック','造型册','造型冊')} ↗</a>
     </aside></section>`;
   const proof=$('.proof'),input=$('#wipe');
   const layer=$('.outfit-layer');
@@ -44,7 +44,7 @@ function wardrobe(){
     catch(error){
       if(pending!==alt||!layer.isConnected)return;
       layer.removeAttribute('aria-busy');
-      $('.right-photo .photo-label').textContent=t('Tap to retry','タップで再試行','点击重试');
+      $('.right-photo .photo-label').textContent=t('Tap to retry','タップで再試行','点击重试','點選重試');
       return;
     }
     if(pending!==alt||!layer.isConnected)return;
@@ -58,8 +58,8 @@ function wardrobe(){
     proof.dataset.crop=crop;
     proof.style.setProperty('--split',split+'%');
     input.hidden=mode==='twin';
-    $('#twin').textContent=mode==='wipe'?t('Side by side','並べる','并排'):t('Wipe','スライド','滑动对比');
-    $('#align').textContent=crop==='eyes'?t('Full art','全身','全身'):t('Align eyes','目線を揃える','对齐眼睛');
+    $('#twin').textContent=mode==='wipe'?t('Side by side','並べる','并排','並排'):t('Wipe','スライド','滑动对比','滑動比較');
+    $('#align').textContent=crop==='eyes'?t('Full art','全身','全身','全身'):t('Align eyes','目線を揃える','对齐眼睛','對齊眼睛');
     $('#hold').disabled=mode==='twin';
   }
   $('#model').onclick=()=>pick(pool,next=>{

@@ -2,6 +2,10 @@
 
 ## 2026-12-13
 
+- Browse mobile portraits in a rounded square side rail on the roster and Stage. Swipe the art to change agents or open the grid to pick by name.
+- Place the desktop Top 5 picker beside the poster, match the angle of its panels and give full names room to wrap.
+- Choose 繁體中文 or 简体中文 on either site. Traditional Chinese includes profiles, tools, Studio, Stage and Favourites.
+
 - Set Kafka’s debut to version 3.4 and her scheduled release to January 1, 2027.
 - Add [ZZZ Agents](https://nullhollow.github.io/zzz/) as a separate build for artwork, game profiles and height. The original site keeps all its existing data and tools.
 - Use height for the lineup, comparison tray, Stat Tuner and Photo Finish in the new edition. Keep tier lists and poster drafts separate between the two sites.

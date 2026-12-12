@@ -31,12 +31,12 @@
   <script src="stage/roster.js"></script>
   <script>
     const lang = new URLSearchParams(location.search).get('lang');
-    const locale = ['ja','zh'].includes(lang) ? lang : 'en';
+    const locale = ['ja','zh','zh-Hant'].includes(lang) ? lang : 'en';
     const name = d => locale === 'en' ? d.display : d['name_'+locale];
     document.documentElement.lang = locale;
     document.querySelector('.brand').href = 'stage.html?lang='+locale+'#stage';
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-    document.querySelector('.brand span').textContent = {en:'Stage colours',ja:'ステージカラー',zh:'舞台配色'}[locale];
+    document.querySelector('.brand span').textContent = {en:'Stage colours',ja:'ステージカラー',zh:'舞台配色','zh-Hant':'舞台配色'}[locale];
     for (const d of [...roster].sort((a,b) => name(a).localeCompare(name(b),locale))) {
       const link = document.createElement('a');
       link.href = 'stage.html?lang='+locale+'&agent='+d.slug+'#stage';

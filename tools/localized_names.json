@@ -3,328 +3,436 @@
   "ja": "アリス・タイムフィールド",
   "zh": "爱丽丝·泰姆菲尔德",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=156728",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=156728"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=156728",
+  "zh-Hant": "愛麗絲·泰姆菲爾德",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=156728"
  },
  "anby": {
   "ja": "アンビー・デマラ",
   "zh": "安比·德玛拉",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=102103",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=102103"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=102103",
+  "zh-Hant": "安比·德瑪拉",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=102103"
  },
  "aria": {
   "ja": "アリア",
   "zh": "爱芮",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=161792",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=161792"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=161792",
+  "zh-Hant": "愛芮",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=161792"
  },
  "aria_construct": {
   "ja": "アリア",
   "zh": "爱芮",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=161792",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=161792"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=161792",
+  "zh-Hant": "愛芮",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=161792"
  },
  "astra_yao": {
   "ja": "アストラ・ヤオ",
   "zh": "耀嘉音",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=127387",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=127387"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=127387",
+  "zh-Hant": "耀嘉音",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=127387"
  },
  "belle": {
   "ja": "リン",
   "zh": "铃",
   "source_ja": "https://zenless-zone-zero.fandom.com/wiki/Belle",
-  "source_zh": "https://zenless-zone-zero.fandom.com/wiki/Belle"
+  "source_zh": "https://zenless-zone-zero.fandom.com/wiki/Belle",
+  "zh-Hant": "鈴",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/news/163803"
  },
  "burnice": {
   "ja": "バーニス",
   "zh": "柏妮思",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=125214",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=125214"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=125214",
+  "zh-Hant": "柏妮思",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=125214"
  },
  "caesar": {
   "ja": "キング・シーザー",
   "zh": "凯撒·金",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=125210",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=125210"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=125210",
+  "zh-Hant": "凱撒·金",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=125210"
  },
  "cissia": {
   "ja": "シーシィア",
   "zh": "希希芙",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=162680",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=162680"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=162680",
+  "zh-Hant": "希希芙",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=162680"
  },
  "claret": {
   "ja": "クラレッタ・フリンツ",
   "zh": "克拉蕾·弗林特",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=165587",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=165587"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=165587",
+  "zh-Hant": "克拉蕾·弗林特",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=165587"
  },
  "corin": {
   "ja": "カリン・ウィクス",
   "zh": "可琳·威克斯",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=102477",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=102477"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=102477",
+  "zh-Hant": "可琳·威克斯",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=102477"
  },
  "dialyn": {
   "ja": "ダイアリン",
   "zh": "琉音",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=160142",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=160142"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=160142",
+  "zh-Hant": "琉音",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=160142"
  },
  "ellen_joe": {
   "ja": "エレン・ジョー",
   "zh": "艾莲·乔",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=113671",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=113671"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=113671",
+  "zh-Hant": "艾蓮·喬",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=113671"
  },
  "evelyn": {
   "ja": "イヴリン・シェヴァリエ",
   "zh": "伊芙琳·舒瓦利耶",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=127403",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=127403"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=127403",
+  "zh-Hant": "伊芙琳·舒瓦利耶",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=127403"
  },
  "grace": {
   "ja": "グレース・ハワード",
   "zh": "格莉丝·霍华德",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=113532",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=113532"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=113532",
+  "zh-Hant": "格莉絲·霍華德",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=113532"
  },
  "jane_doe": {
   "ja": "ジェーン・ドゥ",
   "zh": "简·杜",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=124675",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=124675"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=124675",
+  "zh-Hant": "簡·杜",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=124675"
  },
  "ju_fufu": {
   "ja": "橘福福",
   "zh": "橘福福",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=155659",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=155659"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=155659",
+  "zh-Hant": "橘福福",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=155659"
  },
  "koleda": {
   "ja": "クレタ・ベロボーグ",
   "zh": "珂蕾妲·贝洛伯格",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=102708",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=102708"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=102708",
+  "zh-Hant": "珂蕾妲·貝洛伯格",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=102708"
  },
  "lucia": {
   "ja": "リュシア",
   "zh": "卢西娅",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=158985",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=158985"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=158985",
+  "zh-Hant": "盧西婭",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=158985"
  },
  "lucy": {
   "ja": "ルーシー",
   "zh": "露西",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=124308",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=124308"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=124308",
+  "zh-Hant": "露西",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=124308"
  },
  "miyabi": {
   "ja": "星見雅",
   "zh": "星见雅",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=103379",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=103379"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=103379",
+  "zh-Hant": "星見雅",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=103379"
  },
  "nangong_yu": {
   "ja": "南宮羽",
   "zh": "南宫羽",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=162652",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=162652"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=162652",
+  "zh-Hant": "南宮羽",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=162652"
  },
  "nekomata": {
   "ja": "猫宮又奈",
   "zh": "猫宫又奈",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=102427",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=102427"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=102427",
+  "zh-Hant": "貓宮又奈",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=102427"
  },
  "nicole": {
   "ja": "ニコ・デマラ",
   "zh": "妮可·德玛拉",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=102183",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=102183"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=102183",
+  "zh-Hant": "妮可·德瑪拉",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=102183"
  },
  "norma": {
   "ja": "ノルムー・ホローウェル",
   "zh": "诺姆·霍洛维尔",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=163786",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=163786"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=163786",
+  "zh-Hant": "諾姆·霍洛維爾",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=163786"
  },
  "orphie": {
   "ja": "オルペウス＆「鬼火」",
   "zh": "奥菲丝&「鬼火」",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=157833",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=157833"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=157833",
+  "zh-Hant": "奧菲絲&「鬼火」",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=157833"
  },
  "phoenix": {
   "ja": "フィオニー・レファエラ",
   "zh": "菲欧妮·蕾法爱菈",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=166075",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=166075"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=166075",
+  "zh-Hant": "菲歐妮·蕾法愛菈",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=166075"
  },
  "piper": {
   "ja": "パイパー・ウィール",
   "zh": "派派·韦尔",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=124310",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=124310"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=124310",
+  "zh-Hant": "派派·韋爾",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=124310"
  },
  "promeia": {
   "ja": "プロメイア",
   "zh": "普罗米娅",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=163316",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=163316"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=163316",
+  "zh-Hant": "普羅米婭",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=163316"
  },
  "pulchra": {
   "ja": "プルクラ・フェリーニ",
   "zh": "波可娜·费雷尼",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=129637",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=129637"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=129637",
+  "zh-Hant": "波可娜·費雷尼",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=129637"
  },
  "qingyi": {
   "ja": "青衣",
   "zh": "青衣",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=124660",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=124660"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=124660",
+  "zh-Hant": "青衣",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=124660"
  },
  "remielle": {
   "ja": "レミエール・ダン",
   "zh": "蕾米埃尔·丹",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=164866",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=164866"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=164866",
+  "zh-Hant": "蕾米埃爾·丹",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=164866"
  },
  "rina": {
   "ja": "アレクサンドリナ・セバスチャン",
   "zh": "亚历山德丽娜·莎芭丝缇安",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=113612",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=113612"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=113612",
+  "zh-Hant": "亞歷山德麗娜·莎芭絲緹安",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=113612"
  },
  "roxy": {
   "ja": "ロクシー・イフリータ・プライス",
   "zh": "洛克茜·伊芙莉塔·普莱斯",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=165591",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=165591"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=165591",
+  "zh-Hant": "洛克茜·伊芙莉塔·普萊斯",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=165591"
  },
  "seed": {
   "ja": "「シード」",
   "zh": "「席德」",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=157829",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=157829"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=157829",
+  "zh-Hant": "「席德」",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=157829"
  },
  "sigrid": {
   "ja": "シグリッド・ドゥ・ラズール",
   "zh": "希格莉德·德拉叙尔",
   "source_ja": "https://zenless-zone-zero.fandom.com/wiki/Sigrid_de_L%27Azur",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=164897"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=164897",
+  "zh-Hant": "希格莉德·德拉敘爾",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=164897"
  },
  "soldier_11": {
   "ja": "「11号」",
   "zh": "11号",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=102292",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=102292"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=102292",
+  "zh-Hant": "11號",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=102292"
  },
  "soukaku": {
   "ja": "蒼角",
   "zh": "苍角",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=103295",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=103295"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=103295",
+  "zh-Hant": "蒼角",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=103295"
  },
  "sunna": {
   "ja": "千夏",
   "zh": "千夏",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=161791",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=161791"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=161791",
+  "zh-Hant": "千夏",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=161791"
  },
  "trigger": {
   "ja": "「トリガー」",
   "zh": "「扳机」",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=129638",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=129638"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=129638",
+  "zh-Hant": "「扳機」",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=129638"
  },
  "velina": {
   "ja": "ヴェリナ・エガード",
   "zh": "维琳娜·艾嘉德",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=163785",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=163785"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=163785",
+  "zh-Hant": "維琳娜·艾嘉德",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=163785"
  },
  "vivian": {
   "ja": "ビビアン",
   "zh": "薇薇安",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=154605",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=154605"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=154605",
+  "zh-Hant": "薇薇安",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=154605"
  },
  "yanagi": {
   "ja": "月城柳",
   "zh": "月城柳",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=126040",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=126040"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=126040",
+  "zh-Hant": "月城柳",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=126040"
  },
  "ye_shunguang": {
   "ja": "葉瞬光",
   "zh": "叶瞬光",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=160762",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=160762"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=160762",
+  "zh-Hant": "葉瞬光",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=160762"
  },
  "yi_xuan": {
   "ja": "儀玄",
   "zh": "仪玄",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=155654",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=155654"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=155654",
+  "zh-Hant": "儀玄",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=155654"
  },
  "yidhari": {
   "ja": "イドリー",
   "zh": "伊德海莉",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=158997",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=158997"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=158997",
+  "zh-Hant": "伊德海莉",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=158997"
  },
  "yuzuha": {
   "ja": "浮波柚葉",
   "zh": "浮波柚叶",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=156729",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=156729"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=156729",
+  "zh-Hant": "浮波柚葉",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=156729"
  },
  "zhao": {
   "ja": "照",
   "zh": "照",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=160758",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=160758"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=160758",
+  "zh-Hant": "照",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=160758"
  },
  "zhu_yuan": {
   "ja": "朱鳶",
   "zh": "朱鸢",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=122782",
-  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=122782"
+  "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=122782",
+  "zh-Hant": "朱鳶",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=122782"
  },
  "eldreda_sunbringer": {
   "ja": "エルダ・サンブリンガー",
   "zh": "艾尔妲·挽昼",
   "source_ja": "https://x.com/ZZZ_JP/status/2113481791285710863",
   "source_zh": "https://t.bilibili.com/1196948116998193184",
-  "source_en": "https://x.com/ZZZ_EN/status/2062838088066359500"
+  "source_en": "https://x.com/ZZZ_EN/status/2062838088066359500",
+  "zh-Hant": "艾爾妲·挽晝",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/news/167559"
  },
  "kafka": {
   "ja": "カフカ",
   "zh": "卡芙卡",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/main?catchSpider=1&page=news",
-  "source_zh": "https://zzz.mihoyo.com/m/character"
+  "source_zh": "https://zzz.mihoyo.com/m/character",
+  "zh-Hant": "卡芙卡",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=166635"
  },
  "cecilia": {
   "ja": "セシリア・ローレイ",
   "zh": "塞西莉亚·罗蕾",
   "source_ja": "https://zenless.hoyoverse.com/ja-jp/character?id=167498",
   "source_zh": "https://zenless.hoyoverse.com/zh-cn/character?id=167498",
-  "source_en": "https://zenless.hoyoverse.com/en-us/character?id=167498"
+  "source_en": "https://zenless.hoyoverse.com/en-us/character?id=167498",
+  "zh-Hant": "塞西莉亞·羅蕾",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/character?id=167498"
  },
  "dracaene_sunbringer": {
   "ja": "ドラキナ・サンブリンガー",
   "zh": "德蕾琪娜·挽昼",
   "source_ja": "https://zenless.hoyoverse.com/m/ja-jp/news/167559",
   "source_zh": "https://zenless.hoyoverse.com/zh-cn/news/167559",
-  "source_en": "https://zenless.hoyoverse.com/en-us/news/167559"
+  "source_en": "https://zenless.hoyoverse.com/en-us/news/167559",
+  "zh-Hant": "德蕾琪娜·挽晝",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/news/167559"
  },
  "lindverne_sunbringer": {
   "ja": "リンドヴェルヌ・サンブリンガー",
   "zh": "林德薇恩·挽昼",
   "source_ja": "https://zenless.hoyoverse.com/m/ja-jp/news/167559",
   "source_zh": "https://zenless.hoyoverse.com/zh-cn/news/167559",
-  "source_en": "https://zenless.hoyoverse.com/en-us/news/167559"
+  "source_en": "https://zenless.hoyoverse.com/en-us/news/167559",
+  "zh-Hant": "林德薇恩·挽晝",
+  "source_zh-Hant": "https://zenless.hoyoverse.com/zh-tw/news/167559"
  }
 }

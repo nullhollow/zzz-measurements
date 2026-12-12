@@ -15,17 +15,23 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = {
+    'tc': 'https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf',
     'jp': 'https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf',
     'zh': 'https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf',
     'dela': 'https://raw.githubusercontent.com/google/fonts/main/ofl/delagothicone/DelaGothicOne-Regular.ttf',
 }
 
 
-def used_chars(lang):
+def used_chars(lang, site=ROOT / "docs"):
     chars = set()
-    paths = [*(ROOT / 'docs' / lang).rglob('*.html'), ROOT / 'docs/index.html', ROOT / 'docs/tools.html', ROOT / 'docs/favourites.html',
-             ROOT / 'docs/studio.html', *(ROOT / 'docs/studio').glob('*.js'),
-             ROOT / 'docs/stage.html', ROOT / 'docs/colours.html', *(ROOT / 'docs/stage').glob('*.js')]
+    paths = [*(site / lang).rglob('*.html'), site / 'index.html', site / 'tools.html', site / 'favourites.html',
+             site / 'studio.html', *(site / 'studio').glob('*.js'),
+             site / 'stage.html', site / 'colours.html', *(site / 'stage').glob('*.js')]
+    if lang == 'zh-Hant':
+        from traditional import traditional
+        agents = (ROOT / 'tools/agents/labels.json').read_text()
+        chars.update(ch for ch in traditional(agents) if 0x3400 <= ord(ch) <= 0x9fff)
+        paths.extend([ROOT / 'tools/agents/roster.js', ROOT / 'tools/agents_site.py'])
     for path in paths:
         for ch in path.read_text(errors='ignore'):
             o = ord(ch)
@@ -71,3 +77,5 @@ if __name__ == '__main__':
     write_subset(sources['dela'], ja, 'DelaGothicOne-jp.woff2')
     write_subset(sources['zh'], zh, 'NotoSansSC-var-zh.woff2', (400, 900))
     write_subset(sources['zh'], zh, 'NotoSansSC-900-zh.woff2', 900)
+
+    write_subset(sources['tc'], used_chars('zh-Hant'), 'NotoSansTC-900-zh-Hant.woff2', 900)

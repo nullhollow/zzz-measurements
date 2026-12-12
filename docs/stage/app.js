@@ -8,14 +8,14 @@ const scenes = ['stage', 'looks', 'detail', 'pass'];
 const choose = slug => bySlug.get(slug);
 const pad = n => String(n).padStart(2,'0');
 const escapeText = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const lang = ['en','ja','zh'].includes(query.get('lang')) ? query.get('lang') : 'en';
-const t = (en, ja, zh) => ({en,ja,zh})[lang];
-const name = d => t(d.display, d.name_ja, d.name_zh);
+const lang = ['en','ja','zh','zh-Hant'].includes(query.get('lang')) ? query.get('lang') : 'en';
+const t = (en, ja, zh, hant) => ({en,ja,zh,'zh-Hant':hant})[lang];
+const name = d => d['name_'+lang]||d.display;
 const faction = d => d.faction?.[lang] || d.specialty?.[lang] || '';
-const lookName = look => look.label || t('Standard','通常衣装','默认服装');
+const lookName = look => look.label || t('Standard','通常衣装','默认服装','初始服裝');
 const titles = {
-  stage: t('Stage','ステージ','舞台'), looks: t('Lookbook','ルックブック','造型册'),
-  detail: t('Detail','拡大鏡','细节'), pass: t('Agent Pass','パス','代理人证')
+  stage: t('Stage','ステージ','舞台','舞台'), looks: t('Lookbook','ルックブック','造型册','造型冊'),
+  detail: t('Detail','拡大鏡','细节','細節'), pass: t('Agent Pass','パス','代理人证','代理人證')
 };
 const selected = {stage:choose('kafka'), looks:choose('belle'), detail:choose('miyabi'), pass:choose('remielle')};
 const defaultLook = {stage:0, looks:0, detail:0, pass:1};
@@ -43,7 +43,7 @@ function roll(el, frames, ms = 170) {
   return el.animate(frames, {duration:ms, easing:'cubic-bezier(.19,.77,.26,1)'});
 }
 function selector() {
-  return `<select id="agent" aria-label="${t('Agent','エージェント','代理人')}">${[...options(current)].sort((a,b) => name(a).localeCompare(name(b),lang)).map(d =>
+  return `<select id="agent" aria-label="${t('Agent','エージェント','代理人','代理人')}">${[...options(current)].sort((a,b) => name(a).localeCompare(name(b),lang)).map(d =>
     `<option value="${d.slug}" ${selected[current] === d ? 'selected':''}>${escapeText(name(d))}</option>`).join('')}</select>`;
 }
 function setLookControls(group, d, set) {
@@ -99,10 +99,10 @@ function show() {
   setNav();
   $('#status').textContent = '';
   $('#hint').textContent = {
-    stage:t('Choose a portrait or use the arrow keys','顔写真か矢印キーで選択','点选头像或用方向键切换'),
-    looks:t('Open any panel','見たい衣装を選択','点选任意造型'),
-    detail:t('Drag the frame or use the arrow keys','枠をドラッグ、または矢印キーで移動','拖动取景框或使用方向键'),
-    pass:t('Drag across the pass','パスを左右にドラッグ','左右拖动卡片')
+    stage:t('Choose a portrait or use the arrow keys','顔写真か矢印キーで選択','点选头像或用方向键切换','點選頭像或用方向鍵切換'),
+    looks:t('Open any panel','見たい衣装を選択','点选任意造型','點選任意造型'),
+    detail:t('Drag the frame or use the arrow keys','枠をドラッグ、または矢印キーで移動','拖动取景框或使用方向键','拖曳取景框或使用方向鍵'),
+    pass:t('Drag across the pass','パスを左右にドラッグ','左右拖动卡片','左右拖曳卡片')
   }[current];
   $('#replay').hidden = reduced.matches;
   ({stage,looks,detail,pass})[current](selected[current]);
@@ -120,7 +120,7 @@ function show() {
 }
 function openCatalog() {
   const panel = $('#catalog');
-  panel.innerHTML = `<div class="catalog-head"><h1 id="ideasTitle">${$('#ideas').textContent}</h1><button>${t('Close','閉じる','关闭')}</button></div>` +
+  panel.innerHTML = `<div class="catalog-head"><h1 id="ideasTitle">${$('#ideas').textContent}</h1><button>${t('Close','閉じる','关闭','關閉')}</button></div>` +
     scenes.map((scene,i) => `<section><a href="${address(scene)}">${titles[scene]} ↗</a><ol>${ideas[scene].map((idea,k) =>
       `<li><b>${pad(i*4+k+1)}</b><span>${t(...idea)}</span></li>`).join('')}</ol></section>`).join('');
   panel.onclick = e => { if (e.target.closest('button,a') || e.target === panel) panel.close(); };
@@ -129,22 +129,22 @@ function openCatalog() {
 }
 function start() {
   html.lang = lang;
-  $('.brand span').textContent = t('Agents','一覧','代理人');
+  $('.brand span').textContent = t('Agents','一覧','代理人','代理人');
   $('nav').innerHTML = scenes.map(id => `<a href="#${id}">${titles[id]}</a>`).join('');
   $('#language').value = lang;
-  $('#language').ariaLabel = t('Language','言語','语言');
+  $('#language').ariaLabel = t('Language','言語','语言','語言');
   $('#language').onchange = e => {
     const url = new URL(location.href);
     url.searchParams.set('lang',e.target.value);
     location.assign(url);
   };
-  $('#ideas').textContent = t('Guide','使い方','指南');
-  $('#colours').textContent = t('Colours','配色','配色');
+  $('#ideas').textContent = t('Guide','使い方','指南','指南');
+  $('#colours').textContent = t('Colours','配色','配色','配色');
   $('#colours').href = 'colours.html?lang='+lang;
-  $('#skip').textContent = t('Skip to artwork','立ち絵へ移動','跳转到立绘');
+  $('#skip').textContent = t('Skip to artwork','立ち絵へ移動','跳转到立绘','跳轉到立繪');
   $('#skip').onclick = e => {e.preventDefault();root.focus();};
   $('#ideas').onclick = openCatalog;
-  $('#replay').textContent = t('Replay motion','動きを再生','重播动效');
+  $('#replay').textContent = t('Replay motion','動きを再生','重播动效','重播動效');
   $('#replay').onclick = () => replay?.();
   document.addEventListener('click',e=>{
     const link = e.target.closest('nav a,#catalog a');
@@ -199,22 +199,35 @@ function bindDrag(el, move, finish) {
 let changeStage;
 function stage(d) {
   html.style.setProperty('--stage-ink',d.looks[defaultLook.stage].ink ?? d.ink);
-  const skinsLabel = t('Skins','衣装','皮肤');
-  const skinName = (a,i) => i ? lookName(a.looks[i]) : t('Original skin','初期衣装','原装');
+  const skinsLabel = t('Skins','衣装','皮肤','造型');
+  const skinName = (a,i) => i ? lookName(a.looks[i]) : t('Original skin','初期衣装','原装','原始造型');
   const first = ['evelyn','grace','cecilia','yanagi','kafka','caesar','miyabi','remielle','promeia','nicole','eldreda_sunbringer','belle'];
   const order = [...first.map(choose),...roster.filter(a => !first.includes(a.slug))];
   root.innerHTML = `<section class="stage artwork" data-stock="${print}">
     <div class="sheet"></div>
-    <div class="rack"><div class="bank">${order.map(a =>
+    <div class="rack"><button id="expandStage" aria-controls="stageBank" aria-expanded="false" aria-label="${t('Agents','エージェント','代理人','代理人')}"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>${order.length}</button><div class="bank" id="stageBank">${order.map(a =>
       `<button class="tile" data-slug="${a.slug}" aria-label="${escapeText(name(a))}" tabindex="-1">
         <span><img alt="" decoding="async" data-src="${a.looks[0].preview}" style="--side:${a.side};--zoom:${a.side/a.window}"></span>
         <b><span>${escapeText(name(a))}</span></b>
       </button>`).join('')}<div class="frame"></div></div></div>
     </section><div class="controls">${selector()}
     <button id="skins" aria-haspopup="dialog" hidden><img alt="">${skinsLabel}</button>
-    <div class="switch stocks">${button('ink',t('Ink','インク','油墨'),print==='ink')}${button('press',t('Paper','紙','纸张'),print==='press')}${button('plain',t('Classic','元の背景','经典'),print==='plain')}</div>
-    <button id="solo" aria-pressed="${solo}">${t('Art only','立ち絵のみ','仅立绘')}</button></div>`;
+    <div class="switch stocks">${button('ink',t('Ink','インク','油墨','油墨'),print==='ink')}${button('press',t('Paper','紙','纸张','紙張'),print==='press')}${button('plain',t('Classic','元の背景','经典','經典'),print==='plain')}</div>
+    <button id="solo" aria-pressed="${solo}">${t('Art only','立ち絵のみ','仅立绘','僅立繪')}</button></div>`;
   const zone = $('.stage'), bank = $('.bank'), frame = $('.frame'), tiles = [...bank.querySelectorAll('.tile')];
+  const compact=matchMedia('(max-width:800px)'), expand=$('#expandStage');
+  const expanded=()=>expand.getAttribute('aria-expanded')==='true';
+  function showGrid(open){
+    expand.setAttribute('aria-expanded',String(open));
+    if(visible)follow(visible,false);
+  }
+  const collapse=()=>showGrid(false);
+  compact.addEventListener('change',collapse);
+  expand.onclick=()=>showGrid(!expanded());
+  bindRosterSwipe(zone,compact,step=>{
+    const next=order[order.indexOf(selected.stage)+step];
+    if(next)switchTo(next);
+  });
   const inbox = new IntersectionObserver(entries => {
     for (const item of entries) if(item.isIntersecting) {
       const image = item.target.querySelector('img');
@@ -229,7 +242,7 @@ function stage(d) {
   skins.onclick = () => {
     const a = selected.stage;
     openSkinPicker(a,defaultLook.stage,{
-      title:skinsLabel, original:skinName(a,0), close:t('Close','閉じる','关闭')
+      title:skinsLabel, original:skinName(a,0), close:t('Close','閉じる','关闭','關閉')
     }, index=>switchTo(a,index));
   };
   function follow(tile, animate) {
@@ -240,6 +253,10 @@ function stage(d) {
     if(animate && prior.width && Math.abs(end.top-prior.top)<bank.clientHeight) {
       const dy = prior.top-end.top, dx = prior.left-end.left-dy*new DOMMatrix(getComputedStyle(bank).transform).c;
       roll(frame,[{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],145);
+    }
+    if(compact.matches){
+      bank.scrollTop = tile.offsetTop + (tile.offsetHeight-bank.clientHeight)/2;
+      return;
     }
     if(tile.offsetTop < bank.scrollTop+6) bank.scrollTop = tile.offsetTop-6;
     else if(tile.offsetTop+tile.offsetHeight+6 > bank.scrollTop+bank.clientHeight)
@@ -288,7 +305,7 @@ function stage(d) {
     catch (error) {
       if (img !== pending) return;
       pending = null;
-      $('#status').textContent = $('#hint').textContent = t('Could not open image','画像を開けません','无法打开图片');
+      $('#status').textContent = $('#hint').textContent = t('Could not open image','画像を開けません','无法打开图片','無法打開圖片');
       zone.removeAttribute('aria-busy');
       if(displayed) selectStage(displayed.agent,displayed.index);
       return;
@@ -311,6 +328,7 @@ function stage(d) {
     entry();
   }
   function toggleSolo() {
+    if(expanded())collapse();
     zone.classList.toggle('solo',solo);
     $('.rack').inert = solo;
     $('#solo').setAttribute('aria-pressed',solo);
@@ -318,6 +336,7 @@ function stage(d) {
   changeStage = switchTo;
   bank.onclick = e => {
     const tile = e.target.closest('.tile');
+    if(tile&&expanded())collapse();
     if(tile && tile !== visible) switchTo(choose(tile.dataset.slug));
   };
   $('.stocks').onclick = e => {
@@ -330,15 +349,16 @@ function stage(d) {
   };
   $('#solo').onclick = () => { solo = !solo; toggleSolo(); };
   keys = e => {
+    if(e.key==='Escape'&&expanded()){collapse();expand.focus();return;}
     if (e.key === 'Escape' && solo) {solo = false; toggleSolo(); return;}
     shiftByKey(e,order.length,order.indexOf(selected.stage),i=>{
       switchTo(order[i]);
       if(!solo && bank.contains(document.activeElement)) visible.focus({preventScroll:true});
-    },3);
+    },compact.matches&&!expanded()?1:3);
   };
   const observer = new ResizeObserver(() => follow(visible,false));
   observer.observe(bank);
-  cleanup = () => { observer.disconnect(); inbox.disconnect(); pending = null; };
+  cleanup = () => { compact.removeEventListener('change',collapse); observer.disconnect(); inbox.disconnect(); pending = null; };
   toggleSolo();
   switchTo(d,defaultLook.stage);
 }
@@ -355,7 +375,7 @@ function looks(d) {
       </button>`).join('')}
     </div></section>
     <div class="controls">${selector()}
-    <div class="switch lens">${button('crop',t('Portrait','アップ','肖像'),lens==='crop')}${button('fit',t('Full length','全身','全身'),lens==='fit')}${button('strip',t('Eye lines','目元','眼神'),lens==='strip')}</div></div>`;
+    <div class="switch lens">${button('crop',t('Portrait','アップ','肖像','肖像'),lens==='crop')}${button('fit',t('Full length','全身','全身','全身'),lens==='fit')}${button('strip',t('Eye lines','目元','眼神','眼神'),lens==='strip')}</div></div>`;
   const book = $('.book'), folds = [...book.querySelectorAll('.fold')];
   // Use the smallest native face as the ceiling so the eye strips share a scale.
   book.style.setProperty('--shared-face',Math.min(...d.looks.map(o => o.height*o.focus[2]/320)));
@@ -392,16 +412,16 @@ function looks(d) {
 
 function detail(d) {
   root.innerHTML = `<section class="artwork viewer">
-    <div class="proof"><div class="finder" tabindex="0" role="group" aria-label="${t('Move the frame with the arrow keys','矢印キーで枠を移動','用方向键移动取景框')}">
+    <div class="proof"><div class="finder" tabindex="0" role="group" aria-label="${t('Move the frame with the arrow keys','矢印キーで枠を移動','用方向键移动取景框','用方向鍵移動取景框')}">
       <img alt="${escapeText(name(d))}"><span class="reticle"></span></div></div>
     <div class="detail-window">
       <div class="enlargement"><img alt=""></div>
-      <div class="detail-label"><span id="dimensions"></span><button id="ratio" aria-label="${t('Toggle 50% or 100%','50%と100%の切り替え','切换 50% 和 100%')}"></button></div>
+      <div class="detail-label"><span id="dimensions"></span><button id="ratio" aria-label="${t('Toggle 50% or 100%','50%と100%の切り替え','切换 50% 和 100%','切換 50% 和 100%')}"></button></div>
     </div></section>
     <div class="controls">${selector()}
-      <select id="look" aria-label="${t('Outfit','衣装','服装')}"></select>
-      <div class="switch paper">${button('ivory',t('Ivory','生成り','米白'),paper==='ivory')}${button('dark',t('Black','黒','黑'),paper==='dark')}</div>
-      <button id="center">${t('Find face','顔に戻す','回到面部')}</button></div>`;
+      <select id="look" aria-label="${t('Outfit','衣装','服装','服裝')}"></select>
+      <div class="switch paper">${button('ivory',t('Ivory','生成り','米白','米白'),paper==='ivory')}${button('dark',t('Black','黒','黑','黑'),paper==='dark')}</div>
+      <button id="center">${t('Find face','顔に戻す','回到面部','回到面部')}</button></div>`;
   const view = $('.viewer'), source = $('.finder'), frame = $('.reticle'), windowEl = $('.enlargement');
   let look, x, y, w, h, request, zoom = 1;
   function update() {
@@ -473,10 +493,10 @@ function detail(d) {
 }
 
 function pass(d) {
-  const labels = [t('First look','最初の衣装','造型一'),t('Second look','別の衣装','造型二')];
-  const gyroLabel = t('Phone tilt','端末の傾き','体感倾斜');
+  const labels = [t('First look','最初の衣装','造型一','造型一'),t('Second look','別の衣装','造型二','造型二')];
+  const gyroLabel = t('Phone tilt','端末の傾き','体感倾斜','體感傾斜');
   const touch = navigator.maxTouchPoints > 0 || matchMedia('(any-pointer: coarse)').matches;
-  const tiltLabel = touch ? t('Swap looks','衣装を切り替え','切换造型') : t('Tilt pass','傾ける','翻动卡片');
+  const tiltLabel = touch ? t('Swap looks','衣装を切り替え','切换造型','切換造型') : t('Tilt pass','傾ける','翻动卡片','翻動卡片');
   root.innerHTML = `<section class="artwork light-table">
     <div class="mount"><div class="ticket">
       <div class="laminate">
@@ -488,12 +508,12 @@ function pass(d) {
       </div>
     </div></div>
     <div class="scrub"><button id="first">${labels[0]}</button>
-      <input id="tilt" type="range" min="0" max="100" value="0" aria-label="${t('Tilt the pass','パスを傾ける','倾斜卡片')}">
+      <input id="tilt" type="range" min="0" max="100" value="0" aria-label="${t('Tilt the pass','パスを傾ける','倾斜卡片','傾斜卡片')}">
       <button id="second">${labels[1]}</button></div>
     </section>
     <div class="controls">${selector()}<select id="look" aria-label="${labels[1]}"></select>
       <div class="pass-actions">
-        <a id="printPass" href="studio.html#pass">${t('Print pass','パスを印刷','打印通行证')} ↗</a>
+        <a id="printPass" href="studio.html#pass">${t('Print pass','パスを印刷','打印通行证','打印通行證')} ↗</a>
         <button id="turn">${tiltLabel}</button>
         <button id="gyro" aria-pressed="false" ${touch && !reduced.matches ? '' : 'hidden'}>${gyroLabel}</button>
       </div></div>`;
@@ -549,9 +569,9 @@ function pass(d) {
       slide(+(value >= .5));
       return;
     }
-    const missing = t('No tilt signal. Drag the pass.','傾きを検出できません。ドラッグで操作できます。','未检测到方向信号，可拖动卡片。');
-    const denied = t('Motion access denied. Drag the pass.','モーションが許可されていません。ドラッグで操作できます。','未获运动权限，可拖动卡片。');
-    if(!window.isSecureContext) return manual(t('Phone tilt needs HTTPS.','傾き操作にはHTTPSが必要です。','体感倾斜需要 HTTPS。'));
+    const missing = t('No tilt signal. Drag the pass.','傾きを検出できません。ドラッグで操作できます。','未检测到方向信号，可拖动卡片。','未檢測到方向信號，可拖曳卡片。');
+    const denied = t('Motion access denied. Drag the pass.','モーションが許可されていません。ドラッグで操作できます。','未获运动权限，可拖动卡片。','未獲運動權限，可拖曳卡片。');
+    if(!window.isSecureContext) return manual(t('Phone tilt needs HTTPS.','傾き操作にはHTTPSが必要です。','体感倾斜需要 HTTPS。','體感傾斜需要 HTTPS。'));
     if(!window.DeviceOrientationEvent) return manual(missing);
     if(typeof DeviceOrientationEvent.requestPermission === 'function') {
       gyro.disabled = true;
@@ -571,9 +591,9 @@ function pass(d) {
     restingSide = +(value >= .5);
     mount.classList.add('sensing');
     gyro.setAttribute('aria-pressed',true);
-    gyro.textContent = t('Tilt on','傾きオン','体感已开启');
-    turn.textContent = t('Recenter','基準を合わせる','重新校准');
-    hint.textContent = t('Tilt in any direction','好きな方向に傾けてください','向任意方向倾斜手机');
+    gyro.textContent = t('Tilt on','傾きオン','体感已开启','體感已開啟');
+    turn.textContent = t('Recenter','基準を合わせる','重新校准','重新校准');
+    hint.textContent = t('Tilt in any direction','好きな方向に傾けてください','向任意方向倾斜手机','向任意方向傾斜手機');
     sensor = trackPassTilt(pose,() => manual(missing));
   };
   function slide(end) {

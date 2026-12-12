@@ -20,7 +20,7 @@ def agent(d):
     choices.extend((o['file'], o['label']) for o in d['outfits'])
     facts = REFERENCE['agents'][d['slug']]
     return {
-        **{k: d[k] for k in ('slug', 'official', 'display', 'name_ja', 'name_zh')},
+        **{k: d[k] for k in ('slug', 'official', 'display', 'name_ja', 'name_zh', 'name_zh-Hant')},
         'stage': stage, 'focus': focus,
         'faction': LABELS.get(facts['faction']), 'attribute': LABELS.get(facts['attribute']),
         'specialty': LABELS.get(facts['specialty']),

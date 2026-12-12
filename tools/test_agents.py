@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXCLUDED = re.compile(r'modelmetrics|measurements?|bust|waist|thigh|(?:\b|_)(?:hip[s]?|cup|band_cm|whr|whtr|hourglass)(?:\b|_)|胸围|腰围|臀围|罩杯|大腿|カップ|バスト|ウエスト|ヒップ|太もも', re.I)
+EXCLUDED = re.compile(r'modelmetrics|measurements?|bust|waist|thigh|(?:\b|_)(?:hip[s]?|cup|band_cm|whr|whtr|hourglass)(?:\b|_)|胸[围圍]|腰[围圍]|臀[围圍]|罩杯|大腿|カップ|バスト|ウエスト|ヒップ|太もも', re.I)
 
 
 def verify(out, rows, assets):
@@ -36,7 +36,7 @@ def verify(out, rows, assets):
         assert r['stage']['file'] in assets
         assert r['stage']['looks'][0]['label'] is None, r['slug']
         assert 'character_images/thumbs/320/' + r['official'] + '.webp' in assets
-        for lang in ('', 'ja/', 'zh/'):
+        for lang in ('', 'ja/', 'zh/', 'zh-Hant/'):
             profile = (out / lang / 'characters' / (r['slug'] + '.html')).read_text()
             assert str(r['stature_cm']) + ' cm' in profile and 'hreflang' in profile
         for look in r['stage']['looks']:
@@ -56,5 +56,5 @@ def verify(out, rows, assets):
     sw = (out / 'sw.js').read_text()
     for entry in json.loads(sw.split('const SHELL = ')[1].split(';')[0]):
         assert entry == FONT or (out / entry).exists(), entry
-    print(f'{len(assets)} identical assets, {len(roster)*3} localized profiles, '
+    print(f'{len(assets)} identical assets, {len(roster)*4} localized profiles, '
           f'{sum(len(r["stage"]["looks"]) for r in roster)} looks, restricted fields absent')

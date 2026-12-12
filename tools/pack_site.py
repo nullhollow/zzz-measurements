@@ -137,7 +137,7 @@ def service_worker(out, html, tools_html, favourites_html, studio_files, *, shar
         digest.update((out / name).read_bytes())
     version = digest.hexdigest()[:10]
     fonts = sorted(p.name for p in (ROOT / 'fonts').glob('*.woff2')
-                   if p.name.startswith(('ZZZ-Hongmeng-', 'NotoSansJP-', 'NotoSansSC-')))
+                   if p.name.startswith(('ZZZ-Hongmeng-', 'NotoSansJP-', 'NotoSansSC-', 'NotoSansTC-')))
     shell = ['./', 'index.html', 'tools.html', 'favourites.html', 'methodology.html', 'offline.html', 'manifest.webmanifest',
              'favicon.svg', 'favicon.ico', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
              'fonts/fonts.css', 'data/measurements.json'] + [f'fonts/{f}' for f in fonts]
@@ -256,7 +256,7 @@ self.addEventListener('fetch', event => {{
 
 def sitemap(site):
     pages = ['', 'tools.html', 'favourites.html', 'studio.html', 'stage.html', 'colours.html', 'methodology.html'] + [f"characters/{d['slug']}.html" for d in DATA]
-    for lang in ('ja', 'zh'):
+    for lang in ('ja', 'zh', 'zh-Hant'):
         pages += [f'{lang}/methodology.html'] + [f"{lang}/characters/{d['slug']}.html" for d in DATA]
     items = '\n'.join(
         f'  <url><loc>{site}{p}</loc><lastmod>{META["data_updated"]}</lastmod>'
@@ -385,7 +385,7 @@ def main():
     if pages.returncode:
         sys.exit(f'build_pages.py failed:\n{pages.stdout}\n{pages.stderr}')
     print('  ' + [l for l in pages.stdout.strip().splitlines() if l][-1])
-    files += sum(1 for _ in (out / 'characters').glob('*.html')) + sum(1 for _ in (out / 'ja' / 'characters').glob('*.html')) + sum(1 for _ in (out / 'zh' / 'characters').glob('*.html')) + 8
+    files += sum(1 for _ in out.glob('**/characters/*.html')) + 9
 
     # service worker + crawler files
     (out / 'sw.js').write_text(service_worker(out, html, tools_html, favourites_html, studio_files))

@@ -10,19 +10,19 @@ function tuner(){
       <h1><button id="radioName"></button></h1>
       ${metrics()}
       <div class="frequency"><output id="frequency" for="needle"></output><span>${unit()}</span><img id="tuneFace" hidden alt=""></div>
-      <div class="radio-actions"><button class="action" id="pin"></button><a class="quiet" id="profile">${t('Profile','プロフィール','资料')} ↗</a></div>
+      <div class="radio-actions"><button class="action" id="pin"></button><a class="quiet" id="profile">${t('Profile','プロフィール','资料','資料')} ↗</a></div>
       <div id="reference" aria-live="polite"></div>
     </div>
     <div class="receiver">
       <div class="ruler-head">
-        <span>${t('Drag to tune','ドラッグして調整','拖动调节')}</span>
+        <span>${t('Drag to tune','ドラッグして調整','拖动调节','拖曳調節')}</span>
         <span id="matches"></span>
       </div>
       <div class="station">
-        <button id="prev" aria-label="${t('Previous stop','前の目盛り','上一档')}">‹</button>
+        <button id="prev" aria-label="${t('Previous stop','前の目盛り','上一档','上一檔')}">‹</button>
         <div class="tape"><div id="ticks"></div><div id="dots"></div><div id="pinMark"></div>
           <input type="range" id="needle" step="any"></div>
-        <button id="next" aria-label="${t('Next stop','次の目盛り','下一档')}">›</button>
+        <button id="next" aria-label="${t('Next stop','次の目盛り','下一档','下一檔')}">›</button>
       </div>
       <div id="film"></div>
     </div></section>`;
@@ -107,14 +107,14 @@ function tuner(){
     const label=$('#radioName');
     label.textContent=name(d);
     label.classList.toggle('long',name(d).length>12);
-    label.title=t('Change agent','エージェントを変更','更换代理人');
+    label.title=t('Change agent','エージェントを変更','更换代理人','更換代理人');
     $('#radioFaction').textContent=faction(d);
     $('#frequency').textContent=format(n);
     $('#profile').href=profile(d);
     const count=groups.get(n).length;
-    $('#matches').textContent=t(`${count} at ${format(n)} cm`,`同じ値のエージェント ${count}名`,`${format(n)} 厘米 · ${count} 人`);
+    $('#matches').textContent=t(`${count} at ${format(n)} cm`,`同じ値のエージェント ${count}名`,`${format(n)} 厘米 · ${count} 人`,`${format(n)} 釐米 · ${count} 人`);
     $('#prev').disabled=index===0;$('#next').disabled=index===stops.length-1;
-    $('#pin').textContent=pin?t('Unpin','固定を解除','取消固定'):t('Pin as reference','基準に固定','设为基准');
+    $('#pin').textContent=pin?t('Unpin','固定を解除','取消固定','取消固定'):t('Pin as reference','基準に固定','设为基准','設為基准');
     $('#pin').setAttribute('aria-pressed',String(!!pin));
     $('#reference').textContent=pin?name(pin)+'   /   '+(value(pin)==null?'—':delta(n-value(pin))+' '+unit()):'';
     $('#pinMark').hidden=!pin||value(pin)==null;

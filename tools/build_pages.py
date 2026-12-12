@@ -20,6 +20,7 @@ import html
 import json
 from functools import cache
 from pathlib import Path
+from traditional import traditional
 from urllib.parse import quote
 from PIL import Image
 from reference import DISPLAY_ART, REFERENCE, VIEWER_KEYS, artwork_items, label as reference_label
@@ -169,7 +170,7 @@ a{color:var(--acid)}
 .top a{text-decoration:none;color:var(--dim)}
 .top a:hover{color:var(--acid)}
 .home-brand{display:inline-flex;align-items:center;gap:8px}.home-brand .zzz-logo{width:22px}.top b{font-family:var(--num);color:var(--acid)}
-.langnav{display:flex;gap:10px;margin-left:auto}.langnav a{text-decoration:none}.langnav a[data-lang]{color:var(--dim)}.langnav a:hover{color:var(--acid);opacity:1}.langnav a.on{color:var(--acid);opacity:1}
+.langnav{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}.langnav a{text-decoration:none}.langnav a[data-lang]{color:var(--dim)}.langnav a:hover{color:var(--acid);opacity:1}.langnav a.on{color:var(--acid);opacity:1}
 main{max-width:1100px;margin:0 auto;padding:22px 20px 60px}
 .hero{display:grid;grid-template-columns:min(340px,38vw) 1fr;gap:26px;align-items:center;
   border-bottom:1px solid var(--line);padding-bottom:24px}
@@ -226,6 +227,7 @@ footer .rule{border-top:1px solid var(--line);padding-top:14px}
 .faq dd{margin:4px 0 0;color:var(--concrete)}
 .small{font-size:11px;color:var(--dim2)}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero img{max-width:320px}
+  .top{flex-wrap:wrap}.top .langnav{order:3;flex-basis:100%;justify-content:space-between}
   .grid2{grid-template-columns:1fr}}
 @media(max-width:360px){h1{font-size:27px;overflow-wrap:anywhere}}
 @media print{body{background:#fff;color:#000}.top,footer,.nav,.btns{display:none}
@@ -272,7 +274,8 @@ def head(title, desc, canonical, og_image, extra_ld='', prefix='../', lang='en',
   <nav class="langnav" aria-label="{p['language']}">
     <a href="{prefix}{path}" data-lang="en" class="{ 'on' if lang=='en' else ''}" onclick="try{{localStorage.setItem('zzz-lang','en')}}catch(e){{}}">EN</a>
     <a href="{prefix}ja/{path}" data-lang="ja" class="{ 'on' if lang=='ja' else ''}" onclick="try{{localStorage.setItem('zzz-lang','ja')}}catch(e){{}}">日本語</a>
-    <a href="{prefix}zh/{path}" data-lang="zh" class="{ 'on' if lang=='zh' else ''}" onclick="try{{localStorage.setItem('zzz-lang','zh')}}catch(e){{}}">中文</a>
+    <a href="{prefix}zh/{path}" data-lang="zh" class="{ 'on' if lang=='zh' else ''}" onclick="try{{localStorage.setItem('zzz-lang','zh')}}catch(e){{}}">简体中文</a>
+    <a href="{prefix}zh-Hant/{path}" data-lang="zh-Hant" class="{ 'on' if lang=='zh-Hant' else ''}" onclick="try{{localStorage.setItem('zzz-lang','zh-Hant')}}catch(e){{}}">繁體中文</a>
   </nav>
   <span>{p['top'].format(n=N)}</span>
 </header>
@@ -335,6 +338,7 @@ def character_page(d, prev_d, next_d, lang='en'):
         ('en', SITE + f"characters/{d['slug']}.html"),
         ('ja', SITE + f"ja/characters/{d['slug']}.html"),
         ('zh-Hans', SITE + f"zh/characters/{d['slug']}.html"),
+        ('zh-Hant', SITE + f"zh-Hant/characters/{d['slug']}.html"),
         ('x-default', SITE + f"characters/{d['slug']}.html"),
     ]
     if lang == 'en':
@@ -343,6 +347,8 @@ def character_page(d, prev_d, next_d, lang='en'):
         title = f"{nm}の寸法 — 身長・バスト・ウエスト・ヒップ | ZZZ"
     else:
         title = f"{nm}的三围 — 身高、胸围、腰围、臀围 | ZZZ"
+    if lang == 'zh-Hant':
+        title = traditional(title)
     desc = profile_summary(d, lang)
     og = SITE + DISPLAY_ART[d['official'] + '.webp']
     ld = {
@@ -355,7 +361,7 @@ def character_page(d, prev_d, next_d, lang='en'):
              "mainEntity": {"@id": canonical + "#person"},
              "about": {"@type": "VideoGame", "name": "Zenless Zone Zero"}},
             {"@type": "Person", "@id": canonical + "#person", "name": nm,
-             "alternateName": [d['display'], d.get('name_ja'), d.get('name_zh')],
+             "alternateName": [d['display'], d.get('name_ja'), d.get('name_zh'), d.get('name_zh-Hant')],
              "description": profile_cm, "image": og,
              "additionalProperty": [
                  {"@type": "PropertyValue", "name": label, "value": value, "unitText": "cm"}
@@ -632,6 +638,10 @@ for _lang in PAGE:
     ])
 
 
+PAGE['zh-Hant'] = traditional(PAGE['zh'])
+METHOD['zh-Hant'] = traditional(METHOD['zh'])
+
+
 def methodology_page(lang='en'):
     p = PAGE[lang]
     m = METHOD[lang]
@@ -642,6 +652,7 @@ def methodology_page(lang='en'):
         ('en', SITE + 'methodology.html'),
         ('ja', SITE + 'ja/methodology.html'),
         ('zh-Hans', SITE + 'zh/methodology.html'),
+        ('zh-Hant', SITE + 'zh-Hant/methodology.html'),
         ('x-default', SITE + 'methodology.html'),
     ]
     faq_ld = {
@@ -866,7 +877,7 @@ def main():
     a = ap.parse_args()
     SITE = a.site_url if a.site_url.endswith('/') else a.site_url + '/'
     out = Path(a.out)
-    for lang in ('en', 'ja', 'zh'):
+    for lang in PAGE:
         page_dir = out / 'characters' if lang == 'en' else out / lang / 'characters'
         page_dir.mkdir(parents=True, exist_ok=True)
         (out / 'data').mkdir(parents=True, exist_ok=True)
@@ -886,7 +897,7 @@ def main():
     export_csv(out / 'data' / 'measurements.csv')
     (out / 'data' / 'schema.json').write_text(
         json.dumps(schema_doc(), indent=1, ensure_ascii=False) + '\n')
-    print(f'pages: {N * 3} character pages + 3 methodology + offline + 3 data files -> {out}')
+    print(f'pages: {N * len(PAGE)} character pages + {len(PAGE)} methodology + offline + 3 data files -> {out}')
 
 
 if __name__ == '__main__':

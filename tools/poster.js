@@ -10,6 +10,8 @@ function posterEye(index,size){
 }
 
 function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, loadPickerArt, showPreview, ranked}) {
+  document.querySelector('.poster-roster').style.setProperty('--poster-angle',
+    Math.atan(posterFrame.shift/posterFrame.height)+'rad');
   const element = id => document.getElementById(id);
   const draftKey = 'zzz-five-poster-v1';
   const slots = element('posterSlots');

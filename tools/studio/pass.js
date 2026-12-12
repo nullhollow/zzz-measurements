@@ -17,15 +17,15 @@ function pass(){
       </span></button>
     </div>
     <aside class="press">
-      <div class="kicker">${t('Agent pass','パス発行','代理人证')}</div>
+      <div class="kicker">${t('Agent pass','パス発行','代理人证','代理人證')}</div>
       <h1><button class="change${name(d).length>10?' long':''}" id="holder">${esc(name(d))}</button></h1>
-      ${d.looks.length>1?`<label class="print-field">${t('Outfit','衣装','服装')}
+      ${d.looks.length>1?`<label class="print-field">${t('Outfit','衣装','服装','服裝')}
         <select id="passLook">${d.looks.map((item,i)=>`<option value="${i}"${i===index?' selected':''}>${esc(lookTitle(item))}</option>`).join('')}</select>
       </label>`:''}
-      <div class="swatches">${stocks.map((color,i)=>`<button style="--stock:${color}" data-stock="${i}" aria-label="${t(['Acid','Vermilion','Paper'][i],['ライム','朱色','生成り'][i],['荧光黄','朱红','原纸'][i])}" aria-pressed="${i===ink}"></button>`).join('')}</div>
-      <label class="signature print-field">${t('Signed by','サイン','署名')}<input maxlength="28" placeholder="${t('Your name','名前を入力','你的名字')}" autocomplete="off"></label>
-      <div class="print-actions"><button class="quiet" id="flip" disabled></button><button class="action" id="download" disabled>${t('Print both sides','両面を保存','保存正反面')} ↓</button></div>
-      <a class="gallery-link" data-gallery="${d.looks.length>1?'pass':'stage'}" href="stage.html">${d.looks.length>1?t('Lenticular pass','角度で変わるパス','光栅卡'):t('Stage','ステージ','舞台')} ↗</a>
+      <div class="swatches">${stocks.map((color,i)=>`<button style="--stock:${color}" data-stock="${i}" aria-label="${t(['Acid','Vermilion','Paper'][i],['ライム','朱色','生成り'][i],['荧光黄','朱红','原纸'][i],['螢光黃','朱紅','原紙'][i])}" aria-pressed="${i===ink}"></button>`).join('')}</div>
+      <label class="signature print-field">${t('Signed by','サイン','署名','署名')}<input maxlength="28" placeholder="${t('Your name','名前を入力','你的名字','你的名字')}" autocomplete="off"></label>
+      <div class="print-actions"><button class="quiet" id="flip" disabled></button><button class="action" id="download" disabled>${t('Print both sides','両面を保存','保存正反面','儲存正反面')} ↓</button></div>
+      <a class="gallery-link" data-gallery="${d.looks.length>1?'pass':'stage'}" href="stage.html">${d.looks.length>1?t('Lenticular pass','角度で変わるパス','光栅卡','光柵卡'):t('Stage','ステージ','舞台','舞台')} ↗</a>
       <div id="printStatus" role="status"></div>
     </aside></section>`;
   const card=$('#card'),front=$('.pass-front'),back=$('.pass-back'),flip=$('#flip'),save=$('#download');
@@ -36,7 +36,7 @@ function pass(){
   };
   function turn(){
     card.classList.toggle('reverse',reverse);
-    flip.textContent=reverse?t('See front','表面を見る','查看正面'):t('See back','裏面を見る','查看背面');
+    flip.textContent=reverse?t('See front','表面を見る','查看正面','查看正面'):t('See back','裏面を見る','查看背面','查看背面');
     card.setAttribute('aria-label',[name(d),lookTitle(look),flip.textContent].join(' · '));
   }
   flip.onclick=()=>{reverse=!reverse;turn();};
@@ -99,7 +99,7 @@ function pass(){
   };
   Promise.all([prepare(front,portrait,cover.focus),prepare(back,art)]).then(()=>{
     if(card.isConnected)save.disabled=card.disabled=flip.disabled=false;
-  }).catch(()=>{status.textContent=t('Could not load the portrait.','画像を読み込めません。','立绘加载失败。');});
+  }).catch(()=>{status.textContent=t('Could not load the portrait.','画像を読み込めません。','立绘加载失败。','立繪載入失敗。');});
   save.onclick=()=>{
     const sheet=document.createElement('canvas');
     sheet.width=front.width;sheet.height=front.height*2;
@@ -108,7 +108,7 @@ function pass(){
     save.disabled=true;
     sheet.toBlob(blob=>{
       save.disabled=false;
-      if(!blob){status.textContent=t('Export failed','保存に失敗しました','导出失败');return;}
+      if(!blob){status.textContent=t('Export failed','保存に失敗しました','导出失败','匯出失敗');return;}
       const link=document.createElement('a');link.href=URL.createObjectURL(blob);
       link.download='zzz-'+d.slug+(index?'-'+look.label.toLowerCase().replaceAll(' ','-'):'')+'-pass.png';link.click();
       setTimeout(()=>URL.revokeObjectURL(link.href),30000);
@@ -153,7 +153,7 @@ function drawPass(canvas,d,picture,logo,look,bounds,focus){
   const text=(label,size,x,y,width,color=paper)=>letter(ctx,label,size,x,y,width,color);
   fill(black,0,0,1080,672);fill(accent,24,24,1032,624);
   fill(black,30,30,1020,612);
-  const title=t('AGENT PASS','エージェントパス','代理人通行证');
+  const title=t('AGENT PASS','エージェントパス','代理人通行证','代理人通行證');
   if(focus){
     ctx.save();ctx.beginPath();ctx.moveTo(613,24);ctx.lineTo(1056,24);ctx.lineTo(1056,565);ctx.lineTo(449,565);ctx.closePath();ctx.clip();
     fill(accent,0,0,1080,672);
@@ -211,7 +211,7 @@ function drawPass(canvas,d,picture,logo,look,bounds,focus){
   }
   fill(black,30,563,1020,79);fill(accent,30,563,1020,3);
   text('Art © HoYoverse',20,67,611,710);
-  text(focus?t('PORTRAIT','ポートレート','肖像'):t('OUTFIT','衣装','服装'),22,820,611,188,accent);
+  text(focus?t('PORTRAIT','ポートレート','肖像','肖像'):t('OUTFIT','衣装','服装','服裝'),22,820,611,188,accent);
   ctx.restore();
 }
 export {pass};

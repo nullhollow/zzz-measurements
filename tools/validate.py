@@ -191,7 +191,7 @@ def check_assets(out):
                 err(f'{d["display"]}: missing outfit art {it["file"]}')
             if it.get('avif') and not (ROOT / 'character_images' / it['avif']).exists():
                 err(f'{d["display"]}: missing outfit AVIF {it["avif"]}')
-        for lang in ('en', 'ja', 'zh'):
+        for lang in ('en', 'ja', 'zh', 'zh-Hant'):
             page = (out / 'characters' if lang == 'en' else out / lang / 'characters') / f"{d['slug']}.html"
             if not page.exists():
                 err(f'missing {lang} character page {page.relative_to(out)}')
@@ -220,7 +220,7 @@ def check_assets(out):
     # exports & crawler files
     for rel in ('index.html', 'tools.html', 'favourites.html', 'studio.html', 'stage.html', 'colours.html', 'methodology.html', 'offline.html', 'sw.js', '404.html',
                 'robots.txt', 'sitemap.xml', 'manifest.webmanifest', '.nojekyll',
-                'ja/methodology.html', 'zh/methodology.html',
+                'ja/methodology.html', 'zh/methodology.html', 'zh-Hant/methodology.html',
                 'data/measurements.json', 'data/measurements.csv', 'data/schema.json'):
         if not (out / rel).exists():
             err(f'missing packed file {rel}')
@@ -339,14 +339,14 @@ def check_html(out, site):
             card = re.search(r'<article class="card" data-name="' + re.escape(htmllib.escape(d['name'], quote=True)) + r'">(.*?)</article>', idx, re.S)
             if not card or DISPLAY_ART[d['official'] + '.webp'] not in card[1] or d['outfit'] not in card[1]:
                 err(f'index.html: canonical outfit missing from {d["display"]} card')
-    # All marked strings, including footer controls, need all three translations.
+    # All marked strings, including footer controls, need all four translations.
     i18n = re.search(r'const I18N = \{(.*?)\n\};', idx, re.S)
     if i18n:
-        blocks = re.split(r'\n  (?:en|ja|zh): \{', i18n[1])[1:]
-        if len(blocks) != 3:
-            err('index.html: expected three I18N language blocks')
+        blocks = re.split(r'\n  (?:en|ja|zh|"zh-Hant"): \{', i18n[1])[1:]
+        if len(blocks) != 4:
+            err('index.html: expected four I18N language blocks')
         keys = set(re.findall(r'data-i18n="([^"]+)"', idx + tools))
-        for lang, block in zip(('en', 'ja', 'zh'), blocks):
+        for lang, block in zip(('en', 'ja', 'zh', 'zh-Hant'), blocks):
             present = set(re.findall(r'\b(\w+):\s*[\'\"]', block))
             if keys - present:
                 err(f'index.html ({lang}): missing translations {sorted(keys - present)}')

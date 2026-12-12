@@ -17,6 +17,9 @@ def _profile_summary(d, lang='en'):
 
 
 def profile_summary(d, lang='en'):
+    if lang == 'zh-Hant':
+        from traditional import traditional
+        return traditional(profile_summary(d, 'zh'))
     text=_profile_summary(d,lang)
     if d.get('model_provider')=='hiragara':
         return text+' '+{'en':'Measurements calculated by the project owner with AI assistance using a 3D model provided by hiragara; not modelmetrics.net.', 'ja':'サイト所有者がAIの補助を受け、hiragara提供の3Dモデルから算出。modelmetrics.net出典ではありません。', 'zh':'由站主在AI辅助下，依据hiragara提供的3D模型计算，并非来自modelmetrics.net。'}[lang]

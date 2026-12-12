@@ -6,6 +6,7 @@ import os
 import re
 import sys
 from pathlib import Path
+from traditional import traditional
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -184,6 +185,11 @@ for lang, strings in explorer_i18n.items():
     strings = {**strings, **sort_i18n[lang], **agent_copy[lang]}
     copy = ',\n    '.join(f'{key}: {json.dumps(value, ensure_ascii=False)}' for key, value in strings.items()) + ','
     tpl = tpl.replace(f'/*__EXPLORER_I18N_{lang.upper()}__*/', copy)
+# Compile the Traditional Chinese roster labels, including the inline template strings.
+zh_start = tpl.index('  zh: {', tpl.index('const I18N = '))
+zh_end = tpl.index('\n};', zh_start)
+hant = traditional(tpl[zh_start:zh_end]).replace('  zh: {', '  "zh-Hant": {', 1)
+tpl = tpl[:zh_end] + ',\n' + hant + tpl[zh_end:]
 for token, source in (('PICKER_ART_JS','picker_art.js'), ('AGENT_SELECT_JS','agent_select.js'), ('AGENT_SELECT_CSS','agent_select.css'), ('ANALYSIS_JS', 'analysis.js'), ('EXPLORER_JS', 'explorer.js'), ('MEASUREMENT_JS', 'measurement_tools.js'), ('MEASUREMENT_CSS', 'measurement_tools.css'), ('SETTINGS_JS', 'settings.js'), ('ROSTER_JS', 'roster.js'), ('VISUAL_JS','visual_tools.js'), ('ARTWORK_JS','artwork.js'), ('VISUAL_CSS','visual_tools.css'), ('EXPLORER_CSS', 'explorer.css')):
     tpl = tpl.replace(f'/*__{token}__*/', (ROOT / 'tools' / source).read_text())
 tpl=tpl.replace('/*__DISPLAY_ART__*/{}',json.dumps(DISPLAY_ART)).replace('/*__REFERENCE__*/{}',json.dumps(REFERENCE,ensure_ascii=False).replace('</','<\\/')).replace('/*__REFERENCE_LABELS__*/{}',json.dumps(LABELS,ensure_ascii=False).replace('</','<\\/'))
@@ -200,7 +206,7 @@ def render_interactive(tools=False):
     if tools:
         structured = json.dumps({'@context': 'https://schema.org', '@type': 'WebPage',
                                  'url': '__SITE_URL__tools.html', 'name': title,
-                                 'description': description, 'inLanguage': ['en', 'ja', 'zh'],
+                                 'description': description, 'inLanguage': ['en', 'ja', 'zh-Hans', 'zh-Hant'],
                                  'isPartOf': {'@id': '__SITE_URL__#website'}}, ensure_ascii=False)
         page = re.sub(r'<header class="hero">.*?<div class="film".*?</div>',
                       '<header class="toolsheader"><h1><span class="zzz-logo" aria-hidden="true"></span><span data-i18n="toolsTitle">Comparison tools</span></h1></header>', page, flags=re.S)
@@ -254,6 +260,7 @@ for lang, labels in sort_i18n.items():
     favourite_copy[lang].update(labels)
     favourite_copy[lang].update(agent_copy[lang])
     favourite_copy[lang]['mainSource'] = explorer_i18n[lang]['mainSource']
+favourite_copy['zh-Hant'] = traditional(favourite_copy['zh'])
 base = render_interactive(False)
 head = base.split('</head>', 1)[0]
 head = head.replace('<title>ZZZ Measurements</title>', '<title>Favourites · ZZZ Measurements</title>')
@@ -264,7 +271,7 @@ head = head.replace('property="og:url" content="https://nullhollow.github.io/zzz
 head = re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + json.dumps({
     '@context': 'https://schema.org', '@type': 'WebPage', 'name': 'Favourites · ZZZ Measurements',
     'url': 'https://nullhollow.github.io/zzz-measurements/favourites.html',
-    'description': favourite_copy['en']['favDescription'], 'inLanguage': ['en', 'ja', 'zh'],
+    'description': favourite_copy['en']['favDescription'], 'inLanguage': ['en', 'ja', 'zh-Hans', 'zh-Hant'],
     'isPartOf': {'@id': 'https://nullhollow.github.io/zzz-measurements/#website'},
 }, ensure_ascii=False) + '</script>', head, flags=re.S)
 nav = re.search(r'<nav class="site-nav".*?</nav>', base, re.S)[0].replace(' aria-current="page"', '')
@@ -273,11 +280,11 @@ hero = re.search(r'<header class="hero">.*?<div class="film".*?</div>', base, re
 hero = hero.replace('MEASUREMENTS', 'FAVOURITES')
 hero = re.sub(r'<h2>.*?</h2>', '<h2 data-i18n="favSubtitle">Your agents. Your order.</h2>', hero, flags=re.S)
 hero = re.sub(r'    <div class="meta">.*?</div>', '', hero, flags=re.S)
-favourite_data = [{k: d[k] for k in ('slug', 'display', 'name_ja', 'name_zh', 'official', 'face_pixels', 'face_window', 'tags', 'tags_ja', 'tags_zh', 'bust_cm', 'band_cm', 'waist_cm', 'hip_cm', 'thigh_cm', 'stature_cm', 'whr', 'whtr', 'thr', 'thh', 'uk', 'us', 'eu', 'thigh_pin')} for d in DATA]
+favourite_data = [{k: d[k] for k in ('slug', 'display', 'name_ja', 'name_zh', 'name_zh-Hant', 'official', 'face_pixels', 'face_window', 'tags', 'tags_ja', 'tags_zh', 'tags_zh-Hant', 'bust_cm', 'band_cm', 'waist_cm', 'hip_cm', 'thigh_cm', 'stature_cm', 'whr', 'whtr', 'thr', 'thh', 'uk', 'us', 'eu', 'thigh_pin')} for d in DATA]
 agent_icons = json.loads((ROOT / 'tools/agent_icons.json').read_text())
 for agent, record in zip(favourite_data, DATA):
     facts = REFERENCE['agents'][record['slug']]
-    for key in ('notes', 'notes_ja', 'notes_zh'):
+    for key in ('notes', 'notes_ja', 'notes_zh', 'notes_zh-Hant'):
         agent[key] = bool(record[key])
     agent['rank'] = facts['rank']
     agent['rank_icon'] = agent_icons[facts['rank']]['file'] if facts['rank'] else None

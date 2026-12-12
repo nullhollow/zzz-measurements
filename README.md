@@ -50,7 +50,7 @@ python3 tools/validate.py  --site-url https://<user>.github.io/<repo>/
 `pack_site.py` runs the pipeline and writes a complete `docs/`:
 
 1. `build_data.py` — CSV → `tools/data.json` (ratios, classes, percentiles, provenance)
-2. `describe.py` — generated profile text in English, Japanese and Simplified Chinese (cm + inches)
+2. `describe.py` — generated profile text in English, Japanese, Simplified Chinese and Traditional Chinese (cm + inches)
 3. `build_html.py` — `index.html`, `tools.html` and `favourites.html`, localized data and JSON-LD
 4. `studio.py` and `stage.py` pack Studio, Stage and the colour gallery alongside shared assets.
 5. `build_pages.py` creates 54 character pages × 3 languages, 3 methodology/FAQ pages, dataset exports and the offline page.
@@ -231,7 +231,7 @@ methodology. The public measurement schema is unchanged. Old `#view=distribution
 Tool section changes create browser-history entries; field edits replace the
 current entry. A shared sticky container keeps tool navigation above its controls.
 Navigation carries filters, comparison selections, units, theme and language between
-pages. The packed site contains 54 entries, 162 profiles and 905 files (about 172.5 MiB).
+pages. The packed site contains 54 entries, 216 profiles and 962 files (about 174.9 MiB).
 
 ## Measurement analysis
 
@@ -361,12 +361,18 @@ commands; the build and the live page both recalculate from that row.
 ## Languages
 
 The language switch in Settings changes the interface, character names and the
-figure-read/profile copy between English, Japanese and Simplified Chinese. Names are
+figure-read/profile copy between English, Japanese, Simplified Chinese and Traditional Chinese. Names are
 the official localized names taken from the HoYoverse character pages (recorded in
 `tools/localized_names.json`), not literal translations. The static profiles also
-exist as crawlable pages at `/ja/characters/<slug>.html` and
-`/zh/characters/<slug>.html`, with matching localized methodology pages and
+exist as crawlable pages at `/ja/characters/<slug>.html`,
+`/zh/characters/<slug>.html` and `/zh-Hant/characters/<slug>.html`, with matching localized methodology pages and
 `hreflang` alternates. The source/export fields stay in English.
+
+`zh` keeps existing Simplified Chinese links. `zh-Hant` selects standard written
+Traditional Chinese. `tools/traditional.py` compiles the shared interface and
+profile prose at build time. Review new terms there and supply official names
+and links in `tools/localized_names.json`. Stage and Studio include their own
+four-language strings. Personal text such as poster signatures stays unchanged.
 
 ## Typography
 
@@ -382,8 +388,8 @@ Two notes:
   [inpin](https://inpin.cn/). See `fonts/LICENSE-ZZZ-Hongmeng.txt`.
 - The available GB2312 cut does not contain 58 Japanese characters used by the
   profiles, including `見`, `長`, `開`, `時` and `・`. Those glyphs fall back to a
-  weight-matched **Noto Sans JP 900** subset, with Noto Sans JP as a further fallback. Chinese display/body fallbacks use the Noto Sans SC
-  variable and 900 subsets. This avoids tofu while keeping the ZZZ face wherever
+  weight-matched **Noto Sans JP 900** subset, with Noto Sans JP as a further fallback. Simplified Chinese uses Noto Sans SC. Traditional Chinese uses an OFL-licensed
+  Noto Sans TC 900 subset. This avoids tofu while keeping the ZZZ face wherever
   it has a glyph.
 
 Rebuild the fallback font subsets with `tools/update_cjk_fonts.py` (requires

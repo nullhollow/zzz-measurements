@@ -8,6 +8,25 @@ DATA=json.loads((ROOT/'tools/data.json').read_text())
 REF=json.loads((ROOT/'tools/reference.json').read_text())
 LABELS=json.loads((ROOT/'tools/reference_labels.json').read_text())
 class ReferenceTests(unittest.TestCase):
+    def test_traditional_chinese_profiles(self):
+        from reference import REFERENCE
+        root = ROOT / 'docs'
+        names = json.loads((ROOT / 'tools/localized_names.json').read_text())
+        sitemap = (root / 'sitemap.xml').read_text()
+        for d in DATA:
+            slug = d['slug']
+            name = names[slug]['zh-Hant']
+            self.assertEqual(d['name_zh-Hant'], name)
+            self.assertIn('/zh-tw/', REFERENCE['agents'][slug]['official']['zh-Hant'])
+            path = f'zh-Hant/characters/{slug}.html'
+            page = (root / path).read_text()
+            self.assertIn(path, sitemap)
+            self.assertIn('hreflang="zh-Hans"', page)
+            self.assertIn('hreflang="zh-Hant"', page)
+            self.assertIn('<html lang="zh-Hant">', page)
+            for key in ('desc_zh-Hant_cm', 'desc_zh-Hant_in', 'read_zh-Hant'):
+                self.assertTrue(d[key], (slug, key))
+
     def test_original_files_are_unmodified_pngs(self):
         for art in REF['art'].values():
             with self.subTest(file=art['file']):

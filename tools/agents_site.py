@@ -4,6 +4,7 @@ import re
 import shutil
 from html import escape
 from pathlib import Path
+from traditional import traditional
 
 from reference import REFERENCE, LABELS, VIEWER_KEYS, label, POSTER_FOCUS
 from stage import pack_stage, record
@@ -11,11 +12,11 @@ from theme import adaptive_css, THEME_JS
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
-LANGS = ('en', 'ja', 'zh')
+LANGS = ('en', 'ja', 'zh', 'zh-Hant')
 FONT = 'https://nullhollow.github.io/zzz-measurements/fonts/ZZZ-Hongmeng-web.woff2'
 REPO = 'https://github.com/nullhollow/zzz'
 FACTS = ('faction', 'attribute', 'specialty', 'rank', 'release', 'version')
-FIELDS = ('slug', 'display', 'name_ja', 'name_zh', 'aliases', 'stature_cm',
+FIELDS = ('slug', 'display', 'name_ja', 'name_zh', 'name_zh-Hant', 'aliases', 'stature_cm',
           'cm', 'stature_basis', 'precision_cm', 'height_appendage', 'dx')
 
 
@@ -89,7 +90,7 @@ def studio(out, site, rows):
         elif module == 'shared':
             text = replace_section(text, 'const dataCredit=', 'const closeLabel=').replace('dataCredit,', '')
             text = replace_section(text, 'const metricKeys=', 'const state=', "const metricKeys=['height'];\n")
-            text = replace_section(text, 'const metric=', 'const unit=', "const metric=()=>t('Height','身長','身高');\n")
+            text = replace_section(text, 'const metric=', 'const unit=', "const metric=()=>t('Height','身長','身高','身高');\n")
             text = replace_section(text, 'const value=', 'const format=', 'const value=agent=>readings.heights[agent.slug];\n')
             text = replace_section(text, 'function metrics()', 'const lookTitle=', """function metrics(){
   return `<div class="metrics"><strong>${metric()}</strong></div>`;
@@ -103,7 +104,7 @@ def studio(out, site, rows):
             text = text.replace(',chartOpen=false', '').replace(",tracks=$('#tracks'),chart=$('#race')", '')
             text = text.replace('<button class="quiet" id="toggleChart"></button>', '')
             text = replace_section(text, '    <div id="tracks"', '    <div id="focusLine"')
-            text = replace_section(text, "    $('#toggleChart').textContent", '  function select(e)', """    $('.rank-guide').textContent=t('Tallest first','身長の高い順','按身高从高到低排列');
+            text = replace_section(text, "    $('#toggleChart').textContent", '  function select(e)', """    $('.rank-guide').textContent=t('Tallest first','身長の高い順','按身高从高到低排列','按身高從高到低排列');
     sync();
   }
 """)
@@ -112,16 +113,16 @@ def studio(out, site, rows):
             text = '\n'.join(line for line in text.splitlines() if not any(
                 k in line for k in ('#trackLegend', 'if(chartOpen)', 'observer.disconnect()')))
         elif module == 'ideas':
-            text = text.replace('that measurement', 'that height').replace('测量值', '身高')
-            text = replace_section(text, "      t('Change the measurement", '    ],', """      t('Open the profile for more details.','プロフィールから詳細を確認できます。','点击资料查看详情。')
+            text = text.replace('that measurement', 'that height').replace('测量值', '身高').replace('測量值', '身高')
+            text = replace_section(text, "      t('Change the measurement", '    ],', """      t('Open the profile for more details.','プロフィールから詳細を確認できます。','点击资料查看详情。','點選資料查看詳情。')
 """)
-            text = replace_section(text, "      t('Change a measurement", "      t('Send the four", """      t('Agents line up from tallest to shortest.','身長の高い順に並びます。','代理人按身高从高到低排列。'),
-      t('Equal heights share a rank.','同じ身長なら同順位です。','身高相同则并列。'),
-      t('Choose a portrait to replace that agent.','立ち絵を選んで入れ替えます。','选择立绘即可换人。'),
-      t('Find the three closest in height.','身長が近い3人を探せます。','找出身高最接近的三人。'),
+            text = replace_section(text, "      t('Change a measurement", "      t('Send the four", """      t('Agents line up from tallest to shortest.','身長の高い順に並びます。','代理人按身高从高到低排列。','代理人按身高從高到低排列。'),
+      t('Equal heights share a rank.','同じ身長なら同順位です。','身高相同则并列。','身高相同則並列。'),
+      t('Choose a portrait to replace that agent.','立ち絵を選んで入れ替えます。','选择立绘即可换人。','選擇立繪即可換人。'),
+      t('Find the three closest in height.','身長が近い3人を探せます。','找出身高最接近的三人。','找出身高最接近的三人。'),
 """)
         text = text.replace('usesMeasurements', 'usesHeight').replace('measured', 'showHeight')
-        text = text.replace('ZZZ Measurements', 'ZZZ Agents').replace('測定方法', '身長について').replace('测量方法', '身高说明')
+        text = text.replace('ZZZ Measurements', 'ZZZ Agents').replace('測定方法', '身長について').replace('测量方法', '身高说明').replace('測量方法', '身高說明')
         (dest / (module + '.js')).write_text(scoped(text))
     return ['studio.html'] + [p.relative_to(out).as_posix() for p in sorted(dest.iterdir())]
 
@@ -213,7 +214,7 @@ def favourites(data, head, nav, hero, copy):
     icons = json.loads(source('agent_icons.json'))
     board = []
     for row in data:
-        d = {k: row[k] for k in ('slug', 'display', 'name_ja', 'name_zh', 'official',
+        d = {k: row[k] for k in ('slug', 'display', 'name_ja', 'name_zh', 'name_zh-Hant', 'official',
                                   'face_pixels', 'face_window', 'stature_cm')}
         facts = REFERENCE['agents'][row['slug']]
         for field in ('faction', 'attribute', 'specialty'):
@@ -244,7 +245,7 @@ def favourites(data, head, nav, hero, copy):
 def translations():
     strings = json.loads(source('agents/labels.json'))
     result = {}
-    for i, lang in enumerate(LANGS):
+    for i, lang in enumerate(LANGS[:-1]):
         labels = {}
         for file in ('favourites_i18n', 'agent_select_i18n', 'explorer_i18n', 'roster_sort_i18n'):
             labels.update(json.loads(source(file + '.json'))[lang])
@@ -261,6 +262,7 @@ def translations():
         labels['close'] = labels['favClose']
         result[lang] = {k: labels[k] for k in keys + VIEWER_KEYS}
         result[lang].update({key: values[i] for key, values in strings.items()})
+    result['zh-Hant'] = traditional(result['zh'])
     return result
 
 
@@ -339,6 +341,7 @@ def interactive(template, data, title, tools=False):
 
 
 def static_pages(out, data, copy, site):
+    languages_by_code = {'en':'English','ja':'日本語','zh':'简体中文','zh-Hant':'繁體中文'}
     originals = gallery()
     for lang, p in copy.items():
         loc = '' if lang == 'en' else lang + '/'
@@ -356,7 +359,7 @@ def static_pages(out, data, copy, site):
                 other = (alt + '/' if alt != 'en' else '') + path
                 code = 'zh-Hans' if alt == 'zh' else alt
                 page += f'<link rel="alternate" hreflang="{code}" href="{site}{other}">'
-                languages.append(f'<a lang="{alt}" href="{prefix}{other}">{dict(en="English", ja="日本語", zh="中文")[alt]}</a>')
+                languages.append(f'<a lang="{alt}" href="{prefix}{other}">{languages_by_code[alt]}</a>')
             page += '</head><body>' + navigation('', prefix, lang, p)
             page += '<main class="wrap profile"><div class="languages">' + ' · '.join(languages) + '</div>'
             page += f'<h1>{escape(name)}</h1>'
@@ -459,7 +462,7 @@ def build(out, site, rows, manifest, not_found, service_worker, sitemap, link_ch
     (out / 'artwork.js').write_text(source('artwork.js'))
     static_pages(out, data, copy, site)
     (out / 'offline.html').write_text(head('ZZZ Agents', site, '') +
-        '</head><body><main class="wrap"><h1>ZZZ Agents</h1><p>You’re offline · オフラインです · 当前处于离线状态</p><a href="./">Agents</a></main></body></html>')
+        '</head><body><main class="wrap"><h1>ZZZ Agents</h1><p>You’re offline · オフラインです · 当前处于离线状态 · 目前處於離線狀態</p><a href="./">Agents</a></main></body></html>')
     shortcuts = [dict(name=k, url=v) for k,v in [('Stage','./stage.html'), ('Height lineup','./tools.html'),
                                                  ('Favourites','./favourites.html'), ('Studio','./studio.html')]]
     app = dict(manifest, name='ZZZ Agents', short_name='ZZZ Agents', shortcuts=shortcuts,

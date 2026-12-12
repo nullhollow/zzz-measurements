@@ -89,7 +89,7 @@ if(typeof document!=='undefined')(() => {
   const poster=createPoster({data,bySlug,name,t,rosterButton,pickerAgents,loadPickerArt:pickerImageLoader(),showPreview,ranked:()=>board.tiers.flat().slice(0,5)});
   function pickerAgents(agents, search) {
     const query = search.value.trim().toLowerCase();
-    return agents.filter(d => [d.display,d.name_ja,d.name_zh,d.slug].some(label => label?.toLowerCase().includes(query)))
+    return agents.filter(d => [d.display,d.name_ja,d.name_zh,d['name_zh-Hant'],d.slug].some(label => label?.toLowerCase().includes(query)))
       .sort(rosterComparator(pickerSorts[pickerSort],lang));
   }
   function renderSortMenus() {
@@ -185,7 +185,8 @@ if(typeof document!=='undefined')(() => {
     }
     const label=document.createElement('span');
     label.className='fav-agent-name';
-    label.textContent=fullName.length>8 ? fullName.split(/[・·]/)[0] : fullName;
+    label.textContent=fullName;
+    strip.classList.toggle('long-name',fullName.length>(lang==='en'?6:4));
     strip.append(label);
     for(const item of agent.icons){
       const icon=new Image();

@@ -6,7 +6,7 @@ function finish(){
   if(!squad.length)squad=starters;
   if(!squad.includes(state.agent))squad=[state.agent,...squad.slice(0,3)];
   root.innerHTML=`<section class="finish">
-    <div class="finish-top"><h1>${t('Photo finish','順位レース','排位赛')}</h1>
+    <div class="finish-top"><h1>${t('Photo finish','順位レース','排位赛','排位賽')}</h1>
       ${metrics()}<button class="quiet" id="toggleChart"></button>
     </div>
     <p class="rank-guide"></p>
@@ -55,16 +55,16 @@ function finish(){
     for(const b of $('#trackLegend').children)b.setAttribute('aria-pressed',String(b.dataset.id===active.slug));
     $('#focusLine').innerHTML=`<h2>${esc(name(active))}</h2>`+metricKeys.map(key=>
       `<div><span>${metric(key)}</span><b>${format(value(active,key))}</b></div>`).join('')+`<span>${unit()}</span>`;
-    $('#swap').textContent=t('Replace','入れ替え','换人')+' · '+name(active);
-    $('#near').textContent=t('Find closest 3','近い3人を選ぶ','找最接近的三人');
+    $('#swap').textContent=t('Replace','入れ替え','换人','換人')+' · '+name(active);
+    $('#near').textContent=t('Find closest 3','近い3人を選ぶ','找最接近的三人','找最接近的三人');
     $('#near').disabled=value(active)==null;
     const link=$('#compare');
     link.href='index.html#'+new URLSearchParams({lang:state.language,c:sorted.map(d=>d.slug).join(','),agent:active.slug});
-    link.textContent=t('Send to comparison','比較に送る','加入对比')+' ↗';
-    $('#toggleChart').textContent=chartOpen?t('Portraits','立ち絵','立绘'):t('Trace ranks','順位の推移','查看名次走势');
+    link.textContent=t('Send to comparison','比較に送る','加入对比','加入比較')+' ↗';
+    $('#toggleChart').textContent=chartOpen?t('Portraits','立ち絵','立绘','立繪'):t('Trace ranks','順位の推移','查看名次走势','查看名次走勢');
     $('.rank-guide').textContent=chartOpen
-      ? t('Choose a name to trace its rank across all five measurements.','名前を選ぶと、5項目それぞれの順位を線で追えます。','点选姓名，查看该代理人在五个项目中的名次。')
-      : t('Pick a measurement to rank these four agents from highest to lowest.','項目を選ぶと、この4人が数値の大きい順に並びます。','选择测量项目，按数值从大到小排列这四位代理人。');
+      ? t('Choose a name to trace its rank across all five measurements.','名前を選ぶと、5項目それぞれの順位を線で追えます。','点选姓名，查看该代理人在五个项目中的名次。','點選姓名，查看該代理人在五個項目中的名次。')
+      : t('Pick a measurement to rank these four agents from highest to lowest.','項目を選ぶと、この4人が数値の大きい順に並びます。','选择测量项目，按数值从大到小排列这四位代理人。','選擇測量項目，按數值從大到小排列這四位代理人。');
     tracks.hidden=!chartOpen;folds.hidden=chartOpen;
     if(chartOpen)drawChart();
     sync();

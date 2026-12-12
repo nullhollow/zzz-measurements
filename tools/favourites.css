@@ -165,6 +165,7 @@ body[data-page="favourites"]{color:var(--concrete)}
 .fav-pool{container-type:inline-size}
 .roster-track{
   --tilt:14deg;
+  --slant:var(--tilt);
   --window:min(117cqw,65vh);
   --seam:clamp(3px,1cqw,5px);
   overflow:clip;isolation:isolate;
@@ -173,7 +174,7 @@ body[data-page="favourites"]{color:var(--concrete)}
 }
 .fav-pool-items{
   width:calc(100% - var(--window) * tan(var(--tilt)));
-  transform:skewX(var(--tilt));transform-origin:top left;
+  transform:skewX(var(--slant));transform-origin:top left;
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;
   gap:var(--seam);padding:var(--seam) var(--seam) 14cqw;
   overflow:auto;overscroll-behavior:contain;max-height:var(--window);
@@ -189,25 +190,43 @@ body[data-page="favourites"]{color:var(--concrete)}
   position:absolute;inset:0 0 20%;overflow:hidden;border-radius:0 12% 0 0;
   background:linear-gradient(145deg,#37373d,#171719 80%);outline:0;
 }
-.fav-pool .roster-pick picture{height:100%;overflow:visible;transform:skewX(calc(-1 * var(--tilt)));background:none;outline:0}
+.fav-pool .roster-pick picture{height:100%;overflow:visible;transform:skewX(calc(-1 * var(--slant)));background:none;outline:0}
 .roster-pick picture img{position:absolute;top:42%;left:50%;width:min(calc(126% * var(--face-zoom)),calc(var(--native-side) * var(--device-pixel)));height:auto;max-width:none;transform:translate(-50%,-42%);pointer-events:none}
 .roster-strip{
-  position:absolute;inset:80% 0 0;display:flex;align-items:center;justify-content:center;
+  position:absolute;inset:auto 0 0;min-height:20%;display:flex;align-items:center;justify-content:center;
   gap:2%;padding:0 3%;border-radius:0 0 2px 12px;
   background:radial-gradient(#ffffff13 .9px,transparent 1px) 0 0/4px 4px,#0c0c0e;
 }
 .roster-strip .fav-agent-name{
-  flex:1;min-width:0;padding:0;text-align:center;font:10.5cqw/1.05 var(--disp);
-  transform:skewX(-20deg);text-shadow:1px 2px #000;letter-spacing:-.025em;
+  flex:1;min-width:0;padding:1.5% 0;text-align:center;font:10.5cqw/1.18 var(--disp);
+  transform:skewX(calc(-6deg - var(--slant)));text-shadow:1px 2px #000;letter-spacing:-.025em;
 }
 html[lang="en"] .roster-strip .fav-agent-name{
-  font:10.4cqw/1 var(--disp);text-transform:uppercase;letter-spacing:0;overflow-wrap:anywhere;
+  font:10.4cqw/1.15 var(--disp);text-transform:uppercase;letter-spacing:0;overflow-wrap:anywhere;
 }
 .roster-pick .roster-rank{
-  position:absolute;top:3%;right:3%;width:22%;height:auto;object-fit:contain;transform:skewX(-14deg);
+  position:absolute;top:3%;right:3%;width:22%;height:auto;aspect-ratio:1;font-size:0;object-fit:contain;transform:skewX(calc(-1 * var(--slant)));
   filter:drop-shadow(0 1px 1px #000) drop-shadow(0 0 2px #000);
 }
-.roster-strip img{width:20%;height:auto;object-fit:contain;transform:skewX(-14deg)}
+.roster-strip img{width:20%;height:auto;aspect-ratio:1;font-size:0;object-fit:contain;transform:skewX(calc(-1 * var(--slant)))}
+@media(min-width:951px){
+  /* Lean each row along the poster slots so unused space doesn't grow with the scroll height. */
+  .poster-roster .roster-track{
+    --slant:calc(-1 * var(--poster-angle));margin-left:-18px;background:#080809;border-radius:0
+  }
+  #posterChoices{width:100%;transform:none;padding-inline:6%;padding-bottom:var(--seam)}
+  #posterChoices .roster-pick{transform:skewX(var(--slant));translate:none}
+  #posterChoices .roster-pick,#posterChoices .roster-crop{border-radius:12% 0 10% 0}
+  #posterChoices .roster-strip{border-radius:0 0 12px 2px}
+  #posterChoices .roster-rank{left:3%;right:auto}
+  #posterChoices .roster-pick[data-position]:after{left:auto;right:1%}
+}
+.roster-strip.long-name{padding:2% 5%}
+.roster-strip.long-name .fav-agent-name{font-size:10cqw;line-height:1.2;overflow-wrap:anywhere;text-wrap:balance}
+html[lang="en"] .roster-strip.long-name .fav-agent-name{font-size:9.3cqw;letter-spacing:-.03em;line-height:1.16}
+.roster-strip.long-name img{position:absolute;bottom:100%;right:0;background:#09090bdb;width:20%;padding:1%}
+.roster-strip.long-name img+img{right:20%}
+.roster-pick[data-position]:after{transform:skewX(calc(-1 * var(--slant)))}
 #posterChoices button{cursor:pointer}
 .roster-pick:is(:hover,:focus-visible,.insert-before){box-shadow:0 0 0 3px #fff;z-index:1}
 .roster-pick:is([aria-pressed="true"],[data-position]){box-shadow:0 0 0 var(--seam) #ffdc00;z-index:2}
@@ -219,6 +238,13 @@ html[lang="en"] .roster-strip .fav-agent-name{
 .fav-pool-items:has(>.fav-empty){transform:none;width:100%;padding:22px 8px}
 @media(max-width:950px){
   .roster-track{--window:min(100cqw,340px)}
+  .poster-roster .roster-track{--tilt:0deg}
+  #posterChoices{transform:none;padding:6px;gap:8px}
+  #posterChoices .roster-pick{aspect-ratio:1;translate:none;border-radius:16%;overflow:hidden}
+  #posterChoices .roster-crop{bottom:0;border-radius:inherit}
+  #posterChoices .fav-agent-name{transform:none}
+  #posterChoices .roster-strip{padding-inline:6%}
+  #posterChoices .roster-rank{top:5%;right:5%}
 }
 @container (min-width:500px){
   .fav-pool-items{grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:10cqw}

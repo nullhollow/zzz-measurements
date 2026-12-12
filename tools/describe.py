@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from traditional import traditional
 ROOT = Path(__file__).resolve().parent.parent
 
 data = json.load(open(ROOT/'tools/data.json'))
@@ -526,6 +527,10 @@ for d in data:
         s['read_zh'] = read_line_zh(s)
         s['notes_ja'] = note_l(s, 'ja')
         s['notes_zh'] = note_l(s, 'zh')
+
+    for row in [d, d['skin']] if d.get('skin') else [d]:
+        for key in ('desc_zh_cm', 'desc_zh_in', 'tags_zh', 'read_zh', 'notes_zh'):
+            row[key.replace('_zh', '_zh-Hant')] = traditional(row[key])
 
 json.dump(data, open(ROOT/'tools/data.json','w'), indent=1, ensure_ascii=False)
 print('descriptions written (cm + in)\n')

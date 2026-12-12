@@ -17,6 +17,27 @@ function faceCrop(d,defer=false){
   return `<span class="face-crop" style="${faceStyle(crop)}"><img${defer?'':' loading="lazy"'} width="${crop.face_pixels}" height="${crop.face_pixels}" decoding="async" alt="" ${prefix}src="${src}"></span>`;
 }
 const bank=$('#faceBank');
+const compactPicker=matchMedia('(max-width:700px)');
+const expandAgents=$('#expandAgents');
+function setPickerExpanded(open){
+  expandAgents.setAttribute('aria-expanded',String(open));
+  const count=bank.childElementCount;
+  expandAgents.querySelector('span').textContent=open?t('agentsView')+' · '+count:count;
+  expandAgents.setAttribute('aria-label',open?t('close'):t('chooseAgents')+' · '+count);
+  $('#selectedAgent').inert=open;
+}
+function positionPicker(open){
+  setPickerExpanded(open);
+  const tile=bank.querySelector('[aria-pressed="true"]');
+  if(tile&&bank.clientHeight)revealFace(tile);
+}
+expandAgents.onclick=()=>positionPicker(expandAgents.getAttribute('aria-expanded')!=='true');
+compactPicker.addEventListener('change',()=>positionPicker(false));
+bank.parentElement.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&expandAgents.getAttribute('aria-expanded')==='true'){
+    positionPicker(false);expandAgents.focus({preventScroll:true});
+  }
+});
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function tilePositions(container){
   const box=container.getBoundingClientRect(),positions=new Map();
@@ -50,12 +71,17 @@ function renderAgentSelect(list){
     bank.innerHTML=ordered.map(d=>`<button type="button" class="face-key" aria-keyshortcuts="Enter ArrowLeft ArrowRight ArrowUp ArrowDown" data-face="${d.slug}" aria-label="${esc(nameOf(d))}" title="${esc(nameOf(d))}">${faceCrop(d,true)}<span class="face-label"><span class="${nameOf(d).length>=12?'long':''}">${esc(nameOf(d))}</span></span></button>`).join('');
     bank.dataset.order=sig;loadFaceBank(bank);
   }
+  setPickerExpanded(false);
   renderSelectedAgent(selected);
   revealFace(bank.querySelector('[aria-pressed="true"]'));
   settleTiles(bank,before);
 }
 function revealFace(tile){
   const rect=tile.getBoundingClientRect(),box=bank.getBoundingClientRect();
+  if(compactPicker.matches){
+    bank.scrollBy({top:rect.top+rect.height/2-box.top-box.height/2,behavior:'instant'});
+    return;
+  }
   const y=Math.min(0,rect.top-box.top-4)+Math.max(0,rect.bottom-box.bottom+4);
   if(y)bank.scrollBy({top:y,behavior:'instant'});
 }
@@ -190,11 +216,21 @@ bank.addEventListener('pointerdown',e=>{
   touchedTile?.classList.add('touching');
 },{passive:true});
 for(const event of ['pointercancel','pointerup','scroll','lostpointercapture'])bank.addEventListener(event,cancelTilePress,{passive:true});
-bank.onclick=e=>{const b=e.target.closest('[data-face]');if(b)selectFace(b);};
+bank.onclick=e=>{
+  const b=e.target.closest('[data-face]');if(!b)return;
+  if(compactPicker.matches)setPickerExpanded(false);
+  selectFace(b);
+};
+bindRosterSwipe($('#agentSelect'),compactPicker,step=>{
+  const current=bank.querySelector('[aria-pressed="true"]');
+  const next=step>0?current.nextElementSibling:current.previousElementSibling;
+  if(next)selectFace(next);
+});
 function moveInGrid(e,buttons,select){
   const index=buttons.indexOf(e.target);if(index<0)return;
   const rect=buttons[0].getBoundingClientRect();
-  const columns=e.currentTarget.id==='faceBank'?3:buttons.filter(b=>Math.abs(b.getBoundingClientRect().top-rect.top)<8).length;
+  const columns=e.currentTarget===bank?getComputedStyle(bank).gridTemplateColumns.split(' ').length:
+    buttons.filter(b=>Math.abs(b.getBoundingClientRect().top-rect.top)<8).length;
   const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns}[e.key];
   if(delta===undefined)return;
   e.preventDefault();
@@ -202,6 +238,7 @@ function moveInGrid(e,buttons,select){
   select?.(next);next.focus({preventScroll:!!select});
 }
 bank.onkeydown=e=>{
+  if(e.key==='Enter'&&expandAgents.getAttribute('aria-expanded')==='true')return;
   if(e.key==='Enter' && e.target.dataset.face){e.preventDefault();openModal(e.target.dataset.face);return;}
   moveInGrid(e,$$('#faceBank [data-face]'),selectFace);
 };
@@ -245,7 +282,7 @@ function openSlot(index){
   const choices=$('#slotChoices'), search=$('#slotSearch');
   function filterChoices(){
     const query=search.value.toLocaleLowerCase().trim();
-    const rows=pool.filter(d=>[nameOf(d),d.display,d.slug,d.name_ja,d.name_zh].some(n=>n?.toLocaleLowerCase().includes(query)));
+    const rows=pool.filter(d=>[nameOf(d),d.display,d.slug,d.name_ja,d.name_zh,d['name_zh-Hant']].some(n=>n?.toLocaleLowerCase().includes(query)));
     choices.innerHTML=rows.map(d=>`<button data-choice="${d.slug}">${smallPortrait(d,'loading="lazy" width="32" height="40"')}<span>${esc(nameOf(d))}</span></button>`).join('')||`<p>${esc(t('noValues'))}</p>`;
   }
   choices.onclick=e=>{const b=e.target.closest('[data-choice]');if(b)finish(b.dataset.choice);};
