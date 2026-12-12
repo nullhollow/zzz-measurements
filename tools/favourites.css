@@ -209,13 +209,21 @@ html[lang="en"] .roster-strip .fav-agent-name{
   filter:drop-shadow(0 1px 1px #000) drop-shadow(0 0 2px #000);
 }
 .roster-strip img{width:20%;height:auto;aspect-ratio:1;font-size:0;object-fit:contain;transform:skewX(calc(-1 * var(--slant)))}
+#posterChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(min-width:951px){
-  /* Lean each row along the poster slots so unused space doesn't grow with the scroll height. */
   .poster-roster .roster-track{
-    --slant:calc(-1 * var(--poster-angle));margin-left:-18px;background:#080809;border-radius:0
+    --slant:calc(-1 * var(--poster-angle));overflow:visible;background:none;pointer-events:none
   }
-  #posterChoices{width:100%;transform:none;padding-inline:6%;padding-bottom:var(--seam)}
-  #posterChoices .roster-pick{transform:skewX(var(--slant));translate:none}
+  #posterChoices{
+    width:auto;margin-left:calc(var(--picker-offset,0px) + 4px);max-height:var(--picker-height);
+    padding-bottom:var(--seam);pointer-events:auto;scroll-snap-type:y proximity;scroll-padding-block:var(--seam)
+  }
+  #posterChoices .roster-pick{
+    height:calc((var(--picker-height) - var(--seam)) / var(--picker-rows) - var(--seam));
+    aspect-ratio:auto;translate:none;scroll-snap-align:start
+  }
+  #posterChoices .roster-rank{width:18%}
+  #posterChoices:has(>.fav-empty){margin-left:0;padding:22px 8px}
   #posterChoices .roster-pick,#posterChoices .roster-crop{border-radius:12% 0 10% 0}
   #posterChoices .roster-strip{border-radius:0 0 12px 2px}
   #posterChoices .roster-rank{left:3%;right:auto}

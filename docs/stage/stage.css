@@ -97,6 +97,12 @@ footer button:hover{color:var(--accent)}
 .stage[aria-busy] .frame{outline-style:dashed}
 #skins{display:flex;align-items:center;gap:8px;padding:3px 16px 3px 4px;border-color:var(--accent)}
 #skins img{width:34px;height:34px;object-fit:cover;background:#343438;border-radius:50%}
+#saveStage{display:flex;align-items:center;justify-content:center;gap:8px}
+#saveStage:disabled{opacity:.5;cursor:progress}
+@media(max-width:1050px){
+  .controls #saveStage{min-width:44px;padding:0}
+  #saveStage span{display:none}
+}
 dialog{padding:0 30px 28px;border:1px solid var(--line);width:min(690px,94vw);max-height:85svh;background:#151518;color:var(--chalk);overscroll-behavior:contain}
 dialog::backdrop{background:#050507cf}
 .catalog-head{position:sticky;top:0;justify-content:space-between;background:#151518;padding:18px 0;border-bottom:2px solid var(--chalk);z-index:1}

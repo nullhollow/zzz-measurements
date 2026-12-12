@@ -30,7 +30,7 @@ docs/
   character_images/        58 portraits + 26 outfit renders + responsive thumbs/ + 54 native face crops + 26 outfit previews
 ```
 
-≈ **962 files / 174.9 MiB**.
+≈ **963 files / 174.9 MiB**.
 
 ## 1. Set the URL
 

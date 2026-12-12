@@ -2,6 +2,8 @@
 
 ## 2026-12-13
 
+- Save the current Stage as a high-resolution PNG. Scroll three agents per row on the same diagonal as the Top 5 poster.
+
 - Enlarge mobile card artwork and give height a smaller, neutral label. Keep the agent name prominent in ZZZ Agents.
 - Use the display faces from HoYoverse’s character pages for each language. Use 厘米 throughout the Traditional Chinese interface.
 

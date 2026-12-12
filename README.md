@@ -70,6 +70,7 @@ python3 tools/make_og.py          # social card (needs Chrome)
 The Agents view and [Stage](https://nullhollow.github.io/zzz-measurements/stage.html) open on the original outfit. **Skins** switches the illustration for agents with alternate outfits. A skin choice in the roster leaves its rankings and readout unchanged. Jane's measurement record still uses Nocturne of Light.
 
 - **Stage** offers Ink, Paper and Classic backgrounds. [Colours](https://nullhollow.github.io/zzz-measurements/colours.html) links each swatch to its agent.
+- **Save as image** downloads a PNG of the current Stage, including the visible portraits. Choose Art only before saving to omit the picker and nameplate.
 - **Lookbook** compares outfits in folding panels or eye-level strips. **Detail** lets you drag a frame over the illustration at 50% or 100%.
 - **Agent Pass** switches outfits as you tilt. On a supported touch device, enable **Phone tilt** over HTTPS with reduced motion off. Allow orientation access if prompted. **Recenter** sets the neutral angle. Dragging or moving the slider returns to manual control. **Print pass** sends the visible look to Studio.
 
@@ -230,7 +231,7 @@ methodology. The public measurement schema is unchanged. Old `#view=distribution
 Tool section changes create browser-history entries; field edits replace the
 current entry. A shared sticky container keeps tool navigation above its controls.
 Navigation carries filters, comparison selections, units, theme and language between
-pages. The packed site contains 54 entries, 216 profiles and 962 files (about 174.9 MiB).
+pages. The packed site contains 54 entries, 216 profiles and 963 files (about 174.9 MiB).
 
 ## Measurement analysis
 

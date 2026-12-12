@@ -1746,13 +1746,21 @@ html[lang="en"] .roster-strip .fav-agent-name{
   filter:drop-shadow(0 1px 1px #000) drop-shadow(0 0 2px #000);
 }
 .roster-strip img{width:20%;height:auto;aspect-ratio:1;font-size:0;object-fit:contain;transform:skewX(calc(-1 * var(--slant)))}
+#posterChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(min-width:951px){
-  /* Lean each row along the poster slots so unused space doesn't grow with the scroll height. */
   .poster-roster .roster-track{
-    --slant:calc(-1 * var(--poster-angle));margin-left:-18px;background:#080809;border-radius:0
+    --slant:calc(-1 * var(--poster-angle));overflow:visible;background:none;pointer-events:none
   }
-  #posterChoices{width:100%;transform:none;padding-inline:6%;padding-bottom:var(--seam)}
-  #posterChoices .roster-pick{transform:skewX(var(--slant));translate:none}
+  #posterChoices{
+    width:auto;margin-left:calc(var(--picker-offset,0px) + 4px);max-height:var(--picker-height);
+    padding-bottom:var(--seam);pointer-events:auto;scroll-snap-type:y proximity;scroll-padding-block:var(--seam)
+  }
+  #posterChoices .roster-pick{
+    height:calc((var(--picker-height) - var(--seam)) / var(--picker-rows) - var(--seam));
+    aspect-ratio:auto;translate:none;scroll-snap-align:start
+  }
+  #posterChoices .roster-rank{width:18%}
+  #posterChoices:has(>.fav-empty){margin-left:0;padding:22px 8px}
   #posterChoices .roster-pick,#posterChoices .roster-crop{border-radius:12% 0 10% 0}
   #posterChoices .roster-strip{border-radius:0 0 12px 2px}
   #posterChoices .roster-rank{left:3%;right:auto}
@@ -2190,8 +2198,10 @@ function posterEye(index,size){
 }
 
 function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, loadPickerArt, showPreview, ranked}) {
-  document.querySelector('.poster-roster').style.setProperty('--poster-angle',
-    Math.atan(posterFrame.shift/posterFrame.height)+'rad');
+  const picker = document.querySelector('.poster-roster');
+  const track = picker.querySelector('.roster-track');
+  const lean = posterFrame.shift / posterFrame.height;
+  picker.style.setProperty('--poster-angle', Math.atan(lean)+'rad');
   const element = id => document.getElementById(id);
   const draftKey = 'zzz-five-poster-v1';
   const slots = element('posterSlots');
@@ -2428,7 +2438,23 @@ function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, loadPi
     }
   }
 
-  new ResizeObserver(()=>{if(canvas.clientWidth && picks)preview();}).observe(canvas);
+  // Project the fifth slot's right edge down to the first row below search.
+  // Stop at the bottom of the portraits so the credit and editor stay clear.
+  const layout = new ResizeObserver(entries=>{
+    if(!canvas.clientWidth)return;
+    const edge = slots.lastElementChild.getBoundingClientRect();
+    const box = track.getBoundingClientRect();
+    const left = edge.right - (box.top - edge.top) * lean;
+    const height = edge.bottom - box.top;
+    track.style.setProperty('--picker-offset', (left - box.left)+'px');
+    track.style.setProperty('--picker-height', height+'px');
+    // A wrapped Sort label can leave room for only one legible row.
+    track.style.setProperty('--picker-rows', height >= (box.right - left) / 2 ? 2 : 1);
+    if(picks && entries.some(entry=>entry.target===canvas))preview();
+  });
+  layout.observe(canvas);
+  layout.observe(picker.querySelector('.picker-heading'));
+  layout.observe(search);
 
   function open() {
     if (!picks) restore();

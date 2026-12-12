@@ -200,6 +200,7 @@ let changeStage;
 function stage(d) {
   html.style.setProperty('--stage-ink',d.looks[defaultLook.stage].ink ?? d.ink);
   const skinsLabel = t('Skins','衣装','皮肤','造型');
+  const saveLabel = t('Save as image','画像を保存','保存为图片','儲存為圖片');
   const skinName = (a,i) => i ? lookName(a.looks[i]) : t('Original skin','初期衣装','原装','原始造型');
   const first = ['evelyn','grace','cecilia','yanagi','kafka','caesar','miyabi','remielle','promeia','nicole','eldreda_sunbringer','belle'];
   const order = [...first.map(choose),...roster.filter(a => !first.includes(a.slug))];
@@ -213,7 +214,10 @@ function stage(d) {
     </section><div class="controls">${selector()}
     <button id="skins" aria-haspopup="dialog" hidden><img alt="">${skinsLabel}</button>
     <div class="switch stocks">${button('ink',t('Ink','インク','油墨','油墨'),print==='ink')}${button('press',t('Paper','紙','纸张','紙張'),print==='press')}${button('plain',t('Classic','元の背景','经典','經典'),print==='plain')}</div>
-    <button id="solo" aria-pressed="${solo}">${t('Art only','立ち絵のみ','仅立绘','僅立繪')}</button></div>`;
+    <button id="solo" aria-pressed="${solo}">${t('Art only','立ち絵のみ','仅立绘','僅立繪')}</button>
+    <button id="saveStage" disabled aria-label="${saveLabel}" title="${saveLabel}">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg><span>${saveLabel}</span>
+    </button></div>`;
   const zone = $('.stage'), bank = $('.bank'), frame = $('.frame'), tiles = [...bank.querySelectorAll('.tile')];
   const compact=matchMedia('(max-width:800px)'), expand=$('#expandStage');
   const expanded=()=>expand.getAttribute('aria-expanded')==='true';
@@ -237,6 +241,18 @@ function stage(d) {
   }, {root:bank,rootMargin:'180px 0px'});
   tiles.forEach(tile => inbox.observe(tile));
   const skins = $('#skins');
+  const save = $('#saveStage');
+  save.onclick = async () => {
+    save.disabled = true;
+    try {
+      await saveStage(zone,`zzz-${displayed.agent.slug}-${displayed.index}-${print}.png`);
+    } catch (error) {
+      $('#hint').textContent=t('Could not save image','画像を保存できませんでした','无法保存图片','無法儲存圖片');
+      console.error(error);
+    } finally {
+      save.disabled = !!pending;
+    }
+  };
   const hint = $('#hint').textContent;
   let visible, pending, displayed;
   skins.onclick = () => {
@@ -298,6 +314,7 @@ function stage(d) {
     $('#hint').textContent = hint;
     if (pending) pending.removeAttribute('src');
     const img = pending = new Image();
+    save.disabled = true;
     img.alt = index ? name(a)+' · '+skinName(a,index) : name(a);
     img.src = (index ? look.file : a.stage);
     zone.setAttribute('aria-busy','true');
@@ -307,12 +324,13 @@ function stage(d) {
       pending = null;
       $('#status').textContent = $('#hint').textContent = t('Could not open image','画像を開けません','无法打开图片','無法打開圖片');
       zone.removeAttribute('aria-busy');
-      if(displayed) selectStage(displayed.agent,displayed.index);
+      if(displayed){selectStage(displayed.agent,displayed.index);save.disabled=false;}
       return;
     }
     if(img !== pending) return;
     pending = null;
     displayed = {agent:a,index};
+    save.disabled = false;
     html.style.setProperty('--stage-ink',look.ink ?? a.ink);
     const sheet = $('.sheet');
     const printName = a.display.split(' ')[0].toUpperCase();
