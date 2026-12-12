@@ -2,6 +2,8 @@
 
 ## 2026-12-13
 
+- Show localized outfit names in Japanese, Simplified Chinese and Traditional Chinese across both sites.
+
 - Save the current Stage as a high-resolution PNG. Scroll three agents per row on the same diagonal as the Top 5 poster.
 
 - Enlarge mobile card artwork and give height a smaller, neutral label. Keep the agent name prominent in ZZZ Agents.

@@ -23,7 +23,7 @@ from pathlib import Path
 from traditional import traditional
 from urllib.parse import quote
 from PIL import Image
-from reference import DISPLAY_ART, REFERENCE, VIEWER_KEYS, artwork_items, label as reference_label
+from reference import outfit_name, DISPLAY_ART, REFERENCE, VIEWER_KEYS, artwork_items, label as reference_label
 from theme import THEME_JS, adaptive_css
 from profile_text import profile_summary
 from analysis_math import matches
@@ -407,6 +407,11 @@ def character_page(d, prev_d, next_d, lang='en'):
     facts=''.join(f'<div><dt>{esc(p[key])}</dt><dd>{esc(reference_label(info.get(field),lang,p["unknownInfo"]))}</dd></div>' for field,key in [('faction','faction'),('attribute','attribute'),('specialty','specialty'),('rank','rank'),('release','debut'),('version','debutVersion')])
     official=info.get('official',{}).get(lang)
     info_html=f'<h2>{esc(p["agentInfo"])}</h2><dl class="agent-facts">{facts}</dl><div class="reference-links">'+(f'<a href="{esc(official)}">{esc(p["officialProfile"])}</a>' if official else '')+f'<a href="{esc(info.get("source",""))}">{esc(p["referenceSource"])}</a></div>'
+    d = dict(d, outfit=outfit_name(d['outfit'], lang),
+             outfits=[o if o.get('original') else dict(o, label=outfit_name(o['label'], lang))
+                      for o in d['outfits']])
+    if d.get('skin'):
+        d['skin'] = dict(d['skin'], outfit=outfit_name(d['skin']['outfit'], lang))
     original_items=artwork_items(d,prefix,p,lang)
     portrait_label = d.get('outfit') or p['official_portrait']
     hero = profile_picture(d['official'], prefix, f"{nm} {portrait_label}")
@@ -553,7 +558,7 @@ METHOD = {
    ('身長', '公式身長は公式の表記によるもので、耳・靴・アクセサリーを含むことがあります。耳などの注記がある場合は頭頂ベースを「身長」に使い、公式値は注記として残します（星見雅：公式170cm／表示152.1cm）。書き出しでは <code>stature_cm</code> が比較用の値です。'),
    ('周囲', 'バスト、アンダー、ウエスト、ヒップ、太ももは公式3Dモデルに沿って測った値です。服や鎧、欠けたジオメトリで概算になることがあり、出典の注記はそのまま残しています。'),
    (PAGE['ja']['compare_basis'], f"比較画面では「{PAGE['ja']['raw_measurements']}」と「{PAGE['ja']['height_adjusted']}」を切り替えられます。身長比はバスト・アンダー・ウエスト・ヒップ・太ももの周囲長が身長に占める割合で、式は <code>{PAGE['ja']['height_adjusted_note']}</code> です。分母には <code>stature_cm</code> を使い、星見雅は頭頂高の152.1cmで計算します。小数第1位まで表示し、表示値が同じなら両方を強調します。ウエストは{PAGE['ja']['smaller_value']}、ヒップと太ももは{PAGE['ja']['larger_value']}を強調し、未計測の項目は比較から外します。身長・ブラサイズ・分類の値は変わりません。ランキング、絞り込み、パーセンタイル、表彰台は従来の計算を使い、計測済み衣装の記録も別に扱います。"),
-   ('標準モデルと衣装', '標準モデルが基本です。例外はジェーン・ドゥで、計測済みの「Nocturne of Light」を正式値にしています。ほかの計測済み衣装は独立した数値と差分を持つ別記録。画像だけの衣装は数値・フィルター・ランキングに影響しません。'),
+   ('標準モデルと衣装', '標準モデルが基本です。例外はジェーン・ドゥで、計測済みの「きらめくセレナーデ」を正式値にしています。ほかの計測済み衣装は独立した数値と差分を持つ別記録。画像だけの衣装は数値・フィルター・ランキングに影響しません。'),
    ('ブラサイズ', 'カップ区分は出典のUKカップ表記（A-B、C-D、DD-E、F-G、GG+）に沿っています。フィッティングの提案ではなく、出典のサイズ表記です。'),
    ('分類', 'ウエスト、ヒップ、太ももの区分は実寸cmのロスター三分位。体型（Build）はバストとヒップの百分位を比較します。シルエットは3周を使い、砂時計型はバスト/ウエストとヒップ/ウエストが1.45以上、バストとヒップの差が15%以内。直線型はフレア1.30未満またはバストとヒップの差が25%超。それ以外はバランス型です。13名は目視で太めとして手動分類しています。'),
    ('パーセンタイル', 'バーは実寸cmのロスター内パーセンタイル。身長は頭頂ベースです。0が最小、50が中央、100が最大。'),
@@ -565,7 +570,7 @@ METHOD = {
   'faq': [
    ('数値の出典は？', '身長は公式の表記がある場合に採用。それ以外の周囲は公式3Dモデルに沿って測った値なので、ゲーム内ステータスではなく推定値として見てください。'),
    ('星見雅が170cmと152.1cmなのはなぜ？', '公式の170cmは耳を含みます。UIでは頭頂ベースの約152.1cmを身長に使い、公式値は注記と書き出しに残しています。'),
-   ('カードの数値は標準モデル？', '標準モデルが基本で、ジェーン・ドゥだけは計測済みの「Nocturne of Light」を正式値にしています。ほかの衣装は独立した数値と差分を持ち、カードやランキングでは混ぜません。'),
+   ('カードの数値は標準モデル？', '標準モデルが基本で、ジェーン・ドゥだけは計測済みの「きらめくセレナーデ」を正式値にしています。ほかの衣装は独立した数値と差分を持ち、カードやランキングでは混ぜません。'),
    ('シルエット分類の意味は？', 'バスト・ウエスト・ヒップの3周を使います。砂時計型はバスト/ウエストとヒップ/ウエストが1.45以上、バストとヒップの差が15%以内。直線型はフレア1.30未満またはバストとヒップの差が25%超。それ以外はバランス型。体型（Build）はバストとヒップの百分位を比べます。'),
    ('手動分類とは？', '数字だけでは厚みが伝わりにくい一部のキャラを、目視で太めに分類しています。13名が該当し、詳細で「手動分類」と表示しています。'),
    ('カップ区分の計算は？', '出典のUKカップ表記（A-B、C-D、DD-E、F-G、GG+）に沿った区分です。フィッティングの提案ではありません。'),
@@ -580,7 +585,7 @@ METHOD = {
    ('身高', '官方身高来自官方资料，可能包含耳朵、鞋子或配饰。如果图表有相关注记，界面会用头顶高度作为“身高”，官方数字仍保留为注释（星见雅：官方 170cm／显示 152.1cm）。导出数据里的 <code>stature_cm</code> 是对比用字段。'),
    ('围度', '胸围、下胸围、腰围、臀围和大腿围是沿官方 3D 模型量出的曲线。服装、铠甲和缺失的几何体会让部分读数变成估算，来源注记按原文保留。'),
    (PAGE['zh']['compare_basis'], f"选好角色后，可以在「{PAGE['zh']['raw_measurements']}」和「{PAGE['zh']['height_adjusted']}」之间切换。身高占比表示胸围、下胸围、腰围、臀围和大腿围各占身高的百分之几，按 <code>{PAGE['zh']['height_adjusted_note']}</code> 计算。分母采用 <code>stature_cm</code>，星见雅使用152.1厘米的头顶高度。结果显示一位小数，显示值相同就同时高亮。腰围标出{PAGE['zh']['smaller_value']}，臀围和大腿围标出{PAGE['zh']['larger_value']}；缺失数据不参与比较。身高、内衣尺码和分类保留原值，全榜排名、筛选、百分位和领奖台仍沿用原有规则，已测量服装也继续单独保存。"),
-   ('标准模型与服装', '标准模型是默认版本，唯一的例外是简·杜：她的正式记录采用已测量的「Nocturne of Light」服装。其他已测量服装是独立记录，带有自己的数值和差值；仅立绘服装从不参与数值、筛选或排名。'),
+   ('标准模型与服装', '标准模型是默认版本，唯一的例外是简·杜：她的正式记录采用已测量的「漪光夜曲」服装。其他已测量服装是独立记录，带有自己的数值和差值；仅立绘服装从不参与数值、筛选或排名。'),
    ('内衣尺码', '罩杯分组沿用来源的 UK 罩杯字母（A-B、C-D、DD-E、F-G、GG+）。这不是合身建议，只是来源的尺码标注。'),
    ('分类', '腰围、臀围和大腿分类按厘米实围把全榜三等分。体型（Build）比较胸围和臀围的百分位。轮廓使用三围：沙漏型要求胸围/腰围和臀围/腰围都≥1.45，且胸围与臀围差距在15%以内；直线型是外扩低于1.30，或胸胯差距超过25%；其余为匀称型。有13位角色按视觉判断人工归为“丰满”，并标注为人工分类。'),
    ('百分位', '进度条显示厘米实围在全榜中的百分位，身高按头顶高度计算。0是最小值，50是中位，100是最大值。'),
@@ -592,7 +597,7 @@ METHOD = {
   'faq': [
    ('这些数字从哪来？', '有官方身高资料时优先采用官方值。其余围度是沿官方 3D 模型量出来的，所以请把它们当作估算，不要当成游戏内数值。'),
    ('为什么星见雅同时显示 170cm 和 152.1cm？', '官方 170cm 包含耳朵。界面把约 152.1cm 的头顶高度作为“身高”，官方数字仍保留在注释和导出数据里。'),
-   ('卡片用的是标准模型吗？', '默认是标准模型，只有简·杜例外：她的正式记录采用已测量的「Nocturne of Light」服装。其他已测量服装独立保存，卡片和排名不会把两套服装混在一起。'),
+   ('卡片用的是标准模型吗？', '默认是标准模型，只有简·杜例外：她的正式记录采用已测量的「漪光夜曲」服装。其他已测量服装独立保存，卡片和排名不会把两套服装混在一起。'),
    ('轮廓分类是什么意思？', '用胸围、腰围和臀围三项。沙漏型要求胸围/腰围和臀围/腰围都≥1.45，且胸围与臀围差距在15%以内；直线型是外扩低于1.30，或胸胯差距超过25%；其余为匀称型。体型（Build）比较胸围和臀围的原始百分位。'),
    ('“人工分类”是什么？', '有些角色单看围度数字不够直观，编辑会按视觉判断归为“丰满”。共有13位，详情页会标注“人工分类”。'),
    ('罩杯分组怎么算？', '沿用来源的 UK 罩杯字母（A-B、C-D、DD-E、F-G、GG+）。这不是合身建议，只是来源的尺码标注。'),

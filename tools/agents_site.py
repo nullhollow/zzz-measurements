@@ -6,7 +6,7 @@ from html import escape
 from pathlib import Path
 from traditional import traditional
 
-from reference import REFERENCE, LABELS, VIEWER_KEYS, label, POSTER_FOCUS
+from reference import OUTFIT_JS, outfit_name, REFERENCE, LABELS, VIEWER_KEYS, label, POSTER_FOCUS
 from stage import pack_stage, record
 from theme import language_init, adaptive_css, THEME_JS
 
@@ -77,7 +77,7 @@ def studio(out, site, rows):
     dest = out / 'studio'
     dest.mkdir()
     data = [record(row) for row in rows]
-    page = render(source('studio.tmpl.html'), THEME_JS=scoped(language_init(query=True) + THEME_JS),
+    page = render(source('studio.tmpl.html'), THEME_JS=scoped(language_init(query=True) + OUTFIT_JS + THEME_JS),
                   STUDIO_CSS=clean_css(adaptive_css(source('studio.css'))), ROSTER=js(data))
     (out / 'studio.html').write_text(page.replace('__SITE_URL__', site))
     values = {d['slug']: d['stature_cm'] for d in rows}
@@ -369,7 +369,7 @@ def static_pages(out, data, copy, site):
                 art = []
                 for look in looks:
                     item = originals[art_key(look)]
-                    art.append(dict(item, file=prefix + item['file'], label=name + ' · ' + (look['label'] or p['originalSkin'])))
+                    art.append(dict(item, file=prefix + item['file'], label=name + ' · ' + (outfit_name(look['label'], lang) or p['originalSkin'])))
                 profile = {'@context': 'https://schema.org', '@type': 'Person', 'name': name, 'url': url,
                            'height': {'@type': 'QuantitativeValue', 'value': d['stature_cm'], 'unitCode': 'CMT'},
                            'image': site + looks[0]['file']}
@@ -391,7 +391,7 @@ def static_pages(out, data, copy, site):
                     page += f'<a class="btn" href="{prefix}studio.html{params}#wardrobe">{p["outfitLab"]} ↗</a>'
                 page += f'</div><h2>{p["originalViewer"]}</h2><div class="gallery">'
                 for i, look in enumerate(looks):
-                    page += f'<a href="{art[i]["file"]}" data-art-index="{i}"><img loading="lazy" alt="" src="{prefix}{look["preview"]}">{escape(look["label"] or p["originalSkin"])}</a>'
+                    page += f'<a href="{art[i]["file"]}" data-art-index="{i}"><img loading="lazy" alt="" src="{prefix}{look["preview"]}">{escape(outfit_name(look["label"], lang) or p["originalSkin"])}</a>'
                 page += '</div></div></div>'
                 page += '<script type="application/json" id="artworkConfig">' + js(dict(items=art, copy={k:p[k] for k in VIEWER_KEYS})) + '</script>'
                 page += f'<script src="{prefix}artwork.js"></script>'
@@ -440,7 +440,7 @@ def build(out, site, rows, manifest, not_found, service_worker, sitemap, link_ch
         url = site + (name + '.html' if name != 'index' else '')
         nav = navigation(name, labels=copy['en'])
         start = head(title, url, 'Zenless Zone Zero agent profiles, heights, artwork and outfits.')
-        start += '<script>' + scoped(language_init()) + '</script>'
+        start += '<script>' + scoped(language_init()) + OUTFIT_JS + '</script>'
         if name == 'favourites':
             page = favourites(data, start, nav, hero, copy)
         else:

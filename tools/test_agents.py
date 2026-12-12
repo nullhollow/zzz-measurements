@@ -1,5 +1,6 @@
 """Release gates for the standalone Agents Pages artifact."""
 
+from html import unescape
 import json
 import subprocess
 import re
@@ -11,6 +12,7 @@ EXCLUDED = re.compile(r'modelmetrics|measurements?|bust|waist|thigh|(?:\b|_)(?:h
 
 def verify(out, rows, assets):
     from agents_site import FONT, FIELDS
+    from reference import outfit_name
     assert not (out / 'fonts/ZZZ-Hongmeng-web.woff2').exists()
     assert FONT in (out / 'fonts/fonts.css').read_text()
     for path in assets:
@@ -40,6 +42,9 @@ def verify(out, rows, assets):
         for lang in ('', 'ja/', 'zh/', 'zh-Hant/'):
             profile = (out / lang / 'characters' / (r['slug'] + '.html')).read_text()
             assert str(r['stature_cm']) + ' cm' in profile and 'hreflang' in profile
+            for look in r['stage']['looks'][1:]:
+                title = outfit_name(look['label'], lang.rstrip('/') or 'en')
+                assert title in unescape(profile), (lang, r['slug'], title)
         for look in r['stage']['looks']:
             for key in ('file', 'preview'):
                 assert look[key] in assets, look[key]

@@ -14,7 +14,7 @@ import card  # noqa: E402
 from theme import language_init, THEME_JS, adaptive_css
 from profile_text import profile_summary  # noqa: E402
 from analysis_math import cup_size
-from reference import DISPLAY_ART, LABELS, POSTER_FOCUS, REFERENCE
+from reference import OUTFIT_JS, DISPLAY_ART, LABELS, POSTER_FOCUS, REFERENCE
 from stage import record as stage_record
 
 DATA = json.loads((ROOT / 'tools/data.json').read_text())
@@ -193,7 +193,7 @@ tpl = tpl[:zh_end] + ',\n' + hant + tpl[zh_end:]
 for token, source in (('PICKER_ART_JS','picker_art.js'), ('AGENT_SELECT_JS','agent_select.js'), ('AGENT_SELECT_CSS','agent_select.css'), ('ANALYSIS_JS', 'analysis.js'), ('EXPLORER_JS', 'explorer.js'), ('MEASUREMENT_JS', 'measurement_tools.js'), ('MEASUREMENT_CSS', 'measurement_tools.css'), ('SETTINGS_JS', 'settings.js'), ('ROSTER_JS', 'roster.js'), ('VISUAL_JS','visual_tools.js'), ('ARTWORK_JS','artwork.js'), ('VISUAL_CSS','visual_tools.css'), ('EXPLORER_CSS', 'explorer.css')):
     tpl = tpl.replace(f'/*__{token}__*/', (ROOT / 'tools' / source).read_text())
 tpl=tpl.replace('/*__DISPLAY_ART__*/{}',json.dumps(DISPLAY_ART)).replace('/*__REFERENCE__*/{}',json.dumps(REFERENCE,ensure_ascii=False).replace('</','<\\/')).replace('/*__REFERENCE_LABELS__*/{}',json.dumps(LABELS,ensure_ascii=False).replace('</','<\\/'))
-tpl = tpl.replace('/*__THEME_JS__*/', language_init() + THEME_JS)
+tpl = tpl.replace('/*__THEME_JS__*/', language_init() + OUTFIT_JS + THEME_JS)
 tpl = re.sub(r'<style>(.*?)</style>', lambda m: '<style>' + adaptive_css(m[1]) + '</style>', tpl, flags=re.S)
 
 def render_interactive(tools=False):

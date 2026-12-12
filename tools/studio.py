@@ -3,7 +3,7 @@ import json
 import shutil
 from pathlib import Path
 
-from reference import DISPLAY_ART, POSTER_FOCUS, REFERENCE, LABELS, stage_art
+from reference import OUTFIT_JS, DISPLAY_ART, POSTER_FOCUS, REFERENCE, LABELS, stage_art
 from theme import language_init, THEME_JS, adaptive_css
 
 TOOLS = Path(__file__).resolve().parent
@@ -44,7 +44,7 @@ def pack_studio(out, site, data):
     roster = json.dumps([agent(d) for d in data], ensure_ascii=False, separators=(',', ':'))
     page = ((TOOLS / 'studio.tmpl.html').read_text()
             .replace('__SITE_URL__', site)
-            .replace('/*__THEME_JS__*/', language_init(query=True) + THEME_JS)
+            .replace('/*__THEME_JS__*/', language_init(query=True) + OUTFIT_JS + THEME_JS)
             .replace('/*__STUDIO_CSS__*/', adaptive_css((TOOLS / 'studio.css').read_text()))
             .replace('/*__ROSTER__*/', roster.replace('</', '<\\/')))
     (out / 'studio.html').write_text(page)

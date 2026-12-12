@@ -12,7 +12,7 @@ const lang = ['en','ja','zh','zh-Hant'].includes(query.get('lang')) ? query.get(
 const t = (en, ja, zh, hant) => ({en,ja,zh,'zh-Hant':hant})[lang];
 const name = d => d['name_'+lang]||d.display;
 const faction = d => d.faction?.[lang] || d.specialty?.[lang] || '';
-const lookName = look => look.label || t('Standard','通常衣装','默认服装','初始服裝');
+const lookName = look => outfitName(look.label) || t('Standard','通常衣装','默认服装','初始服裝');
 const titles = {
   stage: t('Stage','ステージ','舞台','舞台'), looks: t('Lookbook','ルックブック','造型册','造型冊'),
   detail: t('Detail','拡大鏡','细节','細節'), pass: t('Agent Pass','パス','代理人证','代理人證')

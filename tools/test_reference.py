@@ -61,6 +61,21 @@ class ReferenceTests(unittest.TestCase):
                         if look != agent['looks'][0]:
                             self.assertLessEqual(image.width, 512)
 
+    def test_outfit_locales(self):
+        from reference import OUTFIT_NAMES
+        from stage import record
+        labels = set()
+        for row in DATA:
+            for look in record(row)['looks'][1:]:
+                key = look['label']
+                labels.add(key)
+                self.assertEqual(set(OUTFIT_NAMES[key]), {'ja', 'zh', 'zh-Hant'})
+                for lang, title in OUTFIT_NAMES[key].items():
+                    self.assertTrue(title and title != key)
+                    profile = ROOT / 'docs' / lang / 'characters' / (row['slug'] + '.html')
+                    self.assertIn(title, profile.read_text())
+        self.assertEqual(labels, set(OUTFIT_NAMES))
+
     def test_stage_defaults_and_skin_integrity(self):
         from test_theme import contrast
         packed = ROOT / 'docs'

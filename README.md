@@ -76,6 +76,16 @@ The Agents view and [Stage](https://nullhollow.github.io/zzz-measurements/stage.
 
 `tools/stage.py` builds the art roster from the shared portraits and framing metadata. `tools/stage_colour.py` samples two 32 × 32 views of each look, scores neighbouring hues and adjusts contrast at build time. Use the Pillow version in `requirements.txt` so pixel rounding matches CI. No orientation readings are saved or transmitted.
 
+### Outfit names
+
+`tools/outfit_names.json` maps the English outfit identifiers to Japanese,
+Simplified Chinese and Traditional Chinese. Match the outfit artwork identifier
+across the [English](https://zzz.gg/items), [Japanese](https://zzz.gg/jp/items),
+[Simplified Chinese](https://zzz.gg/zh-hans/items) and [Traditional Chinese](https://zzz.gg/zh-hant/items)
+game item lists. Check both outfits and outfit sets. HoYoverse's
+[Belle announcement](https://zenless.hoyoverse.com/ja-jp/news/162498)
+confirms 暁天に響く鈴. Keep the existing file paths and English export keys.
+
 ## Studio
 
 [Studio](https://nullhollow.github.io/zzz-measurements/studio.html) opens with the selected agent. Profile artwork links carry the chosen outfit into **Outfit Lab** or **Agent Pass**. The artwork views use the art manifest and game details. The separate measurement module loads when **Stat Tuner** or **Photo Finish** opens.

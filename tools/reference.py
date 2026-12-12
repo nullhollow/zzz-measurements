@@ -13,6 +13,22 @@ for labels in LABELS.values():
 VIEWER_KEYS=['originalViewer','previousArt','nextArt','zoomArt','fitArt','backgroundArt','neutralArt','light','dark','close','loadingArt','failedArt','downloadOriginal','sourceOriginal','retryArt','artCredit']
 def label(value,lang,unknown):return LABELS.get(value,{}).get(lang,value) if value else unknown
 
+OUTFIT_NAMES = json.loads((TOOLS / 'outfit_names.json').read_text())
+
+
+def outfit_name(name, lang):
+    return OUTFIT_NAMES[name][lang] if name and lang != 'en' else name
+
+
+# Keep English keys stable for links, saved posters and artwork metadata.
+OUTFIT_JS = 'const outfitNames=' + json.dumps(OUTFIT_NAMES, ensure_ascii=False).replace('</', '<\\/') + """;
+function outfitName(label){
+  const lang=document.documentElement.lang;
+  return !label || lang==='en' ? label : outfitNames[label][lang];
+}
+"""
+
+
 def artwork_items(d,prefix,p,lang='en'):
     choices=[(d['official']+'.webp',d.get('outfit') or p['official_portrait'])]
     if d.get('skin'):choices.append((d['skin']['official']+'.webp',d['skin']['outfit']))

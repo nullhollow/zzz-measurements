@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image
 from make_faces import face_window
-from reference import STAGE_ART
+from reference import OUTFIT_JS, STAGE_ART
 from stage_colour import stage_colour
 from studio import agent
 from theme import language_init
@@ -55,6 +55,6 @@ def pack_stage(out, site, data):
     for page in pages:
         template = TOOLS / page.replace('.html', '.tmpl.html')
         html = template.read_text().replace('__SITE_URL__', site)
-        locale = language_init(query=True, saved=False)
+        locale = language_init(query=True, saved=False) + OUTFIT_JS
         (out / page).write_text(html.replace('/*__LANGUAGE_JS__*/', locale))
     return pages + [p.relative_to(out).as_posix() for p in sorted(dest.iterdir())]

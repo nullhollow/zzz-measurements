@@ -8,6 +8,7 @@ Exits non-zero on the first category with problems, printing every finding.
 Designed for CI after tools/pack_site.py.
 """
 import argparse
+from reference import outfit_name
 import csv
 import html as htmllib
 import json
@@ -215,7 +216,7 @@ def check_assets(out):
                 hero = html.split('<section class="hero">', 1)[-1].split('</section>', 1)[0]
                 gallery = html.split('<div class="gallery">', 1)[-1].split('</div>', 1)[0]
                 for label, section in (('hero', hero), ('gallery', gallery)):
-                    if DISPLAY_ART[d['official'] + '.webp'] not in section or d['outfit'] not in section:
+                    if DISPLAY_ART[d['official'] + '.webp'] not in section or outfit_name(d['outfit'], lang) not in section:
                         err(f'{d["slug"]} ({lang}): canonical outfit missing from {label}')
     # exports & crawler files
     for rel in ('index.html', 'tools.html', 'favourites.html', 'studio.html', 'stage.html', 'colours.html', 'methodology.html', 'offline.html', 'sw.js', '404.html',

@@ -22,7 +22,7 @@ function openSkinPicker(agent, selected, labels, chooseLook) {
     img.alt = '';
     img.src = agent.looks[i].preview;
     preview.append(img);
-    title.textContent = i ? agent.looks[i].label : labels.original;
+    title.textContent = i ? outfitName(agent.looks[i].label) : labels.original;
     button.append(preview,title);
     button.onclick = () => {
       picker.close();

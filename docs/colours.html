@@ -10,7 +10,12 @@
   <script>(()=>{
   let lang=new URLSearchParams(location.search).get('lang');
   if(['en','ja','zh','zh-Hant'].includes(lang))document.documentElement.lang=lang;
-})();</script>
+})();const outfitNames={"Afternoon Tea Break": {"ja": "ティータイム", "zh": "午后茶歇", "zh-Hant": "午後茶歇"}, "Brilliance of Stars": {"ja": "天空に咲く導き星", "zh": "极星澄明", "zh-Hant": "極星澄明"}, "Chandelier": {"ja": "シャンデリアの下で", "zh": "水晶灯下", "zh-Hant": "水晶燈下"}, "Cunning Cutie": {"ja": "キュートで狡猾", "zh": "狡黠甜心", "zh-Hant": "狡黠甜心"}, "Cuteness Loading": {"ja": "萌えかわロード中", "zh": "萌力加载中", "zh-Hant": "萌力載入中"}, "Daydream Complex": {"ja": "空想症候群", "zh": "空想症候", "zh-Hant": "空想症候群"}, "Delicate Sunlight": {"ja": "暁天に響く鈴", "zh": "曦色玲珑", "zh-Hant": "曦色玲瓏"}, "Delusions in Business": {"ja": "モーソーお届け中", "zh": "梦想营业中", "zh-Hant": "夢想營業中"}, "Dignified Blossom": {"ja": "銀庭より届く花便り", "zh": "银庭花信", "zh-Hant": "銀庭花信"}, "Discordant Note": {"ja": "不協和音", "zh": "不协和音", "zh-Hant": "不和諧音"}, "Heartfelt Support": {"ja": "むねキュン応援中", "zh": "心动应援中", "zh-Hant": "心動應援中"}, "Iris of the Shore": {"ja": "イチハツは水辺に咲いて", "zh": "鸢花池畔", "zh-Hant": "鳶花池畔"}, "Majestic Wavechaser": {"ja": "白波を駆ける騎士", "zh": "惊鸿逐浪", "zh-Hant": "驚鴻逐浪"}, "Moonlight Whispers": {"ja": "月夜のささやき", "zh": "月夜密语", "zh-Hant": "月夜密語"}, "Nocturne of Light": {"ja": "きらめくセレナーデ", "zh": "漪光夜曲", "zh-Hant": "漪光夜曲"}, "On Campus": {"ja": "月曜から金曜まで", "zh": "从周一到周五", "zh-Hant": "從週一到週五"}, "Princess on Holiday": {"ja": "プリンセスの休日", "zh": "公主假日", "zh-Hant": "公主假日"}, "Rhapsody's Muse": {"ja": "ラプソディ・ミューズ", "zh": "狂想缪斯", "zh-Hant": "狂想繆斯"}, "Sea of Thyme": {"ja": "タイム香る海辺", "zh": "百里香之海", "zh-Hant": "百里香之海"}, "Seashade Pas Seul": {"ja": "シャドウ・ソリスト", "zh": "影池独舞", "zh-Hant": "影池獨舞"}, "Shade of Leisure": {"ja": "余暇のシルエット", "zh": "暇时闲影", "zh-Hant": "暇時閒影"}, "Summer Skies": {"ja": "夏色ブルースカイ", "zh": "夏日晴空", "zh-Hant": "夏日晴空"}, "Tanuki in Broad Daylight": {"ja": "晴天の化け狸", "zh": "晴空化狸", "zh-Hant": "晴空化狸"}, "The Illness Called Life": {"ja": "その病名は、生", "zh": "病名为生", "zh-Hant": "病名為生"}, "Touch of Dawnlight": {"ja": "暖かな光を拾って", "zh": "暖霞拾光", "zh-Hant": "暖霞拾光"}, "Trails of Ink": {"ja": "墨まとう影の足跡", "zh": "墨形影踪", "zh-Hant": "墨形影蹤"}};
+function outfitName(label){
+  const lang=document.documentElement.lang;
+  return !label || lang==='en' ? label : outfitNames[label][lang];
+}
+</script>
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="stage/stage.css">
   <style>

@@ -186,7 +186,7 @@ NOTE_JA = {
         '計測にはSAnbyを使用（形状データが多いほう）',
     'Chest approximated due to armor': '鎧のため胸囲は概算',
     'Measurements use the Nocturne of Light outfit; standard-model values are not used.':
-        '「Nocturne of Light」の衣装で計測。標準モデルの数値は使用していない',
+        '「きらめくセレナーデ」の衣装で計測。標準モデルの数値は使用していない',
     "UK 21GG is from the modelmetrics.net sheet. US and EU sizes are estimates using the dataset's sizing convention.":
         'UK 21GGはmodelmetrics.netの計測表に記載されたサイズです。US・EUサイズは当サイトのデータ表記に基づく推定値です。',
     'TBC': '未確定',
@@ -204,7 +204,7 @@ NOTE_ZH = {
         '测量使用 SAnby（几何数据更完整）',
     'Chest approximated due to armor': '受铠甲影响，胸围为估算',
     'Measurements use the Nocturne of Light outfit; standard-model values are not used.':
-        '采用「Nocturne of Light」服装的数据，未使用标准模型数值',
+        '采用「漪光夜曲」服装的数据，未使用标准模型数值',
     "UK 21GG is from the modelmetrics.net sheet. US and EU sizes are estimates using the dataset's sizing convention.":
         'UK 21GG 取自 modelmetrics.net 的测量图。US 和 EU 尺码按本站数据的标注规则估算。',
     'TBC': '待确认',

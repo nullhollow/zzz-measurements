@@ -46,7 +46,7 @@ function focusStyle(focus,share=.23,eyes=.35){
 function metrics(){
   return `<div class="metrics">${metricKeys.map(key=>`<button data-metric="${key}" aria-pressed="${state.metric===key}">${metric(key)}</button>`).join('')}</div>`;
 }
-const lookTitle=look=>look.label==='Original outfit'?t('Original outfit','初期衣装','初始服装','初始服裝'):look.label||t('Standard','通常衣装','默认服装','初始服裝');
+const lookTitle=look=>look.label==='Original outfit'?t('Original outfit','初期衣装','初始服装','初始服裝'):outfitName(look.label)||t('Standard','通常衣装','默认服装','初始服裝');
 const lookIndex=scene=>Math.max(scene==='wardrobe'?1:0,state.agent.looks.indexOf(state.look));
 function route(scene){
   const params=new URLSearchParams({lang:state.language,agent:state.agent.slug});

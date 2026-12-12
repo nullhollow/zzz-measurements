@@ -121,7 +121,7 @@ function createPoster({data, bySlug, name, t, rosterButton, pickerAgents, loadPi
     }
     element('posterSelection').textContent = '0' + (index + 1) + ' / ' + (agent ? name(agent) : t('favSelect'));
     outfit.parentElement.hidden = !agent;
-    outfit.replaceChildren(...(agent?.portraits || []).map(item => new Option(item.label || t('posterStandard'), item.file)));
+    outfit.replaceChildren(...(agent?.portraits || []).map(item => new Option(outfitName(item.label) || t('posterStandard'), item.file)));
     if (current) outfit.value = current.file;
     outfit.disabled = outfit.length <= 1;
     zoom.parentElement.hidden = !current;

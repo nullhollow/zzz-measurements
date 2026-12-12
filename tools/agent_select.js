@@ -143,14 +143,14 @@ async function renderSelectedAgent(d,dx=-12,dy=0){
   const [offset,eye,face]=art.focus;
   const changed=current!==image;
   const lettering=d.display.split(' ')[0].toUpperCase();
-  const basis=!sheet && (look.label||null)!==(d.outfit||null) ? t('stageStats').replace('{look}',d.outfit||t('standard')) : '';
+  const basis=!sheet && (look.label||null)!==(d.outfit||null) ? t('stageStats').replace('{look}',outfitName(d.outfit)||t('standard')) : '';
   $('#agentSelect').style.setProperty('--selection',sheet?'#ffdc00':art.ink);
   selected.dataset.agent=d.slug;
   selected.dataset.look=index;
   selected.innerHTML=`<div class="agent-poster${sheet?' sheet-art':''}" style="--art-factor:${320*faceShare/face};--native-height:${art.height};--eye-x:${offset/320};--eye-y:${eye/320};--eye-line:${eyeLine}">
     ${sheet?'':`<span class="poster-type" aria-hidden="true" style="--letters:${lettering.length}">${esc(lettering)}</span>`}
     <h2 class="poster-name">${esc(nameOf(d))}</h2>
-    <div class="agent-actions">${!sheet&&d.stage.looks.length>1?`<button class="btn" id="agentSkins" aria-haspopup="dialog" aria-label="${esc(t('stageSkins')+' · '+(look.label||t('originalSkin')))}">${esc(t('stageSkins'))}</button>`:''}
+    <div class="agent-actions">${!sheet&&d.stage.looks.length>1?`<button class="btn" id="agentSkins" aria-haspopup="dialog" aria-label="${esc(t('stageSkins')+' · '+(outfitName(look.label)||t('originalSkin')))}">${esc(t('stageSkins'))}</button>`:''}
     <button id="inspectAgent" class="btn primary">${esc(t('agentProfile'))} ↗</button><button id="pickAgent" class="btn"></button></div></div>
     <section class="agent-readout" aria-label="${esc(nameOf(d))}"><p class="agent-faction${identity&&refLabel(identity).length>26?' long':''}">${identity?`<small>${esc(t(fact.faction?'faction':'specialty'))}</small>${esc(refLabel(identity))}`:''}</p>
     <p class="agent-class">${esc(traits.join(' / '))}${basis?`<span>${esc(basis)}</span>`:''}</p>
