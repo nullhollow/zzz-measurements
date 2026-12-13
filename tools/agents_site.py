@@ -444,6 +444,7 @@ def build(out, site, rows, manifest, not_found, service_worker, sitemap, link_ch
         if name == 'favourites':
             page = favourites(data, start, nav, hero, copy)
         else:
+            start += '<link rel="stylesheet" href="stage/skins.css">\n'
             page = start + interactive(template, data, nav + hero, name == 'tools') + footer(copy['en'])
             page += f"""<div class="toast" id="toast" role="status"></div>
 <script>const TOOLS_PAGE={js(name == 'tools')};</script>

@@ -57,6 +57,8 @@ def verify(out, rows, assets):
         subprocess.run(['node', '--check'], input=script.encode(), check=True)
     for name in ('index.html', 'tools.html', 'favourites.html'):
         page = (out / name).read_text()
+        if 'src="stage/skins.js"' in page:
+            assert '<link rel="stylesheet" href="stage/skins.css">' in page, f'{name}: missing skin picker styles'
         ids = re.findall(r' id="([^"]+)"', page.split('<script>\n\'use strict\';')[0])
         assert len(ids) == len(set(ids)), name
     sw = (out / 'sw.js').read_text()
