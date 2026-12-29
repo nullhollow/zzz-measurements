@@ -30,9 +30,9 @@
   "noValues": ["No matches","該当なし","没有匹配结果"],
   "methodology": ["About height","身長について","身高说明"],
   "about": [
-    "Heights use the top of the head when the chart includes ears. Miyabi is 152.1 cm tall, or 170 cm including ears. Kafka’s 172 cm is a model-based estimate including heels. Eldreda’s 176 cm excludes horns and footwear. The bars share a scale. The illustrations show different poses and are not to scale.",
-    "耳までの高さが記載されている場合は、頭頂までの高さで比較します。雅は152.1 cm、耳を含めると170 cmです。カフカの172 cmはヒール込みのモデル推定値です。エルダの176 cmには角と靴を含みません。棒の長さは同じ縮尺で、立ち絵の大きさはポーズによって異なります。",
-    "原表身高包含耳朵时，按头顶高度比较。雅的身高为152.1厘米，含耳朵为170厘米。卡芙卡的172厘米为含鞋跟的模型估算值。艾尔妲的176厘米不含角和鞋。柱形图采用统一比例，立绘因姿势不同，不能直接比较身高。"
+    "Heights use the top of the head when the chart includes ears. Miyabi is 152.1 cm tall, or 170 cm including ears. Eldreda’s 176 cm excludes horns and footwear. The bars share a scale. The illustrations show different poses and are not to scale.",
+    "耳までの高さが記載されている場合は、頭頂までの高さで比較します。雅は152.1 cm、耳を含めると170 cmです。エルダの176 cmには角と靴を含みません。棒の長さは同じ縮尺で、立ち絵の大きさはポーズによって異なります。",
+    "原表身高包含耳朵时，按头顶高度比较。雅的身高为152.1厘米，含耳朵为170厘米。艾尔妲的176厘米不含角和鞋。柱形图采用统一比例，立绘因姿势不同，不能直接比较身高。"
   ],
   "offline": ["You’re offline","オフラインです","当前处于离线状态"],
   "favCredits": ["Character artwork © HoYoverse","キャラクター画像 © HoYoverse","角色立绘 © HoYoverse"],

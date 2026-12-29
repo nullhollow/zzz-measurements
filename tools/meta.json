@@ -1,9 +1,9 @@
 {
  "schema_version": 2,
- "data_updated": "2026-12-12",
+ "data_updated": "2026-12-29",
  "title": "ZZZ Female Measurements",
  "source": "modelmetrics.net",
- "rights": "Most measurements are compiled from modelmetrics.net. Eldreda Sunbringer uses the supplied version 3.4 measurements. Kafka's measurements were calculated by the project owner with AI assistance using a 3D model provided by hiragara, not modelmetrics.net. Character artwork is © HoYoverse and shown as fair use; portraits come from official HoYoverse sources, the ZZZ Fandom wiki and owner-supplied official artwork.",
+ "rights": "Measurements are compiled from modelmetrics.net. Matching records were checked against the supplied version 3.45 sheet, including Kafka. Character artwork is © HoYoverse and shown as fair use; portraits come from official HoYoverse sources, the ZZZ Fandom wiki and owner-supplied official artwork.",
  "repo": "https://github.com/nullhollow/zzz-measurements",
  "wiki": "https://zenless-zone-zero.fandom.com",
  "measurement_fields": [
@@ -55,18 +55,8 @@
    "sheet_available": false
   },
   "Kafka": {
-   "measurement_source": "project_estimate",
-   "sheet_available": false,
-   "precision_cm": 1,
-   "estimated_cup_systems": [
-    "uk",
-    "us",
-    "eu"
-   ],
-   "measurement_author": "Project owner, with AI assistance",
-   "model_provider": "hiragara",
-   "model_height_cm": 172,
-   "footwear_cm": 6.24
+   "measurement_source": "modelmetrics.net",
+   "sheet_available": true
   },
   "Cecilia": {
    "measurement_source": "modelmetrics.net",

@@ -241,7 +241,7 @@ methodology. The public measurement schema is unchanged. Old `#view=distribution
 Tool section changes create browser-history entries; field edits replace the
 current entry. A shared sticky container keeps tool navigation above its controls.
 Navigation carries filters, comparison selections, units, theme and language between
-pages. The packed site contains 54 entries, 216 profiles and 963 files (about 174.9 MiB).
+pages. The packed site contains 54 entries, 216 profiles and 963 files (about 175.1 MiB).
 
 ## Measurement analysis
 
@@ -441,16 +441,17 @@ the unmodified reference originals. Legacy sheet crops retain the source chart's
 native resolution and are encoded losslessly. Poster and tier previews use PNG,
 and the JPG download keeps its established filename and export dimensions.
 
-Kafka's measurements were calculated by the project owner with AI assistance
-using a 3D model provided by hiragara. Her 172 cm height includes heels,
-using Astra Yao at 176 cm in heels as the reference and matching skeletal
-dimensions. Sheet mode uses her portrait because the old screenshot shows
-superseded measurements. UK ≈22G / US ≈22I / EU ≈46K are owner-approved
-estimates based on the revised measurements and the roster’s sizing conventions.
-They are unsuitable for retail sizing.
-Approximate UK labels retain their markers and participate in
-cup charts and ordering by the same letter-and-band rule. Her
-source PNG is preserved unchanged in `originals/kafka.png`.
+Kafka’s measurements, source sizes and Sheet portrait come from the supplied
+modelmetrics.net version 3.45 chart (`zzz3.45.webp`). The chart lists 170 cm,
+UK 22FF, US 22H and EU 46I. `tools/extract_portraits.py` extracts her 260 × 497
+lossless side view alongside the existing 3.3 crops. Official mode and the
+original-art viewer retain `originals/kafka.png`. The original chart files
+remain outside `docs/`.
+
+The 3.45 chart shows Lucy, Vivian and Belle in their alternate outfits.
+Their standard rows remain separate. Jane uses Nocturne of Light. Preserve
+each size label as printed even when the three systems differ from the
+chart’s general conversion key. Approximate labels keep the ≈ marker.
 
 ## Data model
 

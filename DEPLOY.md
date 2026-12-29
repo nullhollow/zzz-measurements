@@ -30,7 +30,7 @@ docs/
   character_images/        58 portraits + 26 outfit renders + responsive thumbs/ + 54 native face crops + 26 outfit previews
 ```
 
-≈ **963 files / 174.9 MiB**.
+≈ **963 files / 175.1 MiB**.
 
 ## 1. Set the URL
 
@@ -147,7 +147,7 @@ So: build locally, commit `docs/`, push. If CI reports a diff, run the same
 |---|---|
 | `index.html`, character pages, methodology, data exports, service worker | `tools/` (pipeline, data.json, templates) |
 | all WebP artwork + thumbs, fonts, icons, OG card | `measurements3.3.csv` (source sheet) |
-| `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `404.html`, `offline.html`, `.nojekyll` | `zzz3.3.webp` (3.8 MB source contact sheet), `bug/` |
+| `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `404.html`, `offline.html`, `.nojekyll` | `zzz3.3.webp` and `zzz3.45.webp` (source contact sheets), `bug/` |
 | | `visual-center-demo.html` + `visual-masks.js` (alignment lab), `ui-proposal.html` |
 
 `pack_site.py` deletes everything else in `docs/` on purpose, but preserves

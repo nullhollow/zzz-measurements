@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29
+
+- Replace Kafka’s estimates and Sheet portrait with the version 3.45 chart. Her height is 170 cm and her charted sizes are UK 22FF, US 22H and EU 46I.
+- Update Rina’s bust, under-bust, waist and hips. Reconcile Soukaku, Sunna, Koleda, Soldier 11, Lucia, Promeia, Nicole, Remielle, Yidhari and Vivian’s swimsuit with the chart. Keep standard and alternate records separate.
+
 ## 2026-12-13
 
 - Show localized outfit names in Japanese, Simplified Chinese and Traditional Chinese across both sites.

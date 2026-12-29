@@ -93,7 +93,7 @@ jsonld = {
                 for name in META['measurement_fields']
             ],
             "measurementTechnique": ("Curves measured around the official 3D models; charted heights "
-                                     "come from official listings and may include ears, footwear or accessories. Kafka was measured by the owner with AI assistance using a 3D model provided by hiragara; her UK/US/EU bra sizes are dataset-based estimates."),
+                                     "come from official listings and may include ears, footwear or accessories."),
             "size": {"@type": "QuantitativeValue", "value": N, "unitText": "characters"},
             "about": {"@type": "VideoGame", "name": "Zenless Zone Zero",
                       "publisher": {"@type": "Organization", "name": "HoYoverse"}},

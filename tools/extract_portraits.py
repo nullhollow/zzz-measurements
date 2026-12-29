@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Extract per-character portrait tiles from zzz3.3.webp.
+Extract the original sheet tiles and Kafka’s native 3.45 side portrait.
 
 Fixes the "broken hair" bug: the name-label bounding box previously extended
 from the text down into the character's hair (light gray hair passes the
@@ -111,5 +111,15 @@ for n, (x0, x1, y0, y1) in zip(NAMES, labels):
     tile.save(OUT / f'{slug(n)}.webp', 'WEBP', lossless=True, method=6)
     tiles[slug(n)] = {"name": n, "left": int(left), "y0": Y0, "y1": Y1, "w": TW,
                       "label": [int(x0), int(x1), int(y0), int(y1)]}
+# Kafka's 3.45 label ends above the crop. Preserve every source pixel in the tile.
+kafka_sheet = ROOT / 'zzz3.45.webp'
+left = 11105
+with Image.open(kafka_sheet) as sheet:
+    if sheet.size != (13750, 3000):
+        raise ValueError(f'{kafka_sheet.name}: unexpected dimensions {sheet.size}')
+    tile = sheet.crop((left, Y0, left + TW, Y1))
+    tile.save(OUT / 'kafka.webp', 'WEBP', lossless=True, method=6)
+tiles['kafka'] = dict(name='Kafka', source=kafka_sheet.name, left=left, y0=Y0, y1=Y1, w=TW)
+
 json.dump(tiles, open(ROOT / 'tools/tiles.json', 'w'), indent=1)
-print(f'saved {len(NAMES)} tiles -> {OUT}')
+print(f'saved {len(tiles)} tiles -> {OUT}')

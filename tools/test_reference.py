@@ -167,33 +167,26 @@ assert(passDirection(upright,screenAxes({alpha:22,beta:90,gamma:0}).normal,0)[0]
                     for lang in ['en','ja','zh']:self.assertTrue(LABELS[a[field]].get(lang),(d['slug'],field,lang))
             self.assertTrue(a['source'].startswith(('https://zenless-zone-zero.fandom.com/wiki/',
                                                     'https://zenless.hoyoverse.com/')))
-    def test_kafka_owner_measurements_and_artwork(self):
-        from analysis_math import cup_size, cup_distribution
+    def test_kafka_sheet_measurements_and_artwork(self):
         d = next(d for d in DATA if d['slug'] == 'kafka')
-        for field, value in {'cm':172, 'stature_cm':172, 'bust_cm':77.6, 'band_cm':55.5,
-                             'waist_cm':49.2, 'hip_cm':89.2, 'thigh_cm':51.8, 'diff_cm':22.1}.items():
+        expected = {'cm':170, 'stature_cm':170, 'bust_cm':74.1, 'band_cm':55.4,
+                    'waist_cm':48.5, 'hip_cm':86.6, 'thigh_cm':52.0, 'diff_cm':18.7,
+                    'uk':'22FF', 'us':'22H', 'eu':'46I', 'confidence':'charted',
+                    'measurement_source':'modelmetrics.net', 'sheet_available':True}
+        for field, value in expected.items():
             self.assertEqual(d[field], value, field)
-        self.assertEqual(d['measurement_source'], 'project_estimate')
-        self.assertEqual(d['model_provider'], 'hiragara')
-        self.assertFalse(d['sheet_available'])
-        self.assertEqual(d['model_height_cm'],d['stature_cm'])
-        self.assertEqual(d['confidence'], 'estimated')
-        self.assertEqual(cup_size(d['uk']),cup_size('22G'))
-        self.assertEqual(d['estimated_cup_systems'], ['uk','us','eu'])
-        for system, size in [('uk','≈22G'),('us','≈22I'),('eu','≈46K')]:
-            self.assertEqual(d[system], size)
-            self.assertEqual(cup_distribution([d], system)['count'], 1)
-        self.assertIn('AI assistance', d['notes'])
-        for lang, footwear in [('', 'includes heels'), ('ja/', 'ヒール'), ('zh/', '鞋跟')]:
-            html=(ROOT/'docs'/lang/'characters/kafka.html').read_text()
-            self.assertIn('hiragara',html)
-            self.assertIn(footwear,html)
-            for value in ('172','77.6','55.5','49.2','89.2','51.8'):
-                self.assertIn(value,html)
-            for value in ('172.1','174.1','181.1','/images/kafka.webp'):
-                self.assertNotIn(value,html)
-            for size in ('≈22G','≈22I','≈46K'): self.assertIn(size,html)
-            self.assertIn('originals/kafka.png',html)
+        self.assertFalse(d.get('estimated_cup_systems'))
+        self.assertNotIn('model_provider', d)
+        self.assertFalse(d['notes'])
+        with Image.open(ROOT / 'zzz3.45.webp') as source, Image.open(ROOT / 'docs/images/kafka.webp') as tile:
+            crop = source.crop((11105, 245, 11365, 742))
+            self.assertEqual(tile.size, crop.size)
+            self.assertEqual(tile.convert('RGB').tobytes(), crop.convert('RGB').tobytes())
+        for lang in ('', 'ja', 'zh', 'zh-Hant'):
+            html = (ROOT / 'docs' / lang / 'characters/kafka.html').read_text()
+            for value in ('170','74.1','55.4','48.5','86.6','52','22FF','22H','46I','originals/kafka.png'):
+                self.assertIn(value, html)
+            self.assertNotIn('hiragara', html)
 
     def test_lineup_uses_effective_height_and_preserves_order(self):
         source=(ROOT/'tools/visual_tools.js').read_text().replace('/*__REFERENCE__*/{}',json.dumps(REF)).replace('/*__REFERENCE_LABELS__*/{}',json.dumps(LABELS))
