@@ -1638,7 +1638,7 @@ function openModal(slug, opts){
   const cap = moreOn
     ? `<b>${esc(t('outfitPortrait').replace('{outfit}', moreOn.label))}</b> · ${esc(t('fandomCredit'))}. <b>${esc(t('artOnlyLabel'))}:</b> ${esc(t(moreOn.original?'originalArtNote':'artOnlyNote').replace('{outfit}', moreOn.label))} ${esc(t('zoomHint'))}`
     : official
-    ? `<b>${esc(r.outfit?t('outfitPortrait').replace('{outfit}', r.outfit):t('officialPortrait'))}</b> · ${r.art_source_type==='owner-upload'?esc(t('ownerArtworkCredit')):`${esc(t('fandomCredit'))}, via <a href="https://zenless-zone-zero.fandom.com/" target="_blank" rel="noopener">zenless-zone-zero.fandom.com</a>.`} ${esc(t('zoomHint'))}`
+    ? `<b>${esc(r.outfit?t('outfitPortrait').replace('{outfit}', r.outfit):t('officialPortrait'))}</b> · ${r.art_source_type==='hoyoverse'?'© HoYoverse':r.art_source_type==='owner-upload'?esc(t('ownerArtworkCredit')):`${esc(t('fandomCredit'))}, via <a href="https://zenless-zone-zero.fandom.com/" target="_blank" rel="noopener">zenless-zone-zero.fandom.com</a>.`} ${esc(t('zoomHint'))}`
     : `${esc(t('renderCredit'))}${skinOn?' '+esc(t('noSeparateRender')):''} ${esc(t('zoomHint'))}`;
   const outfitNote = (hasSkin || outfits.length) ? `<div class="onote" style="margin:0 9px 10px">${moreOn
             ? esc(t(moreOn.original?'originalArtNote':'artOnlyNote').replace('{outfit}', moreOn.label))
@@ -1659,7 +1659,7 @@ function openModal(slug, opts){
         </div>` : "";
   const cmpOn = state.compare.includes(d.slug);
   const sourcePage=r.source_page?.startsWith('(')?r.source_file:r.source_page;
-  const srcLink = r.art_source_type==='owner-upload' ? `<a href="${esc(REFERENCE.art[r.official+'.webp'].source)}" target="_blank" rel="noopener">${esc(t('sourceOriginal'))}</a>` : sourcePage ? `<a href="https://zenless-zone-zero.fandom.com/wiki/${encodeURIComponent(sourcePage.replace(/ /g,'_'))}" target="_blank" rel="noopener">${esc(r.source_page?.startsWith('(')?nameOf(d):sourcePage)}</a>` : '—';
+  const srcLink = ['owner-upload','hoyoverse'].includes(r.art_source_type) ? `<a href="${esc(REFERENCE.art[r.official+'.webp'].source)}" target="_blank" rel="noopener">${esc(t('sourceOriginal'))}</a>` : sourcePage ? `<a href="https://zenless-zone-zero.fandom.com/wiki/${encodeURIComponent(sourcePage.replace(/ /g,'_'))}" target="_blank" rel="noopener">${esc(r.source_page?.startsWith('(')?nameOf(d):sourcePage)}</a>` : '—';
   const artSrc = moreOn ? DISPLAY_ART[moreOn.file] : official ? officialSrc(r) : imgSrc(d);
   const artTag = `<img id="mimg" decoding="async" src="${artSrc}" alt="${esc(moreOn?moreOn.label:nameOf(r))}">`;
   $("#modal").innerHTML = `

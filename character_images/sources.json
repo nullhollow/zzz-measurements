@@ -639,5 +639,17 @@
   "width": 1432,
   "height": 2344,
   "license": "Fair use / (c) HoYoverse (Fandom wiki)"
+ },
+ {
+  "file": "robin.png",
+  "character": "Robin",
+  "csv_name": "Robin",
+  "wiki_page": "Robin",
+  "wiki_file": null,
+  "source": "https://fastcdn.hoyoverse.com/content-v2/nap/166651/01c50fc6948b875b7852ad27612e8e03_8282951897168988080.png",
+  "source_type": "hoyoverse",
+  "width": 1297,
+  "height": 1369,
+  "license": "Official Zenless Zone Zero character illustration © HoYoverse (fair use)"
  }
 ]

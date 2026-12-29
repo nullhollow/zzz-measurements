@@ -3,8 +3,8 @@
   "schema_version": 2,
   "data_updated": "2026-12-29",
   "source": "modelmetrics.net",
-  "rights": "Measurements are compiled from modelmetrics.net. Matching records were checked against the supplied version 3.45 sheet, including Kafka. Character artwork is © HoYoverse and shown as fair use; portraits come from official HoYoverse sources, the ZZZ Fandom wiki and owner-supplied official artwork.",
-  "count": 54,
+  "rights": "Measurements are compiled from modelmetrics.net. Matching records were checked against the supplied version 3.45 sheet, including Kafka and Robin. Character artwork is © HoYoverse and shown as fair use; portraits come from official HoYoverse sources, the ZZZ Fandom wiki and owner-supplied official artwork.",
+  "count": 55,
   "fields": {
    "name": "Source roster key from measurements3.3.csv",
    "display": "Display name",
@@ -84,7 +84,7 @@
     "bust": 0.009,
     "waist": 0.009,
     "hip": 0.009,
-    "thigh": 0.236,
+    "thigh": 0.231,
     "stature": 0.009
    },
    "classes": {
@@ -162,11 +162,11 @@
     "hip_stature": 0.494
    },
    "percentiles": {
-    "bust": 0.028,
-    "waist": 0.306,
-    "hip": 0.176,
-    "thigh": 0.208,
-    "stature": 0.093
+    "bust": 0.027,
+    "waist": 0.318,
+    "hip": 0.173,
+    "thigh": 0.204,
+    "stature": 0.091
    },
    "classes": {
     "height": "Petite",
@@ -243,11 +243,11 @@
     "hip_stature": 0.463
    },
    "percentiles": {
-    "bust": 0.046,
-    "waist": 0.25,
-    "hip": 0.065,
+    "bust": 0.045,
+    "waist": 0.245,
+    "hip": 0.064,
     "thigh": 0.009,
-    "stature": 0.148
+    "stature": 0.145
    },
    "classes": {
     "height": "Petite",
@@ -327,11 +327,11 @@
     "hip_stature": 0.45
    },
    "percentiles": {
-    "bust": 0.083,
-    "waist": 0.148,
-    "hip": 0.13,
-    "thigh": 0.132,
-    "stature": 0.324
+    "bust": 0.082,
+    "waist": 0.145,
+    "hip": 0.127,
+    "thigh": 0.13,
+    "stature": 0.318
    },
    "classes": {
     "height": "Mid",
@@ -419,11 +419,11 @@
     "hip_stature": 0.49
    },
    "percentiles": {
-    "bust": 0.102,
-    "waist": 0.065,
-    "hip": 0.213,
-    "thigh": 0.179,
-    "stature": 0.12
+    "bust": 0.1,
+    "waist": 0.064,
+    "hip": 0.209,
+    "thigh": 0.176,
+    "stature": 0.118
    },
    "classes": {
     "height": "Petite",
@@ -504,11 +504,11 @@
     "hip_stature": 0.484
    },
    "percentiles": {
-    "bust": 0.12,
-    "waist": 0.028,
-    "hip": 0.269,
-    "thigh": 0.104,
-    "stature": 0.213
+    "bust": 0.118,
+    "waist": 0.027,
+    "hip": 0.264,
+    "thigh": 0.102,
+    "stature": 0.209
    },
    "classes": {
     "height": "Mid",
@@ -598,11 +598,11 @@
     "hip_stature": 0.574
    },
    "percentiles": {
-    "bust": 0.213,
-    "waist": 0.361,
-    "hip": 0.593,
-    "thigh": 0.925,
-    "stature": 0.037
+    "bust": 0.209,
+    "waist": 0.373,
+    "hip": 0.6,
+    "thigh": 0.926,
+    "stature": 0.036
    },
    "classes": {
     "height": "Petite",
@@ -681,11 +681,11 @@
     "hip_stature": 0.441
    },
    "percentiles": {
-    "bust": 0.139,
-    "waist": 0.213,
-    "hip": 0.028,
+    "bust": 0.136,
+    "waist": 0.209,
+    "hip": 0.027,
     "thigh": null,
-    "stature": 0.213
+    "stature": 0.209
    },
    "classes": {
     "height": "Mid",
@@ -764,11 +764,11 @@
     "hip_stature": 0.462
    },
    "percentiles": {
-    "bust": 0.157,
-    "waist": 0.083,
-    "hip": 0.13,
-    "thigh": 0.132,
-    "stature": 0.213
+    "bust": 0.155,
+    "waist": 0.082,
+    "hip": 0.127,
+    "thigh": 0.13,
+    "stature": 0.209
    },
    "classes": {
     "height": "Mid",
@@ -848,11 +848,11 @@
     "hip_stature": 0.454
    },
    "percentiles": {
-    "bust": 0.306,
-    "waist": 0.185,
-    "hip": 0.102,
-    "thigh": 0.085,
-    "stature": 0.269
+    "bust": 0.3,
+    "waist": 0.182,
+    "hip": 0.1,
+    "thigh": 0.083,
+    "stature": 0.264
    },
    "classes": {
     "height": "Mid",
@@ -880,17 +880,17 @@
     "en": {
      "cm": "Lucy measures 152 cm (5'0\"), right around the roster average. Her 52.7 cm bust (UK 19C) is on the modest side for the chart. The waist comes in at 39.6 cm (waist-to-height 0.26), one of the trimmer midsections in the set. Below that, compact hips (69 cm) pair with slim 41.2 cm thighs (bottom 8% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.33, hip/waist 1.74, bust–hip balance 76%): the bust ranks higher in the roster than the hips.",
      "in": "Lucy measures 152 cm (5'0\"), right around the roster average. Her 20.7 in bust (UK 19C) is on the modest side for the chart. The waist comes in at 15.6 in (waist-to-height 0.26), one of the trimmer midsections in the set. Below that, compact hips (27.2 in) pair with slim 16.2 in thighs (bottom 8% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.33, hip/waist 1.74, bust–hip balance 76%): the bust ranks higher in the roster than the hips.",
-     "read": "mid-height frame with trim waist, narrow hips, slim thighs. Balanced silhouette, top-heavy proportions."
+     "read": "mid-height frame with modest bust, trim waist, narrow hips, slim thighs. Balanced silhouette, top-heavy proportions."
     },
     "ja": {
      "cm": "ルーシーは152cm（5'0\"）で、ロスター平均とほぼ同じくらいです。バストは52.7cm（UK 19C）で、チャートでは控えめなほうです。ウエストは39.6cm（ウエスト対身長0.26）で、ロスターでも細めです。そこからコンパクトなヒップ（69cm）に、細めの太もも（41.2cm）が続きます。太もも周囲はロスター下位8%です。バスト/ウエスト1.33、ヒップ/ウエスト1.74、バストとヒップのバランスは76%。全体はバランス型のシルエットです。ロスター内の順位では、バストがヒップより上位です。",
      "in": "ルーシーは152cm（5'0\"）で、ロスター平均とほぼ同じくらいです。バストは20.7インチ（UK 19C）で、チャートでは控えめなほうです。ウエストは15.6インチ（ウエスト対身長0.26）で、ロスターでも細めです。そこからコンパクトなヒップ（27.2インチ）に、細めの太もも（16.2インチ）が続きます。太もも周囲はロスター下位8%です。バスト/ウエスト1.33、ヒップ/ウエスト1.74、バストとヒップのバランスは76%。全体はバランス型のシルエットです。ロスター内の順位では、バストがヒップより上位です。",
-     "read": "中背、ウエストは細め、ヒップはコンパクト、太ももは細め。バランス型シルエットで、やや上半身寄り。"
+     "read": "中背、胸は控えめ、ウエストは細め、ヒップはコンパクト、太ももは細め。バランス型シルエットで、やや上半身寄り。"
     },
     "zh": {
      "cm": "露西身高152厘米（5'0\"），和全榜平均差不多。胸围52.7厘米（UK 19C），在全榜里偏含蓄。腰围39.6厘米（腰高比0.26），在全榜里算很细的腰。往下是较窄的臀围（69厘米），配上纤细的大腿（41.2厘米）；大腿围排在全榜后8%。胸腰比1.33、臀腰比1.74，胸胯平衡度76%。整体是匀称型，胸围在全榜中的排名高于臀围。",
      "in": "露西身高152厘米（5'0\"），和全榜平均差不多。胸围20.7英寸（UK 19C），在全榜里偏含蓄。腰围15.6英寸（腰高比0.26），在全榜里算很细的腰。往下是较窄的臀围（27.2英寸），配上纤细的大腿（16.2英寸）；大腿围排在全榜后8%。胸腰比1.33、臀腰比1.74，胸胯平衡度76%。整体是匀称型，胸围在全榜中的排名高于臀围。",
-     "read": "中等身高，腰很细，胯部较窄，大腿偏细。整体是匀称型轮廓，上半身更有分量。"
+     "read": "中等身高，胸部偏含蓄，腰很细，胯部较窄，大腿偏细。整体是匀称型轮廓，上半身更有分量。"
     }
    },
    "measured_outfit": {
@@ -947,11 +947,11 @@
     "hip_stature": 0.454
    },
    "percentiles": {
-    "bust": 0.176,
-    "waist": 0.148,
-    "hip": 0.231,
-    "thigh": 0.208,
-    "stature": 0.389
+    "bust": 0.173,
+    "waist": 0.145,
+    "hip": 0.227,
+    "thigh": 0.204,
+    "stature": 0.391
    },
    "classes": {
     "height": "Mid",
@@ -1037,11 +1037,11 @@
     "hip_stature": 0.494
    },
    "percentiles": {
-    "bust": 0.194,
-    "waist": 0.046,
-    "hip": 0.25,
-    "thigh": 0.274,
-    "stature": 0.148
+    "bust": 0.191,
+    "waist": 0.045,
+    "hip": 0.245,
+    "thigh": 0.269,
+    "stature": 0.145
    },
    "classes": {
     "height": "Petite",
@@ -1120,11 +1120,11 @@
     "hip_stature": 0.499
    },
    "percentiles": {
-    "bust": 0.269,
-    "waist": 0.417,
-    "hip": 0.324,
-    "thigh": 0.349,
-    "stature": 0.25
+    "bust": 0.264,
+    "waist": 0.427,
+    "hip": 0.318,
+    "thigh": 0.343,
+    "stature": 0.245
    },
    "classes": {
     "height": "Mid",
@@ -1203,11 +1203,11 @@
     "hip_stature": 0.492
    },
    "percentiles": {
-    "bust": 0.287,
-    "waist": 0.333,
-    "hip": 0.157,
-    "thigh": 0.038,
-    "stature": 0.065
+    "bust": 0.282,
+    "waist": 0.345,
+    "hip": 0.155,
+    "thigh": 0.037,
+    "stature": 0.064
    },
    "classes": {
     "height": "Petite",
@@ -1286,11 +1286,11 @@
     "hip_stature": 0.455
    },
    "percentiles": {
-    "bust": 0.231,
-    "waist": 0.231,
-    "hip": 0.083,
-    "thigh": 0.038,
-    "stature": 0.176
+    "bust": 0.227,
+    "waist": 0.227,
+    "hip": 0.082,
+    "thigh": 0.037,
+    "stature": 0.173
    },
    "classes": {
     "height": "Petite",
@@ -1367,11 +1367,11 @@
     "hip_stature": 0.514
    },
    "percentiles": {
-    "bust": 0.25,
-    "waist": 0.12,
-    "hip": 0.287,
-    "thigh": 0.255,
-    "stature": 0.093
+    "bust": 0.245,
+    "waist": 0.118,
+    "hip": 0.282,
+    "thigh": 0.25,
+    "stature": 0.091
    },
    "classes": {
     "height": "Petite",
@@ -1452,11 +1452,11 @@
     "hip_stature": 0.505
    },
    "percentiles": {
-    "bust": 0.343,
-    "waist": 0.269,
-    "hip": 0.509,
-    "thigh": 0.387,
-    "stature": 0.389
+    "bust": 0.355,
+    "waist": 0.264,
+    "hip": 0.518,
+    "thigh": 0.38,
+    "stature": 0.391
    },
    "classes": {
     "height": "Mid",
@@ -1542,11 +1542,11 @@
     "hip_stature": 0.503
    },
    "percentiles": {
-    "bust": 0.361,
-    "waist": 0.491,
-    "hip": 0.38,
-    "thigh": 0.425,
-    "stature": 0.306
+    "bust": 0.373,
+    "waist": 0.5,
+    "hip": 0.373,
+    "thigh": 0.417,
+    "stature": 0.3
    },
    "classes": {
     "height": "Mid",
@@ -1626,11 +1626,11 @@
     "hip_stature": 0.493
    },
    "percentiles": {
-    "bust": 0.389,
-    "waist": 0.287,
-    "hip": 0.565,
-    "thigh": 0.594,
-    "stature": 0.565
+    "bust": 0.4,
+    "waist": 0.291,
+    "hip": 0.573,
+    "thigh": 0.602,
+    "stature": 0.573
    },
    "classes": {
     "height": "Mid",
@@ -1715,11 +1715,11 @@
     "hip_stature": 0.436
    },
    "percentiles": {
-    "bust": 0.389,
-    "waist": 0.602,
-    "hip": 0.046,
-    "thigh": 0.066,
-    "stature": 0.287
+    "bust": 0.4,
+    "waist": 0.609,
+    "hip": 0.045,
+    "thigh": 0.065,
+    "stature": 0.282
    },
    "classes": {
     "height": "Mid",
@@ -1745,18 +1745,18 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/miyabi.html",
    "profile_text": {
     "en": {
-     "cm": "Miyabi is charted at 170 cm (5'6.8\"), but that figure counts her ears: at head height she stands about 152.1 cm (5'0\"), just under the roster average. Her 60.8 cm bust (UK 19E) is close to the roster average. The waist comes in at 43.9 cm (waist-to-height 0.29), a middling midsection by this set's standards. Below that, compact hips (66.3 cm) pair with slim 40.2 cm thighs (bottom 7% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.38, hip/waist 1.51, bust–hip balance 92%): the bust ranks higher in the roster than the hips.",
-     "in": "Miyabi is charted at 170 cm (5'6.8\"), but that figure counts her ears: at head height she stands about 152.1 cm (5'0\"), just under the roster average. Her 23.9 in bust (UK 19E) is close to the roster average. The waist comes in at 17.3 in (waist-to-height 0.29), a middling midsection by this set's standards. Below that, compact hips (26.1 in) pair with slim 15.8 in thighs (bottom 7% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.38, hip/waist 1.51, bust–hip balance 92%): the bust ranks higher in the roster than the hips.",
+     "cm": "Miyabi is charted at 170 cm (5'6.8\"), but that figure counts her ears: at head height she stands about 152.1 cm (5'0\"), just under the roster average. Her 60.8 cm bust (UK 19E) is close to the roster average. The waist comes in at 43.9 cm (waist-to-height 0.29), a middling midsection by this set's standards. Below that, compact hips (66.3 cm) pair with slim 40.2 cm thighs (bottom 6% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.38, hip/waist 1.51, bust–hip balance 92%): the bust ranks higher in the roster than the hips.",
+     "in": "Miyabi is charted at 170 cm (5'6.8\"), but that figure counts her ears: at head height she stands about 152.1 cm (5'0\"), just under the roster average. Her 23.9 in bust (UK 19E) is close to the roster average. The waist comes in at 17.3 in (waist-to-height 0.29), a middling midsection by this set's standards. Below that, compact hips (26.1 in) pair with slim 15.8 in thighs (bottom 6% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.38, hip/waist 1.51, bust–hip balance 92%): the bust ranks higher in the roster than the hips.",
      "read": "mid-height frame with narrow hips, slim thighs. Balanced silhouette, top-heavy proportions."
     },
     "ja": {
-     "cm": "星見雅は公式で170cm（5'6.8\"）ですが、この数字は耳を含みます。頭頂ベースだと約152.1cm（5'0\"）で、ロスター平均より少し低めです。バストは60.8cm（UK 19E）で、ロスター平均とほぼ同じです。ウエストは43.9cm（ウエスト対身長0.29）で、このメンバーでは平均的です。そこからコンパクトなヒップ（66.3cm）に、細めの太もも（40.2cm）が続きます。太もも周囲はロスター下位7%です。バスト/ウエスト1.38、ヒップ/ウエスト1.51、バストとヒップのバランスは92%。全体はバランス型のシルエットです。ロスター内の順位では、バストがヒップより上位です。",
-     "in": "星見雅は公式で170cm（5'6.8\"）ですが、この数字は耳を含みます。頭頂ベースだと約152.1cm（5'0\"）で、ロスター平均より少し低めです。バストは23.9インチ（UK 19E）で、ロスター平均とほぼ同じです。ウエストは17.3インチ（ウエスト対身長0.29）で、このメンバーでは平均的です。そこからコンパクトなヒップ（26.1インチ）に、細めの太もも（15.8インチ）が続きます。太もも周囲はロスター下位7%です。バスト/ウエスト1.38、ヒップ/ウエスト1.51、バストとヒップのバランスは92%。全体はバランス型のシルエットです。ロスター内の順位では、バストがヒップより上位です。",
+     "cm": "星見雅は公式で170cm（5'6.8\"）ですが、この数字は耳を含みます。頭頂ベースだと約152.1cm（5'0\"）で、ロスター平均より少し低めです。バストは60.8cm（UK 19E）で、ロスター平均とほぼ同じです。ウエストは43.9cm（ウエスト対身長0.29）で、このメンバーでは平均的です。そこからコンパクトなヒップ（66.3cm）に、細めの太もも（40.2cm）が続きます。太もも周囲はロスター下位6%です。バスト/ウエスト1.38、ヒップ/ウエスト1.51、バストとヒップのバランスは92%。全体はバランス型のシルエットです。ロスター内の順位では、バストがヒップより上位です。",
+     "in": "星見雅は公式で170cm（5'6.8\"）ですが、この数字は耳を含みます。頭頂ベースだと約152.1cm（5'0\"）で、ロスター平均より少し低めです。バストは23.9インチ（UK 19E）で、ロスター平均とほぼ同じです。ウエストは17.3インチ（ウエスト対身長0.29）で、このメンバーでは平均的です。そこからコンパクトなヒップ（26.1インチ）に、細めの太もも（15.8インチ）が続きます。太もも周囲はロスター下位6%です。バスト/ウエスト1.38、ヒップ/ウエスト1.51、バストとヒップのバランスは92%。全体はバランス型のシルエットです。ロスター内の順位では、バストがヒップより上位です。",
      "read": "中背、ヒップはコンパクト、太ももは細め。バランス型シルエットで、やや上半身寄り。"
     },
     "zh": {
-     "cm": "星见雅的官方身高是170厘米（5'6.8\"），不过这个数字把耳朵也算进去了。按头顶算大约152.1厘米（5'0\"），比全榜平均略低。胸围60.8厘米（UK 19E），和全榜平均差不多。腰围43.9厘米（腰高比0.29），在这批角色里属于中等。往下是较窄的臀围（66.3厘米），配上纤细的大腿（40.2厘米）；大腿围排在全榜后7%。胸腰比1.38、臀腰比1.51，胸胯平衡度92%。整体是匀称型，胸围在全榜中的排名高于臀围。",
-     "in": "星见雅的官方身高是170厘米（5'6.8\"），不过这个数字把耳朵也算进去了。按头顶算大约152.1厘米（5'0\"），比全榜平均略低。胸围23.9英寸（UK 19E），和全榜平均差不多。腰围17.3英寸（腰高比0.29），在这批角色里属于中等。往下是较窄的臀围（26.1英寸），配上纤细的大腿（15.8英寸）；大腿围排在全榜后7%。胸腰比1.38、臀腰比1.51，胸胯平衡度92%。整体是匀称型，胸围在全榜中的排名高于臀围。",
+     "cm": "星见雅的官方身高是170厘米（5'6.8\"），不过这个数字把耳朵也算进去了。按头顶算大约152.1厘米（5'0\"），比全榜平均略低。胸围60.8厘米（UK 19E），和全榜平均差不多。腰围43.9厘米（腰高比0.29），在这批角色里属于中等。往下是较窄的臀围（66.3厘米），配上纤细的大腿（40.2厘米）；大腿围排在全榜后6%。胸腰比1.38、臀腰比1.51，胸胯平衡度92%。整体是匀称型，胸围在全榜中的排名高于臀围。",
+     "in": "星见雅的官方身高是170厘米（5'6.8\"），不过这个数字把耳朵也算进去了。按头顶算大约152.1厘米（5'0\"），比全榜平均略低。胸围23.9英寸（UK 19E），和全榜平均差不多。腰围17.3英寸（腰高比0.29），在这批角色里属于中等。往下是较窄的臀围（26.1英寸），配上纤细的大腿（15.8英寸）；大腿围排在全榜后6%。胸腰比1.38、臀腰比1.51，胸胯平衡度92%。整体是匀称型，胸围在全榜中的排名高于臀围。",
      "read": "中等身高，胯部较窄，大腿偏细。整体是匀称型轮廓，上半身更有分量。"
     }
    },
@@ -1804,11 +1804,11 @@
     "hip_stature": 0.48
    },
    "percentiles": {
-    "bust": 0.324,
-    "waist": 0.528,
-    "hip": 0.454,
-    "thigh": 0.387,
-    "stature": 0.565
+    "bust": 0.318,
+    "waist": 0.536,
+    "hip": 0.464,
+    "thigh": 0.38,
+    "stature": 0.573
    },
    "classes": {
     "height": "Mid",
@@ -1904,11 +1904,11 @@
     "hip_stature": 0.478
    },
    "percentiles": {
-    "bust": 0.435,
-    "waist": 0.333,
-    "hip": 0.343,
-    "thigh": 0.321,
-    "stature": 0.444
+    "bust": 0.445,
+    "waist": 0.345,
+    "hip": 0.336,
+    "thigh": 0.315,
+    "stature": 0.455
    },
    "classes": {
     "height": "Mid",
@@ -2011,11 +2011,11 @@
     "hip_stature": 0.503
    },
    "percentiles": {
-    "bust": 0.491,
-    "waist": 0.546,
-    "hip": 0.491,
-    "thigh": 0.443,
-    "stature": 0.389
+    "bust": 0.5,
+    "waist": 0.555,
+    "hip": 0.5,
+    "thigh": 0.454,
+    "stature": 0.391
    },
    "classes": {
     "height": "Mid",
@@ -2095,11 +2095,11 @@
     "hip_stature": 0.503
    },
    "percentiles": {
-    "bust": 0.454,
-    "waist": 0.769,
-    "hip": 0.62,
-    "thigh": 0.528,
-    "stature": 0.491
+    "bust": 0.464,
+    "waist": 0.773,
+    "hip": 0.627,
+    "thigh": 0.537,
+    "stature": 0.5
    },
    "classes": {
     "height": "Mid",
@@ -2178,11 +2178,11 @@
     "hip_stature": 0.512
    },
    "percentiles": {
-    "bust": 0.509,
-    "waist": 0.648,
-    "hip": 0.639,
-    "thigh": 0.651,
-    "stature": 0.491
+    "bust": 0.518,
+    "waist": 0.655,
+    "hip": 0.645,
+    "thigh": 0.657,
+    "stature": 0.5
    },
    "classes": {
     "height": "Mid",
@@ -2259,11 +2259,11 @@
     "hip_stature": 0.513
    },
    "percentiles": {
-    "bust": 0.565,
-    "waist": 0.75,
-    "hip": 0.843,
-    "thigh": 0.632,
-    "stature": 0.898
+    "bust": 0.573,
+    "waist": 0.755,
+    "hip": 0.845,
+    "thigh": 0.639,
+    "stature": 0.9
    },
    "classes": {
     "height": "Tall",
@@ -2289,18 +2289,18 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/promeia.html",
    "profile_text": {
     "en": {
-     "cm": "Promeia is one of the taller figures here, 6th tallest of 54, at 174 cm (5'8.4\"). Her 66.8 cm bust (UK 22E) is close to the roster average. The waist comes in at 46.8 cm (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (89.3 cm) pair with average 48.1 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a straight silhouette (bust/waist 1.43, hip/waist 1.91, bust–hip balance 75%): the hips rank higher in the roster than the bust.",
-     "in": "Promeia is one of the taller figures here, 6th tallest of 54, at 174 cm (5'8.4\"). Her 26.3 in bust (UK 22E) is close to the roster average. The waist comes in at 18.4 in (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (35.2 in) pair with average 18.9 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a straight silhouette (bust/waist 1.43, hip/waist 1.91, bust–hip balance 75%): the hips rank higher in the roster than the bust.",
+     "cm": "Promeia is one of the taller figures here, 6th tallest of 55, at 174 cm (5'8.4\"). Her 66.8 cm bust (UK 22E) is close to the roster average. The waist comes in at 46.8 cm (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (89.3 cm) pair with average 48.1 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a straight silhouette (bust/waist 1.43, hip/waist 1.91, bust–hip balance 75%): the hips rank higher in the roster than the bust.",
+     "in": "Promeia is one of the taller figures here, 6th tallest of 55, at 174 cm (5'8.4\"). Her 26.3 in bust (UK 22E) is close to the roster average. The waist comes in at 18.4 in (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (35.2 in) pair with average 18.9 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a straight silhouette (bust/waist 1.43, hip/waist 1.91, bust–hip balance 75%): the hips rank higher in the roster than the bust.",
      "read": "tall frame with full waist, wide hips. Straight silhouette, bottom-heavy proportions."
     },
     "ja": {
-     "cm": "プロメイアは174cm（5'8.4\"）。54人中6番目で、かなり背が高いほうです。バストは66.8cm（UK 22E）で、ロスター平均とほぼ同じです。ウエストは46.8cm（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（89.3cm）に、平均的な太もも（48.1cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.43、ヒップ/ウエスト1.91、バストとヒップのバランスは75%。全体は直線型のシルエットです。ロスター内の順位では、ヒップがバストより上位です。",
-     "in": "プロメイアは174cm（5'8.4\"）。54人中6番目で、かなり背が高いほうです。バストは26.3インチ（UK 22E）で、ロスター平均とほぼ同じです。ウエストは18.4インチ（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（35.2インチ）に、平均的な太もも（18.9インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.43、ヒップ/ウエスト1.91、バストとヒップのバランスは75%。全体は直線型のシルエットです。ロスター内の順位では、ヒップがバストより上位です。",
+     "cm": "プロメイアは174cm（5'8.4\"）。55人中6番目で、かなり背が高いほうです。バストは66.8cm（UK 22E）で、ロスター平均とほぼ同じです。ウエストは46.8cm（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（89.3cm）に、平均的な太もも（48.1cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.43、ヒップ/ウエスト1.91、バストとヒップのバランスは75%。全体は直線型のシルエットです。ロスター内の順位では、ヒップがバストより上位です。",
+     "in": "プロメイアは174cm（5'8.4\"）。55人中6番目で、かなり背が高いほうです。バストは26.3インチ（UK 22E）で、ロスター平均とほぼ同じです。ウエストは18.4インチ（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（35.2インチ）に、平均的な太もも（18.9インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.43、ヒップ/ウエスト1.91、バストとヒップのバランスは75%。全体は直線型のシルエットです。ロスター内の順位では、ヒップがバストより上位です。",
      "read": "高身長、ウエストはしっかりめ、ヒップは広め。直線型シルエットで、やや下半身寄り。"
     },
     "zh": {
-     "cm": "普罗米娅身高174厘米（5'8.4\"），54位角色中排第6，算是相当高挑。胸围66.8厘米（UK 22E），和全榜平均差不多。腰围46.8厘米（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（89.3厘米），配上中等大腿（48.1厘米）；大腿围排在全榜中段。胸腰比1.43、臀腰比1.91，胸胯平衡度75%。整体是直线型，臀围在全榜中的排名高于胸围。",
-     "in": "普罗米娅身高174厘米（5'8.4\"），54位角色中排第6，算是相当高挑。胸围26.3英寸（UK 22E），和全榜平均差不多。腰围18.4英寸（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（35.2英寸），配上中等大腿（18.9英寸）；大腿围排在全榜中段。胸腰比1.43、臀腰比1.91，胸胯平衡度75%。整体是直线型，臀围在全榜中的排名高于胸围。",
+     "cm": "普罗米娅身高174厘米（5'8.4\"），55位角色中排第6，算是相当高挑。胸围66.8厘米（UK 22E），和全榜平均差不多。腰围46.8厘米（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（89.3厘米），配上中等大腿（48.1厘米）；大腿围排在全榜中段。胸腰比1.43、臀腰比1.91，胸胯平衡度75%。整体是直线型，臀围在全榜中的排名高于胸围。",
+     "in": "普罗米娅身高174厘米（5'8.4\"），55位角色中排第6，算是相当高挑。胸围26.3英寸（UK 22E），和全榜平均差不多。腰围18.4英寸（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（35.2英寸），配上中等大腿（18.9英寸）；大腿围排在全榜中段。胸腰比1.43、臀腰比1.91，胸胯平衡度75%。整体是直线型，臀围在全榜中的排名高于胸围。",
      "read": "身材高挑，腰比较有肉，胯部较宽。整体是直线型轮廓，下半身更有分量。"
     }
    },
@@ -2342,11 +2342,11 @@
     "hip_stature": 0.464
    },
    "percentiles": {
-    "bust": 0.63,
-    "waist": 0.574,
-    "hip": 0.407,
-    "thigh": 0.481,
-    "stature": 0.639
+    "bust": 0.636,
+    "waist": 0.582,
+    "hip": 0.4,
+    "thigh": 0.491,
+    "stature": 0.645
    },
    "classes": {
     "height": "Tall",
@@ -2372,18 +2372,18 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/claret.html",
    "profile_text": {
     "en": {
-     "cm": "Claret measures 166 cm (5'5.2\"), above the roster average at 20th tallest of 54. Her 67.4 cm bust (UK 21E) is close to the roster average. The waist comes in at 43.8 cm (waist-to-height 0.26), a middling midsection by this set's standards. Below that, average-width hips (77.1 cm) pair with average 45.8 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.54, hip/waist 1.76, bust–hip balance 87%): the bust ranks higher in the roster than the hips.",
-     "in": "Claret measures 166 cm (5'5.2\"), above the roster average at 20th tallest of 54. Her 26.5 in bust (UK 21E) is close to the roster average. The waist comes in at 17.2 in (waist-to-height 0.26), a middling midsection by this set's standards. Below that, average-width hips (30.4 in) pair with average 18 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.54, hip/waist 1.76, bust–hip balance 87%): the bust ranks higher in the roster than the hips.",
+     "cm": "Claret measures 166 cm (5'5.2\"), above the roster average at 20th tallest of 55. Her 67.4 cm bust (UK 21E) is close to the roster average. The waist comes in at 43.8 cm (waist-to-height 0.26), a middling midsection by this set's standards. Below that, average-width hips (77.1 cm) pair with average 45.8 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.54, hip/waist 1.76, bust–hip balance 87%): the bust ranks higher in the roster than the hips.",
+     "in": "Claret measures 166 cm (5'5.2\"), above the roster average at 20th tallest of 55. Her 26.5 in bust (UK 21E) is close to the roster average. The waist comes in at 17.2 in (waist-to-height 0.26), a middling midsection by this set's standards. Below that, average-width hips (30.4 in) pair with average 18 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.54, hip/waist 1.76, bust–hip balance 87%): the bust ranks higher in the roster than the hips.",
      "read": "tall frame. Hourglass silhouette, top-heavy proportions."
     },
     "ja": {
-     "cm": "クラレッタ・フリンツは166cm（5'5.2\"）で、ロスター平均より高めです。身長順では54人中20番目です。バストは67.4cm（UK 21E）で、ロスター平均とほぼ同じです。ウエストは43.8cm（ウエスト対身長0.26）で、このメンバーでは平均的です。そこから平均的なヒップ（77.1cm）に、平均的な太もも（45.8cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.54、ヒップ/ウエスト1.76、バストとヒップのバランスは87%。全体は砂時計型のシルエットです。ロスター内の順位では、バストがヒップより上位です。",
-     "in": "クラレッタ・フリンツは166cm（5'5.2\"）で、ロスター平均より高めです。身長順では54人中20番目です。バストは26.5インチ（UK 21E）で、ロスター平均とほぼ同じです。ウエストは17.2インチ（ウエスト対身長0.26）で、このメンバーでは平均的です。そこから平均的なヒップ（30.4インチ）に、平均的な太もも（18インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.54、ヒップ/ウエスト1.76、バストとヒップのバランスは87%。全体は砂時計型のシルエットです。ロスター内の順位では、バストがヒップより上位です。",
+     "cm": "クラレッタ・フリンツは166cm（5'5.2\"）で、ロスター平均より高めです。身長順では55人中20番目です。バストは67.4cm（UK 21E）で、ロスター平均とほぼ同じです。ウエストは43.8cm（ウエスト対身長0.26）で、このメンバーでは平均的です。そこから平均的なヒップ（77.1cm）に、平均的な太もも（45.8cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.54、ヒップ/ウエスト1.76、バストとヒップのバランスは87%。全体は砂時計型のシルエットです。ロスター内の順位では、バストがヒップより上位です。",
+     "in": "クラレッタ・フリンツは166cm（5'5.2\"）で、ロスター平均より高めです。身長順では55人中20番目です。バストは26.5インチ（UK 21E）で、ロスター平均とほぼ同じです。ウエストは17.2インチ（ウエスト対身長0.26）で、このメンバーでは平均的です。そこから平均的なヒップ（30.4インチ）に、平均的な太もも（18インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.54、ヒップ/ウエスト1.76、バストとヒップのバランスは87%。全体は砂時計型のシルエットです。ロスター内の順位では、バストがヒップより上位です。",
      "read": "高身長。砂時計型シルエットで、やや上半身寄り。"
     },
     "zh": {
-     "cm": "克拉蕾·弗林特身高166厘米（5'5.2\"），高于全榜平均，在54位角色中排第20。胸围67.4厘米（UK 21E），和全榜平均差不多。腰围43.8厘米（腰高比0.26），在这批角色里属于中等。往下是中等宽度的臀围（77.1厘米），配上中等大腿（45.8厘米）；大腿围排在全榜中段。胸腰比1.54、臀腰比1.76，胸胯平衡度87%。整体是沙漏型，胸围在全榜中的排名高于臀围。",
-     "in": "克拉蕾·弗林特身高166厘米（5'5.2\"），高于全榜平均，在54位角色中排第20。胸围26.5英寸（UK 21E），和全榜平均差不多。腰围17.2英寸（腰高比0.26），在这批角色里属于中等。往下是中等宽度的臀围（30.4英寸），配上中等大腿（18英寸）；大腿围排在全榜中段。胸腰比1.54、臀腰比1.76，胸胯平衡度87%。整体是沙漏型，胸围在全榜中的排名高于臀围。",
+     "cm": "克拉蕾·弗林特身高166厘米（5'5.2\"），高于全榜平均，在55位角色中排第20。胸围67.4厘米（UK 21E），和全榜平均差不多。腰围43.8厘米（腰高比0.26），在这批角色里属于中等。往下是中等宽度的臀围（77.1厘米），配上中等大腿（45.8厘米）；大腿围排在全榜中段。胸腰比1.54、臀腰比1.76，胸胯平衡度87%。整体是沙漏型，胸围在全榜中的排名高于臀围。",
+     "in": "克拉蕾·弗林特身高166厘米（5'5.2\"），高于全榜平均，在55位角色中排第20。胸围26.5英寸（UK 21E），和全榜平均差不多。腰围17.2英寸（腰高比0.26），在这批角色里属于中等。往下是中等宽度的臀围（30.4英寸），配上中等大腿（18英寸）；大腿围排在全榜中段。胸腰比1.54、臀腰比1.76，胸胯平衡度87%。整体是沙漏型，胸围在全榜中的排名高于臀围。",
      "read": "身材高挑。整体是沙漏型轮廓，上半身更有分量。"
     }
    },
@@ -2425,11 +2425,11 @@
     "hip_stature": 0.493
    },
    "percentiles": {
-    "bust": 0.472,
-    "waist": 0.389,
-    "hip": 0.528,
-    "thigh": 0.5,
-    "stature": 0.528
+    "bust": 0.482,
+    "waist": 0.4,
+    "hip": 0.536,
+    "thigh": 0.509,
+    "stature": 0.536
    },
    "classes": {
     "height": "Mid",
@@ -2514,11 +2514,11 @@
     "hip_stature": 0.479
    },
    "percentiles": {
-    "bust": 0.528,
-    "waist": 0.435,
-    "hip": 0.472,
-    "thigh": 0.462,
-    "stature": 0.602
+    "bust": 0.536,
+    "waist": 0.445,
+    "hip": 0.482,
+    "thigh": 0.472,
+    "stature": 0.609
    },
    "classes": {
     "height": "Mid",
@@ -2602,11 +2602,11 @@
     "hip_stature": 0.475
    },
    "percentiles": {
-    "bust": 0.546,
-    "waist": 0.472,
-    "hip": 0.361,
-    "thigh": 0.321,
-    "stature": 0.565
+    "bust": 0.555,
+    "waist": 0.482,
+    "hip": 0.355,
+    "thigh": 0.315,
+    "stature": 0.573
    },
    "classes": {
     "height": "Mid",
@@ -2690,11 +2690,11 @@
     "hip_stature": 0.491
    },
    "percentiles": {
-    "bust": 0.583,
-    "waist": 0.62,
-    "hip": 0.435,
-    "thigh": 0.613,
-    "stature": 0.444
+    "bust": 0.591,
+    "waist": 0.627,
+    "hip": 0.436,
+    "thigh": 0.62,
+    "stature": 0.455
    },
    "classes": {
     "height": "Mid",
@@ -2773,11 +2773,11 @@
     "hip_stature": 0.497
    },
    "percentiles": {
-    "bust": 0.63,
-    "waist": 0.574,
-    "hip": 0.546,
-    "thigh": 0.528,
-    "stature": 0.491
+    "bust": 0.636,
+    "waist": 0.582,
+    "hip": 0.555,
+    "thigh": 0.537,
+    "stature": 0.5
    },
    "classes": {
     "height": "Mid",
@@ -2854,11 +2854,11 @@
     "hip_stature": 0.494
    },
    "percentiles": {
-    "bust": 0.602,
-    "waist": 0.454,
-    "hip": 0.407,
-    "thigh": 0.387,
-    "stature": 0.389
+    "bust": 0.609,
+    "waist": 0.464,
+    "hip": 0.4,
+    "thigh": 0.38,
+    "stature": 0.391
    },
    "classes": {
     "height": "Mid",
@@ -2938,11 +2938,11 @@
     "hip_stature": 0.487
    },
    "percentiles": {
-    "bust": 0.657,
-    "waist": 0.648,
-    "hip": 0.593,
-    "thigh": 0.557,
-    "stature": 0.62
+    "bust": 0.664,
+    "waist": 0.655,
+    "hip": 0.6,
+    "thigh": 0.565,
+    "stature": 0.627
    },
    "classes": {
     "height": "Mid",
@@ -2968,18 +2968,18 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/nicole.html",
    "profile_text": {
     "en": {
-     "cm": "Nicole measures 165 cm (5'4.8\"), right around the roster average. Her 68.1 cm bust (UK 20F) is close to the roster average. The waist comes in at 44.9 cm (waist-to-height 0.27), a middling midsection by this set's standards. Below that, average-width hips (80.4 cm) pair with average 46.2 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.52, hip/waist 1.79, bust–hip balance 85%): bust and hip percentile ranks are close.",
-     "in": "Nicole measures 165 cm (5'4.8\"), right around the roster average. Her 26.8 in bust (UK 20F) is close to the roster average. The waist comes in at 17.7 in (waist-to-height 0.27), a middling midsection by this set's standards. Below that, average-width hips (31.7 in) pair with average 18.2 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.52, hip/waist 1.79, bust–hip balance 85%): bust and hip percentile ranks are close.",
+     "cm": "Nicole measures 165 cm (5'4.8\"), right around the roster average. Her 68.1 cm bust (UK 20F) is clearly above the roster average. The waist comes in at 44.9 cm (waist-to-height 0.27), a middling midsection by this set's standards. Below that, average-width hips (80.4 cm) pair with average 46.2 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.52, hip/waist 1.79, bust–hip balance 85%): bust and hip percentile ranks are close.",
+     "in": "Nicole measures 165 cm (5'4.8\"), right around the roster average. Her 26.8 in bust (UK 20F) is clearly above the roster average. The waist comes in at 17.7 in (waist-to-height 0.27), a middling midsection by this set's standards. Below that, average-width hips (31.7 in) pair with average 18.2 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.52, hip/waist 1.79, bust–hip balance 85%): bust and hip percentile ranks are close.",
      "read": "mid-height frame. Balanced silhouette, balanced proportions."
     },
     "ja": {
-     "cm": "ニコ・デマラは165cm（5'4.8\"）で、ロスター平均とほぼ同じくらいです。バストは68.1cm（UK 20F）で、ロスター平均とほぼ同じです。ウエストは44.9cm（ウエスト対身長0.27）で、このメンバーでは平均的です。そこから平均的なヒップ（80.4cm）に、平均的な太もも（46.2cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.52、ヒップ/ウエスト1.79、バストとヒップのバランスは85%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
-     "in": "ニコ・デマラは165cm（5'4.8\"）で、ロスター平均とほぼ同じくらいです。バストは26.8インチ（UK 20F）で、ロスター平均とほぼ同じです。ウエストは17.7インチ（ウエスト対身長0.27）で、このメンバーでは平均的です。そこから平均的なヒップ（31.7インチ）に、平均的な太もも（18.2インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.52、ヒップ/ウエスト1.79、バストとヒップのバランスは85%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "cm": "ニコ・デマラは165cm（5'4.8\"）で、ロスター平均とほぼ同じくらいです。バストは68.1cm（UK 20F）で、ロスター平均よりはっきり大きめです。ウエストは44.9cm（ウエスト対身長0.27）で、このメンバーでは平均的です。そこから平均的なヒップ（80.4cm）に、平均的な太もも（46.2cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.52、ヒップ/ウエスト1.79、バストとヒップのバランスは85%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "in": "ニコ・デマラは165cm（5'4.8\"）で、ロスター平均とほぼ同じくらいです。バストは26.8インチ（UK 20F）で、ロスター平均よりはっきり大きめです。ウエストは17.7インチ（ウエスト対身長0.27）で、このメンバーでは平均的です。そこから平均的なヒップ（31.7インチ）に、平均的な太もも（18.2インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.52、ヒップ/ウエスト1.79、バストとヒップのバランスは85%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
      "read": "中背。バランス型シルエットで、上下のバランスが取れています。"
     },
     "zh": {
-     "cm": "妮可·德玛拉身高165厘米（5'4.8\"），和全榜平均差不多。胸围68.1厘米（UK 20F），和全榜平均差不多。腰围44.9厘米（腰高比0.27），在这批角色里属于中等。往下是中等宽度的臀围（80.4厘米），配上中等大腿（46.2厘米）；大腿围排在全榜中段。胸腰比1.52、臀腰比1.79，胸胯平衡度85%。整体是匀称型，胸围与臀围在全榜中的排名接近。",
-     "in": "妮可·德玛拉身高165厘米（5'4.8\"），和全榜平均差不多。胸围26.8英寸（UK 20F），和全榜平均差不多。腰围17.7英寸（腰高比0.27），在这批角色里属于中等。往下是中等宽度的臀围（31.7英寸），配上中等大腿（18.2英寸）；大腿围排在全榜中段。胸腰比1.52、臀腰比1.79，胸胯平衡度85%。整体是匀称型，胸围与臀围在全榜中的排名接近。",
+     "cm": "妮可·德玛拉身高165厘米（5'4.8\"），和全榜平均差不多。胸围68.1厘米（UK 20F），明显高于全榜平均。腰围44.9厘米（腰高比0.27），在这批角色里属于中等。往下是中等宽度的臀围（80.4厘米），配上中等大腿（46.2厘米）；大腿围排在全榜中段。胸腰比1.52、臀腰比1.79，胸胯平衡度85%。整体是匀称型，胸围与臀围在全榜中的排名接近。",
+     "in": "妮可·德玛拉身高165厘米（5'4.8\"），和全榜平均差不多。胸围26.8英寸（UK 20F），明显高于全榜平均。腰围17.7英寸（腰高比0.27），在这批角色里属于中等。往下是中等宽度的臀围（31.7英寸），配上中等大腿（18.2英寸）；大腿围排在全榜中段。胸腰比1.52、臀腰比1.79，胸胯平衡度85%。整体是匀称型，胸围与臀围在全榜中的排名接近。",
      "read": "中等身高。整体是匀称型轮廓，上下比较均衡。"
     }
    },
@@ -3024,11 +3024,11 @@
     "hip_stature": 0.514
    },
    "percentiles": {
-    "bust": 0.676,
-    "waist": 0.87,
-    "hip": 0.824,
-    "thigh": 0.764,
-    "stature": 0.852
+    "bust": 0.682,
+    "waist": 0.873,
+    "hip": 0.827,
+    "thigh": 0.769,
+    "stature": 0.855
    },
    "classes": {
     "height": "Tall",
@@ -3054,18 +3054,18 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/trigger.html",
    "profile_text": {
     "en": {
-     "cm": "Trigger is one of the taller figures here, 7th tallest of 54, at 173 cm (5'8\"). Her 69.6 cm bust (UK 23E) is clearly above the roster average. The waist comes in at 49.3 cm (waist-to-height 0.28), a fuller midsection than most of the roster. Below that, wide hips (89 cm) pair with thick 52.4 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.41, hip/waist 1.81, bust–hip balance 78%): bust and hip percentile ranks are close. Chart note: Chest approximated due to armor.",
-     "in": "Trigger is one of the taller figures here, 7th tallest of 54, at 173 cm (5'8\"). Her 27.4 in bust (UK 23E) is clearly above the roster average. The waist comes in at 19.4 in (waist-to-height 0.28), a fuller midsection than most of the roster. Below that, wide hips (35 in) pair with thick 20.6 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.41, hip/waist 1.81, bust–hip balance 78%): bust and hip percentile ranks are close. Chart note: Chest approximated due to armor.",
+     "cm": "Trigger is one of the taller figures here, 7th tallest of 55, at 173 cm (5'8\"). Her 69.6 cm bust (UK 23E) is clearly above the roster average. The waist comes in at 49.3 cm (waist-to-height 0.28), a fuller midsection than most of the roster. Below that, wide hips (89 cm) pair with thick 52.4 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.41, hip/waist 1.81, bust–hip balance 78%): bust and hip percentile ranks are close. Chart note: Chest approximated due to armor.",
+     "in": "Trigger is one of the taller figures here, 7th tallest of 55, at 173 cm (5'8\"). Her 27.4 in bust (UK 23E) is clearly above the roster average. The waist comes in at 19.4 in (waist-to-height 0.28), a fuller midsection than most of the roster. Below that, wide hips (35 in) pair with thick 20.6 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.41, hip/waist 1.81, bust–hip balance 78%): bust and hip percentile ranks are close. Chart note: Chest approximated due to armor.",
      "read": "tall frame with full waist, wide hips, thick thighs. Balanced silhouette, balanced proportions."
     },
     "ja": {
-     "cm": "「トリガー」は173cm（5'8\"）。54人中7番目で、かなり背が高いほうです。バストは69.6cm（UK 23E）で、ロスター平均よりはっきり大きめです。ウエストは49.3cm（ウエスト対身長0.28）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（89cm）に、太めの太もも（52.4cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.41、ヒップ/ウエスト1.81、バストとヒップのバランスは78%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。チャート注記：鎧のため胸囲は概算。",
-     "in": "「トリガー」は173cm（5'8\"）。54人中7番目で、かなり背が高いほうです。バストは27.4インチ（UK 23E）で、ロスター平均よりはっきり大きめです。ウエストは19.4インチ（ウエスト対身長0.28）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（35インチ）に、太めの太もも（20.6インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.41、ヒップ/ウエスト1.81、バストとヒップのバランスは78%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。チャート注記：鎧のため胸囲は概算。",
+     "cm": "「トリガー」は173cm（5'8\"）。55人中7番目で、かなり背が高いほうです。バストは69.6cm（UK 23E）で、ロスター平均よりはっきり大きめです。ウエストは49.3cm（ウエスト対身長0.28）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（89cm）に、太めの太もも（52.4cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.41、ヒップ/ウエスト1.81、バストとヒップのバランスは78%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。チャート注記：鎧のため胸囲は概算。",
+     "in": "「トリガー」は173cm（5'8\"）。55人中7番目で、かなり背が高いほうです。バストは27.4インチ（UK 23E）で、ロスター平均よりはっきり大きめです。ウエストは19.4インチ（ウエスト対身長0.28）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（35インチ）に、太めの太もも（20.6インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.41、ヒップ/ウエスト1.81、バストとヒップのバランスは78%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。チャート注記：鎧のため胸囲は概算。",
      "read": "高身長、ウエストはしっかりめ、ヒップは広め、太ももは太め。バランス型シルエットで、上下のバランスが取れています。"
     },
     "zh": {
-     "cm": "「扳机」身高173厘米（5'8\"），54位角色中排第7，算是相当高挑。胸围69.6厘米（UK 23E），明显高于全榜平均。腰围49.3厘米（腰高比0.28），比大多数角色更有肉感。往下是较宽的臀围（89厘米），配上丰满的大腿（52.4厘米）；大腿围排在全榜中段。胸腰比1.41、臀腰比1.81，胸胯平衡度78%。整体是匀称型，胸围与臀围在全榜中的排名接近。榜单注记：受铠甲影响，胸围为估算。",
-     "in": "「扳机」身高173厘米（5'8\"），54位角色中排第7，算是相当高挑。胸围27.4英寸（UK 23E），明显高于全榜平均。腰围19.4英寸（腰高比0.28），比大多数角色更有肉感。往下是较宽的臀围（35英寸），配上丰满的大腿（20.6英寸）；大腿围排在全榜中段。胸腰比1.41、臀腰比1.81，胸胯平衡度78%。整体是匀称型，胸围与臀围在全榜中的排名接近。榜单注记：受铠甲影响，胸围为估算。",
+     "cm": "「扳机」身高173厘米（5'8\"），55位角色中排第7，算是相当高挑。胸围69.6厘米（UK 23E），明显高于全榜平均。腰围49.3厘米（腰高比0.28），比大多数角色更有肉感。往下是较宽的臀围（89厘米），配上丰满的大腿（52.4厘米）；大腿围排在全榜中段。胸腰比1.41、臀腰比1.81，胸胯平衡度78%。整体是匀称型，胸围与臀围在全榜中的排名接近。榜单注记：受铠甲影响，胸围为估算。",
+     "in": "「扳机」身高173厘米（5'8\"），55位角色中排第7，算是相当高挑。胸围27.4英寸（UK 23E），明显高于全榜平均。腰围19.4英寸（腰高比0.28），比大多数角色更有肉感。往下是较宽的臀围（35英寸），配上丰满的大腿（20.6英寸）；大腿围排在全榜中段。胸腰比1.41、臀腰比1.81，胸胯平衡度78%。整体是匀称型，胸围与臀围在全榜中的排名接近。榜单注记：受铠甲影响，胸围为估算。",
      "read": "身材高挑，腰比较有肉，胯部较宽，大腿偏丰满。整体是匀称型轮廓，上下比较均衡。"
     }
    },
@@ -3109,11 +3109,11 @@
     "hip_stature": 0.527
    },
    "percentiles": {
-    "bust": 0.713,
-    "waist": 0.843,
-    "hip": 0.87,
-    "thigh": 0.849,
-    "stature": 0.731
+    "bust": 0.718,
+    "waist": 0.845,
+    "hip": 0.873,
+    "thigh": 0.852,
+    "stature": 0.736
    },
    "classes": {
     "height": "Tall",
@@ -3139,18 +3139,18 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/jane_doe.html",
    "profile_text": {
     "en": {
-     "cm": "Jane Doe measures 170 cm (5'6.8\"), above the roster average at 14th tallest of 54. Her 71.3 cm bust (UK 23E) is clearly above the roster average. The waist comes in at 49.1 cm (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (89.6 cm) pair with thick 52.9 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.45, hip/waist 1.82, bust–hip balance 80%): bust and hip percentile ranks are close. Chart note: Measurements use the Nocturne of Light outfit; standard-model values are not used.",
-     "in": "Jane Doe measures 170 cm (5'6.8\"), above the roster average at 14th tallest of 54. Her 28.1 in bust (UK 23E) is clearly above the roster average. The waist comes in at 19.3 in (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (35.3 in) pair with thick 20.8 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.45, hip/waist 1.82, bust–hip balance 80%): bust and hip percentile ranks are close. Chart note: Measurements use the Nocturne of Light outfit; standard-model values are not used.",
+     "cm": "Jane Doe measures 170 cm (5'6.8\"), above the roster average at 14th tallest of 55. Her 71.3 cm bust (UK 23E) is clearly above the roster average. The waist comes in at 49.1 cm (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (89.6 cm) pair with thick 52.9 cm thighs (top 15% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.45, hip/waist 1.82, bust–hip balance 80%): bust and hip percentile ranks are close. Chart note: Measurements use the Nocturne of Light outfit; standard-model values are not used.",
+     "in": "Jane Doe measures 170 cm (5'6.8\"), above the roster average at 14th tallest of 55. Her 28.1 in bust (UK 23E) is clearly above the roster average. The waist comes in at 19.3 in (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (35.3 in) pair with thick 20.8 in thighs (top 15% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.45, hip/waist 1.82, bust–hip balance 80%): bust and hip percentile ranks are close. Chart note: Measurements use the Nocturne of Light outfit; standard-model values are not used.",
      "read": "tall frame with full bust, full waist, wide hips, thick thighs. Balanced silhouette, balanced proportions."
     },
     "ja": {
-     "cm": "ジェーン・ドゥは170cm（5'6.8\"）で、ロスター平均より高めです。身長順では54人中14番目です。バストは71.3cm（UK 23E）で、ロスター平均よりはっきり大きめです。ウエストは49.1cm（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（89.6cm）に、太めの太もも（52.9cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.45、ヒップ/ウエスト1.82、バストとヒップのバランスは80%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。チャート注記：「きらめくセレナーデ」の衣装で計測。標準モデルの数値は使用していない。",
-     "in": "ジェーン・ドゥは170cm（5'6.8\"）で、ロスター平均より高めです。身長順では54人中14番目です。バストは28.1インチ（UK 23E）で、ロスター平均よりはっきり大きめです。ウエストは19.3インチ（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（35.3インチ）に、太めの太もも（20.8インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.45、ヒップ/ウエスト1.82、バストとヒップのバランスは80%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。チャート注記：「きらめくセレナーデ」の衣装で計測。標準モデルの数値は使用していない。",
+     "cm": "ジェーン・ドゥは170cm（5'6.8\"）で、ロスター平均より高めです。身長順では55人中14番目です。バストは71.3cm（UK 23E）で、ロスター平均よりはっきり大きめです。ウエストは49.1cm（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（89.6cm）に、太めの太もも（52.9cm）が続きます。太もも周囲はロスター上位15%です。バスト/ウエスト1.45、ヒップ/ウエスト1.82、バストとヒップのバランスは80%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。チャート注記：「きらめくセレナーデ」の衣装で計測。標準モデルの数値は使用していない。",
+     "in": "ジェーン・ドゥは170cm（5'6.8\"）で、ロスター平均より高めです。身長順では55人中14番目です。バストは28.1インチ（UK 23E）で、ロスター平均よりはっきり大きめです。ウエストは19.3インチ（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（35.3インチ）に、太めの太もも（20.8インチ）が続きます。太もも周囲はロスター上位15%です。バスト/ウエスト1.45、ヒップ/ウエスト1.82、バストとヒップのバランスは80%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。チャート注記：「きらめくセレナーデ」の衣装で計測。標準モデルの数値は使用していない。",
      "read": "高身長、胸はしっかりめ、ウエストはしっかりめ、ヒップは広め、太ももは太め。バランス型シルエットで、上下のバランスが取れています。"
     },
     "zh": {
-     "cm": "简·杜身高170厘米（5'6.8\"），高于全榜平均，在54位角色中排第14。胸围71.3厘米（UK 23E），明显高于全榜平均。腰围49.1厘米（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（89.6厘米），配上丰满的大腿（52.9厘米）；大腿围排在全榜中段。胸腰比1.45、臀腰比1.82，胸胯平衡度80%。整体是匀称型，胸围与臀围在全榜中的排名接近。榜单注记：采用「漪光夜曲」服装的数据，未使用标准模型数值。",
-     "in": "简·杜身高170厘米（5'6.8\"），高于全榜平均，在54位角色中排第14。胸围28.1英寸（UK 23E），明显高于全榜平均。腰围19.3英寸（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（35.3英寸），配上丰满的大腿（20.8英寸）；大腿围排在全榜中段。胸腰比1.45、臀腰比1.82，胸胯平衡度80%。整体是匀称型，胸围与臀围在全榜中的排名接近。榜单注记：采用「漪光夜曲」服装的数据，未使用标准模型数值。",
+     "cm": "简·杜身高170厘米（5'6.8\"），高于全榜平均，在55位角色中排第14。胸围71.3厘米（UK 23E），明显高于全榜平均。腰围49.1厘米（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（89.6厘米），配上丰满的大腿（52.9厘米）；大腿围排在全榜前15%。胸腰比1.45、臀腰比1.82，胸胯平衡度80%。整体是匀称型，胸围与臀围在全榜中的排名接近。榜单注记：采用「漪光夜曲」服装的数据，未使用标准模型数值。",
+     "in": "简·杜身高170厘米（5'6.8\"），高于全榜平均，在55位角色中排第14。胸围28.1英寸（UK 23E），明显高于全榜平均。腰围19.3英寸（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（35.3英寸），配上丰满的大腿（20.8英寸）；大腿围排在全榜前15%。胸腰比1.45、臀腰比1.82，胸胯平衡度80%。整体是匀称型，胸围与臀围在全榜中的排名接近。榜单注记：采用「漪光夜曲」服装的数据，未使用标准模型数值。",
      "read": "身材高挑，胸部偏丰满，腰比较有肉，胯部较宽，大腿偏丰满。整体是匀称型轮廓，上下比较均衡。"
     }
    },
@@ -3195,11 +3195,11 @@
     "hip_stature": 0.538
    },
    "percentiles": {
-    "bust": 0.694,
-    "waist": 0.972,
+    "bust": 0.7,
+    "waist": 0.973,
     "hip": 0.991,
     "thigh": 0.991,
-    "stature": 0.926
+    "stature": 0.927
    },
    "classes": {
     "height": "Tall",
@@ -3225,19 +3225,19 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/zhu_yuan.html",
    "profile_text": {
     "en": {
-     "cm": "Zhu Yuan is one of the taller figures here, 4th tallest of 54, at 175 cm (5'8.8\"). Her 71.1 cm bust (UK 23E) is clearly above the roster average. The waist comes in at 51.2 cm (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (94.1 cm) pair with thick 55.3 cm thighs (top 1% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.39, hip/waist 1.84, bust–hip balance 76%): the hips rank higher in the roster than the bust.",
-     "in": "Zhu Yuan is one of the taller figures here, 4th tallest of 54, at 175 cm (5'8.8\"). Her 28 in bust (UK 23E) is clearly above the roster average. The waist comes in at 20.2 in (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (37 in) pair with thick 21.8 in thighs (top 1% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.39, hip/waist 1.84, bust–hip balance 76%): the hips rank higher in the roster than the bust.",
-     "read": "tall frame with full waist, wide hips, thick thighs. Balanced silhouette, bottom-heavy proportions."
+     "cm": "Zhu Yuan is one of the taller figures here, 4th tallest of 55, at 175 cm (5'8.8\"). Her 71.1 cm bust (UK 23E) is clearly above the roster average. The waist comes in at 51.2 cm (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (94.1 cm) pair with thick 55.3 cm thighs (top 1% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.39, hip/waist 1.84, bust–hip balance 76%): the hips rank higher in the roster than the bust.",
+     "in": "Zhu Yuan is one of the taller figures here, 4th tallest of 55, at 175 cm (5'8.8\"). Her 28 in bust (UK 23E) is clearly above the roster average. The waist comes in at 20.2 in (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (37 in) pair with thick 21.8 in thighs (top 1% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.39, hip/waist 1.84, bust–hip balance 76%): the hips rank higher in the roster than the bust.",
+     "read": "tall frame with full bust, full waist, wide hips, thick thighs. Balanced silhouette, bottom-heavy proportions."
     },
     "ja": {
-     "cm": "朱鳶は175cm（5'8.8\"）。54人中4番目で、かなり背が高いほうです。バストは71.1cm（UK 23E）で、ロスター平均よりはっきり大きめです。ウエストは51.2cm（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（94.1cm）に、太めの太もも（55.3cm）が続きます。太もも周囲はロスター上位1%です。バスト/ウエスト1.39、ヒップ/ウエスト1.84、バストとヒップのバランスは76%。全体はバランス型のシルエットです。ロスター内の順位では、ヒップがバストより上位です。",
-     "in": "朱鳶は175cm（5'8.8\"）。54人中4番目で、かなり背が高いほうです。バストは28インチ（UK 23E）で、ロスター平均よりはっきり大きめです。ウエストは20.2インチ（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（37インチ）に、太めの太もも（21.8インチ）が続きます。太もも周囲はロスター上位1%です。バスト/ウエスト1.39、ヒップ/ウエスト1.84、バストとヒップのバランスは76%。全体はバランス型のシルエットです。ロスター内の順位では、ヒップがバストより上位です。",
-     "read": "高身長、ウエストはしっかりめ、ヒップは広め、太ももは太め。バランス型シルエットで、やや下半身寄り。"
+     "cm": "朱鳶は175cm（5'8.8\"）。55人中4番目で、かなり背が高いほうです。バストは71.1cm（UK 23E）で、ロスター平均よりはっきり大きめです。ウエストは51.2cm（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（94.1cm）に、太めの太もも（55.3cm）が続きます。太もも周囲はロスター上位1%です。バスト/ウエスト1.39、ヒップ/ウエスト1.84、バストとヒップのバランスは76%。全体はバランス型のシルエットです。ロスター内の順位では、ヒップがバストより上位です。",
+     "in": "朱鳶は175cm（5'8.8\"）。55人中4番目で、かなり背が高いほうです。バストは28インチ（UK 23E）で、ロスター平均よりはっきり大きめです。ウエストは20.2インチ（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（37インチ）に、太めの太もも（21.8インチ）が続きます。太もも周囲はロスター上位1%です。バスト/ウエスト1.39、ヒップ/ウエスト1.84、バストとヒップのバランスは76%。全体はバランス型のシルエットです。ロスター内の順位では、ヒップがバストより上位です。",
+     "read": "高身長、胸はしっかりめ、ウエストはしっかりめ、ヒップは広め、太ももは太め。バランス型シルエットで、やや下半身寄り。"
     },
     "zh": {
-     "cm": "朱鸢身高175厘米（5'8.8\"），54位角色中排第4，算是相当高挑。胸围71.1厘米（UK 23E），明显高于全榜平均。腰围51.2厘米（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（94.1厘米），配上丰满的大腿（55.3厘米）；大腿围排在全榜前1%。胸腰比1.39、臀腰比1.84，胸胯平衡度76%。整体是匀称型，臀围在全榜中的排名高于胸围。",
-     "in": "朱鸢身高175厘米（5'8.8\"），54位角色中排第4，算是相当高挑。胸围28英寸（UK 23E），明显高于全榜平均。腰围20.2英寸（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（37英寸），配上丰满的大腿（21.8英寸）；大腿围排在全榜前1%。胸腰比1.39、臀腰比1.84，胸胯平衡度76%。整体是匀称型，臀围在全榜中的排名高于胸围。",
-     "read": "身材高挑，腰比较有肉，胯部较宽，大腿偏丰满。整体是匀称型轮廓，下半身更有分量。"
+     "cm": "朱鸢身高175厘米（5'8.8\"），55位角色中排第4，算是相当高挑。胸围71.1厘米（UK 23E），明显高于全榜平均。腰围51.2厘米（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（94.1厘米），配上丰满的大腿（55.3厘米）；大腿围排在全榜前1%。胸腰比1.39、臀腰比1.84，胸胯平衡度76%。整体是匀称型，臀围在全榜中的排名高于胸围。",
+     "in": "朱鸢身高175厘米（5'8.8\"），55位角色中排第4，算是相当高挑。胸围28英寸（UK 23E），明显高于全榜平均。腰围20.2英寸（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（37英寸），配上丰满的大腿（21.8英寸）；大腿围排在全榜前1%。胸腰比1.39、臀腰比1.84，胸胯平衡度76%。整体是匀称型，臀围在全榜中的排名高于胸围。",
+     "read": "身材高挑，胸部偏丰满，腰比较有肉，胯部较宽，大腿偏丰满。整体是匀称型轮廓，下半身更有分量。"
     }
    },
    "measured_outfit": null,
@@ -3279,11 +3279,11 @@
     "hip_stature": 0.512
    },
    "percentiles": {
-    "bust": 0.769,
-    "waist": 0.806,
-    "hip": 0.87,
-    "thigh": 0.887,
-    "stature": 0.926
+    "bust": 0.773,
+    "waist": 0.809,
+    "hip": 0.873,
+    "thigh": 0.889,
+    "stature": 0.927
    },
    "classes": {
     "height": "Tall",
@@ -3309,18 +3309,18 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/sigrid.html",
    "profile_text": {
     "en": {
-     "cm": "Sigrid is one of the taller figures here, 4th tallest of 54, at 175 cm (5'8.8\"). Her 72.3 cm bust (UK 23E) is clearly above the roster average. The waist comes in at 48 cm (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (89.6 cm) pair with thick 53.1 cm thighs (top 11% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.51, hip/waist 1.87, bust–hip balance 81%): bust and hip percentile ranks are close.",
-     "in": "Sigrid is one of the taller figures here, 4th tallest of 54, at 175 cm (5'8.8\"). Her 28.5 in bust (UK 23E) is clearly above the roster average. The waist comes in at 18.9 in (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (35.3 in) pair with thick 20.9 in thighs (top 11% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.51, hip/waist 1.87, bust–hip balance 81%): bust and hip percentile ranks are close.",
+     "cm": "Sigrid is one of the taller figures here, 4th tallest of 55, at 175 cm (5'8.8\"). Her 72.3 cm bust (UK 23E) is clearly above the roster average. The waist comes in at 48 cm (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (89.6 cm) pair with thick 53.1 cm thighs (top 11% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.51, hip/waist 1.87, bust–hip balance 81%): bust and hip percentile ranks are close.",
+     "in": "Sigrid is one of the taller figures here, 4th tallest of 55, at 175 cm (5'8.8\"). Her 28.5 in bust (UK 23E) is clearly above the roster average. The waist comes in at 18.9 in (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (35.3 in) pair with thick 20.9 in thighs (top 11% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.51, hip/waist 1.87, bust–hip balance 81%): bust and hip percentile ranks are close.",
      "read": "tall frame with full bust, full waist, wide hips, thick thighs. Balanced silhouette, balanced proportions."
     },
     "ja": {
-     "cm": "シグリッド・ドゥ・ラズールは175cm（5'8.8\"）。54人中4番目で、かなり背が高いほうです。バストは72.3cm（UK 23E）で、ロスター平均よりはっきり大きめです。ウエストは48cm（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（89.6cm）に、太めの太もも（53.1cm）が続きます。太もも周囲はロスター上位11%です。バスト/ウエスト1.51、ヒップ/ウエスト1.87、バストとヒップのバランスは81%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
-     "in": "シグリッド・ドゥ・ラズールは175cm（5'8.8\"）。54人中4番目で、かなり背が高いほうです。バストは28.5インチ（UK 23E）で、ロスター平均よりはっきり大きめです。ウエストは18.9インチ（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（35.3インチ）に、太めの太もも（20.9インチ）が続きます。太もも周囲はロスター上位11%です。バスト/ウエスト1.51、ヒップ/ウエスト1.87、バストとヒップのバランスは81%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "cm": "シグリッド・ドゥ・ラズールは175cm（5'8.8\"）。55人中4番目で、かなり背が高いほうです。バストは72.3cm（UK 23E）で、ロスター平均よりはっきり大きめです。ウエストは48cm（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（89.6cm）に、太めの太もも（53.1cm）が続きます。太もも周囲はロスター上位11%です。バスト/ウエスト1.51、ヒップ/ウエスト1.87、バストとヒップのバランスは81%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "in": "シグリッド・ドゥ・ラズールは175cm（5'8.8\"）。55人中4番目で、かなり背が高いほうです。バストは28.5インチ（UK 23E）で、ロスター平均よりはっきり大きめです。ウエストは18.9インチ（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（35.3インチ）に、太めの太もも（20.9インチ）が続きます。太もも周囲はロスター上位11%です。バスト/ウエスト1.51、ヒップ/ウエスト1.87、バストとヒップのバランスは81%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
      "read": "高身長、胸はしっかりめ、ウエストはしっかりめ、ヒップは広め、太ももは太め。バランス型シルエットで、上下のバランスが取れています。"
     },
     "zh": {
-     "cm": "希格莉德·德拉叙尔身高175厘米（5'8.8\"），54位角色中排第4，算是相当高挑。胸围72.3厘米（UK 23E），明显高于全榜平均。腰围48厘米（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（89.6厘米），配上丰满的大腿（53.1厘米）；大腿围排在全榜前11%。胸腰比1.51、臀腰比1.87，胸胯平衡度81%。整体是匀称型，胸围与臀围在全榜中的排名接近。",
-     "in": "希格莉德·德拉叙尔身高175厘米（5'8.8\"），54位角色中排第4，算是相当高挑。胸围28.5英寸（UK 23E），明显高于全榜平均。腰围18.9英寸（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（35.3英寸），配上丰满的大腿（20.9英寸）；大腿围排在全榜前11%。胸腰比1.51、臀腰比1.87，胸胯平衡度81%。整体是匀称型，胸围与臀围在全榜中的排名接近。",
+     "cm": "希格莉德·德拉叙尔身高175厘米（5'8.8\"），55位角色中排第4，算是相当高挑。胸围72.3厘米（UK 23E），明显高于全榜平均。腰围48厘米（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（89.6厘米），配上丰满的大腿（53.1厘米）；大腿围排在全榜前11%。胸腰比1.51、臀腰比1.87，胸胯平衡度81%。整体是匀称型，胸围与臀围在全榜中的排名接近。",
+     "in": "希格莉德·德拉叙尔身高175厘米（5'8.8\"），55位角色中排第4，算是相当高挑。胸围28.5英寸（UK 23E），明显高于全榜平均。腰围18.9英寸（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（35.3英寸），配上丰满的大腿（20.9英寸）；大腿围排在全榜前11%。胸腰比1.51、臀腰比1.87，胸胯平衡度81%。整体是匀称型，胸围与臀围在全榜中的排名接近。",
      "read": "身材高挑，胸部偏丰满，腰比较有肉，胯部较宽，大腿偏丰满。整体是匀称型轮廓，上下比较均衡。"
     }
    },
@@ -3367,11 +3367,11 @@
     "hip_stature": 0.499
    },
    "percentiles": {
-    "bust": 0.731,
-    "waist": 0.694,
-    "hip": 0.787,
-    "thigh": 0.689,
-    "stature": 0.972
+    "bust": 0.736,
+    "waist": 0.7,
+    "hip": 0.791,
+    "thigh": 0.694,
+    "stature": 0.973
    },
    "classes": {
     "height": "Tall",
@@ -3399,17 +3399,17 @@
     "en": {
      "cm": "Astra Yao is among the tallest figures on the chart at 176 cm (5'9.2\"). Her 71.4 cm bust (UK 22F) is clearly above the roster average. The waist comes in at 45.9 cm (waist-to-height 0.26), a fuller midsection than most of the roster. Below that, wide hips (87.9 cm) pair with thick 51.3 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.56, hip/waist 1.92, bust–hip balance 81%): bust and hip percentile ranks are close.",
      "in": "Astra Yao is among the tallest figures on the chart at 176 cm (5'9.2\"). Her 28.1 in bust (UK 22F) is clearly above the roster average. The waist comes in at 18.1 in (waist-to-height 0.26), a fuller midsection than most of the roster. Below that, wide hips (34.6 in) pair with thick 20.2 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.56, hip/waist 1.92, bust–hip balance 81%): bust and hip percentile ranks are close.",
-     "read": "tall frame with full bust, wide hips, thick thighs. Balanced silhouette, balanced proportions."
+     "read": "tall frame with full bust, full waist, wide hips, thick thighs. Balanced silhouette, balanced proportions."
     },
     "ja": {
      "cm": "アストラ・ヤオは176cm（5'9.2\"）で、チャートでもトップクラスの高さです。バストは71.4cm（UK 22F）で、ロスター平均よりはっきり大きめです。ウエストは45.9cm（ウエスト対身長0.26）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（87.9cm）に、太めの太もも（51.3cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.56、ヒップ/ウエスト1.92、バストとヒップのバランスは81%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
      "in": "アストラ・ヤオは176cm（5'9.2\"）で、チャートでもトップクラスの高さです。バストは28.1インチ（UK 22F）で、ロスター平均よりはっきり大きめです。ウエストは18.1インチ（ウエスト対身長0.26）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（34.6インチ）に、太めの太もも（20.2インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.56、ヒップ/ウエスト1.92、バストとヒップのバランスは81%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
-     "read": "高身長、胸はしっかりめ、ヒップは広め、太ももは太め。バランス型シルエットで、上下のバランスが取れています。"
+     "read": "高身長、胸はしっかりめ、ウエストはしっかりめ、ヒップは広め、太ももは太め。バランス型シルエットで、上下のバランスが取れています。"
     },
     "zh": {
      "cm": "耀嘉音身高176厘米（5'9.2\"），在全榜里属于最高的一档。胸围71.4厘米（UK 22F），明显高于全榜平均。腰围45.9厘米（腰高比0.26），比大多数角色更有肉感。往下是较宽的臀围（87.9厘米），配上丰满的大腿（51.3厘米）；大腿围排在全榜中段。胸腰比1.56、臀腰比1.92，胸胯平衡度81%。整体是匀称型，胸围与臀围在全榜中的排名接近。",
      "in": "耀嘉音身高176厘米（5'9.2\"），在全榜里属于最高的一档。胸围28.1英寸（UK 22F），明显高于全榜平均。腰围18.1英寸（腰高比0.26），比大多数角色更有肉感。往下是较宽的臀围（34.6英寸），配上丰满的大腿（20.2英寸）；大腿围排在全榜中段。胸腰比1.56、臀腰比1.92，胸胯平衡度81%。整体是匀称型，胸围与臀围在全榜中的排名接近。",
-     "read": "身材高挑，胸部偏丰满，胯部较宽，大腿偏丰满。整体是匀称型轮廓，上下比较均衡。"
+     "read": "身材高挑，胸部偏丰满，腰比较有肉，胯部较宽，大腿偏丰满。整体是匀称型轮廓，上下比较均衡。"
     }
    },
    "measured_outfit": null,
@@ -3455,11 +3455,11 @@
     "hip_stature": 0.499
    },
    "percentiles": {
-    "bust": 0.824,
-    "waist": 0.917,
-    "hip": 0.694,
-    "thigh": 0.821,
-    "stature": 0.852
+    "bust": 0.827,
+    "waist": 0.918,
+    "hip": 0.7,
+    "thigh": 0.824,
+    "stature": 0.855
    },
    "classes": {
     "height": "Tall",
@@ -3485,19 +3485,19 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/evelyn.html",
    "profile_text": {
     "en": {
-     "cm": "Evelyn is one of the taller figures here, 7th tallest of 54, at 173 cm (5'8\"). Her 74.6 cm bust (UK 23F) is clearly above the roster average. The waist comes in at 49.9 cm (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (86.3 cm) pair with thick 52.8 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.49, hip/waist 1.73, bust–hip balance 86%): bust and hip percentile ranks are close.",
-     "in": "Evelyn is one of the taller figures here, 7th tallest of 54, at 173 cm (5'8\"). Her 29.4 in bust (UK 23F) is clearly above the roster average. The waist comes in at 19.6 in (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (34 in) pair with thick 20.8 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.49, hip/waist 1.73, bust–hip balance 86%): bust and hip percentile ranks are close.",
-     "read": "tall frame with full bust, full waist, thick thighs. Hourglass silhouette, balanced proportions."
+     "cm": "Evelyn is one of the taller figures here, 7th tallest of 55, at 173 cm (5'8\"). Her 74.6 cm bust (UK 23F) is clearly above the roster average. The waist comes in at 49.9 cm (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (86.3 cm) pair with thick 52.8 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.49, hip/waist 1.73, bust–hip balance 86%): bust and hip percentile ranks are close.",
+     "in": "Evelyn is one of the taller figures here, 7th tallest of 55, at 173 cm (5'8\"). Her 29.4 in bust (UK 23F) is clearly above the roster average. The waist comes in at 19.6 in (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (34 in) pair with thick 20.8 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.49, hip/waist 1.73, bust–hip balance 86%): bust and hip percentile ranks are close.",
+     "read": "tall frame with full bust, full waist, wide hips, thick thighs. Hourglass silhouette, balanced proportions."
     },
     "ja": {
-     "cm": "イヴリン・シェヴァリエは173cm（5'8\"）。54人中7番目で、かなり背が高いほうです。バストは74.6cm（UK 23F）で、ロスター平均よりはっきり大きめです。ウエストは49.9cm（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（86.3cm）に、太めの太もも（52.8cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.49、ヒップ/ウエスト1.73、バストとヒップのバランスは86%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
-     "in": "イヴリン・シェヴァリエは173cm（5'8\"）。54人中7番目で、かなり背が高いほうです。バストは29.4インチ（UK 23F）で、ロスター平均よりはっきり大きめです。ウエストは19.6インチ（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（34インチ）に、太めの太もも（20.8インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.49、ヒップ/ウエスト1.73、バストとヒップのバランスは86%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
-     "read": "高身長、胸はしっかりめ、ウエストはしっかりめ、太ももは太め。砂時計型シルエットで、上下のバランスが取れています。"
+     "cm": "イヴリン・シェヴァリエは173cm（5'8\"）。55人中7番目で、かなり背が高いほうです。バストは74.6cm（UK 23F）で、ロスター平均よりはっきり大きめです。ウエストは49.9cm（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（86.3cm）に、太めの太もも（52.8cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.49、ヒップ/ウエスト1.73、バストとヒップのバランスは86%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "in": "イヴリン・シェヴァリエは173cm（5'8\"）。55人中7番目で、かなり背が高いほうです。バストは29.4インチ（UK 23F）で、ロスター平均よりはっきり大きめです。ウエストは19.6インチ（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（34インチ）に、太めの太もも（20.8インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.49、ヒップ/ウエスト1.73、バストとヒップのバランスは86%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "read": "高身長、胸はしっかりめ、ウエストはしっかりめ、ヒップは広め、太ももは太め。砂時計型シルエットで、上下のバランスが取れています。"
     },
     "zh": {
-     "cm": "伊芙琳·舒瓦利耶身高173厘米（5'8\"），54位角色中排第7，算是相当高挑。胸围74.6厘米（UK 23F），明显高于全榜平均。腰围49.9厘米（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（86.3厘米），配上丰满的大腿（52.8厘米）；大腿围排在全榜中段。胸腰比1.49、臀腰比1.73，胸胯平衡度86%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
-     "in": "伊芙琳·舒瓦利耶身高173厘米（5'8\"），54位角色中排第7，算是相当高挑。胸围29.4英寸（UK 23F），明显高于全榜平均。腰围19.6英寸（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（34英寸），配上丰满的大腿（20.8英寸）；大腿围排在全榜中段。胸腰比1.49、臀腰比1.73，胸胯平衡度86%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
-     "read": "身材高挑，胸部偏丰满，腰比较有肉，大腿偏丰满。整体是沙漏型轮廓，上下比较均衡。"
+     "cm": "伊芙琳·舒瓦利耶身高173厘米（5'8\"），55位角色中排第7，算是相当高挑。胸围74.6厘米（UK 23F），明显高于全榜平均。腰围49.9厘米（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（86.3厘米），配上丰满的大腿（52.8厘米）；大腿围排在全榜中段。胸腰比1.49、臀腰比1.73，胸胯平衡度86%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
+     "in": "伊芙琳·舒瓦利耶身高173厘米（5'8\"），55位角色中排第7，算是相当高挑。胸围29.4英寸（UK 23F），明显高于全榜平均。腰围19.6英寸（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（34英寸），配上丰满的大腿（20.8英寸）；大腿围排在全榜中段。胸腰比1.49、臀腰比1.73，胸胯平衡度86%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
+     "read": "身材高挑，胸部偏丰满，腰比较有肉，胯部较宽，大腿偏丰满。整体是沙漏型轮廓，上下比较均衡。"
     }
    },
    "measured_outfit": null,
@@ -3540,17 +3540,17 @@
     "hip_stature": 0.502
    },
    "percentiles": {
-    "bust": 0.75,
-    "waist": 0.389,
-    "hip": 0.657,
-    "thigh": 0.925,
-    "stature": 0.657
+    "bust": 0.755,
+    "waist": 0.4,
+    "hip": 0.664,
+    "thigh": 0.926,
+    "stature": 0.664
    },
    "classes": {
     "height": "Tall",
     "cup": "F-G",
     "waist": "avg",
-    "hip": "avg",
+    "hip": "high",
     "thigh": "high",
     "thigh_hand_pinned": false,
     "shape": "Hourglass",
@@ -3570,18 +3570,18 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/remielle.html",
    "profile_text": {
     "en": {
-     "cm": "Remielle measures 167 cm (5'5.6\"), above the roster average at 19th tallest of 54. Her 72.1 cm bust (UK 21G) is clearly above the roster average. The waist comes in at 42 cm (waist-to-height 0.25), a middling midsection by this set's standards. Below that, average-width hips (83.8 cm) pair with thick 53.2 cm thighs (top 7% of the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.72, hip/waist 2.00, bust–hip balance 86%): bust and hip percentile ranks are close.",
-     "in": "Remielle measures 167 cm (5'5.6\"), above the roster average at 19th tallest of 54. Her 28.4 in bust (UK 21G) is clearly above the roster average. The waist comes in at 16.5 in (waist-to-height 0.25), a middling midsection by this set's standards. Below that, average-width hips (33 in) pair with thick 20.9 in thighs (top 7% of the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.72, hip/waist 2.00, bust–hip balance 86%): bust and hip percentile ranks are close.",
+     "cm": "Remielle measures 167 cm (5'5.6\"), above the roster average at 19th tallest of 55. Her 72.1 cm bust (UK 21G) is clearly above the roster average. The waist comes in at 42 cm (waist-to-height 0.25), a middling midsection by this set's standards. Below that, wide hips (83.8 cm) pair with thick 53.2 cm thighs (top 7% of the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.72, hip/waist 2.00, bust–hip balance 86%): bust and hip percentile ranks are close.",
+     "in": "Remielle measures 167 cm (5'5.6\"), above the roster average at 19th tallest of 55. Her 28.4 in bust (UK 21G) is clearly above the roster average. The waist comes in at 16.5 in (waist-to-height 0.25), a middling midsection by this set's standards. Below that, wide hips (33 in) pair with thick 20.9 in thighs (top 7% of the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.72, hip/waist 2.00, bust–hip balance 86%): bust and hip percentile ranks are close.",
      "read": "tall frame with full bust, thick thighs. Hourglass silhouette, balanced proportions."
     },
     "ja": {
-     "cm": "レミエール・ダンは167cm（5'5.6\"）で、ロスター平均より高めです。身長順では54人中19番目です。バストは72.1cm（UK 21G）で、ロスター平均よりはっきり大きめです。ウエストは42cm（ウエスト対身長0.25）で、このメンバーでは平均的です。そこから平均的なヒップ（83.8cm）に、太めの太もも（53.2cm）が続きます。太もも周囲はロスター上位7%です。バスト/ウエスト1.72、ヒップ/ウエスト2.00、バストとヒップのバランスは86%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
-     "in": "レミエール・ダンは167cm（5'5.6\"）で、ロスター平均より高めです。身長順では54人中19番目です。バストは28.4インチ（UK 21G）で、ロスター平均よりはっきり大きめです。ウエストは16.5インチ（ウエスト対身長0.25）で、このメンバーでは平均的です。そこから平均的なヒップ（33インチ）に、太めの太もも（20.9インチ）が続きます。太もも周囲はロスター上位7%です。バスト/ウエスト1.72、ヒップ/ウエスト2.00、バストとヒップのバランスは86%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "cm": "レミエール・ダンは167cm（5'5.6\"）で、ロスター平均より高めです。身長順では55人中19番目です。バストは72.1cm（UK 21G）で、ロスター平均よりはっきり大きめです。ウエストは42cm（ウエスト対身長0.25）で、このメンバーでは平均的です。そこから広めのヒップ（83.8cm）に、太めの太もも（53.2cm）が続きます。太もも周囲はロスター上位7%です。バスト/ウエスト1.72、ヒップ/ウエスト2.00、バストとヒップのバランスは86%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "in": "レミエール・ダンは167cm（5'5.6\"）で、ロスター平均より高めです。身長順では55人中19番目です。バストは28.4インチ（UK 21G）で、ロスター平均よりはっきり大きめです。ウエストは16.5インチ（ウエスト対身長0.25）で、このメンバーでは平均的です。そこから広めのヒップ（33インチ）に、太めの太もも（20.9インチ）が続きます。太もも周囲はロスター上位7%です。バスト/ウエスト1.72、ヒップ/ウエスト2.00、バストとヒップのバランスは86%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
      "read": "高身長、胸はしっかりめ、太ももは太め。砂時計型シルエットで、上下のバランスが取れています。"
     },
     "zh": {
-     "cm": "蕾米埃尔·丹身高167厘米（5'5.6\"），高于全榜平均，在54位角色中排第19。胸围72.1厘米（UK 21G），明显高于全榜平均。腰围42厘米（腰高比0.25），在这批角色里属于中等。往下是中等宽度的臀围（83.8厘米），配上丰满的大腿（53.2厘米）；大腿围排在全榜前7%。胸腰比1.72、臀腰比2.00，胸胯平衡度86%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
-     "in": "蕾米埃尔·丹身高167厘米（5'5.6\"），高于全榜平均，在54位角色中排第19。胸围28.4英寸（UK 21G），明显高于全榜平均。腰围16.5英寸（腰高比0.25），在这批角色里属于中等。往下是中等宽度的臀围（33英寸），配上丰满的大腿（20.9英寸）；大腿围排在全榜前7%。胸腰比1.72、臀腰比2.00，胸胯平衡度86%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
+     "cm": "蕾米埃尔·丹身高167厘米（5'5.6\"），高于全榜平均，在55位角色中排第19。胸围72.1厘米（UK 21G），明显高于全榜平均。腰围42厘米（腰高比0.25），在这批角色里属于中等。往下是较宽的臀围（83.8厘米），配上丰满的大腿（53.2厘米）；大腿围排在全榜前7%。胸腰比1.72、臀腰比2.00，胸胯平衡度86%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
+     "in": "蕾米埃尔·丹身高167厘米（5'5.6\"），高于全榜平均，在55位角色中排第19。胸围28.4英寸（UK 21G），明显高于全榜平均。腰围16.5英寸（腰高比0.25），在这批角色里属于中等。往下是较宽的臀围（33英寸），配上丰满的大腿（20.9英寸）；大腿围排在全榜前7%。胸腰比1.72、臀腰比2.00，胸胯平衡度86%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
      "read": "身材高挑，胸部偏丰满，大腿偏丰满。整体是沙漏型轮廓，上下比较均衡。"
     }
    },
@@ -3632,11 +3632,11 @@
     "hip_stature": 0.542
    },
    "percentiles": {
-    "bust": 0.787,
-    "waist": 0.787,
-    "hip": 0.972,
-    "thigh": 0.887,
-    "stature": 0.852
+    "bust": 0.791,
+    "waist": 0.791,
+    "hip": 0.973,
+    "thigh": 0.889,
+    "stature": 0.855
    },
    "classes": {
     "height": "Tall",
@@ -3662,18 +3662,18 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/pulchra.html",
    "profile_text": {
     "en": {
-     "cm": "Pulchra is one of the taller figures here, 7th tallest of 54, at 173 cm (5'8\"). Her 73.8 cm bust (UK 22FF) is clearly above the roster average. The waist comes in at 47.4 cm (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (93.8 cm) pair with thick 53.1 cm thighs (top 11% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.56, hip/waist 1.98, bust–hip balance 79%): the hips rank higher in the roster than the bust.",
-     "in": "Pulchra is one of the taller figures here, 7th tallest of 54, at 173 cm (5'8\"). Her 29.1 in bust (UK 22FF) is clearly above the roster average. The waist comes in at 18.7 in (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (36.9 in) pair with thick 20.9 in thighs (top 11% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.56, hip/waist 1.98, bust–hip balance 79%): the hips rank higher in the roster than the bust.",
+     "cm": "Pulchra is one of the taller figures here, 7th tallest of 55, at 173 cm (5'8\"). Her 73.8 cm bust (UK 22FF) is clearly above the roster average. The waist comes in at 47.4 cm (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (93.8 cm) pair with thick 53.1 cm thighs (top 11% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.56, hip/waist 1.98, bust–hip balance 79%): the hips rank higher in the roster than the bust.",
+     "in": "Pulchra is one of the taller figures here, 7th tallest of 55, at 173 cm (5'8\"). Her 29.1 in bust (UK 22FF) is clearly above the roster average. The waist comes in at 18.7 in (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (36.9 in) pair with thick 20.9 in thighs (top 11% of the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.56, hip/waist 1.98, bust–hip balance 79%): the hips rank higher in the roster than the bust.",
      "read": "tall frame with full bust, full waist, wide hips, thick thighs. Balanced silhouette, bottom-heavy proportions."
     },
     "ja": {
-     "cm": "プルクラ・フェリーニは173cm（5'8\"）。54人中7番目で、かなり背が高いほうです。バストは73.8cm（UK 22FF）で、ロスター平均よりはっきり大きめです。ウエストは47.4cm（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（93.8cm）に、太めの太もも（53.1cm）が続きます。太もも周囲はロスター上位11%です。バスト/ウエスト1.56、ヒップ/ウエスト1.98、バストとヒップのバランスは79%。全体はバランス型のシルエットです。ロスター内の順位では、ヒップがバストより上位です。",
-     "in": "プルクラ・フェリーニは173cm（5'8\"）。54人中7番目で、かなり背が高いほうです。バストは29.1インチ（UK 22FF）で、ロスター平均よりはっきり大きめです。ウエストは18.7インチ（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（36.9インチ）に、太めの太もも（20.9インチ）が続きます。太もも周囲はロスター上位11%です。バスト/ウエスト1.56、ヒップ/ウエスト1.98、バストとヒップのバランスは79%。全体はバランス型のシルエットです。ロスター内の順位では、ヒップがバストより上位です。",
+     "cm": "プルクラ・フェリーニは173cm（5'8\"）。55人中7番目で、かなり背が高いほうです。バストは73.8cm（UK 22FF）で、ロスター平均よりはっきり大きめです。ウエストは47.4cm（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（93.8cm）に、太めの太もも（53.1cm）が続きます。太もも周囲はロスター上位11%です。バスト/ウエスト1.56、ヒップ/ウエスト1.98、バストとヒップのバランスは79%。全体はバランス型のシルエットです。ロスター内の順位では、ヒップがバストより上位です。",
+     "in": "プルクラ・フェリーニは173cm（5'8\"）。55人中7番目で、かなり背が高いほうです。バストは29.1インチ（UK 22FF）で、ロスター平均よりはっきり大きめです。ウエストは18.7インチ（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（36.9インチ）に、太めの太もも（20.9インチ）が続きます。太もも周囲はロスター上位11%です。バスト/ウエスト1.56、ヒップ/ウエスト1.98、バストとヒップのバランスは79%。全体はバランス型のシルエットです。ロスター内の順位では、ヒップがバストより上位です。",
      "read": "高身長、胸はしっかりめ、ウエストはしっかりめ、ヒップは広め、太ももは太め。バランス型シルエットで、やや下半身寄り。"
     },
     "zh": {
-     "cm": "波可娜·费雷尼身高173厘米（5'8\"），54位角色中排第7，算是相当高挑。胸围73.8厘米（UK 22FF），明显高于全榜平均。腰围47.4厘米（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（93.8厘米），配上丰满的大腿（53.1厘米）；大腿围排在全榜前11%。胸腰比1.56、臀腰比1.98，胸胯平衡度79%。整体是匀称型，臀围在全榜中的排名高于胸围。",
-     "in": "波可娜·费雷尼身高173厘米（5'8\"），54位角色中排第7，算是相当高挑。胸围29.1英寸（UK 22FF），明显高于全榜平均。腰围18.7英寸（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（36.9英寸），配上丰满的大腿（20.9英寸）；大腿围排在全榜前11%。胸腰比1.56、臀腰比1.98，胸胯平衡度79%。整体是匀称型，臀围在全榜中的排名高于胸围。",
+     "cm": "波可娜·费雷尼身高173厘米（5'8\"），55位角色中排第7，算是相当高挑。胸围73.8厘米（UK 22FF），明显高于全榜平均。腰围47.4厘米（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（93.8厘米），配上丰满的大腿（53.1厘米）；大腿围排在全榜前11%。胸腰比1.56、臀腰比1.98，胸胯平衡度79%。整体是匀称型，臀围在全榜中的排名高于胸围。",
+     "in": "波可娜·费雷尼身高173厘米（5'8\"），55位角色中排第7，算是相当高挑。胸围29.1英寸（UK 22FF），明显高于全榜平均。腰围18.7英寸（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（36.9英寸），配上丰满的大腿（20.9英寸）；大腿围排在全榜前11%。胸腰比1.56、臀腰比1.98，胸胯平衡度79%。整体是匀称型，臀围在全榜中的排名高于胸围。",
      "read": "身材高挑，胸部偏丰满，腰比较有肉，胯部较宽，大腿偏丰满。整体是匀称型轮廓，下半身更有分量。"
     }
    },
@@ -3716,11 +3716,11 @@
     "hip_stature": 0.511
    },
    "percentiles": {
-    "bust": 0.843,
-    "waist": 0.898,
-    "hip": 0.787,
-    "thigh": 0.849,
-    "stature": 0.796
+    "bust": 0.845,
+    "waist": 0.9,
+    "hip": 0.791,
+    "thigh": 0.852,
+    "stature": 0.8
    },
    "classes": {
     "height": "Tall",
@@ -3746,18 +3746,18 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/yi_xuan.html",
    "profile_text": {
     "en": {
-     "cm": "Yi Xuan measures 172 cm (5'7.6\"), above the roster average at 11th tallest of 54. Her 75.1 cm bust (UK 22G) is clearly above the roster average. The waist comes in at 49.5 cm (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (87.9 cm) pair with thick 52.9 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.52, hip/waist 1.78, bust–hip balance 85%): bust and hip percentile ranks are close.",
-     "in": "Yi Xuan measures 172 cm (5'7.6\"), above the roster average at 11th tallest of 54. Her 29.6 in bust (UK 22G) is clearly above the roster average. The waist comes in at 19.5 in (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (34.6 in) pair with thick 20.8 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.52, hip/waist 1.78, bust–hip balance 85%): bust and hip percentile ranks are close.",
+     "cm": "Yi Xuan measures 172 cm (5'7.6\"), above the roster average at 11th tallest of 55. Her 75.1 cm bust (UK 22G) is clearly above the roster average. The waist comes in at 49.5 cm (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (87.9 cm) pair with thick 52.9 cm thighs (top 15% of the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.52, hip/waist 1.78, bust–hip balance 85%): bust and hip percentile ranks are close.",
+     "in": "Yi Xuan measures 172 cm (5'7.6\"), above the roster average at 11th tallest of 55. Her 29.6 in bust (UK 22G) is clearly above the roster average. The waist comes in at 19.5 in (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (34.6 in) pair with thick 20.8 in thighs (top 15% of the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.52, hip/waist 1.78, bust–hip balance 85%): bust and hip percentile ranks are close.",
      "read": "tall frame with full bust, full waist, wide hips, thick thighs. Hourglass silhouette, balanced proportions."
     },
     "ja": {
-     "cm": "儀玄は172cm（5'7.6\"）で、ロスター平均より高めです。身長順では54人中11番目です。バストは75.1cm（UK 22G）で、ロスター平均よりはっきり大きめです。ウエストは49.5cm（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（87.9cm）に、太めの太もも（52.9cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.52、ヒップ/ウエスト1.78、バストとヒップのバランスは85%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
-     "in": "儀玄は172cm（5'7.6\"）で、ロスター平均より高めです。身長順では54人中11番目です。バストは29.6インチ（UK 22G）で、ロスター平均よりはっきり大きめです。ウエストは19.5インチ（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（34.6インチ）に、太めの太もも（20.8インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.52、ヒップ/ウエスト1.78、バストとヒップのバランスは85%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "cm": "儀玄は172cm（5'7.6\"）で、ロスター平均より高めです。身長順では55人中11番目です。バストは75.1cm（UK 22G）で、ロスター平均よりはっきり大きめです。ウエストは49.5cm（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（87.9cm）に、太めの太もも（52.9cm）が続きます。太もも周囲はロスター上位15%です。バスト/ウエスト1.52、ヒップ/ウエスト1.78、バストとヒップのバランスは85%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "in": "儀玄は172cm（5'7.6\"）で、ロスター平均より高めです。身長順では55人中11番目です。バストは29.6インチ（UK 22G）で、ロスター平均よりはっきり大きめです。ウエストは19.5インチ（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（34.6インチ）に、太めの太もも（20.8インチ）が続きます。太もも周囲はロスター上位15%です。バスト/ウエスト1.52、ヒップ/ウエスト1.78、バストとヒップのバランスは85%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
      "read": "高身長、胸はしっかりめ、ウエストはしっかりめ、ヒップは広め、太ももは太め。砂時計型シルエットで、上下のバランスが取れています。"
     },
     "zh": {
-     "cm": "仪玄身高172厘米（5'7.6\"），高于全榜平均，在54位角色中排第11。胸围75.1厘米（UK 22G），明显高于全榜平均。腰围49.5厘米（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（87.9厘米），配上丰满的大腿（52.9厘米）；大腿围排在全榜中段。胸腰比1.52、臀腰比1.78，胸胯平衡度85%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
-     "in": "仪玄身高172厘米（5'7.6\"），高于全榜平均，在54位角色中排第11。胸围29.6英寸（UK 22G），明显高于全榜平均。腰围19.5英寸（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（34.6英寸），配上丰满的大腿（20.8英寸）；大腿围排在全榜中段。胸腰比1.52、臀腰比1.78，胸胯平衡度85%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
+     "cm": "仪玄身高172厘米（5'7.6\"），高于全榜平均，在55位角色中排第11。胸围75.1厘米（UK 22G），明显高于全榜平均。腰围49.5厘米（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（87.9厘米），配上丰满的大腿（52.9厘米）；大腿围排在全榜前15%。胸腰比1.52、臀腰比1.78，胸胯平衡度85%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
+     "in": "仪玄身高172厘米（5'7.6\"），高于全榜平均，在55位角色中排第11。胸围29.6英寸（UK 22G），明显高于全榜平均。腰围19.5英寸（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（34.6英寸），配上丰满的大腿（20.8英寸）；大腿围排在全榜前15%。胸腰比1.52、臀腰比1.78，胸胯平衡度85%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
      "read": "身材高挑，胸部偏丰满，腰比较有肉，胯部较宽，大腿偏丰满。整体是沙漏型轮廓，上下比较均衡。"
     }
    },
@@ -3804,11 +3804,11 @@
     "hip_stature": 0.54
    },
    "percentiles": {
-    "bust": 0.954,
-    "waist": 0.935,
-    "hip": 0.917,
-    "thigh": 0.67,
-    "stature": 0.685
+    "bust": 0.955,
+    "waist": 0.936,
+    "hip": 0.918,
+    "thigh": 0.676,
+    "stature": 0.691
    },
    "classes": {
     "height": "Tall",
@@ -3834,18 +3834,18 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/yanagi.html",
    "profile_text": {
     "en": {
-     "cm": "Yanagi measures 169 cm (5'6.4\"), above the roster average at 17th tallest of 54. Her 79 cm bust (UK 23G) is among the largest bust measurements on the chart. The waist comes in at 50.5 cm (waist-to-height 0.30), a fuller midsection than most of the roster. Below that, wide hips (91.2 cm) pair with thick 51.2 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.56, hip/waist 1.81, bust–hip balance 87%): bust and hip percentile ranks are close.",
-     "in": "Yanagi measures 169 cm (5'6.4\"), above the roster average at 17th tallest of 54. Her 31.1 in bust (UK 23G) is among the largest bust measurements on the chart. The waist comes in at 19.9 in (waist-to-height 0.30), a fuller midsection than most of the roster. Below that, wide hips (35.9 in) pair with thick 20.2 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.56, hip/waist 1.81, bust–hip balance 87%): bust and hip percentile ranks are close.",
+     "cm": "Yanagi measures 169 cm (5'6.4\"), above the roster average at 17th tallest of 55. Her 79 cm bust (UK 23G) is among the largest bust measurements on the chart. The waist comes in at 50.5 cm (waist-to-height 0.30), a fuller midsection than most of the roster. Below that, wide hips (91.2 cm) pair with thick 51.2 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.56, hip/waist 1.81, bust–hip balance 87%): bust and hip percentile ranks are close.",
+     "in": "Yanagi measures 169 cm (5'6.4\"), above the roster average at 17th tallest of 55. Her 31.1 in bust (UK 23G) is among the largest bust measurements on the chart. The waist comes in at 19.9 in (waist-to-height 0.30), a fuller midsection than most of the roster. Below that, wide hips (35.9 in) pair with thick 20.2 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.56, hip/waist 1.81, bust–hip balance 87%): bust and hip percentile ranks are close.",
      "read": "tall frame with full bust, full waist, wide hips, thick thighs. Hourglass silhouette, balanced proportions."
     },
     "ja": {
-     "cm": "月城柳は169cm（5'6.4\"）で、ロスター平均より高めです。身長順では54人中17番目です。バストは79cm（UK 23G）で、チャートでもトップクラスのボリュームです。ウエストは50.5cm（ウエスト対身長0.30）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（91.2cm）に、太めの太もも（51.2cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.56、ヒップ/ウエスト1.81、バストとヒップのバランスは87%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
-     "in": "月城柳は169cm（5'6.4\"）で、ロスター平均より高めです。身長順では54人中17番目です。バストは31.1インチ（UK 23G）で、チャートでもトップクラスのボリュームです。ウエストは19.9インチ（ウエスト対身長0.30）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（35.9インチ）に、太めの太もも（20.2インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.56、ヒップ/ウエスト1.81、バストとヒップのバランスは87%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "cm": "月城柳は169cm（5'6.4\"）で、ロスター平均より高めです。身長順では55人中17番目です。バストは79cm（UK 23G）で、チャートでもトップクラスのボリュームです。ウエストは50.5cm（ウエスト対身長0.30）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（91.2cm）に、太めの太もも（51.2cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.56、ヒップ/ウエスト1.81、バストとヒップのバランスは87%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "in": "月城柳は169cm（5'6.4\"）で、ロスター平均より高めです。身長順では55人中17番目です。バストは31.1インチ（UK 23G）で、チャートでもトップクラスのボリュームです。ウエストは19.9インチ（ウエスト対身長0.30）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（35.9インチ）に、太めの太もも（20.2インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.56、ヒップ/ウエスト1.81、バストとヒップのバランスは87%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
      "read": "高身長、胸はしっかりめ、ウエストはしっかりめ、ヒップは広め、太ももは太め。砂時計型シルエットで、上下のバランスが取れています。"
     },
     "zh": {
-     "cm": "月城柳身高169厘米（5'6.4\"），高于全榜平均，在54位角色中排第17。胸围79厘米（UK 23G），在全榜里属于非常抢眼的尺寸。腰围50.5厘米（腰高比0.30），比大多数角色更有肉感。往下是较宽的臀围（91.2厘米），配上丰满的大腿（51.2厘米）；大腿围排在全榜中段。胸腰比1.56、臀腰比1.81，胸胯平衡度87%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
-     "in": "月城柳身高169厘米（5'6.4\"），高于全榜平均，在54位角色中排第17。胸围31.1英寸（UK 23G），在全榜里属于非常抢眼的尺寸。腰围19.9英寸（腰高比0.30），比大多数角色更有肉感。往下是较宽的臀围（35.9英寸），配上丰满的大腿（20.2英寸）；大腿围排在全榜中段。胸腰比1.56、臀腰比1.81，胸胯平衡度87%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
+     "cm": "月城柳身高169厘米（5'6.4\"），高于全榜平均，在55位角色中排第17。胸围79厘米（UK 23G），在全榜里属于非常抢眼的尺寸。腰围50.5厘米（腰高比0.30），比大多数角色更有肉感。往下是较宽的臀围（91.2厘米），配上丰满的大腿（51.2厘米）；大腿围排在全榜中段。胸腰比1.56、臀腰比1.81，胸胯平衡度87%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
+     "in": "月城柳身高169厘米（5'6.4\"），高于全榜平均，在55位角色中排第17。胸围31.1英寸（UK 23G），在全榜里属于非常抢眼的尺寸。腰围19.9英寸（腰高比0.30），比大多数角色更有肉感。往下是较宽的臀围（35.9英寸），配上丰满的大腿（20.2英寸）；大腿围排在全榜中段。胸腰比1.56、臀腰比1.81，胸胯平衡度87%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
      "read": "身材高挑，胸部偏丰满，腰比较有肉，胯部较宽，大腿偏丰满。整体是沙漏型轮廓，上下比较均衡。"
     }
    },
@@ -3887,11 +3887,11 @@
     "hip_stature": 0.538
    },
    "percentiles": {
-    "bust": 0.88,
-    "waist": 0.87,
-    "hip": 0.935,
-    "thigh": 0.783,
-    "stature": 0.731
+    "bust": 0.882,
+    "waist": 0.873,
+    "hip": 0.936,
+    "thigh": 0.787,
+    "stature": 0.736
    },
    "classes": {
     "height": "Tall",
@@ -3917,18 +3917,18 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/grace.html",
    "profile_text": {
     "en": {
-     "cm": "Grace measures 170 cm (5'6.8\"), above the roster average at 14th tallest of 54. Her 76.4 cm bust (UK 21GG) is among the largest bust measurements on the chart. The waist comes in at 49.3 cm (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (91.4 cm) pair with thick 52.5 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.55, hip/waist 1.85, bust–hip balance 84%): bust and hip percentile ranks are close.",
-     "in": "Grace measures 170 cm (5'6.8\"), above the roster average at 14th tallest of 54. Her 30.1 in bust (UK 21GG) is among the largest bust measurements on the chart. The waist comes in at 19.4 in (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (36 in) pair with thick 20.7 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.55, hip/waist 1.85, bust–hip balance 84%): bust and hip percentile ranks are close.",
+     "cm": "Grace measures 170 cm (5'6.8\"), above the roster average at 14th tallest of 55. Her 76.4 cm bust (UK 21GG) is among the largest bust measurements on the chart. The waist comes in at 49.3 cm (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (91.4 cm) pair with thick 52.5 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.55, hip/waist 1.85, bust–hip balance 84%): bust and hip percentile ranks are close.",
+     "in": "Grace measures 170 cm (5'6.8\"), above the roster average at 14th tallest of 55. Her 30.1 in bust (UK 21GG) is among the largest bust measurements on the chart. The waist comes in at 19.4 in (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (36 in) pair with thick 20.7 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.55, hip/waist 1.85, bust–hip balance 84%): bust and hip percentile ranks are close.",
      "read": "tall frame with full bust, full waist, wide hips, thick thighs. Balanced silhouette, balanced proportions."
     },
     "ja": {
-     "cm": "グレース・ハワードは170cm（5'6.8\"）で、ロスター平均より高めです。身長順では54人中14番目です。バストは76.4cm（UK 21GG）で、チャートでもトップクラスのボリュームです。ウエストは49.3cm（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（91.4cm）に、太めの太もも（52.5cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.55、ヒップ/ウエスト1.85、バストとヒップのバランスは84%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
-     "in": "グレース・ハワードは170cm（5'6.8\"）で、ロスター平均より高めです。身長順では54人中14番目です。バストは30.1インチ（UK 21GG）で、チャートでもトップクラスのボリュームです。ウエストは19.4インチ（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（36インチ）に、太めの太もも（20.7インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.55、ヒップ/ウエスト1.85、バストとヒップのバランスは84%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "cm": "グレース・ハワードは170cm（5'6.8\"）で、ロスター平均より高めです。身長順では55人中14番目です。バストは76.4cm（UK 21GG）で、チャートでもトップクラスのボリュームです。ウエストは49.3cm（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（91.4cm）に、太めの太もも（52.5cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.55、ヒップ/ウエスト1.85、バストとヒップのバランスは84%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "in": "グレース・ハワードは170cm（5'6.8\"）で、ロスター平均より高めです。身長順では55人中14番目です。バストは30.1インチ（UK 21GG）で、チャートでもトップクラスのボリュームです。ウエストは19.4インチ（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（36インチ）に、太めの太もも（20.7インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.55、ヒップ/ウエスト1.85、バストとヒップのバランスは84%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
      "read": "高身長、胸はしっかりめ、ウエストはしっかりめ、ヒップは広め、太ももは太め。バランス型シルエットで、上下のバランスが取れています。"
     },
     "zh": {
-     "cm": "格莉丝·霍华德身高170厘米（5'6.8\"），高于全榜平均，在54位角色中排第14。胸围76.4厘米（UK 21GG），在全榜里属于非常抢眼的尺寸。腰围49.3厘米（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（91.4厘米），配上丰满的大腿（52.5厘米）；大腿围排在全榜中段。胸腰比1.55、臀腰比1.85，胸胯平衡度84%。整体是匀称型，胸围与臀围在全榜中的排名接近。",
-     "in": "格莉丝·霍华德身高170厘米（5'6.8\"），高于全榜平均，在54位角色中排第14。胸围30.1英寸（UK 21GG），在全榜里属于非常抢眼的尺寸。腰围19.4英寸（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（36英寸），配上丰满的大腿（20.7英寸）；大腿围排在全榜中段。胸腰比1.55、臀腰比1.85，胸胯平衡度84%。整体是匀称型，胸围与臀围在全榜中的排名接近。",
+     "cm": "格莉丝·霍华德身高170厘米（5'6.8\"），高于全榜平均，在55位角色中排第14。胸围76.4厘米（UK 21GG），在全榜里属于非常抢眼的尺寸。腰围49.3厘米（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（91.4厘米），配上丰满的大腿（52.5厘米）；大腿围排在全榜中段。胸腰比1.55、臀腰比1.85，胸胯平衡度84%。整体是匀称型，胸围与臀围在全榜中的排名接近。",
+     "in": "格莉丝·霍华德身高170厘米（5'6.8\"），高于全榜平均，在55位角色中排第14。胸围30.1英寸（UK 21GG），在全榜里属于非常抢眼的尺寸。腰围19.4英寸（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（36英寸），配上丰满的大腿（20.7英寸）；大腿围排在全榜中段。胸腰比1.55、臀腰比1.85，胸胯平衡度84%。整体是匀称型，胸围与臀围在全榜中的排名接近。",
      "read": "身材高挑，胸部偏丰满，腰比较有肉，胯部较宽，大腿偏丰满。整体是匀称型轮廓，上下比较均衡。"
     }
    },
@@ -3971,11 +3971,11 @@
     "hip_stature": 0.511
    },
    "percentiles": {
-    "bust": 0.898,
-    "waist": 0.676,
-    "hip": 0.787,
-    "thigh": 0.745,
-    "stature": 0.796
+    "bust": 0.9,
+    "waist": 0.682,
+    "hip": 0.791,
+    "thigh": 0.75,
+    "stature": 0.8
    },
    "classes": {
     "height": "Tall",
@@ -4001,18 +4001,18 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/velina.html",
    "profile_text": {
     "en": {
-     "cm": "Velina measures 172 cm (5'7.6\"), above the roster average at 11th tallest of 54. Her 77.5 cm bust (UK 21H) is among the largest bust measurements on the chart. The waist comes in at 45.7 cm (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (87.9 cm) pair with thick 52.1 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.70, hip/waist 1.92, bust–hip balance 88%): bust and hip percentile ranks are close.",
-     "in": "Velina measures 172 cm (5'7.6\"), above the roster average at 11th tallest of 54. Her 30.5 in bust (UK 21H) is among the largest bust measurements on the chart. The waist comes in at 18 in (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (34.6 in) pair with thick 20.5 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.70, hip/waist 1.92, bust–hip balance 88%): bust and hip percentile ranks are close.",
+     "cm": "Velina measures 172 cm (5'7.6\"), above the roster average at 11th tallest of 55. Her 77.5 cm bust (UK 21H) is among the largest bust measurements on the chart. The waist comes in at 45.7 cm (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (87.9 cm) pair with thick 52.1 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.70, hip/waist 1.92, bust–hip balance 88%): bust and hip percentile ranks are close.",
+     "in": "Velina measures 172 cm (5'7.6\"), above the roster average at 11th tallest of 55. Her 30.5 in bust (UK 21H) is among the largest bust measurements on the chart. The waist comes in at 18 in (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (34.6 in) pair with thick 20.5 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.70, hip/waist 1.92, bust–hip balance 88%): bust and hip percentile ranks are close.",
      "read": "tall frame with full bust, wide hips, thick thighs. Hourglass silhouette, balanced proportions."
     },
     "ja": {
-     "cm": "ヴェリナ・エガードは172cm（5'7.6\"）で、ロスター平均より高めです。身長順では54人中11番目です。バストは77.5cm（UK 21H）で、チャートでもトップクラスのボリュームです。ウエストは45.7cm（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（87.9cm）に、太めの太もも（52.1cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.70、ヒップ/ウエスト1.92、バストとヒップのバランスは88%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
-     "in": "ヴェリナ・エガードは172cm（5'7.6\"）で、ロスター平均より高めです。身長順では54人中11番目です。バストは30.5インチ（UK 21H）で、チャートでもトップクラスのボリュームです。ウエストは18インチ（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（34.6インチ）に、太めの太もも（20.5インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.70、ヒップ/ウエスト1.92、バストとヒップのバランスは88%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "cm": "ヴェリナ・エガードは172cm（5'7.6\"）で、ロスター平均より高めです。身長順では55人中11番目です。バストは77.5cm（UK 21H）で、チャートでもトップクラスのボリュームです。ウエストは45.7cm（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（87.9cm）に、太めの太もも（52.1cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.70、ヒップ/ウエスト1.92、バストとヒップのバランスは88%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "in": "ヴェリナ・エガードは172cm（5'7.6\"）で、ロスター平均より高めです。身長順では55人中11番目です。バストは30.5インチ（UK 21H）で、チャートでもトップクラスのボリュームです。ウエストは18インチ（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（34.6インチ）に、太めの太もも（20.5インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.70、ヒップ/ウエスト1.92、バストとヒップのバランスは88%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
      "read": "高身長、胸はしっかりめ、ヒップは広め、太ももは太め。砂時計型シルエットで、上下のバランスが取れています。"
     },
     "zh": {
-     "cm": "维琳娜·艾嘉德身高172厘米（5'7.6\"），高于全榜平均，在54位角色中排第11。胸围77.5厘米（UK 21H），在全榜里属于非常抢眼的尺寸。腰围45.7厘米（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（87.9厘米），配上丰满的大腿（52.1厘米）；大腿围排在全榜中段。胸腰比1.70、臀腰比1.92，胸胯平衡度88%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
-     "in": "维琳娜·艾嘉德身高172厘米（5'7.6\"），高于全榜平均，在54位角色中排第11。胸围30.5英寸（UK 21H），在全榜里属于非常抢眼的尺寸。腰围18英寸（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（34.6英寸），配上丰满的大腿（20.5英寸）；大腿围排在全榜中段。胸腰比1.70、臀腰比1.92，胸胯平衡度88%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
+     "cm": "维琳娜·艾嘉德身高172厘米（5'7.6\"），高于全榜平均，在55位角色中排第11。胸围77.5厘米（UK 21H），在全榜里属于非常抢眼的尺寸。腰围45.7厘米（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（87.9厘米），配上丰满的大腿（52.1厘米）；大腿围排在全榜中段。胸腰比1.70、臀腰比1.92，胸胯平衡度88%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
+     "in": "维琳娜·艾嘉德身高172厘米（5'7.6\"），高于全榜平均，在55位角色中排第11。胸围30.5英寸（UK 21H），在全榜里属于非常抢眼的尺寸。腰围18英寸（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（34.6英寸），配上丰满的大腿（20.5英寸）；大腿围排在全榜中段。胸腰比1.70、臀腰比1.92，胸胯平衡度88%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
      "read": "身材高挑，胸部偏丰满，胯部较宽，大腿偏丰满。整体是沙漏型轮廓，上下比较均衡。"
     }
    },
@@ -4059,11 +4059,11 @@
     "hip_stature": 0.521
    },
    "percentiles": {
-    "bust": 0.917,
+    "bust": 0.918,
     "waist": 0.991,
-    "hip": 0.954,
-    "thigh": 0.953,
-    "stature": 0.972
+    "hip": 0.955,
+    "thigh": 0.954,
+    "stature": 0.973
    },
    "classes": {
     "height": "Tall",
@@ -4142,11 +4142,11 @@
     "hip_stature": 0.511
    },
    "percentiles": {
-    "bust": 0.972,
-    "waist": 0.713,
-    "hip": 0.741,
-    "thigh": 0.708,
-    "stature": 0.769
+    "bust": 0.973,
+    "waist": 0.718,
+    "hip": 0.745,
+    "thigh": 0.713,
+    "stature": 0.773
    },
    "classes": {
     "height": "Tall",
@@ -4172,18 +4172,18 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/yidhari.html",
    "profile_text": {
     "en": {
-     "cm": "Yidhari measures 171 cm (5'7.2\"), above the roster average at 13th tallest of 54. Her 79.5 cm bust (UK 22H) is among the largest bust measurements on the chart. The waist comes in at 46 cm (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (87.3 cm) pair with thick 51.5 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.73, hip/waist 1.90, bust–hip balance 91%): the bust ranks higher in the roster than the hips.",
-     "in": "Yidhari measures 171 cm (5'7.2\"), above the roster average at 13th tallest of 54. Her 31.3 in bust (UK 22H) is among the largest bust measurements on the chart. The waist comes in at 18.1 in (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (34.4 in) pair with thick 20.3 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.73, hip/waist 1.90, bust–hip balance 91%): the bust ranks higher in the roster than the hips.",
+     "cm": "Yidhari measures 171 cm (5'7.2\"), above the roster average at 13th tallest of 55. Her 79.5 cm bust (UK 22H) is among the largest bust measurements on the chart. The waist comes in at 46 cm (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (87.3 cm) pair with thick 51.5 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.73, hip/waist 1.90, bust–hip balance 91%): the bust ranks higher in the roster than the hips.",
+     "in": "Yidhari measures 171 cm (5'7.2\"), above the roster average at 13th tallest of 55. Her 31.3 in bust (UK 22H) is among the largest bust measurements on the chart. The waist comes in at 18.1 in (waist-to-height 0.27), a fuller midsection than most of the roster. Below that, wide hips (34.4 in) pair with thick 20.3 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.73, hip/waist 1.90, bust–hip balance 91%): the bust ranks higher in the roster than the hips.",
      "read": "tall frame with full bust, full waist, wide hips, thick thighs. Hourglass silhouette, top-heavy proportions."
     },
     "ja": {
-     "cm": "イドリーは171cm（5'7.2\"）で、ロスター平均より高めです。身長順では54人中13番目です。バストは79.5cm（UK 22H）で、チャートでもトップクラスのボリュームです。ウエストは46cm（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（87.3cm）に、太めの太もも（51.5cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.73、ヒップ/ウエスト1.90、バストとヒップのバランスは91%。全体は砂時計型のシルエットです。ロスター内の順位では、バストがヒップより上位です。",
-     "in": "イドリーは171cm（5'7.2\"）で、ロスター平均より高めです。身長順では54人中13番目です。バストは31.3インチ（UK 22H）で、チャートでもトップクラスのボリュームです。ウエストは18.1インチ（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（34.4インチ）に、太めの太もも（20.3インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.73、ヒップ/ウエスト1.90、バストとヒップのバランスは91%。全体は砂時計型のシルエットです。ロスター内の順位では、バストがヒップより上位です。",
+     "cm": "イドリーは171cm（5'7.2\"）で、ロスター平均より高めです。身長順では55人中13番目です。バストは79.5cm（UK 22H）で、チャートでもトップクラスのボリュームです。ウエストは46cm（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（87.3cm）に、太めの太もも（51.5cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.73、ヒップ/ウエスト1.90、バストとヒップのバランスは91%。全体は砂時計型のシルエットです。ロスター内の順位では、バストがヒップより上位です。",
+     "in": "イドリーは171cm（5'7.2\"）で、ロスター平均より高めです。身長順では55人中13番目です。バストは31.3インチ（UK 22H）で、チャートでもトップクラスのボリュームです。ウエストは18.1インチ（ウエスト対身長0.27）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（34.4インチ）に、太めの太もも（20.3インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.73、ヒップ/ウエスト1.90、バストとヒップのバランスは91%。全体は砂時計型のシルエットです。ロスター内の順位では、バストがヒップより上位です。",
      "read": "高身長、胸はしっかりめ、ウエストはしっかりめ、ヒップは広め、太ももは太め。砂時計型シルエットで、やや上半身寄り。"
     },
     "zh": {
-     "cm": "伊德海莉身高171厘米（5'7.2\"），高于全榜平均，在54位角色中排第13。胸围79.5厘米（UK 22H），在全榜里属于非常抢眼的尺寸。腰围46厘米（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（87.3厘米），配上丰满的大腿（51.5厘米）；大腿围排在全榜中段。胸腰比1.73、臀腰比1.90，胸胯平衡度91%。整体是沙漏型，胸围在全榜中的排名高于臀围。",
-     "in": "伊德海莉身高171厘米（5'7.2\"），高于全榜平均，在54位角色中排第13。胸围31.3英寸（UK 22H），在全榜里属于非常抢眼的尺寸。腰围18.1英寸（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（34.4英寸），配上丰满的大腿（20.3英寸）；大腿围排在全榜中段。胸腰比1.73、臀腰比1.90，胸胯平衡度91%。整体是沙漏型，胸围在全榜中的排名高于臀围。",
+     "cm": "伊德海莉身高171厘米（5'7.2\"），高于全榜平均，在55位角色中排第13。胸围79.5厘米（UK 22H），在全榜里属于非常抢眼的尺寸。腰围46厘米（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（87.3厘米），配上丰满的大腿（51.5厘米）；大腿围排在全榜中段。胸腰比1.73、臀腰比1.90，胸胯平衡度91%。整体是沙漏型，胸围在全榜中的排名高于臀围。",
+     "in": "伊德海莉身高171厘米（5'7.2\"），高于全榜平均，在55位角色中排第13。胸围31.3英寸（UK 22H），在全榜里属于非常抢眼的尺寸。腰围18.1英寸（腰高比0.27），比大多数角色更有肉感。往下是较宽的臀围（34.4英寸），配上丰满的大腿（20.3英寸）；大腿围排在全榜中段。胸腰比1.73、臀腰比1.90，胸胯平衡度91%。整体是沙漏型，胸围在全榜中的排名高于臀围。",
      "read": "身材高挑，胸部偏丰满，腰比较有肉，胯部较宽，大腿偏丰满。整体是沙漏型轮廓，上半身更有分量。"
     }
    },
@@ -4226,10 +4226,10 @@
    },
    "percentiles": {
     "bust": 0.991,
-    "waist": 0.954,
-    "hip": 0.898,
+    "waist": 0.955,
+    "hip": 0.9,
     "thigh": 0.972,
-    "stature": 0.852
+    "stature": 0.855
    },
    "classes": {
     "height": "Tall",
@@ -4255,18 +4255,18 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/rina.html",
    "profile_text": {
     "en": {
-     "cm": "Rina is one of the taller figures here, 7th tallest of 54, at 173 cm (5'8\"). Her 80.3 cm bust (UK 23GG) is among the largest bust measurements on the chart. The waist comes in at 50.8 cm (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (91.1 cm) pair with thick 54.3 cm thighs (top 3% of the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.58, hip/waist 1.79, bust–hip balance 88%): bust and hip percentile ranks are close.",
-     "in": "Rina is one of the taller figures here, 7th tallest of 54, at 173 cm (5'8\"). Her 31.6 in bust (UK 23GG) is among the largest bust measurements on the chart. The waist comes in at 20 in (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (35.9 in) pair with thick 21.4 in thighs (top 3% of the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.58, hip/waist 1.79, bust–hip balance 88%): bust and hip percentile ranks are close.",
+     "cm": "Rina is one of the taller figures here, 7th tallest of 55, at 173 cm (5'8\"). Her 80.3 cm bust (UK 23GG) is among the largest bust measurements on the chart. The waist comes in at 50.8 cm (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (91.1 cm) pair with thick 54.3 cm thighs (top 3% of the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.58, hip/waist 1.79, bust–hip balance 88%): bust and hip percentile ranks are close.",
+     "in": "Rina is one of the taller figures here, 7th tallest of 55, at 173 cm (5'8\"). Her 31.6 in bust (UK 23GG) is among the largest bust measurements on the chart. The waist comes in at 20 in (waist-to-height 0.29), a fuller midsection than most of the roster. Below that, wide hips (35.9 in) pair with thick 21.4 in thighs (top 3% of the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.58, hip/waist 1.79, bust–hip balance 88%): bust and hip percentile ranks are close.",
      "read": "tall frame with full bust, full waist, wide hips, thick thighs. Hourglass silhouette, balanced proportions."
     },
     "ja": {
-     "cm": "アレクサンドリナ・セバスチャンは173cm（5'8\"）。54人中7番目で、かなり背が高いほうです。バストは80.3cm（UK 23GG）で、チャートでもトップクラスのボリュームです。ウエストは50.8cm（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（91.1cm）に、太めの太もも（54.3cm）が続きます。太もも周囲はロスター上位3%です。バスト/ウエスト1.58、ヒップ/ウエスト1.79、バストとヒップのバランスは88%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
-     "in": "アレクサンドリナ・セバスチャンは173cm（5'8\"）。54人中7番目で、かなり背が高いほうです。バストは31.6インチ（UK 23GG）で、チャートでもトップクラスのボリュームです。ウエストは20インチ（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（35.9インチ）に、太めの太もも（21.4インチ）が続きます。太もも周囲はロスター上位3%です。バスト/ウエスト1.58、ヒップ/ウエスト1.79、バストとヒップのバランスは88%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "cm": "アレクサンドリナ・セバスチャンは173cm（5'8\"）。55人中7番目で、かなり背が高いほうです。バストは80.3cm（UK 23GG）で、チャートでもトップクラスのボリュームです。ウエストは50.8cm（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（91.1cm）に、太めの太もも（54.3cm）が続きます。太もも周囲はロスター上位3%です。バスト/ウエスト1.58、ヒップ/ウエスト1.79、バストとヒップのバランスは88%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "in": "アレクサンドリナ・セバスチャンは173cm（5'8\"）。55人中7番目で、かなり背が高いほうです。バストは31.6インチ（UK 23GG）で、チャートでもトップクラスのボリュームです。ウエストは20インチ（ウエスト対身長0.29）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（35.9インチ）に、太めの太もも（21.4インチ）が続きます。太もも周囲はロスター上位3%です。バスト/ウエスト1.58、ヒップ/ウエスト1.79、バストとヒップのバランスは88%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
      "read": "高身長、胸はしっかりめ、ウエストはしっかりめ、ヒップは広め、太ももは太め。砂時計型シルエットで、上下のバランスが取れています。"
     },
     "zh": {
-     "cm": "亚历山德丽娜·莎芭丝缇安身高173厘米（5'8\"），54位角色中排第7，算是相当高挑。胸围80.3厘米（UK 23GG），在全榜里属于非常抢眼的尺寸。腰围50.8厘米（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（91.1厘米），配上丰满的大腿（54.3厘米）；大腿围排在全榜前3%。胸腰比1.58、臀腰比1.79，胸胯平衡度88%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
-     "in": "亚历山德丽娜·莎芭丝缇安身高173厘米（5'8\"），54位角色中排第7，算是相当高挑。胸围31.6英寸（UK 23GG），在全榜里属于非常抢眼的尺寸。腰围20英寸（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（35.9英寸），配上丰满的大腿（21.4英寸）；大腿围排在全榜前3%。胸腰比1.58、臀腰比1.79，胸胯平衡度88%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
+     "cm": "亚历山德丽娜·莎芭丝缇安身高173厘米（5'8\"），55位角色中排第7，算是相当高挑。胸围80.3厘米（UK 23GG），在全榜里属于非常抢眼的尺寸。腰围50.8厘米（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（91.1厘米），配上丰满的大腿（54.3厘米）；大腿围排在全榜前3%。胸腰比1.58、臀腰比1.79，胸胯平衡度88%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
+     "in": "亚历山德丽娜·莎芭丝缇安身高173厘米（5'8\"），55位角色中排第7，算是相当高挑。胸围31.6英寸（UK 23GG），在全榜里属于非常抢眼的尺寸。腰围20英寸（腰高比0.29），比大多数角色更有肉感。往下是较宽的臀围（35.9英寸），配上丰满的大腿（21.4英寸）；大腿围排在全榜前3%。胸腰比1.58、臀腰比1.79，胸胯平衡度88%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
      "read": "身材高挑，胸部偏丰满，腰比较有肉，胯部较宽，大腿偏丰满。整体是沙漏型轮廓，上下比较均衡。"
     }
    },
@@ -4306,11 +4306,11 @@
     "hip_stature": 0.496
    },
    "percentiles": {
-    "bust": 0.935,
-    "waist": 0.731,
-    "hip": 0.741,
-    "thigh": 0.802,
-    "stature": 0.972
+    "bust": 0.936,
+    "waist": 0.736,
+    "hip": 0.745,
+    "thigh": 0.806,
+    "stature": 0.973
    },
    "classes": {
     "height": "Tall",
@@ -4387,11 +4387,11 @@
     "hip_stature": 0.509
    },
    "percentiles": {
-    "bust": 0.806,
-    "waist": 0.824,
-    "hip": 0.713,
-    "thigh": 0.726,
-    "stature": 0.731
+    "bust": 0.809,
+    "waist": 0.827,
+    "hip": 0.718,
+    "thigh": 0.731,
+    "stature": 0.736
    },
    "classes": {
     "height": "Tall",
@@ -4417,18 +4417,18 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/kafka.html",
    "profile_text": {
     "en": {
-     "cm": "Kafka measures 170 cm (5'6.8\"), above the roster average at 14th tallest of 54. Her 74.1 cm bust (UK 22FF) is clearly above the roster average. The waist comes in at 48.5 cm (waist-to-height 0.28), a fuller midsection than most of the roster. Below that, wide hips (86.6 cm) pair with thick 52 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.53, hip/waist 1.79, bust–hip balance 86%): bust and hip percentile ranks are close.",
-     "in": "Kafka measures 170 cm (5'6.8\"), above the roster average at 14th tallest of 54. Her 29.2 in bust (UK 22FF) is clearly above the roster average. The waist comes in at 19.1 in (waist-to-height 0.28), a fuller midsection than most of the roster. Below that, wide hips (34.1 in) pair with thick 20.5 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.53, hip/waist 1.79, bust–hip balance 86%): bust and hip percentile ranks are close.",
+     "cm": "Kafka measures 170 cm (5'6.8\"), above the roster average at 14th tallest of 55. Her 74.1 cm bust (UK 22FF) is clearly above the roster average. The waist comes in at 48.5 cm (waist-to-height 0.28), a fuller midsection than most of the roster. Below that, wide hips (86.6 cm) pair with thick 52 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.53, hip/waist 1.79, bust–hip balance 86%): bust and hip percentile ranks are close.",
+     "in": "Kafka measures 170 cm (5'6.8\"), above the roster average at 14th tallest of 55. Her 29.2 in bust (UK 22FF) is clearly above the roster average. The waist comes in at 19.1 in (waist-to-height 0.28), a fuller midsection than most of the roster. Below that, wide hips (34.1 in) pair with thick 20.5 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.53, hip/waist 1.79, bust–hip balance 86%): bust and hip percentile ranks are close.",
      "read": "tall frame with full bust, full waist, wide hips, thick thighs. Hourglass silhouette, balanced proportions."
     },
     "ja": {
-     "cm": "カフカは170cm（5'6.8\"）で、ロスター平均より高めです。身長順では54人中14番目です。バストは74.1cm（UK 22FF）で、ロスター平均よりはっきり大きめです。ウエストは48.5cm（ウエスト対身長0.28）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（86.6cm）に、太めの太もも（52cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.53、ヒップ/ウエスト1.79、バストとヒップのバランスは86%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
-     "in": "カフカは170cm（5'6.8\"）で、ロスター平均より高めです。身長順では54人中14番目です。バストは29.2インチ（UK 22FF）で、ロスター平均よりはっきり大きめです。ウエストは19.1インチ（ウエスト対身長0.28）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（34.1インチ）に、太めの太もも（20.5インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.53、ヒップ/ウエスト1.79、バストとヒップのバランスは86%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "cm": "カフカは170cm（5'6.8\"）で、ロスター平均より高めです。身長順では55人中14番目です。バストは74.1cm（UK 22FF）で、ロスター平均よりはっきり大きめです。ウエストは48.5cm（ウエスト対身長0.28）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（86.6cm）に、太めの太もも（52cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.53、ヒップ/ウエスト1.79、バストとヒップのバランスは86%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
+     "in": "カフカは170cm（5'6.8\"）で、ロスター平均より高めです。身長順では55人中14番目です。バストは29.2インチ（UK 22FF）で、ロスター平均よりはっきり大きめです。ウエストは19.1インチ（ウエスト対身長0.28）で、ロスターの多くよりもしっかりめです。そこから広めのヒップ（34.1インチ）に、太めの太もも（20.5インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.53、ヒップ/ウエスト1.79、バストとヒップのバランスは86%。全体は砂時計型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
      "read": "高身長、胸はしっかりめ、ウエストはしっかりめ、ヒップは広め、太ももは太め。砂時計型シルエットで、上下のバランスが取れています。"
     },
     "zh": {
-     "cm": "卡芙卡身高170厘米（5'6.8\"），高于全榜平均，在54位角色中排第14。胸围74.1厘米（UK 22FF），明显高于全榜平均。腰围48.5厘米（腰高比0.28），比大多数角色更有肉感。往下是较宽的臀围（86.6厘米），配上丰满的大腿（52厘米）；大腿围排在全榜中段。胸腰比1.53、臀腰比1.79，胸胯平衡度86%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
-     "in": "卡芙卡身高170厘米（5'6.8\"），高于全榜平均，在54位角色中排第14。胸围29.2英寸（UK 22FF），明显高于全榜平均。腰围19.1英寸（腰高比0.28），比大多数角色更有肉感。往下是较宽的臀围（34.1英寸），配上丰满的大腿（20.5英寸）；大腿围排在全榜中段。胸腰比1.53、臀腰比1.79，胸胯平衡度86%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
+     "cm": "卡芙卡身高170厘米（5'6.8\"），高于全榜平均，在55位角色中排第14。胸围74.1厘米（UK 22FF），明显高于全榜平均。腰围48.5厘米（腰高比0.28），比大多数角色更有肉感。往下是较宽的臀围（86.6厘米），配上丰满的大腿（52厘米）；大腿围排在全榜中段。胸腰比1.53、臀腰比1.79，胸胯平衡度86%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
+     "in": "卡芙卡身高170厘米（5'6.8\"），高于全榜平均，在55位角色中排第14。胸围29.2英寸（UK 22FF），明显高于全榜平均。腰围19.1英寸（腰高比0.28），比大多数角色更有肉感。往下是较宽的臀围（34.1英寸），配上丰满的大腿（20.5英寸）；大腿围排在全榜中段。胸腰比1.53、臀腰比1.79，胸胯平衡度86%。整体是沙漏型，胸围与臀围在全榜中的排名接近。",
      "read": "身材高挑，胸部偏丰满，腰比较有肉，胯部较宽，大腿偏丰满。整体是沙漏型轮廓，上下比较均衡。"
     }
    },
@@ -4470,11 +4470,11 @@
     "hip_stature": 0.496
    },
    "percentiles": {
-    "bust": 0.861,
-    "waist": 0.509,
-    "hip": 0.676,
-    "thigh": 0.575,
-    "stature": 0.685
+    "bust": 0.864,
+    "waist": 0.518,
+    "hip": 0.682,
+    "thigh": 0.583,
+    "stature": 0.691
    },
    "classes": {
     "height": "Tall",
@@ -4503,18 +4503,18 @@
    "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/cecilia.html",
    "profile_text": {
     "en": {
-     "cm": "Cecilia measures 169 cm (5'6.4\"), above the roster average at 17th tallest of 54. Her 76 cm bust (UK 21GG) is among the largest bust measurements on the chart. The waist comes in at 42.9 cm (waist-to-height 0.25), a middling midsection by this set's standards. Below that, wide hips (83.9 cm) pair with average 46.3 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.77, hip/waist 1.96, bust–hip balance 91%): the bust ranks higher in the roster than the hips. Chart note: UK 21GG is from the modelmetrics.net sheet. US and EU sizes are estimates using the dataset's sizing convention.",
-     "in": "Cecilia measures 169 cm (5'6.4\"), above the roster average at 17th tallest of 54. Her 29.9 in bust (UK 21GG) is among the largest bust measurements on the chart. The waist comes in at 16.9 in (waist-to-height 0.25), a middling midsection by this set's standards. Below that, wide hips (33 in) pair with average 18.2 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.77, hip/waist 1.96, bust–hip balance 91%): the bust ranks higher in the roster than the hips. Chart note: UK 21GG is from the modelmetrics.net sheet. US and EU sizes are estimates using the dataset's sizing convention.",
+     "cm": "Cecilia measures 169 cm (5'6.4\"), above the roster average at 17th tallest of 55. Her 76 cm bust (UK 21GG) is among the largest bust measurements on the chart. The waist comes in at 42.9 cm (waist-to-height 0.25), a middling midsection by this set's standards. Below that, wide hips (83.9 cm) pair with average 46.3 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.77, hip/waist 1.96, bust–hip balance 91%): the bust ranks higher in the roster than the hips. Chart note: UK 21GG is from the modelmetrics.net sheet. US and EU sizes are estimates using the dataset's sizing convention.",
+     "in": "Cecilia measures 169 cm (5'6.4\"), above the roster average at 17th tallest of 55. Her 29.9 in bust (UK 21GG) is among the largest bust measurements on the chart. The waist comes in at 16.9 in (waist-to-height 0.25), a middling midsection by this set's standards. Below that, wide hips (33 in) pair with average 18.2 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as an hourglass silhouette (bust/waist 1.77, hip/waist 1.96, bust–hip balance 91%): the bust ranks higher in the roster than the hips. Chart note: UK 21GG is from the modelmetrics.net sheet. US and EU sizes are estimates using the dataset's sizing convention.",
      "read": "tall frame with full bust. Hourglass silhouette, top-heavy proportions."
     },
     "ja": {
-     "cm": "セシリア・ローレイは169cm（5'6.4\"）で、ロスター平均より高めです。身長順では54人中17番目です。バストは76cm（UK 21GG）で、チャートでもトップクラスのボリュームです。ウエストは42.9cm（ウエスト対身長0.25）で、このメンバーでは平均的です。そこから広めのヒップ（83.9cm）に、平均的な太もも（46.3cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.77、ヒップ/ウエスト1.96、バストとヒップのバランスは91%。全体は砂時計型のシルエットです。ロスター内の順位では、バストがヒップより上位です。チャート注記：UK 21GGはmodelmetrics.netの計測表に記載されたサイズです。US・EUサイズは当サイトのデータ表記に基づく推定値です。",
-     "in": "セシリア・ローレイは169cm（5'6.4\"）で、ロスター平均より高めです。身長順では54人中17番目です。バストは29.9インチ（UK 21GG）で、チャートでもトップクラスのボリュームです。ウエストは16.9インチ（ウエスト対身長0.25）で、このメンバーでは平均的です。そこから広めのヒップ（33インチ）に、平均的な太もも（18.2インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.77、ヒップ/ウエスト1.96、バストとヒップのバランスは91%。全体は砂時計型のシルエットです。ロスター内の順位では、バストがヒップより上位です。チャート注記：UK 21GGはmodelmetrics.netの計測表に記載されたサイズです。US・EUサイズは当サイトのデータ表記に基づく推定値です。",
+     "cm": "セシリア・ローレイは169cm（5'6.4\"）で、ロスター平均より高めです。身長順では55人中17番目です。バストは76cm（UK 21GG）で、チャートでもトップクラスのボリュームです。ウエストは42.9cm（ウエスト対身長0.25）で、このメンバーでは平均的です。そこから広めのヒップ（83.9cm）に、平均的な太もも（46.3cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.77、ヒップ/ウエスト1.96、バストとヒップのバランスは91%。全体は砂時計型のシルエットです。ロスター内の順位では、バストがヒップより上位です。チャート注記：UK 21GGはmodelmetrics.netの計測表に記載されたサイズです。US・EUサイズは当サイトのデータ表記に基づく推定値です。",
+     "in": "セシリア・ローレイは169cm（5'6.4\"）で、ロスター平均より高めです。身長順では55人中17番目です。バストは29.9インチ（UK 21GG）で、チャートでもトップクラスのボリュームです。ウエストは16.9インチ（ウエスト対身長0.25）で、このメンバーでは平均的です。そこから広めのヒップ（33インチ）に、平均的な太もも（18.2インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.77、ヒップ/ウエスト1.96、バストとヒップのバランスは91%。全体は砂時計型のシルエットです。ロスター内の順位では、バストがヒップより上位です。チャート注記：UK 21GGはmodelmetrics.netの計測表に記載されたサイズです。US・EUサイズは当サイトのデータ表記に基づく推定値です。",
      "read": "高身長、胸はしっかりめ。砂時計型シルエットで、やや上半身寄り。"
     },
     "zh": {
-     "cm": "塞西莉亚·罗蕾身高169厘米（5'6.4\"），高于全榜平均，在54位角色中排第17。胸围76厘米（UK 21GG），在全榜里属于非常抢眼的尺寸。腰围42.9厘米（腰高比0.25），在这批角色里属于中等。往下是较宽的臀围（83.9厘米），配上中等大腿（46.3厘米）；大腿围排在全榜中段。胸腰比1.77、臀腰比1.96，胸胯平衡度91%。整体是沙漏型，胸围在全榜中的排名高于臀围。榜单注记：UK 21GG 取自 modelmetrics.net 的测量图。US 和 EU 尺码按本站数据的标注规则估算。",
-     "in": "塞西莉亚·罗蕾身高169厘米（5'6.4\"），高于全榜平均，在54位角色中排第17。胸围29.9英寸（UK 21GG），在全榜里属于非常抢眼的尺寸。腰围16.9英寸（腰高比0.25），在这批角色里属于中等。往下是较宽的臀围（33英寸），配上中等大腿（18.2英寸）；大腿围排在全榜中段。胸腰比1.77、臀腰比1.96，胸胯平衡度91%。整体是沙漏型，胸围在全榜中的排名高于臀围。榜单注记：UK 21GG 取自 modelmetrics.net 的测量图。US 和 EU 尺码按本站数据的标注规则估算。",
+     "cm": "塞西莉亚·罗蕾身高169厘米（5'6.4\"），高于全榜平均，在55位角色中排第17。胸围76厘米（UK 21GG），在全榜里属于非常抢眼的尺寸。腰围42.9厘米（腰高比0.25），在这批角色里属于中等。往下是较宽的臀围（83.9厘米），配上中等大腿（46.3厘米）；大腿围排在全榜中段。胸腰比1.77、臀腰比1.96，胸胯平衡度91%。整体是沙漏型，胸围在全榜中的排名高于臀围。榜单注记：UK 21GG 取自 modelmetrics.net 的测量图。US 和 EU 尺码按本站数据的标注规则估算。",
+     "in": "塞西莉亚·罗蕾身高169厘米（5'6.4\"），高于全榜平均，在55位角色中排第17。胸围29.9英寸（UK 21GG），在全榜里属于非常抢眼的尺寸。腰围16.9英寸（腰高比0.25），在这批角色里属于中等。往下是较宽的臀围（33英寸），配上中等大腿（18.2英寸）；大腿围排在全榜中段。胸腰比1.77、臀腰比1.96，胸胯平衡度91%。整体是沙漏型，胸围在全榜中的排名高于臀围。榜单注记：UK 21GG 取自 modelmetrics.net 的测量图。US 和 EU 尺码按本站数据的标注规则估算。",
      "read": "身材高挑，胸部偏丰满。整体是沙漏型轮廓，上半身更有分量。"
     }
    },
@@ -4556,11 +4556,11 @@
     "hip_stature": 0.502
    },
    "percentiles": {
-    "bust": 0.065,
-    "waist": 0.102,
-    "hip": 0.194,
-    "thigh": 0.16,
-    "stature": 0.037
+    "bust": 0.064,
+    "waist": 0.1,
+    "hip": 0.191,
+    "thigh": 0.157,
+    "stature": 0.036
    },
    "classes": {
     "height": "Petite",
@@ -4639,11 +4639,11 @@
     "hip_stature": 0.483
    },
    "percentiles": {
-    "bust": 0.417,
-    "waist": 0.185,
-    "hip": 0.306,
-    "thigh": 0.292,
-    "stature": 0.343
+    "bust": 0.427,
+    "waist": 0.182,
+    "hip": 0.3,
+    "thigh": 0.287,
+    "stature": 0.336
    },
    "classes": {
     "height": "Mid",
@@ -4671,17 +4671,98 @@
     "en": {
      "cm": "Lindverne Sunbringer measures 155 cm (5'1.2\"), right around the roster average. Her 61.8 cm bust (UK 20DD) is close to the roster average. The waist comes in at 39.6 cm (waist-to-height 0.26), one of the trimmer midsections in the set. Below that, compact hips (74.8 cm) pair with slim 43.7 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.56, hip/waist 1.89, bust–hip balance 83%): bust and hip percentile ranks are close.",
      "in": "Lindverne Sunbringer measures 155 cm (5'1.2\"), right around the roster average. Her 24.3 in bust (UK 20DD) is close to the roster average. The waist comes in at 15.6 in (waist-to-height 0.26), one of the trimmer midsections in the set. Below that, compact hips (29.4 in) pair with slim 17.2 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.56, hip/waist 1.89, bust–hip balance 83%): bust and hip percentile ranks are close.",
-     "read": "mid-height frame with trim waist, slim thighs. Balanced silhouette, balanced proportions."
+     "read": "mid-height frame with trim waist, narrow hips, slim thighs. Balanced silhouette, balanced proportions."
     },
     "ja": {
      "cm": "リンドヴェルヌ・サンブリンガーは155cm（5'1.2\"）で、ロスター平均とほぼ同じくらいです。バストは61.8cm（UK 20DD）で、ロスター平均とほぼ同じです。ウエストは39.6cm（ウエスト対身長0.26）で、ロスターでも細めです。そこからコンパクトなヒップ（74.8cm）に、細めの太もも（43.7cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.56、ヒップ/ウエスト1.89、バストとヒップのバランスは83%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
      "in": "リンドヴェルヌ・サンブリンガーは155cm（5'1.2\"）で、ロスター平均とほぼ同じくらいです。バストは24.3インチ（UK 20DD）で、ロスター平均とほぼ同じです。ウエストは15.6インチ（ウエスト対身長0.26）で、ロスターでも細めです。そこからコンパクトなヒップ（29.4インチ）に、細めの太もも（17.2インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.56、ヒップ/ウエスト1.89、バストとヒップのバランスは83%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。",
-     "read": "中背、ウエストは細め、太ももは細め。バランス型シルエットで、上下のバランスが取れています。"
+     "read": "中背、ウエストは細め、ヒップはコンパクト、太ももは細め。バランス型シルエットで、上下のバランスが取れています。"
     },
     "zh": {
      "cm": "林德薇恩·挽昼身高155厘米（5'1.2\"），和全榜平均差不多。胸围61.8厘米（UK 20DD），和全榜平均差不多。腰围39.6厘米（腰高比0.26），在全榜里算很细的腰。往下是较窄的臀围（74.8厘米），配上纤细的大腿（43.7厘米）；大腿围排在全榜中段。胸腰比1.56、臀腰比1.89，胸胯平衡度83%。整体是匀称型，胸围与臀围在全榜中的排名接近。",
      "in": "林德薇恩·挽昼身高155厘米（5'1.2\"），和全榜平均差不多。胸围24.3英寸（UK 20DD），和全榜平均差不多。腰围15.6英寸（腰高比0.26），在全榜里算很细的腰。往下是较窄的臀围（29.4英寸），配上纤细的大腿（17.2英寸）；大腿围排在全榜中段。胸腰比1.56、臀腰比1.89，胸胯平衡度83%。整体是匀称型，胸围与臀围在全榜中的排名接近。",
-     "read": "中等身高，腰很细，大腿偏细。整体是匀称型轮廓，上下比较均衡。"
+     "read": "中等身高，腰很细，胯部较窄，大腿偏细。整体是匀称型轮廓，上下比较均衡。"
+    }
+   },
+   "measured_outfit": null,
+   "art_only_outfits": []
+  },
+  {
+   "slug": "robin",
+   "name": "Robin",
+   "display": "Robin",
+   "aliases": [],
+   "height_cm": 156.0,
+   "stature_cm": 156.0,
+   "stature_basis": "charted",
+   "bust_cm": 58.3,
+   "underbust_cm": 47.7,
+   "waist_cm": 40.8,
+   "hip_cm": 77.6,
+   "thigh_cm": 45.3,
+   "bust_in": 23.0,
+   "underbust_in": 18.8,
+   "waist_in": 16.1,
+   "hip_in": 30.6,
+   "thigh_in": 17.8,
+   "bust_diff_cm": 10.6,
+   "bust_diff_in": 4.17,
+   "uk": "19DD",
+   "us": "19DD",
+   "eu": "38E",
+   "ratios": {
+    "waist_hip": 0.526,
+    "waist_stature": 0.262,
+    "waist_thigh": 0.901,
+    "thigh_stature": 0.29,
+    "thigh_hip": 0.584,
+    "bust_stature": 0.374,
+    "hip_stature": 0.497
+   },
+   "percentiles": {
+    "bust": 0.336,
+    "waist": 0.291,
+    "hip": 0.436,
+    "thigh": 0.435,
+    "stature": 0.391
+   },
+   "classes": {
+    "height": "Mid",
+    "cup": "DD-E",
+    "waist": "low",
+    "hip": "avg",
+    "thigh": "avg",
+    "thigh_hand_pinned": false,
+    "shape": "Balanced",
+    "build": "even"
+   },
+   "confidence": "charted",
+   "confidence_note": "No approximation is flagged in the source note.",
+   "notes": "Height marked with an asterisk on the 3.45 chart",
+   "source_page": "Robin",
+   "measurement_source": "modelmetrics.net",
+   "estimated_cup_systems": [],
+   "sheet_available": true,
+   "display_ja": "ロビン",
+   "display_zh": "知更鸟",
+   "profile": "https://nullhollow.github.io/zzz-measurements/characters/robin.html",
+   "profile_ja": "https://nullhollow.github.io/zzz-measurements/ja/characters/robin.html",
+   "profile_zh": "https://nullhollow.github.io/zzz-measurements/zh/characters/robin.html",
+   "profile_text": {
+    "en": {
+     "cm": "Robin measures 156 cm (5'1.6\"), right around the roster average. Her 58.3 cm bust (UK 19DD) is on the modest side for the chart. The waist comes in at 40.8 cm (waist-to-height 0.26), one of the trimmer midsections in the set. Below that, average-width hips (77.6 cm) pair with average 45.3 cm thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.43, hip/waist 1.90, bust–hip balance 75%): bust and hip percentile ranks are close. Chart note: Height marked with an asterisk on the 3.45 chart.",
+     "in": "Robin measures 156 cm (5'1.6\"), right around the roster average. Her 23 in bust (UK 19DD) is on the modest side for the chart. The waist comes in at 16.1 in (waist-to-height 0.26), one of the trimmer midsections in the set. Below that, average-width hips (30.6 in) pair with average 17.8 in thighs (mid-pack for the roster by thigh circumference). Put together, she reads as a balanced silhouette (bust/waist 1.43, hip/waist 1.90, bust–hip balance 75%): bust and hip percentile ranks are close. Chart note: Height marked with an asterisk on the 3.45 chart.",
+     "read": "mid-height frame with trim waist. Balanced silhouette, balanced proportions."
+    },
+    "ja": {
+     "cm": "ロビンは156cm（5'1.6\"）で、ロスター平均とほぼ同じくらいです。バストは58.3cm（UK 19DD）で、チャートでは控えめなほうです。ウエストは40.8cm（ウエスト対身長0.26）で、ロスターでも細めです。そこから平均的なヒップ（77.6cm）に、平均的な太もも（45.3cm）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.43、ヒップ/ウエスト1.90、バストとヒップのバランスは75%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。チャート注記：計測表（バージョン3.45）では身長にアスタリスク（*）が付いています。",
+     "in": "ロビンは156cm（5'1.6\"）で、ロスター平均とほぼ同じくらいです。バストは23インチ（UK 19DD）で、チャートでは控えめなほうです。ウエストは16.1インチ（ウエスト対身長0.26）で、ロスターでも細めです。そこから平均的なヒップ（30.6インチ）に、平均的な太もも（17.8インチ）が続きます。太もも周囲はロスター中位です。バスト/ウエスト1.43、ヒップ/ウエスト1.90、バストとヒップのバランスは75%。全体はバランス型のシルエットです。バストとヒップのロスター内の順位は近い位置にあります。チャート注記：計測表（バージョン3.45）では身長にアスタリスク（*）が付いています。",
+     "read": "中背、ウエストは細め。バランス型シルエットで、上下のバランスが取れています。"
+    },
+    "zh": {
+     "cm": "知更鸟身高156厘米（5'1.6\"），和全榜平均差不多。胸围58.3厘米（UK 19DD），在全榜里偏含蓄。腰围40.8厘米（腰高比0.26），在全榜里算很细的腰。往下是中等宽度的臀围（77.6厘米），配上中等大腿（45.3厘米）；大腿围排在全榜中段。胸腰比1.43、臀腰比1.90，胸胯平衡度75%。整体是匀称型，胸围与臀围在全榜中的排名接近。榜单注记：3.45 版图表中的身高标有星号（*）。",
+     "in": "知更鸟身高156厘米（5'1.6\"），和全榜平均差不多。胸围23英寸（UK 19DD），在全榜里偏含蓄。腰围16.1英寸（腰高比0.26），在全榜里算很细的腰。往下是中等宽度的臀围（30.6英寸），配上中等大腿（17.8英寸）；大腿围排在全榜中段。胸腰比1.43、臀腰比1.90，胸胯平衡度75%。整体是匀称型，胸围与臀围在全榜中的排名接近。榜单注记：3.45 版图表中的身高标有星号（*）。",
+     "read": "中等身高，腰很细。整体是匀称型轮廓，上下比较均衡。"
     }
    },
    "measured_outfit": null,

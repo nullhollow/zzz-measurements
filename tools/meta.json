@@ -3,7 +3,7 @@
  "data_updated": "2026-12-29",
  "title": "ZZZ Female Measurements",
  "source": "modelmetrics.net",
- "rights": "Measurements are compiled from modelmetrics.net. Matching records were checked against the supplied version 3.45 sheet, including Kafka. Character artwork is © HoYoverse and shown as fair use; portraits come from official HoYoverse sources, the ZZZ Fandom wiki and owner-supplied official artwork.",
+ "rights": "Measurements are compiled from modelmetrics.net. Matching records were checked against the supplied version 3.45 sheet, including Kafka and Robin. Character artwork is © HoYoverse and shown as fair use; portraits come from official HoYoverse sources, the ZZZ Fandom wiki and owner-supplied official artwork.",
  "repo": "https://github.com/nullhollow/zzz-measurements",
  "wiki": "https://zenless-zone-zero.fandom.com",
  "measurement_fields": [

@@ -26,5 +26,13 @@
   "promeia.webp": {
     "faceShare": 0.118,
     "eyeLine": 0.265
+  },
+  "robin.webp": {
+    "file": "images/stage/robin.png",
+    "source": "https://fastcdn.hoyoverse.com/content-v2/nap/166651/c736aa8389702d15a25c5b5861012c7c_1752405490490708379.png",
+    "sha256": "6180846fc769c2b6f7012ae326c40f4509b55435a78a66f89e5687724cbe9465",
+    "focus": [22.5, 99, 41],
+    "faceShare": 0.15,
+    "eyeLine": 0.36
   }
 }

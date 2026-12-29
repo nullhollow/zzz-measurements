@@ -1,20 +1,20 @@
 # Deploying ZZZ Female Measurements
 
-The published files live in **`docs/`** — the roster and tools pages, 216 static
-character pages (54 agents × English/Japanese/Simplified Chinese/Traditional Chinese), four
+The published files live in **`docs/`** — the roster and tools pages, 220 static
+character pages (55 agents × English/Japanese/Simplified Chinese/Traditional Chinese), four
 methodology/FAQ pages, the dataset exports, WebP artwork, bundled fonts, icons, the
 service worker and the crawler files. Nothing else in the repository is served.
 
 ```
 docs/
-  index.html               interactive chart (54 cards pre-rendered)
+  index.html               interactive chart (55 cards pre-rendered)
   tools.html               distributions, matching, game, sandbox, lineup and guide
   favourites.html          personal tier rankings and shareable JPG export
   studio.html, studio/     Stat Tuner, Outfit Lab, Photo Finish and Agent Pass
   stage.html, stage/       Stage, Lookbook, Detail and lenticular Agent Pass
   colours.html             agent palette
   methodology.html         method, classes, FAQ
-  characters/*.html        54 English profiles
+  characters/*.html        55 English profiles
   ja/, zh/, zh-Hant/       localized profiles + methodology
   data/                    measurements.json · measurements.csv · schema.json
   offline.html             service-worker fallback
@@ -25,12 +25,12 @@ docs/
   og.png favicon.* icon-*.png
   phoenix_*.png             two native transparent outfit masters
   fonts/                   23 woff2 + fonts.css + OFL/licence notes (local)
-  originals/               80 source-original PNGs, loaded on demand
-  images/                  51 sheet crops + measurement guide + 20 agent icons + 2 supplied logos + 2 UI variants + 3 stage cutouts
-  character_images/        58 portraits + 26 outfit renders + responsive thumbs/ + 54 native face crops + 26 outfit previews
+  originals/               81 source-original PNGs, loaded on demand
+  images/                  52 sheet crops + measurement guide + 20 agent icons + 2 supplied logos + 2 UI variants + 4 stage cutouts
+  character_images/        59 portraits + 26 outfit renders + responsive thumbs/ + 55 native face crops + 26 outfit previews
 ```
 
-≈ **963 files / 175.1 MiB**.
+≈ **978 files / 179.1 MiB**.
 
 ## 1. Set the URL
 
@@ -159,8 +159,8 @@ search-console verification files (`google*.html`, `BingSiteAuth.xml`, `yandex_*
 * JSON-LD: `WebSite`, `WebPage`, `Dataset` (with `dateModified`, `distribution`,
   `measurementTechnique`, rights), `ItemList`, `ProfilePage` + `Person`,
   `BreadcrumbList`, `FAQPage`
-* 216 static profile pages (EN/JA/zh-Hans/zh-Hant) plus four methodology pages in the sitemap
-* a `<noscript>` table and 54 pre-rendered cards, so crawlers and no-JS visitors get
+* 220 static profile pages (EN/JA/zh-Hans/zh-Hant) plus four methodology pages in the sitemap
+* a `<noscript>` table and 55 pre-rendered cards, so crawlers and no-JS visitors get
   every measurement
 * local Inpin Hongmengti with CJK glyph fallbacks, full-resolution display masters, on-demand face crops and lazy loading below the fold
 * shareable URL state (filters, sort, view, unit, language, comparison, open character)

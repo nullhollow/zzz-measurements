@@ -20,7 +20,7 @@ def pages(titles):
 def main():
     data=json.loads((ROOT/'tools/data.json').read_text());sources=json.loads((ROOT/'character_images/sources.json').read_text());skins=json.loads((ROOT/'character_images/skins.json').read_text());names=json.loads((ROOT/'tools/localized_names.json').read_text())
     previous=json.loads((ROOT/'tools/reference.json').read_text())
-    uploads={k:v for k,v in previous['art'].items() if v.get('origin')=='owner-upload'}
+    uploads={k:v for k,v in previous['art'].items() if v.get('origin') in ('owner-upload','hoyoverse')}
     source_by={s['file'].replace('.png',''):s for s in sources}
     aliases={'aria_construct':'Aria','jane_doe':'Jane Doe','yi_xuan':'Yixuan'}
     titles={d['slug']:aliases.get(d['slug'],source_by.get(d['official'],{}).get('wiki_page',d['display'])) for d in data}
@@ -102,7 +102,7 @@ def main():
     for key,entry in uploads.items():
         if key in used:
             content=(ROOT/entry['file']).read_bytes()
-            if hashlib.sha256(content).hexdigest()!=entry['sha256']:raise ValueError('Owner original changed: '+key)
+            if hashlib.sha256(content).hexdigest()!=entry['sha256']:raise ValueError('Archived original changed: '+key)
             art[key]=entry
     (ROOT/'tools/reference.json').write_text(json.dumps({'agents':agents,'art':art},ensure_ascii=False,indent=2)+'\n')
     print('Originals:',len(art),sum(a['bytes'] for a in art.values())/1e6,'MB')

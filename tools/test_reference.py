@@ -37,6 +37,9 @@ class ReferenceTests(unittest.TestCase):
                     self.assertEqual(image.format,'PNG');self.assertEqual(image.size,(art['width'],art['height']))
                 self.assertEqual(content,(ROOT/'docs'/art['file']).read_bytes())
                 if art.get('origin')=='owner-upload':self.assertTrue(art['source'].startswith('https://github.com/nullhollow/zzz-measurements/blob/main/originals/'))
+                elif art.get('origin')=='hoyoverse':
+                    self.assertTrue(art['source'].startswith('https://fastcdn.hoyoverse.com/content-v2/nap/'))
+                    self.assertTrue(art['page'].startswith('https://zenless.hoyoverse.com/'))
                 else:self.assertIn('format=original',art['source'])
     def test_studio_art_is_complete_and_separate_from_readings(self):
         packed = ROOT / 'docs'
@@ -166,7 +169,23 @@ assert(passDirection(upright,screenAxes({alpha:22,beta:90,gamma:0}).normal,0)[0]
                 if a[field]:
                     for lang in ['en','ja','zh']:self.assertTrue(LABELS[a[field]].get(lang),(d['slug'],field,lang))
             self.assertTrue(a['source'].startswith(('https://zenless-zone-zero.fandom.com/wiki/',
-                                                    'https://zenless.hoyoverse.com/')))
+                                                    'https://zenless.hoyoverse.com/', 'https://wiki.hoyolab.com/pc/zzz/entry/')))
+    def test_robin_chart_and_official_profiles(self):
+        from reference import REFERENCE
+        robin = next(r for r in DATA if r['slug'] == 'robin')
+        expected = dict(cm=156, stature_cm=156, bust_cm=58.3, band_cm=47.7, waist_cm=40.8,
+                        hip_cm=77.6, thigh_cm=45.3, uk='19DD', us='19DD', eu='38E')
+        for field, value in expected.items():
+            self.assertEqual(robin[field], value, field)
+        with Image.open(ROOT / 'zzz3.45.webp') as sheet, Image.open(ROOT / 'docs/images/robin.webp') as tile:
+            self.assertEqual(tile.convert('RGB').tobytes(), sheet.crop((5110, 256, 5370, 753)).convert('RGB').tobytes())
+        for lang, name in [('en', 'Robin'), ('ja', 'ロビン'), ('zh', '知更鸟'), ('zh-Hant', '知更鳥')]:
+            folder = ROOT / 'docs' if lang == 'en' else ROOT / 'docs' / lang
+            page = (folder / 'characters/robin.html').read_text()
+            self.assertIn(name, page)
+            self.assertIn(REFERENCE['agents']['robin']['official'][lang], page)
+            self.assertIn('originals/robin.png', page)
+
     def test_kafka_sheet_measurements_and_artwork(self):
         d = next(d for d in DATA if d['slug'] == 'kafka')
         expected = {'cm':170, 'stature_cm':170, 'bust_cm':74.1, 'band_cm':55.4,

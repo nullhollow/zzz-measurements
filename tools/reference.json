@@ -864,6 +864,22 @@
         "zh": "https://zenless.hoyoverse.com/zh-cn/character?id=167019"
       },
       "checked": "2026-12-12"
+    },
+    "robin": {
+      "faction": "Unknown Realm",
+      "rank": "S",
+      "attribute": "Ether",
+      "specialty": "Defense",
+      "release": "2026-12-02",
+      "version": "3.4",
+      "version_source": "https://zenless.hoyoverse.com/en-us/news/167562",
+      "source": "https://wiki.hoyolab.com/pc/zzz/entry/1229?lang=en-us",
+      "official": {
+        "en": "https://zenless.hoyoverse.com/en-us/character?id=166651",
+        "ja": "https://zenless.hoyoverse.com/ja-jp/character?id=166651",
+        "zh": "https://zenless.hoyoverse.com/zh-cn/character?id=166651"
+      },
+      "checked": "2026-12-29"
     }
   },
   "art": {
@@ -1672,6 +1688,17 @@
       "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/9/9c/Agent_Sunbringer_%28Lindverne%29_Portrait.png/revision/latest?cb=20261202062647&format=original",
       "page": "https://zenless-zone-zero.fandom.com/wiki/File:Agent_Sunbringer_(Lindverne)_Portrait.png",
       "format": "PNG"
+    },
+    "robin.webp": {
+      "file": "originals/robin.png",
+      "width": 1297,
+      "height": 1369,
+      "bytes": 856286,
+      "sha256": "384e8f40f6ba6e91977324e8d1f38b1f9d4cf167859a4e3ff0b5090141fe0023",
+      "source": "https://fastcdn.hoyoverse.com/content-v2/nap/166651/01c50fc6948b875b7852ad27612e8e03_8282951897168988080.png",
+      "page": "https://zenless.hoyoverse.com/en-us/character?id=166651",
+      "format": "PNG",
+      "origin": "hoyoverse"
     }
   }
 }

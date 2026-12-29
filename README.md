@@ -28,8 +28,8 @@ docs/studio.html           generated Studio page with modules in docs/studio/
 docs/stage.html            agent artwork, Lookbook, Detail and lenticular Agent Pass
 docs/colours.html          palette of original outfits linked to Stage
 measurements3.3.csv        source sheet (the only hand-edited data)
-character_images/          58 official portraits, outfit renders, thumbs/ and lossless faces/
-images/                    51 sheet crops, measurement guide and 20 agent icons
+character_images/          59 official portraits, outfit renders, thumbs/ and lossless faces/
+images/                    52 sheet crops, measurement guide and 20 agent icons
 fonts/                     Inpin Hongmengti subset with bundled CJK fallbacks
 tools/                     build pipeline, scrapers and the alignment lab
 docs/                      the packed site (served by GitHub Pages)
@@ -52,7 +52,7 @@ python3 tools/validate.py  --site-url https://<user>.github.io/<repo>/
 2. `describe.py` — generated profile text in English, Japanese, Simplified Chinese and Traditional Chinese (cm + inches)
 3. `build_html.py` — `index.html`, `tools.html` and `favourites.html`, localized data and JSON-LD
 4. `studio.py` and `stage.py` pack Studio, Stage and the colour gallery alongside shared assets.
-5. `build_pages.py` creates 54 character pages × 3 languages, 3 methodology/FAQ pages, dataset exports and the offline page.
+5. `build_pages.py` creates 55 character pages × 4 languages, 4 methodology/FAQ pages, dataset exports and the offline page.
 6. The packer builds the PWA manifest, service worker and sitemap, then checks every local link.
 
 Optional asset steps (already committed):
@@ -118,7 +118,7 @@ These facts never enter measurement calculations or rankings.
 
 The original artwork viewer works on profiles and inside the chart. It supports fit,
 true 100% pixel view, zoom/pan, keyboard navigation, background choices and downloads.
-`originals/` contains 80 unmodified source PNGs, totalling 116.5 MiB.
+`originals/` contains 81 unmodified source PNGs, totalling 117.3 MiB.
 Full portraits, the artwork viewer and the poster editor use the matching master at its native resolution.
 The service worker caches requested artwork by content hash, so a page update
 can reuse identical images. SHA-256, dimensions, byte sizes and source URLs are recorded in the reference
@@ -241,7 +241,7 @@ methodology. The public measurement schema is unchanged. Old `#view=distribution
 Tool section changes create browser-history entries; field edits replace the
 current entry. A shared sticky container keeps tool navigation above its controls.
 Navigation carries filters, comparison selections, units, theme and language between
-pages. The packed site contains 54 entries, 216 profiles and 963 files (about 175.1 MiB).
+pages. The packed site contains 55 entries, 220 profiles and 978 files (about 179.1 MiB).
 
 ## Measurement analysis
 
@@ -416,7 +416,7 @@ python3 tools/pack_site.py
 
 ## Payload
 
-The agent selector renders the 54 scrollable face tiles from lossless, native-pixel
+The agent selector renders the 55 scrollable face tiles from lossless, native-pixel
 WebP crops. Run `python3 tools/make_faces.py` after changing portraits or focus
 points, outfit artwork or the ZZZ logos. This also builds 26 outfit previews
 under `character_images/faces/` and two 400 px wide logo variants for the
@@ -426,12 +426,13 @@ pixels around each face so high-density screens can show a wider crop before
 enlarging the source. The selected portrait also limits its zoom to source density.
 
 The main selection view and the face tiles share the same framing references.
-`tools/stage_art.json` records the three higher-detail cutouts, their hashes
-and four framing adjustments. The eye line and face width are fractions of
+`tools/stage_art.json` records the four higher-detail cutouts, their hashes
+and five framing adjustments. The eye line and face width are fractions of
 the visible stage height. A separate reference point on the 320 px proof locates
 the eyes in each image. The source for Kafka is the supplied `Kafka_ZZZ.png`.
-The two other close-ups come from HoYoverse's desktop character art for
-[Cecilia](https://zenless.hoyoverse.com/en-us/character?id=167498) and
+The three other close-ups come from HoYoverse's desktop character art for
+[Cecilia](https://zenless.hoyoverse.com/en-us/character?id=167498),
+[Robin](https://zenless.hoyoverse.com/en-us/character?id=166651) and
 [Evelyn](https://zenless.hoyoverse.com/en-us/character?id=127403).
 
 Cards, tools, static profiles, galleries and poster previews use the display
@@ -447,6 +448,13 @@ UK 22FF, US 22H and EU 46I. `tools/extract_portraits.py` extracts her 260 × 497
 lossless side view alongside the existing 3.3 crops. Official mode and the
 original-art viewer retain `originals/kafka.png`. The original chart files
 remain outside `docs/`.
+
+Robin’s 156 cm height carries an asterisk on the same 3.45 sheet. The chart
+does not specify a separate head height for her. Her sheet tile uses the native
+side view. Her [official profile](https://zenless.hoyoverse.com/en-us/character?id=166651)
+supplies both PNGs. [HoYoWiki](https://wiki.hoyolab.com/pc/zzz/entry/1229?lang=en-us)
+lists her faction as Unknown Realm, and the [3.4 announcement](https://zenless.hoyoverse.com/en-us/news/167562)
+confirms her S rank, Ether attribute and Defense specialty.
 
 The 3.45 chart shows Lucy, Vivian and Belle in their alternate outfits.
 Their standard rows remain separate. Jane uses Nocturne of Light. Preserve

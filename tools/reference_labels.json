@@ -183,5 +183,11 @@
     "en": "Genesis Flare",
     "ja": "燎源",
     "zh": "燎源"
+  },
+  "Unknown Realm": {
+    "en": "Unknown Realm",
+    "ja": "未知なる境域",
+    "zh": "未明界域",
+    "source": "https://wiki.hoyolab.com/pc/zzz/entry/1229?lang=en-us"
   }
 }

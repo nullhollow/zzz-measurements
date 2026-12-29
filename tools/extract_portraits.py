@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Extract the original sheet tiles and Kafka’s native 3.45 side portrait.
+Extract the original sheet tiles and the native 3.45 side portraits.
 
 Fixes the "broken hair" bug: the name-label bounding box previously extended
 from the text down into the character's hair (light gray hair passes the
@@ -111,15 +111,16 @@ for n, (x0, x1, y0, y1) in zip(NAMES, labels):
     tile.save(OUT / f'{slug(n)}.webp', 'WEBP', lossless=True, method=6)
     tiles[slug(n)] = {"name": n, "left": int(left), "y0": Y0, "y1": Y1, "w": TW,
                       "label": [int(x0), int(x1), int(y0), int(y1)]}
-# Kafka's 3.45 label ends above the crop. Preserve every source pixel in the tile.
-kafka_sheet = ROOT / 'zzz3.45.webp'
-left = 11105
-with Image.open(kafka_sheet) as sheet:
+# Keep the native side views below their respective name labels.
+updated_sheet = ROOT / 'zzz3.45.webp'
+with Image.open(updated_sheet) as sheet:
     if sheet.size != (13750, 3000):
-        raise ValueError(f'{kafka_sheet.name}: unexpected dimensions {sheet.size}')
-    tile = sheet.crop((left, Y0, left + TW, Y1))
-    tile.save(OUT / 'kafka.webp', 'WEBP', lossless=True, method=6)
-tiles['kafka'] = dict(name='Kafka', source=kafka_sheet.name, left=left, y0=Y0, y1=Y1, w=TW)
+        raise ValueError(f'{updated_sheet.name}: unexpected dimensions {sheet.size}')
+    for name, left, top in [('Kafka', 11105, 245), ('Robin', 5110, 256)]:
+        bottom = top + Y1 - Y0
+        tile = sheet.crop((left, top, left + TW, bottom))
+        tile.save(OUT / f'{slug(name)}.webp', 'WEBP', lossless=True, method=6)
+        tiles[slug(name)] = dict(name=name, source=updated_sheet.name, left=left, y0=top, y1=bottom, w=TW)
 
 json.dump(tiles, open(ROOT / 'tools/tiles.json', 'w'), indent=1)
 print(f'saved {len(tiles)} tiles -> {OUT}')

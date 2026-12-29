@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- Add Robin to both editions with her charted height, four localized profiles and official artwork. The full edition includes the 3.45 measurements and lossless Sheet portrait.
+
 - Replace Kafka’s estimates and Sheet portrait with the version 3.45 chart. Her height is 170 cm and her charted sizes are UK 22FF, US 22H and EU 46I.
 - Update Rina’s bust, under-bust, waist and hips. Reconcile Soukaku, Sunna, Koleda, Soldier 11, Lucia, Promeia, Nicole, Remielle, Yidhari and Vivian’s swimsuit with the chart. Keep standard and alternate records separate.
 

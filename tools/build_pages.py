@@ -444,6 +444,7 @@ def character_page(d, prev_d, next_d, lang='en'):
     source_label=source_page
     if source_page.startswith('('):source_page=d.get('source_file') or '';source_label=nm
     src_link=(f'<a href="https://zenless-zone-zero.fandom.com/wiki/{quote(source_page.replace(" ","_"))}" rel="noopener">{esc(source_label)}</a>' if source_page else '—')
+    if d.get('art_source_type')=='hoyoverse':src_link=f'<a href="{esc(official)}">HoYoverse</a>'
     if d.get('art_source_type')=='owner-upload':src_link=f'<a href="{esc(d["source_url"])}">{esc(p["ownerArtworkCredit"])}</a>'
     measured_note = (f"<p class=\"note\">{p['measured_note'].format(outfit=esc(d['skin']['outfit']))}</p>" if d.get('skin') else '')
     stature_text=p['hornHeightNote'].format(st=cmfmt(d['stature_cm']),cm=fmt(d['cm'],2)) if d.get('height_appendage')=='horns' else p['stature_note'].format(st=cmfmt(d['stature_cm']),cm=fmt(d['cm'],0))

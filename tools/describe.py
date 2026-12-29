@@ -174,6 +174,7 @@ def build_tags(d):
 # line. Names come from the official HoYoverse character pages via
 # tools/localized_names.json.
 NOTE_JA = {
+    'Height marked with an asterisk on the 3.45 chart': '計測表（バージョン3.45）では身長にアスタリスク（*）が付いています',
     'Torso measurements approximated due to clothing and a lack of data on rabbit thiren physiology':
         '服装のため胴体は概算。ラビット・シアンの体型データが少ないため',
     'Chest approximated due to clothing': '服装のため胸囲は概算',
@@ -192,6 +193,7 @@ NOTE_JA = {
     'TBC': '未確定',
 }
 NOTE_ZH = {
+    'Height marked with an asterisk on the 3.45 chart': '3.45 版图表中的身高标有星号（*）',
     'Torso measurements approximated due to clothing and a lack of data on rabbit thiren physiology':
         '受服装影响，躯干数据为估算；兔希人体型资料较少',
     'Chest approximated due to clothing': '受服装影响，胸围为估算',
